@@ -1,7 +1,7 @@
 {
   "batch": "amidah_repetition_s104_s119",
-  "status": "human_adjudicated_pending_final_reviews",
-  "accepted": false,
+  "status": "accepted",
+  "accepted": true,
   "scan_pages": [
     104,
     105,
@@ -23,17 +23,53 @@
   "pending_user_questions": [],
   "next_question_number": 1039,
   "gates": {
-    "scope_images": "passed",
-    "primary_reading": "complete",
-    "blind_second_reading": "complete",
-    "adjudication": "numbered questions resolved; final source audit remains",
-    "encoding": "draft and not installed in production branches",
-    "alignment": "nineteen bilingual pairs of draft witnesses; final audit pending",
-    "recitation_conditions": "draft spine assembled; runtime combinations pending",
-    "registry": "three provisional poem identifiers; review required",
-    "mechanical_checks": "draft XML schema and print/electronic compile preflight complete",
-    "exports": "draft previews only",
-    "independent_presentation_review": "pending final artifacts",
-    "acceptance": "pending"
+    "scope_images": {
+      "status": "passed",
+      "evidence": "image_manifest.json"
+    },
+    "primary_reading": {
+      "status": "passed",
+      "evidence": "reader_manifest.json"
+    },
+    "blind_second_reading": {
+      "status": "passed",
+      "evidence": "reader_manifest.json"
+    },
+    "adjudication": {
+      "status": "passed",
+      "evidence": "source_closure.json"
+    },
+    "encoding": {
+      "status": "passed",
+      "evidence": "production_recipe.json"
+    },
+    "alignment": {
+      "status": "passed",
+      "evidence": "qa/encoding_independent_review.json"
+    },
+    "recitation_conditions": {
+      "status": "passed",
+      "evidence": "qa/final_conditional_check.json"
+    },
+    "registry": {
+      "status": "passed",
+      "evidence": "qa/production_checks.json"
+    },
+    "mechanical_checks": {
+      "status": "passed",
+      "evidence": "qa/production_checks.json"
+    },
+    "exports": {
+      "status": "passed",
+      "evidence": "qa/accepted_artifacts.json"
+    },
+    "independent_presentation_review": {
+      "status": "passed",
+      "evidence": "acceptance.json"
+    },
+    "acceptance": {
+      "status": "passed",
+      "evidence": "acceptance.json"
+    }
   }
 }
