@@ -24,8 +24,8 @@
     102,
     103
   ],
-  "status": "reconciling_primary_and_blind_readings",
-  "accepted": false,
+  "status": "accepted",
+  "accepted": true,
   "gates": {
     "scope_images": {
       "status": "passed",
@@ -35,19 +35,21 @@
       ]
     },
     "primary_reading": {
-      "status": "full_coverage_provisional_fine_marks",
+      "status": "passed",
       "evidence": [
-        "primary_manifest.json"
+        "primary_manifest.json",
+        "source_closure.json"
       ]
     },
     "blind_second_reading": {
-      "status": "received_pending_reconciliation",
+      "status": "passed",
       "evidence": [
-        "blind_reading_manifest.json"
+        "blind_reading_manifest.json",
+        "source_closure.json"
       ]
     },
     "adjudication": {
-      "status": "in_progress",
+      "status": "passed",
       "evidence": [
         "comparison_index.json",
         "scan82_role_reader.json",
@@ -83,11 +85,12 @@
         "scan94_ahavah_meteg_comparison.json",
         "scan90_ol_comparison.json",
         "focused_scan102_close_occurrences.json",
-        "human_answers_1033_1034.json"
+        "human_answers_1033_1034.json",
+        "source_closure.json"
       ]
     },
     "encoding": {
-      "status": "58_schema_valid_draft_witnesses_only",
+      "status": "passed",
       "evidence": [
         "draft_artifacts.json",
         "draft_start_recipe.json",
@@ -98,17 +101,20 @@
         "draft_spine_recipe.json",
         "draft_barekhu_roles_recipe.json",
         "draft_reconstructed_psalm_25_6.json",
-        "english_corrections_preflight.json"
+        "english_corrections_preflight.json",
+        "qa/scoped_final_change_manifest.json"
       ]
     },
     "alignment": {
-      "status": "preview_scope_passed_final_recheck_pending",
+      "status": "passed",
       "evidence": [
-        "source_review_structure_audit.json"
+        "source_review_structure_audit.json",
+        "qa/production_equivalence_review.json",
+        "qa/final_word_coverage_comparison.json"
       ]
     },
     "recitation_conditions": {
-      "status": "draft_quorum_and_shabbat_checks_passed_order_review_pending",
+      "status": "passed",
       "evidence": [
         "sequence_review_plan.json",
         "draft_spine_recipe.json",
@@ -116,42 +122,52 @@
         "draft_ofan_conditions_check.json",
         "draft_quorum_check.json",
         "draft_ofan_markers_check.json",
-        "ofan_spacing_review_binding.json"
+        "ofan_spacing_review_binding.json",
+        "qa/final_ofan_conditions_check.json",
+        "qa/final_ofan_markers_check.json",
+        "qa/final_quorum_check.json"
       ]
     },
     "independent_encoding_order_audit": {
-      "status": "preview_scope_passed_final_recheck_pending",
+      "status": "passed",
       "evidence": [
-        "source_review_structure_audit.json"
+        "source_review_structure_audit.json",
+        "qa/production_equivalence_review.json"
       ]
     },
     "mechanical_checks": {
-      "status": "draft_schema_reference_quorum_and_literal_role_checks_passed",
+      "status": "passed",
       "evidence": [
         "prospective_compilation_checks.json",
         "coverage_preflight.json",
         "literal_instruction_source_recheck.json",
-        "scan_link_scope_patch_check.json"
+        "scan_link_scope_patch_check.json",
+        "qa/production_checks.json"
       ]
     },
     "exports": {
-      "status": "draft_html_rechecked_final_pdf_and_independent_review_pending",
+      "status": "passed",
       "evidence": [
         "literal_instruction_source_recheck.json",
         "scan_link_scope_patch_check.json",
         "exporter_pr350_review_readiness.json",
-        "exporter_pr350_closeout.json"
+        "exporter_pr350_closeout.json",
+        "qa/accepted_artifacts.json"
       ]
     },
     "independent_presentation_review": {
-      "status": "preview_passed_final_regeneration_and_review_pending",
+      "status": "passed",
       "evidence": [
-        "source_review_preview_presentation.json"
+        "source_review_preview_presentation.json",
+        "../../independent/yotzer_s82_s103/final_exports/pdf/review.json",
+        "../../independent/yotzer_s82_s103/final_exports/html/review.json"
       ]
     },
     "acceptance": {
-      "status": "pending",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        "acceptance.json"
+      ]
     }
   },
   "pending_user_questions": [],
