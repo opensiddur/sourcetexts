@@ -20,87 +20,112 @@
     80,
     81
   ],
-  "status": "production_complete;final_export_review_pending",
-  "accepted": false,
+  "status": "accepted",
+  "accepted": true,
   "gates": {
     "scope_images": {
       "status": "passed",
       "evidence": [
         "scope.json",
         "image_manifest.json"
-      ]
+      ],
+      "prior_status": "passed"
     },
     "primary_reading": {
-      "status": "complete",
+      "status": "passed",
       "evidence": [
         "primary/manifest.json"
-      ]
+      ],
+      "prior_status": "complete"
     },
     "blind_second_reading": {
-      "status": "complete_user_selected_fallback",
+      "status": "passed",
       "evidence": [
         "../../independent/pesuqei_close_s64_s81/sol_64_69/reading.json",
         "../../independent/pesuqei_close_s64_s81/sol_70_75/reading.json",
         "../../independent/pesuqei_close_s64_s81/sol_76_81/reading.json"
-      ]
+      ],
+      "prior_status": "complete_user_selected_fallback"
     },
     "adjudication": {
-      "status": "passed_source_only",
+      "status": "passed",
       "evidence": [
         "human_source_closure.json",
-        "source_approval.json",
-        "human_answers_1024_1025.json"
-      ]
+        "human_answers_1024_1025.json",
+        "source_approval.json"
+      ],
+      "prior_status": "passed_source_only"
     },
     "encoding": {
-      "status": "passed_production_realization_equivalence",
+      "status": "passed",
       "evidence": [
         "qa/production_equivalence_review.json",
         "qa/production_generation.log"
-      ]
+      ],
+      "prior_status": "passed_production_realization_equivalence"
     },
     "alignment": {
-      "status": "independently_approved_prospective; sourcegatesremain",
+      "status": "passed",
       "evidence": [
-        "qa/final_review_binding.json",
-        "segmentation_proof.json"
-      ]
+        "qa/production_equivalence_review.json",
+        "qa/production_checks.json"
+      ],
+      "prior_status": "independently_approved_prospective; sourcegatesremain"
     },
     "recitation_conditions": {
-      "status": "prospective_27_case_matrix_passed",
+      "status": "passed",
       "evidence": [
-        "qa/prospective_matrix_report.json"
-      ]
+        "qa/production_checks.json",
+        "qa/frozen_exports.json"
+      ],
+      "prior_status": "prospective_27_case_matrix_passed"
     },
     "independent_encoding_order_audit": {
-      "status": "independently_approved_current_prospective_code_encoding_order_guidelines",
+      "status": "passed",
       "evidence": [
         "qa/final_review_binding.json",
-        "qa/review_record_clarifications.json"
-      ]
+        "human_source_closure.json",
+        "qa/production_equivalence_review.json"
+      ],
+      "prior_status": "independently_approved_current_prospective_code_encoding_order_guidelines"
     },
     "mechanical_checks": {
-      "status": "prospective_schema_names_features_registry_passed;37tests16subtests",
+      "status": "passed",
       "evidence": [
-        "qa/prospective_v2_documents.json",
-        "qa/checkpoint.json"
-      ]
+        "qa/production_checks.json",
+        "qa/final_pdf_qa.json",
+        "qa/final_browser_qa.json"
+      ],
+      "prior_status": "prospective_schema_names_features_registry_passed;37tests16subtests"
     },
     "exports": {
-      "status": "six_preliminary_PDFs_four_HTML; stale_after_source_amendments",
+      "status": "passed",
       "evidence": [
-        "qa/provisional_exports_v1.json"
-      ]
+        "qa/frozen_exports.json",
+        "qa/accepted_artifacts.json"
+      ],
+      "prior_status": "six_preliminary_PDFs_four_HTML; stale_after_source_amendments"
     },
     "independent_presentation_review": {
-      "status": "pending",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        "../../independent/pesuqei_close_s64_s81/final_exports/pdf/review.json",
+        "../../independent/pesuqei_close_s64_s81/final_exports/html/review.json",
+        "qa/day2-closing-navigation-annotation-review.json",
+        "qa/html_toc_review.json"
+      ],
+      "prior_status": "pending"
     },
     "acceptance": {
-      "status": "pending",
-      "evidence": []
+      "status": "passed",
+      "evidence": [
+        "acceptance.json",
+        "qa/accepted_artifacts.json"
+      ],
+      "prior_status": "pending"
     }
   },
   "pending_user_questions": [],
-  "next_question_number": 1026
+  "next_question_number": 1026,
+  "acceptance_record": "acceptance.json"
 }
