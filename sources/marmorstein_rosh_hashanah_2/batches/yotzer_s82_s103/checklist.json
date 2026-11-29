@@ -117,15 +117,20 @@
       ]
     },
     "mechanical_checks": {
-      "status": "draft_schema_and_prospective_refdb_passed",
+      "status": "draft_schema_reference_quorum_and_literal_role_checks_passed",
       "evidence": [
         "prospective_compilation_checks.json",
-        "coverage_preflight.json"
+        "coverage_preflight.json",
+        "literal_instruction_source_recheck.json",
+        "scan_link_scope_patch_check.json"
       ]
     },
     "exports": {
-      "status": "pending",
-      "evidence": []
+      "status": "draft_html_rechecked_final_pdf_and_independent_review_pending",
+      "evidence": [
+        "literal_instruction_source_recheck.json",
+        "scan_link_scope_patch_check.json"
+      ]
     },
     "independent_presentation_review": {
       "status": "pending",
@@ -137,5 +142,6 @@
     }
   },
   "pending_user_questions": [],
-  "next_question_number": 1033
+  "next_question_number": 1033,
+  "exporter_dependency": "https://github.com/opensiddur/opensiddur-processor/pull/350"
 }
