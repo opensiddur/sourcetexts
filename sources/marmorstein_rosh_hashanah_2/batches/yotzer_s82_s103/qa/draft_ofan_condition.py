@@ -24,6 +24,10 @@ for idx,(word,setting) in enumerate([(fall,None),(weekday,False),(shabbat,True),
  if idx==2:part['marked']=True
  pieces.append(part)
 assert ' '.join(p['fragments'][0]['text'] for p in pieces)==source
+# In an undecided rendering the word separator belongs after the
+# closing bracket, not inside the marked source alternate.
+u['join_source_fragments']=True
+pieces[-1]['fragments'][0]['text']=' '+pieces[-1]['fragments'][0]['text']
 u['languages']['en'][i:i+1]=pieces
 for path in write_documents([(r/'draft_condition'/PROJECTS['en']/'khevodo_ihel.xml',witness_document(u,'en'))],validator=validate):print(path)
 (r/'draft_ofan_condition_recipe.json').write_text(json.dumps({

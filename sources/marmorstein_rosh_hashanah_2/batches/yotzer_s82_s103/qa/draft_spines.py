@@ -50,21 +50,25 @@ def compose(parent,*,slug=None,lang=None):
     h=element(current,'head',t,resp='urn:x-opensiddur:contributor:opensiddur.org/codex')
     h.set(XML+'lang',l)
   if stem=='morning_numbers_14_17':
+   conditional_scope(current,'second_day_shacharit_quorum',True,fs_type='opensiddur:quorum',feature='minyan')
    if expanded or lang=='he':rubric(current,'The Reader says half Kaddish.','en',82)
    if expanded or lang=='en':rubric(current,'The reader recites half Kaddish.','en',83)
   if stem==el_name:
    if lang=='en':continue
-   rubric(current,'יחיד אומר','he',94)
-   if expanded:
-    conditional_scope(current,'second_day_shema_individual',False,fs_type='opensiddur:quorum',feature='minyan')
-    call(current,stem)
-    element(current,'j:endConditional',target='#second_day_shema_individual')
-    continue
+   conditional=conditional_scope(current,'second_day_shema_individual',False,fs_type='opensiddur:quorum',feature='minyan')
+   rubric(conditional,'יחיד אומר','he',94)
+   note=conditional[-1]
+   conditional.remove(note)
+   conditional.insert(0,note)
+   call(current,stem,slug)
+   element(current,'j:endConditional',target='#second_day_shema_individual')
+   continue
   if stem=='shacharit_barukh_shem' and lang!='en':
    rubric(current,'בלחש','he',94)
   if stem=='emet_veyatziv' and lang!='en':
    rubric(current,'יש לצרף אלהיכם לאמת, אכן יתן רוח מעט שלא יבולע הא׳.','he',98)
   call(current,stem,slug)
+  if stem=='morning_barekhu':element(current,'j:endConditional',target='#second_day_shacharit_quorum')
 out=r/'draft_spine'
 docs=[(out/PROJECTS['he']/(el_name+'.xml'),witness_document(el,'he'))]
 for l,slug in PROJECTS.items():

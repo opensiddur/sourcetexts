@@ -1,0 +1,23 @@
+{
+  "result": "```json\n{\n  \"scope\": \"Bounded disposition: day-two Ofan (khevodo_ihel), the English Shabbat alternative only. This is not acceptance of the full source, the book or the batch.\",\n  \"checks\": [\n    {\n      \"id\": \"raw_primary_reading\",\n      \"status\": \"approved\",\n      \"reason\": \"primary-90-93.json, scan 93, cue פדם: the raw printed parentheses and both clauses are kept, in print order (weekday clause, then the parenthesized Shabbat clause, then 'O King').\"\n    },\n    {\n      \"id\": \"xml_parentheses_removed_semantic_block\",\n      \"status\": \"approved\",\n      \"reason\": \"khevodo_ihel.xml:43: there are no parentheses. segment_5 is shabbat=false and unmarked. segment_6 is shabbat=true and type=\\\"marked\\\". Each endConditional points to its own opener. The recipe keeps the raw parentheses as input, and the XML drops them as intended.\"\n    },\n    {\n      \"id\": \"stanza_scope\",\n      \"status\": \"approved\",\n      \"reason\": \"Both conditionals sit inside stanza /5 only, between 'remember them kindly, O King.' and 'O King. Arouse compassion…'. That matches Hebrew stanza 5 (פדם…צדקם…קשוב…רחמים). No other stanza is affected.\"\n    },\n    {\n      \"id\": \"decided_states\",\n      \"status\": \"approved\",\n      \"reason\": \"In both profiles, shabbat=false gives weekday 1 / Shabbat 0 and shabbat=true gives 0 / 1. marked_scope_count is 0 and no parentheses appear. Only the matching clause survives, with no markers. The XML spacing gives '…kindly, O King. Heed … this day O King.' and '…kindly, O King. heed … this day O King.'\"\n    },\n    {\n      \"id\": \"undecided_marker_pair\",\n      \"status\": \"approved\",\n      \"reason\": \"In both profiles, shabbat=null renders both clauses with marked_scope_count 1. The opener and closer have the same m6/m19 class, are inline and are cm-marked. The weekday clause carries no marker.\"\n    },\n    {\n      \"id\": \"undecided_spacing\",\n      \"status\": \"blocked\",\n      \"reason\": \"In the XML, the trailing space of the Shabbat clause ('…this day ') sits inside segment_6, before endConditional. The HTML evidence shows the same: the space is in span c6/c19 ahead of the closer. So the undecided render comes out as 'this day [heed … this day ]O King.' instead of the printed '… this day) O King'. Fix: move the space so it falls after </endConditional>, then show the closer and its following context in the evidence. The current evidence excerpts are cut off before that point.\"\n    },\n    {\n      \"id\": \"source_language_asymmetry\",\n      \"status\": \"approved\",\n      \"reason\": \"Hebrew stanza 5 is one wording with no conditional, and the recipe's evidence note says not to invent a Hebrew alternative. Only the English carries the variant. The Hebrew hand readings are not used as a claim that a Hebrew Shabbat substitute exists.\"\n    },\n    {\n      \"id\": \"six_compilation_checks_coverage\",\n      \"status\": \"approved_with_limit\",\n      \"reason\": \"All six results match what was expected. They only count phrases, markers and parentheses, though, so they would not catch the spacing problem above.\"\n    }\n  ],\n  \"remaining_issues\": [\n    \"Blocking: undecided closer spacing ('this day ]O King'). Re-run the six checks after the fix, with a test for the space before and after the closer.\",\n    \"Decision needed, not blocking: in the shabbat=true state the sentence starts with lowercase 'heed', as printed. Either keep it as faithful to the print or record an editorial capitalization rule.\",\n    \"Outside this scope, noted only: the English file's facs and pb point to scans n90/n92 (the Hebrew pages), but the English is on s91/s93. pb elements are duplicated (line 38 and inside each <p>). Stanza 6 ends with a stray milestone that has no corresp.\"\n  ],\n  \"batch_acceptance\": \"not declared\"\n}\n```",
+  "is_error": false,
+  "session_id": "d03e5a51-f33f-44a6-b27d-3d48ea7a3158",
+  "modelUsage": {
+    "claude-opus-5-5": {
+      "inputTokens": 4,
+      "outputTokens": 3527,
+      "cacheReadInputTokens": 7821,
+      "cacheCreationInputTokens": 20377,
+      "webSearchRequests": 0,
+      "costUSD": 0.2351362,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1642,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 20377,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  }
+}
