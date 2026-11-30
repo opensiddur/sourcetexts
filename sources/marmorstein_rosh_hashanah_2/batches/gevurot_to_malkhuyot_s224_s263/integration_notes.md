@@ -1,0 +1,9 @@
+# Day Two Musaf repetition, scans 224–263
+
+- Physical facing sheets switch languages for scans 254–261, then return to Hebrew followed by English on 262/263. Folios remain 108–127 and Archive leaf numbers remain zero-based.
+- The edition's non-Sunday **Ahallelah Elohai** and Sunday **Ansikhah Malki** are continuous recitation tracks. They have distinct stanza and verse sequences. The expanded calendar resolves them as complementary Hebrew Sunday and non-Sunday alternatives. The documentary witnesses retain both.
+- The translation begins at Raḥem within Veḥayyot Asher Hennah, has no Frankfurt offering substitute, and omits the Lekhol stanza of Ansikhah Malki. These gaps are not filled from another source. The first words printed as English linkage cues remain in evidence, outside recitation.
+- The unqualified section order is Gevurot, Unetaneh Toqef and Qedushah, the concluding material of the third blessing, Yom Tov sanctification and offerings, Aleinu and Malkhuyot, ending at both printed instances of Shema. Shared recitation resumes on scan 264.
+- The Hebrew and English documentary directions from p. 108 resolve to their own p. 67. Expanded takes the actual optional prayer, not the navigation. The Frankfurt omission for the first Addir is limited by the rubric's כאן and location. Metz and Frankfurt omit Al Yevoshu; other communities opt in, because the source says most omit it. Veyeetayu selects Fürth or a local positive opt-in, but never Frankfurt or Metz.
+- The Day Two Aleinu instruction's final word visibly starts with vav (וייזע). Day One prints לייזע, German *leise* (quietly), which is also the accepted English interpretation. Source sic and edited corr are distinct, while the meaningful visible directions keep the simultaneous quiet and following audible recitations distinct.
+- The source proof, review evidence, XML hashes, and rendered artifacts are distinct acceptance gates, not interchangeable.
