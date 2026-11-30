@@ -1,0 +1,122 @@
+{
+  "tests": [
+    {
+      "name": "second day Sunday",
+      "setup": {
+        "year": 2026,
+        "month": 9,
+        "day": 13,
+        "frankfurt": false
+      },
+      "expected": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "second day non-Sunday",
+      "setup": {
+        "year": 2025,
+        "month": 9,
+        "day": 24,
+        "frankfurt": false
+      },
+      "expected": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "Frankfurt on non-Sunday",
+      "setup": {
+        "year": 2025,
+        "month": 9,
+        "day": 24,
+        "frankfurt": true
+      },
+      "expected": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ],
+      "actual": [
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "name": "first day is outside the Day 2 scope",
+      "setup": {
+        "year": 2026,
+        "month": 9,
+        "day": 12,
+        "frankfurt": false
+      },
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    }
+  ],
+  "selectorsInOrder": [
+    "sunday_zikhronot",
+    "nonsunday_zikhronot",
+    "sunday_shofarot",
+    "nonsunday_shofarot",
+    "closing_psalm_47",
+    "psalm_47_intro",
+    "thirty_sounds_rubric"
+  ],
+  "generatedHtmlSha256": "8ffefeade6a6e083e5efe7ef3a9e927c7205198d6b80d0186ad85edc2f8679b7"
+}
