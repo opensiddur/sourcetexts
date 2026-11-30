@@ -1,0 +1,86 @@
+[
+  {
+    "name": "second day following Shabbat",
+    "setup": {
+      "year": 2026,
+      "month": 9,
+      "day": 13,
+      "frankfurt": false
+    },
+    "expected": [
+      true,
+      true,
+      true,
+      false
+    ],
+    "actual": [
+      true,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "second day following a weekday",
+    "setup": {
+      "year": 2025,
+      "month": 9,
+      "day": 24,
+      "frankfurt": false
+    },
+    "expected": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "actual": [
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "Frankfurt rendering of the second day",
+    "setup": {
+      "year": 2025,
+      "month": 9,
+      "day": 24,
+      "frankfurt": true
+    },
+    "expected": [
+      true,
+      false,
+      false,
+      true
+    ],
+    "actual": [
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  {
+    "name": "first day is outside the Day 2 scope",
+    "setup": {
+      "year": 2026,
+      "month": 9,
+      "day": 12,
+      "frankfurt": false
+    },
+    "expected": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "actual": [
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+]
