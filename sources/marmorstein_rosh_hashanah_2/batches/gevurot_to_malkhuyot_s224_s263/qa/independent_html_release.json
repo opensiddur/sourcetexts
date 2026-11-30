@@ -1,0 +1,179 @@
+{
+  "status": "approved",
+  "blockers": [],
+  "sha256": {
+    "documentary_hebrew": "e942a02bb15801254168e0a40da9ee1c4ddfe1eb9e6e83bc825f9c502741f462",
+    "documentary_parallel": "acaab9da1dfcff8665deee92dd9268c70e01142cd8d98aa38f56d43499468192",
+    "expanded": "d5c3ce37f19949a7315c811c447ff8c32a4f1b50857b601c44b3ecc9e4d7b0a1"
+  },
+  "profiles": {
+    "documentary_hebrew": {
+      "result": {
+        "status": "approved",
+        "blockers": [],
+        "observations": [
+          "I opened and checked all 9 views. I also read html_browser.json and html_runtime_routes.json.",
+          "Width and overflow: html_browser.json reports scrollWidth equal to the viewport at 390. At 1280 it reports 1265, which matches the space a vertical scrollbar takes up. In the screenshots no lines run past the edge, nothing overlaps, and no text is cut off at either width.",
+          "Margins and headings: in html-documentary_hebrew-1280-gevurot.png the heading 'חֲזָרַת הַתְּפִלָּה לִשְׁלִיחַ צִבּוּר' is centred with clear space above and below, and the 'פותחים הארון.' rubric follows it in the right order. Right-to-left text is right-aligned with even inline margins at both widths. The 'Contents' and 'Settings' header bar never covers body text, apart from the first line being scrolled under it as normal at the top of 1280-malkhuyot-reversed and 390-malkhuyot-ps24.",
+          "Language lanes: this is the Hebrew-only documentary profile, so only one lane is shown, and that is expected. Yiddish instructions in the source (for example 'אין אייניגען געמיינדען ווירד היער לָאֵל עורך דין', 'קהל בעטעט ביז מעבירין את רוע הגזרה', 'וואהרענד דיא געמיינדע הוא אלהינו') appear as coloured rubrics, not as stray text in the wrong direction. I saw no empty counterpart blocks or ghost text.",
+          "Verse numbers: each superscript number sits right against the first word of its verse. Examples: 1280-final-shema 'וְנֶאֱמַר 18 יְיָ יִמְלֹךְ', '7 שְׂאוּ שְׁעָרִים', '21 וְעָלוּ מוֹשִׁיעִים'; 1280-offerings '1 וּבַחֹדֶשׁ', '2 וַעֲשִׂיתֶם', '6 מִלְּבַד'; 1280-aleinu '35 אַתָּה הָרְאֵתָ', '39 וְיָדַעְתָּ'; 390-malkhuyot-ps24 '5 וַיְהִי בִישֻׁרוּן' and '23 וְחָפְרָה'. Numbers stay attached to their words when lines wrap at 390. Inline superscripts such as 61–66 in Unetanneh Tokef ('לְפָנֶיךָ 61', 'מִי 62', 'וּתְשׁוּבָה 63 וּתְפִלָּה 64 וּצְדָקָה 65', 'קִצְבָה 66') and 67 in the Kedushah poem are attached the same way.",
+          "Source arrows (↗): these appear only at certain paragraph or scan breaks, about 2–5 per screen, not on every paragraph. In 1280-malkhuyot-reversed they appear at about every eighth line of the alphabetical poem. At 390 they sit in the inline-start margin without pushing the text out of line (marginFloats reports inline-start).",
+          "Sunday and non-Sunday tracks: in 1280-final-shema and 390-malkhuyot-open the Sunday rubric 'אָם זאַנטאָג' / 'אָם זאַנטאָג ווירד דאָ: אונטענסטעהענדע אנסיכה געבעטעט.' is visible, followed by 'קהל.' and the poem. Both tracks are present in the documentary output. In html_browser.json the n249–n261 source links appear twice, which matches the two track copies.",
+          "Physical side swap: the Hebrew links run on odd pages n223–n251 and then switch to even pages n254, n256, n258, n260 and then n261. This matches the stated English/Hebrew side swap in s254–261, and the content order on screen is unbroken through Malkhuyot.",
+          "Date and route tests: all four cases in html_runtime_routes.json produce the expected results (second day Sunday, second day non-Sunday, Frankfurt non-Sunday, first day out of scope).",
+          "Intentional source features, not defects: lines that end in lead-ins with no sof pasuq ('ככתוב בדברי קדשך', 'קָדוֹשׁ אַתָּה ... כַּכָּתוּב') and 'וּמִנְחָתָם וְנִסְכֵּיהֶם ... וְיַיִן כְּנִסְכּוֹ' with no final colon look like they follow the printed text. I did not retranscribe anything.",
+          "The volume ends after Aleinu, the final Shema and 'השי״ץ לומר בנגון' at the bottom of 1280-aleinu. The volume is partial on purpose, so this is not a layout defect."
+        ],
+        "files_viewed": [
+          "html-documentary_hebrew-1280-aleinu.png",
+          "html-documentary_hebrew-1280-final-shema.png",
+          "html-documentary_hebrew-1280-gevurot.png",
+          "html-documentary_hebrew-1280-kedushah.png",
+          "html-documentary_hebrew-1280-malkhuyot-reversed.png",
+          "html-documentary_hebrew-1280-offerings.png",
+          "html-documentary_hebrew-390-malkhuyot-open.png",
+          "html-documentary_hebrew-390-malkhuyot-ps24.png",
+          "html-documentary_hebrew-390-untoqef.png",
+          "html_browser.json",
+          "html_runtime_routes.json"
+        ],
+        "sha256": "e942a02bb15801254168e0a40da9ee1c4ddfe1eb9e6e83bc825f9c502741f462",
+        "profile": "documentary_hebrew"
+      },
+      "raw_sha256": "ffb45fdd8be5fc0601a11358de7cb059ebab9e6afee6d8a87338204226d46312",
+      "reviewer": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 6,
+            "outputTokens": 4013,
+            "cacheReadInputTokens": 29363,
+            "cacheCreationInputTokens": 39017,
+            "webSearchRequests": 0,
+            "costUSD": 0.3982926,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 865,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 39017,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "is_error": false,
+        "stop_reason": "end_turn"
+      },
+      "exact_visual_manifest_sha256": "84be792dbbc4065e13c58ca0e74fb716171823fb32b55a8bc61080bd311a0e14"
+    },
+    "documentary_parallel": {
+      "result": {
+        "status": "approved",
+        "sha256": "acaab9da1dfcff8665deee92dd9268c70e01142cd8d98aa38f56d43499468192",
+        "profile": "documentary_parallel",
+        "blockers": [],
+        "observations": [
+          "The prior blocker is not there. In html-documentary_parallel-1280-kedushah.png, the Hebrew row at y≈883 reads 'וְקָרָא זֶה אֶל זֶה וְאָמַר.' with the closing period at its left end (x≈993). The superscript 3 is at x≈1100–1110, y≈876–886, on the right side of the line. Hebrew reads right to left, so the right edge is the start of the line: the 3 comes before וְקָרָא, where Isaiah 6:3 begins. The 3 is not after וְאָמַר.",
+          "isaiah-6-3-right-gutter-zoom.png (an enlargement of x=980–1127, y=860–909 of that screenshot) confirms this. The 3 sits right of and slightly above the opening ו of וְקָרָא, and the period is at the far left.",
+          "This matches the English lane ('3 one calls to the other and says:') and the next Hebrew row ('3 קָדוֹשׁ'). Verse-number placement is the same across the Kedushah. The prior review read the 3's position as the end of the line, but in RTL it is the start.",
+          "Carried forward from the prior review of the same artifact, not re-checked here: steady lanes and gutter at 1280; clean stacked layout at 390; untranslated Hebrew and Yiddish rubrics accepted as intended; both Sunday tracks visible; the swapped scan sides in s254–261 line up one-to-one; verse numbers attached correctly elsewhere. Two non-blocking items to confirm: the double ↗ anchor on the offerings paragraph 'ומפני חטאינו' (y≈735/758), and the superscript note markers 90/91/93/94/95 in Untaneh Tokef.",
+          "I did not recompute the SHA-256 independently. The value is the one supplied, which matches the prior review."
+        ],
+        "files_viewed": [
+          "prior-review.json",
+          "isaiah-6-3-right-gutter-zoom.png",
+          "html-documentary_parallel-1280-kedushah.png",
+          "html-documentary_parallel-1280-aleinu.png (prior review, carried forward)",
+          "html-documentary_parallel-1280-final-shema.png (prior review, carried forward)",
+          "html-documentary_parallel-1280-gevurot.png (prior review, carried forward)",
+          "html-documentary_parallel-1280-malkhuyot-reversed.png (prior review, carried forward)",
+          "html-documentary_parallel-1280-offerings.png (prior review, carried forward)",
+          "html-documentary_parallel-390-malkhuyot-open.png (prior review, carried forward)",
+          "html-documentary_parallel-390-malkhuyot-ps24.png (prior review, carried forward)",
+          "html-documentary_parallel-390-untoqef.png (prior review, carried forward)"
+        ]
+      },
+      "raw_sha256": "40faa46371aae9a64fca8114cc308de40c1adcf21354da9cde14430ecf373a00",
+      "reviewer": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 4,
+            "outputTokens": 1875,
+            "cacheReadInputTokens": 7663,
+            "cacheCreationInputTokens": 10453,
+            "webSearchRequests": 0,
+            "costUSD": 0.12267259999999999,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 155,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 10453,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "is_error": false,
+        "stop_reason": "end_turn"
+      },
+      "exact_visual_manifest_sha256": "2dc9a1be8db700359a72b6ecb64b447036432a2d7abd68fab2fab9eef8c49ea4"
+    },
+    "expanded": {
+      "result": {
+        "status": "approved",
+        "blockers": [],
+        "observations": [
+          "Wide (1280) layout: in all six wide screens English is in the left lane and Hebrew in the right, and the rows line up by content. Margins are even and nothing overlaps or is cut off. The only text cut off is at the very top and bottom of each screenshot, where the sticky Contents/Settings header and the viewport edge hide it (e.g. the top line of final-shema, the bottom line of kedushah); that is not a layout fault. html_browser.json reports scrollWidth 1265 for a 1280 viewport, so there is no horizontal overflow.",
+          "Narrow (390) layout: in all three narrow screens (malkhuyot-open, malkhuyot-ps24, untoqef) each Hebrew stanza is followed by its English, with thin dividers between pairs. Text wraps cleanly, with no overlap and no clipping. scrollWidth equals the 390 viewport.",
+          "Heading flow is correct. gevurot shows the Hebrew heading 'חזרת התפלה לשליח צבור' with the italic English 'Repetition of the Amidah' under it. 390-malkhuyot-open shows the heading 'אהללה אלהי' with 'Ahallelah Elohai' under it. final-shema ends on the start of the next heading 'אנסיכה מלכי', which is cut off by the bottom of the screen, not missing.",
+          "Verse numbers sit on the first word of their verse in both lanes. Checked: aleinu 1, 2, 6 (Num 29), 39, 35, 39, 4; final-shema 21, 21, 1, 9, 4; gevurot 7, 15, 4; offerings 10, 16; kedushah 3/3, where the Hebrew 3 follows the rubric 'קו\"ח' and comes right before 'קדוש'; 390-ps24 23 and 17.",
+          "Source arrows appear only on some paragraphs, not on every one. In malkhuyot-reversed and kedushah the English arrows and Hebrew arrows land on different rows (e.g. Hebrew 'כארז בלבנון' at y≈525, English 'When the ray of fire' at y≈601). This matches the expected English/Hebrew scan-side swap in s254–261, and the content still lines up. In offerings, the paragraph 'Because of our sins' has two arrows close together in each lane (y≈805 and y≈828). That looks like two scan-page boundaries, not a fault, but it's worth a quick check.",
+          "Hebrew-only passages that look deliberate: aleinu has the Frankfurt rubric 'בק\"ק פפד\"מ ובנותי' אומרים' plus the 'ושעיר לכפר…' verse, which is the labelled Frankfurt branch; html_runtime_routes.json has a Frankfurt route. Also untranslated: gevurot 'פותחים הארון.', 390-malkhuyot-open 'מיוסד ע\"פ א\"ב…' and 'קהל.', and the Judeo-German congregation rubrics in kedushah and untoqef. None leaves an empty English counterpart that breaks the layout. The Judeo-German rubric in aleinu does have an English rendering right after it.",
+          "These Hebrew-only rubrics are set across a wider band that reaches past the right edge of the Hebrew text column (to x≈1196, while the column ends at x≈1110). This is the same everywhere, so it looks like an intentional style, not overflow.",
+          "The Hebrew in kedushah and 390-untoqef carries small superscript numbers 89–94 (e.g. '⁸⁹לפניך', '⁹⁰ירום', '⁹⁴קצה'). They look like the printed book's footnote markers, not verse numbers or text that leaked through from the source. Worth confirming they are meant to show in expanded output.",
+          "I saw no stray source-direction or editorial text in the expanded output.",
+          "html_runtime_routes.json: all four date/route tests pass, with actual matching expected: second day Sunday, second day non-Sunday, Frankfurt on non-Sunday, and first day out of scope.",
+          "html_browser.json: the expanded scan links run from n223 to n262, and pages repeat in the alternating order expected from the side swap and from the Sunday/non-Sunday branches. firstShofarLinks and notes are empty."
+        ],
+        "files_viewed": [
+          "html-expanded-1280-aleinu.png",
+          "html-expanded-1280-final-shema.png",
+          "html-expanded-1280-gevurot.png",
+          "html-expanded-1280-kedushah.png",
+          "html-expanded-1280-malkhuyot-reversed.png",
+          "html-expanded-1280-offerings.png",
+          "html-expanded-390-malkhuyot-open.png",
+          "html-expanded-390-malkhuyot-ps24.png",
+          "html-expanded-390-untoqef.png",
+          "html_browser.json",
+          "html_runtime_routes.json"
+        ],
+        "sha256": "d5c3ce37f19949a7315c811c447ff8c32a4f1b50857b601c44b3ecc9e4d7b0a1",
+        "profile": "expanded"
+      },
+      "raw_sha256": "f1bc4bc517a7be924ca8d0bf2c7d792ce3262a55c2285886f505ed376567cada",
+      "reviewer": {
+        "modelUsage": {
+          "claude-opus-5-5": {
+            "inputTokens": 6,
+            "outputTokens": 6045,
+            "cacheReadInputTokens": 29159,
+            "cacheCreationInputTokens": 41179,
+            "webSearchRequests": 0,
+            "costUSD": 0.45618780000000003,
+            "contextWindow": 1000000,
+            "maxOutputTokens": 128000,
+            "thinkingTokens": 3210,
+            "cacheCreationEphemeral5mInputTokens": 0,
+            "cacheCreationEphemeral1hInputTokens": 41179,
+            "canonicalModel": "claude-opus-5-5",
+            "provider": "firstParty",
+            "costBasis": "list"
+          }
+        },
+        "is_error": false,
+        "stop_reason": "end_turn"
+      },
+      "exact_visual_manifest_sha256": "78fd083aedb8c5f5440185e92bf0c8cbe90cc92a0486d64cb281aaf07f33af94"
+    }
+  }
+}

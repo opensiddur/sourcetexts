@@ -1,0 +1,86 @@
+[
+  {
+    "name": "second day Sunday",
+    "setup": {
+      "year": 2026,
+      "month": 9,
+      "day": 13,
+      "frankfurt": false
+    },
+    "expected": [
+      true,
+      false,
+      true,
+      false
+    ],
+    "actual": [
+      true,
+      false,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "second day non-Sunday",
+    "setup": {
+      "year": 2025,
+      "month": 9,
+      "day": 24,
+      "frankfurt": false
+    },
+    "expected": [
+      false,
+      true,
+      true,
+      false
+    ],
+    "actual": [
+      false,
+      true,
+      true,
+      false
+    ]
+  },
+  {
+    "name": "Frankfurt on non-Sunday",
+    "setup": {
+      "year": 2025,
+      "month": 9,
+      "day": 24,
+      "frankfurt": true
+    },
+    "expected": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "actual": [
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  {
+    "name": "first day is outside the Day 2 scope",
+    "setup": {
+      "year": 2026,
+      "month": 9,
+      "day": 12,
+      "frankfurt": false
+    },
+    "expected": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "actual": [
+      false,
+      false,
+      false,
+      false
+    ]
+  }
+]

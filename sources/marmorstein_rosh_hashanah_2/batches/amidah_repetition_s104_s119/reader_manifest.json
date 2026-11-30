@@ -1,0 +1,64 @@
+{
+  "primary": {
+    "104–107": {
+      "reader": "Codex GPT-6",
+      "evidence": "primary_104_107.json"
+    },
+    "108–113": {
+      "reader": "GPT-6.2 Astra",
+      "effort": "medium",
+      "evidence": "primary_108_113.json"
+    },
+    "114–119": {
+      "reader": "GPT-6.2 Astra",
+      "effort": "medium",
+      "evidence": "primary_114_119.json"
+    }
+  },
+  "blind": {
+    "104–107": {
+      "reader": "Claude Opus 5.5",
+      "requested_effort": "medium",
+      "reader_reported_effort": "low",
+      "evidence": "blind_claude_104_107.json",
+      "note": "CLI returned a complete successful response envelope before process terminated."
+    },
+    "108–113": {
+      "reader": "GPT-6.2 Astra",
+      "effort": "medium",
+      "evidence": "blind_astra_108_113.json",
+      "why": "Claude process exited 143 without a response."
+    },
+    "114–119": {
+      "reader": "GPT-6.2 Astra",
+      "effort": "medium",
+      "evidence": "blind_astra_114_119.json",
+      "why": "Claude process exited 143 without a response."
+    }
+  },
+  "independent_image_adjudication": {
+    "reader": "GPT-6.2 Astra",
+    "effort": "medium",
+    "evidence": [
+      "adjudicated_104.json",
+      "adjudicated_106.json",
+      "adjudicated_108_110.json"
+    ]
+  },
+  "agreement_comparison": "reader_comparison.json",
+  "all_hashes": {
+    "primary_104_107.json": "95068fb68e64eadac6b6ab1159637472ac06fa756685841caf68d3cc2253bb46",
+    "primary_108_113.json": "981f678c3ac429b5daf1ebebde8af1b61df8b543ed60bff9718af2d643ce7dc5",
+    "primary_114_119.json": "04267279758b24690f77f6ced8eae5ed8615a2268575a5722910dc1fd7001655",
+    "blind_claude_104_107.json": "3a40cedcfb4293a7cd528a3a69aa1e6988df8017a4fb08d252ad4f2600a43de9",
+    "blind_astra_108_113.json": "5d610f292abb3897a1159bb6f0ccedf14f472e2a22c6f06eef37f9c6b941e83c",
+    "blind_astra_114_119.json": "975018976552494ea0e5ff299a84da528da45b99825fa1a295aed1f47a82058e",
+    "adjudicated_104.json": "08b269cfd29859fc64ccd694f728e602f2f59647743554f1f444a94aa6f7fe68",
+    "adjudicated_106.json": "55d536fa322bf951574bac3b149a9b7f77dd99b1b8d1ac7a1ee69bc9caf9fb6c",
+    "adjudicated_108_110.json": "1d8b09db2ba685a4912c0a7eda9039635e1d17e9b803f82783a5e717b945e3f1",
+    "reader_comparison.json": "997d7ff0974363e17503c70c2615d8335929f28d23b677d30697ba219e264ae5",
+    "working_readings.json": "108904e5defe203e828d624f2f07f1e6e85111f9828481de0ed0b81bf2800aa5",
+    "draft_opening_recipe.json": "a8d71b29f0b0665109e7b01f4624ad63c4ac0deb507ee527e22b0ea213e9abb6",
+    "draft_repetition_recipe.json": "94ccbc782c40f5ac56dd24811d5eb0b01f6977e7719032a6dfa1990533625b5c"
+  }
+}
