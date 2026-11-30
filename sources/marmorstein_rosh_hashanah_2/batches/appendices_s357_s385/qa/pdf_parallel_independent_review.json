@@ -1,0 +1,48 @@
+{
+  "overall_status": "approved",
+  "artifact_sha256": {
+    "documentary_parallel": "fd577f78e7c29106173c48c260f369367d67fed63c442a406462efd9c646702a"
+  },
+  "scope": "Only the documentary_parallel PDF (314 physical pages; appendix on PDF 291–312, folios 283–304). The Hebrew documentary and expanded PDFs are out of scope. Their entries in artifact_qa.json and pdf_quality.json were read only for context and were not judged.",
+  "files_examined": [
+    "artifact_hashes.json",
+    "artifact_qa.json",
+    "pdf_quality.json",
+    "documentary_parallel--contact-pages.json",
+    "documentary_parallel--contact-01.jpg",
+    "documentary_parallel--contact-02.jpg",
+    "documentary_parallel--contact-03.jpg",
+    "documentary_parallel--contact-04.jpg",
+    "documentary_parallel--contact-05.jpg",
+    "documentary_parallel--contact-06.jpg",
+    "documentary_parallel_s370_page301.jpg",
+    "documentary_parallel_s374_page304.jpg",
+    "documentary_parallel_s378_page307.jpg",
+    "documentary_parallel_s380_page309.jpg",
+    "documentary_parallel_s385_page311.jpg"
+  ],
+  "hash_consistency": "The sha256 values in artifact_hashes.json, artifact_qa.json (documentary_parallel.pdf_sha256) and pdf_quality.json (documentary_parallel.sha256) are all fd577f78…702a, and all three agree on 314 physical pages.",
+  "visual_findings": [
+    "Coverage: all 29 scans (357–385) appear on PDF 291–311. contact-pages.json, artifact_qa.json pdf_scans and pdf_quality.json appendix_scan_to_physical_pages agree for every scan. pdf_missing, html_missing and missing are all empty.",
+    "Page numbering: the header folios run in sequence from 283 (PDF 291) to 304 (PDF 312), always 8 behind the PDF page number. No imprint or printed unnumbered leaf is shown as a generated page number. The 'PDF n · Folio n · Archive [..]' labels are contact-sheet captions, not part of the page.",
+    "Shir HaYiḥud is grouped: the outline nests נספחים > שיר היחוד > the day sections (ראשון 291, שני 293, שלישי 294, רביעי 297, חמישי 300, השבת 304). These match the in-page headings seen on PDF 291, 293, 294, 297, 300 and 304. שיר הכבוד (305), סדר נשיאת כפים (306), שיר של יום (310) and קדיש (311) are siblings at level 1.",
+    "No English prayer words were added: the appendix body is Hebrew/Aramaic only. The only English is (a) editorial footnote 118 on PDF 298 ('The printed line lacks its opening parenthesis. Supplied delimiter: ('), which is apparatus and not liturgy, (b) the documentary rubric on PDF 312, and (c) the publisher end matter.",
+    "Final English rubric (PDF 312): 'The following is inserted in the קדיש דרבנן (after study of the Torah):' reads left to right, and the Hebrew term קדיש דרבנן reads right to left in the correct position. The parenthesis is placed correctly.",
+    "Closing Aramaic is fully visible. PDF 311 has the start of Kaddish (ועתה יגדל־נא, חזן, יתגדל…, יהא שמה רבא…, יתברך… ואמרו אמן). PDF 312 continues with יהא שלמא… and עשה שלום…, then the rubric, then על ישראל… ואמרו אמן, ending with 'יהא שלמא רבא וכו׳.' Nothing is clipped at the margins or the footnote area.",
+    "This is the documentary version, so the English note is expected. Placing the study insertion before the full peace conclusion is a requirement for the expanded recitation only. It was correctly not applied here, and the abbreviated documentary ending 'וכו׳' is the right result.",
+    "Priestly rite (scans 376–380, PDF 306–309): the text runs on across page breaks without gaps. 306 ends '…הופכין פניהם' and 307 opens 'לדרום ולצפון'. 308 ends 'אל־תסתר פניך…' and 309 opens 'אליך'. 309 ends with the complete 'בספר חיים… ולשלום:'. Footnote 124 has its marker in the text and its note on the same page (307). Each bold rubric paragraph and plain prayer paragraph is present and full-width, with nothing cut off. The scene break on 307 is shown as a centered rule.",
+    "Footnotes 116–123 on PDF 294–303 each appear on the same page as their markers. The long footnote 121 on PDF 302 is fully visible above the bottom margin.",
+    "End matter: PDF 312 continues scan 385 (Kaddish) and then has Metadata, Legal (CC0) and Contributor credits. contact-pages.json lists 312 with archive []. That is correct: it is a continuation page plus publisher end matter, not a missing source leaf. PDF 313–314 are outside the appendix text and have no contact sheets here, so they were not inspected and are treated as credits/legal as instructed."
+  ],
+  "link_findings": [
+    "Outline: the 12 appendix entries in pdf_quality.json point to pages that match the headings in the rendered pages, and the nesting is correct.",
+    "Link bounds: artifact_qa.json documentary_parallel.out_of_bounds_or_overlapping = [] and pdf_quality.json invalid_scan_rectangles = []. duplicate_page_and_destination_observations is empty.",
+    "Scan-marker links (↗) sit in the margin outside the text block on every appendix page (for example 293 and 296–309, as seen in the larger renders). None touches the text, the running heads, the folio numbers or the footnote rules. Where two scans share a page (292, 297, 301, 304, 307, 310, 311), the markers are spaced vertically and do not overlap.",
+    "Footnotes 125–131 (psalm numbers כד, מח, פב, צד, פא, צג, צב on PDF 310/311) and the CC0 URL on PDF 312 have thin cyan link borders. These are the usual screen-only link-annotation borders. They stack without overlapping, which agrees with the empty overlap list."
+  ],
+  "non_blocking_observations": [
+    "The psalm footnote markers in שיר של יום are placed inconsistently. 125 sits on its own line under the heading, 126–129 come at the end of their psalms, and 130–131 come at the start of theirs. This presumably follows the source markup and does not collide with anything. Placement was not normalized because this is a presentation review.",
+    "On PDF 302–303 (scans 371–372) the running head is 'ליום חמישי.' and there is no separate ליום ששי heading, whereas the out-of-scope expanded outline has one. Section order and wording belong to the separate XML/order review and were not re-checked here. If that review confirms the printed source has no Friday heading, no change is needed."
+  ],
+  "actionable_issues": []
+}
