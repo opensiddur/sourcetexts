@@ -1,0 +1,135 @@
+{
+  "status": "changes_required",
+  "scope": [
+    44,
+    65
+  ],
+  "verified": {
+    "archive_facs_exact_order_and_printed_labels": {
+      "he": [
+        44,
+        46,
+        48,
+        50,
+        52,
+        54,
+        56,
+        58,
+        60,
+        62,
+        64
+      ],
+      "en": [
+        45,
+        47,
+        49,
+        51,
+        53,
+        55,
+        57,
+        59,
+        61,
+        63,
+        65
+      ]
+    },
+    "same_four_transclusion_occurrences_and_edition_qualification_in_order": true,
+    "scripture_alignment_and_exact_chapter_verse_terminators_without_unprinted_n": [
+      "bible:psalms/51/17",
+      "bible:psalms/146/10",
+      "bible:isaiah/5/16",
+      "bible:isaiah/43/25",
+      "bible:isaiah/44/22",
+      "bible:leviticus/16/30",
+      "bible:nehemiah/9/33",
+      "bible:deuteronomy/29/28",
+      "bible:psalms/60/7",
+      "bible:psalms/19/15",
+      "bible:malachi/3/4",
+      "bible:genesis/2/1",
+      "bible:genesis/2/2",
+      "bible:genesis/2/3"
+    ],
+    "no_hebrew_translation_cues_as_english_content": true,
+    "forty_seven_al_chet_verse_canonical_attributions_match_minchah_sequence": "Compared the 47 existing canonical verse_XX occurrences and four contextual common refrains. Reused rather than recreating, while retaining source-specific wording.",
+    "initial_dedicated_refrain_count": "Shared refrain after either branch is present once. Frankfurt-only Hebrew shorthand cue is separately instructional and has no English placeholder.",
+    "four_compiled_choices": {
+      "shabbat_false_frankfurt_false": {
+        "only_correct_rite_penalty_sequence": true,
+        "expected_shabbat_conclusion": true,
+        "frankfurt_refrain_cue": false,
+        "dangling_frankfurt_above_rule_rubric": true
+      },
+      "shabbat_false_frankfurt_true": {
+        "only_correct_rite_penalty_sequence": true,
+        "expected_shabbat_conclusion": true,
+        "frankfurt_refrain_cue": true,
+        "dangling_frankfurt_above_rule_rubric": true
+      },
+      "shabbat_true_frankfurt_false": {
+        "only_correct_rite_penalty_sequence": true,
+        "expected_shabbat_conclusion": true,
+        "frankfurt_refrain_cue": false,
+        "dangling_frankfurt_above_rule_rubric": true
+      },
+      "shabbat_true_frankfurt_true": {
+        "only_correct_rite_penalty_sequence": true,
+        "expected_shabbat_conclusion": true,
+        "frankfurt_refrain_cue": true,
+        "dangling_frankfurt_above_rule_rubric": true
+      }
+    }
+  },
+  "open_findings": [
+    {
+      "check": "Role placement in reusable words",
+      "affected": "evening_shabbat_conclusion.xml, all four Hebrew role descriptions; s64",
+      "evidence": "0 role notes appear as children of canonical prayer attribution seg",
+      "needed": "Place role notes before/outside canonical seg but within structural occurrence alignment. Preserve signatures and expansion order."
+    },
+    {
+      "check": "Source-specific Frankfurt labels after rite selection; s60–61",
+      "affected": "evening_viddui.xml, both witnesses",
+      "evidence": "The always-included above-rule direction still says \"the order below the line is followed\" in all four fully decided outputs. The below-rule label already disappears correctly.",
+      "needed": "Make the above-rule bilingual direction the unknown-only label of the ordinary route. Compile and verify both help cues render when undecided and neither leaks when decided."
+    },
+    {
+      "check": "Canonical reuse of identical previously encoded source units; s54, s60–63",
+      "affected": "evening_viddui.xml and evening_amidah_conclusion.xml",
+      "evidence": "Existing registered siddur:yom_kippur/eve/minchah/ variants for sarnu, mah_nommar, attah_yodea, elohai_ad_shelo, ordinary_penalties_{1..5}, frankfurt_penalties_{1..6}. Exact textual identity is affirmed despite typography/variant wording. Currently these new occurrences lack references to prior identities.",
+      "needed": "Bound shared text by @source attribution to those existing IDs, not duplicate @corresp. Consider registered Vattitten Lanu identity against s48–49 with its festival-specific content. Preserve distinctions when the prior canonical span is narrower or broader (e.g. capital penalties spanning different Minchah files)."
+    },
+    {
+      "check": "New whitespace before two source commas inside English Amidah; s49",
+      "affected": "evening_amidah.xml English vatiten_lanu in both Shabbat states",
+      "evidence": "After resolving parentheses the compiled text reads this day , of Atonement and (all our) sins , a sacred convocation. The commas are preceded by the closing parentheses in the image, with no space.",
+      "needed": "Preserve printed common commas, with no extra separator prefix before punctuation-leading continuation fragments."
+    }
+  ],
+  "other_open_gates": [
+    "Exact source adjudication (scan 50 pending at start of audit).",
+    "Independent review of actual final PDF and HTML still separate."
+  ],
+  "sha256": {
+    "staged/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/evening_amidah.xml": "f7e0ea116b4575feb7f935c9fbe1fd8385db4fc6e902e82fb5352dd4af140977",
+    "staged/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/evening_viddui.xml": "58e8ce4a23d94a55d010078226c0251337abe9cd15a2751adac0f7def9d3c96c",
+    "staged/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/evening_amidah_conclusion.xml": "44890ab8eb228164df3eb764f6d4a85217b0fd4c88f1dd3993ecb0cafb67022b",
+    "staged/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/evening_shabbat_conclusion.xml": "b1ae555decdf25b66d6c200c430f092eeb197d23527d6bcf3d2d5e6912367a12",
+    "staged/project/prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/maariv.xml": "80af019783d0388c1bb3fbd7f0015e7b2413e319f486da6ddbbc8b4bb0f4cfe4",
+    "staged/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en/evening_amidah.xml": "d6e9d7ff388a78c4bc65872332431d7df2da08ff98ffeaf9b4b5b3a0ed687fdf",
+    "staged/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en/evening_viddui.xml": "853dfdc10cfb9dff854bc0502a537fbb63bce701ae11137f0b3c87383d73900f",
+    "staged/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en/evening_amidah_conclusion.xml": "3823804587a5aedaeb41268b3452b3e20f67744eacb76f1d15a7b22cf8eac788",
+    "staged/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en/evening_shabbat_conclusion.xml": "5094fb5fa03ec2522335d719106e68f140da2b0666b35cb174c51976e603bbc7",
+    "staged/project/prayerbook_for_the_eve_of_atonement-marmorstein-1965-en/maariv.xml": "8ef31730d5ac460292f652123858285eadbbee006e93933d1fa33762e28f2ee0"
+  },
+  "reviewed_guidelines": [
+    "schema/JLPTEI-3.md (parallel alignment, scoped canonical units, conditional note presentation)",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md (scan order, scope, translation gaps, canonical reuse, role definitions, choice testing)"
+  ],
+  "review_basis": [
+    "both independently read full source batches",
+    "direct crops 49–51 and 60–65",
+    "staged XML and all four compiled calendar/rite routes",
+    "prior accepted Minchah witness and canonical registry"
+  ]
+}
