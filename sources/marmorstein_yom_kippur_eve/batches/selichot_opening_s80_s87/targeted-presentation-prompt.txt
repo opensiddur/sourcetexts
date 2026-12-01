@@ -1,0 +1,11 @@
+Independent visual QA of the four exact final documentary Yom Kippur Eve maḥzor outputs for scans 80–87. Use Read to inspect the actual rendered PDF and browser contact sheets in review-files.json. Verify legible Hebrew and English, source links, actual responsive alignment, and no clipping at narrow and regular widths. Source encoding has separately passed independent review. This is the revised build. Your prior review identified detached acrostic note 15. In the new screenshots verify it now stays inline within the original Hebrew opening phrase in the parallel PDF and HTML. Verify the 390 and 1280 acrostic-inline captures, and view the individual PDF page(s) if needed. The note now follows the Hebrew incipit. Focus on the transition from 79 to 80, the large acrostic on 80–82 with cantor/congregation roles, and the two alternative sequences of “Hear our voice” / “O Lord, God of hosts” printed in opposite columns of the facing edition pages. Each path is continuous, with the Frankfurt rubric separating them in the documentary default. The source scan links 84–87 intentionally recur on the second path because the other rite revisits those pages. Both paths rejoin at Daniel 9:18b–19. Verify the two notes in the PDF and HTML and check that annotations stay tied to the relevant text. Use mechanical.json and browser.json for link targets and geometry, plus any additional screenshots listed. This proof ends before Selaḥ Na, which is out of scope.
+
+Return only JSON with overall_status (approved or changes_required), pdf_status, html_status, model, reviewed_images, findings, summary, and artifact_sha256 matching all four exact hashes:
+{
+  "documentary_hebrew_pdf": "fb6a950b96c68299da2d544b23c8c352ede27a5eb4428d62b0a1e57bc86f0faa",
+  "documentary_hebrew_html": "ac54957a4226a70c0e95707f5dd9337eca44843eb5a16d221aecbbd4e8b69c63",
+  "documentary_parallel_pdf": "32e18fb29d69e7ec0b0b62fbed7c194c8a19ff70d7ff5700b9a57df8be134936",
+  "documentary_parallel_html": "e85a6083eb4c8ac9e03a23099b3227b884ccdef07f4047979ccaa3bdae6f6541"
+}
+
+Recheck with priority on the actual parallel PDF page containing O Lord God of Hosts and on the four *acrostic-inline.png captures. The prior complete pass verified remaining text and layout apart from this note placement. Audit neighboring pages and the mechanical files for regressions.
