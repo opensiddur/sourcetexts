@@ -1,0 +1,56 @@
+{
+  "status": "superseded_by_final_encoding_approval",
+  "scope": "Early draft findings and verified source properties. See encoding-final-review.json for exact final XML/artifact bindings.",
+  "findings": [
+    {
+      "id": "source_specific_role",
+      "severity": "needs_change",
+      "scope": {
+        "hebrew_main_and_notes": 0,
+        "english_main": 0,
+        "hebrew_older": 0
+      },
+      "actual": "Source-specific role notes are inside biblical attribution segs, including the speech-turn break in Micah 7:18 and Jer 10:7.",
+      "expected": "Keep initial speaker notes before the quoted wording, and split only quoted-word segments around inner role marks while retaining one contextual chapter/verse envelope. If relocation harms paired rendering, gate only role labels via opensiddur:paratext/performance-rubrics; verify both setting branches."
+    },
+    {
+      "id": "printed_star_location",
+      "severity": "needs_change",
+      "scan": 66,
+      "actual": "The standoff note anchor for *) is a sibling after all the Hebrew Shomea introduction, leaving a doubled space at the actual source position.",
+      "expected": "Insert anchor in the Hebrew note itself, between the exact source text after בעמוד and before הצגנו. Preserve the star annotation identifier and verify popup/PDF footnote placement."
+    },
+    {
+      "id": "canonical_shomea",
+      "severity": "needs_change",
+      "actual": "Canonical prayer:shomea_tefillah exists in Asher/Metsudah. Both new units use @source only, so main witness is not discoverable under the canonical prayer.",
+      "expected": "Bind the actual main prayer row range (not the introductory editor note) to one canonical prayer milestone or child division, retain qualified documentary transclusion scope, and keep older variant @source-only so the canonical provider is unambiguous. Prove the scope and catalogue effects."
+    },
+    {
+      "id": "editorial_paratext",
+      "severity": "verify",
+      "scan": 66,
+      "actual": "Hebrew historical explanation is in note type=instruction, whereas it explains source variety without directing recitation. The poem commentary printed before חזן is attached as a sibling after the cue within stanza 1.",
+      "expected": "Distinguish editorial description from English alternating-recitation direction; if represented as notes, retain a source-order anchor before the Hebrew speaker cue."
+    },
+    {
+      "id": "opening_provenance",
+      "severity": "verify",
+      "actual": "Shomea main module opens on physical 66/67, but those markers are only in preceding Yaaleh module. Reusable individual verse scope also lacks opening facs when not first on page.",
+      "expected": "Bound exact opening archival provenance on selectable prayer/verse units as facs metadata (no duplicate pb), and test standalone/selected range facs without disturbing combined-book link counts."
+    },
+    {
+      "id": "partial_quotations",
+      "severity": "record_and_verify",
+      "actual": "Psalm 86:9 omits כל גוים אשר עשית, Ps104:1 omits ברכי נפשי את־יי, Deut3:24 starts at אשר מי־אל. Contextual milestones and source pointers are bounded but do not separately label these excerpts.",
+      "expected": "Retain attribution to parent canonical verse without canonical whole-verse witness identity; if an exact registered part exists use it, otherwise record extent and use an excerpt/partial distinction where appropriate. Do not supply omitted text."
+    },
+    {
+      "id": "standalone_discoverability",
+      "severity": "verify",
+      "actual": "The Hebrew-only old complete unit is correct but not in the combined prayer sequence or draft settings list.",
+      "expected": "If intended as a published appendix/standalone, exercise its dedicated settings or a structural non-recited appendix entry in actual PDF/HTML; preserve note bands in documentary route without using their old order as Frankfurt-default liturgy."
+    }
+  ],
+  "final_receipt": "encoding-final-review.json"
+}

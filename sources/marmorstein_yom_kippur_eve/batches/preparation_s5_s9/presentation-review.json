@@ -1,0 +1,62 @@
+{
+  "overall_status": "approved",
+  "artifact_sha256": {
+    "documentary_hebrew_pdf": "f7e901f660b2eda6d99c2cfe18ce7503834907aaeba99a6fc28f86f2bfdf4077",
+    "documentary_hebrew_html": "f798fbcdad66fb8325e64ac777774537ca8bca4971ed3a43d13a00facc947d97",
+    "documentary_parallel_pdf": "3298affc509044099ab986b9d06b1cda8f8b4ac8a36876b5f252d951a563e3a5",
+    "documentary_parallel_html": "e2ed4bd6d1b788a8dad445ba1516491ac764e14d631385e12ff6d8cf070c9e93"
+  },
+  "files_examined": [
+    "initial-presentation-review.json",
+    "mechanical.json",
+    "link-measurement-summary.json",
+    "frozen-inventory.json",
+    "documentary_hebrew-pdf-10.png",
+    "documentary_hebrew-pdf-09-link-overlay.png",
+    "documentary_hebrew-pdf-10-link-overlay.png",
+    "documentary_parallel-pdf-09-link-overlay.png",
+    "documentary_parallel-pdf-10-link-overlay.png"
+  ],
+  "blocker_resolution": {
+    "issue": "Physical page 10, scan links 7 and 9: the first review thought the annotation rects were about 36pt left of the visible arrows",
+    "status": "resolved, not a defect",
+    "evidence": [
+      "The four artifact hashes in mechanical.json match frozen-inventory.json and the first review exactly. The exports are unchanged.",
+      "Converting coordinates: top = 792 - y2 and bottom = 792 - y1 (US Letter height). For every page-10 annotation this reproduces the link_box_top_left_pt value in mechanical.json and link-measurement-summary.json. Example, s7: 792-545.203=246.797 and 792-535.818=256.182. Example, s9: 792-355.514=436.486 and 792-346.13=445.870.",
+      "s7: the arrow's dark pixels span x 493.92–501.36 and y 247.68–254.88 pt. They fit inside the link rect at x 492.464–502.835 and y 246.797–256.182. The Poppler box for the U+2197 word, x 493.46–501.84, also fits inside.",
+      "s9: the arrow's dark pixels span x 493.92–501.36 and y 437.28–444.48. They fit inside the rect at x 492.464–502.835 and y 436.486–445.870.",
+      "s8: the arrow's dark pixels span x 240.48–247.92 and y 329.04–336.24. They fit inside the rect at x 239.138–249.509 and y 328.092–337.477.",
+      "The arrow ink coordinates are whole multiples of 0.24pt, which fits real pixels from a 300 dpi render. On all three page-10 links the horizontal center offset is 0.000–0.001pt.",
+      "The left shift is the same for both: s5/s6 rects are 529.184 − 492.464 = 36.72pt from s7/s9, and the page 9 arrow ink (530.64) is 493.92 + 36.72. Arrows and rects moved together by the even-page facing margin. They are not offset from each other.",
+      "documentary_hebrew-pdf-10.png (the plain 100 dpi render) agrees. The page-10 text block, running header and rules end at about x≈697px, compared with about 748px on page 9. The arrows before 'שמעו נא רבותי' and 'רבים הם' sit at about 688–698px, not 735–749px. The first review's pixel reading of the arrow position was wrong.",
+      "In all four overlays the red s5/s6 and s7/s8/s9 boxes sit right on their ↗ glyphs. The Hebrew and parallel overlays are byte-identical for each page. I treated them as QA visualizations only."
+    ]
+  },
+  "actionable_issues": [
+    {
+      "severity": "nonblocking",
+      "location": "HTML note popover, 390 and 1280, both profiles",
+      "issue": "Kept from the first review. The open popover covers the text it annotates. At 390 it hides the self rubric and the first line of the formula, including marker 1. At 1280 it hides the start of the self rubric and the opening verses. browser.json still reports within=true and anchor=true."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "PDF p.9 footnote and HTML popover",
+      "issue": "Narrowed from the first review. The missing final period matches the print, so it is not a finding. The only remaining point is cosmetic: the footnote is set in bold, probably inheriting the instruction style."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "PDF p.10 top and bottom",
+      "issue": "Kept from the first review. The generated delimiter after the seventh (several-fowls) condition ends up orphaned at the top of page 10, and a full-width rule sits under the last Hattarat Nedarim line. Both are generated layout, not printed text."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "HTML 390, Hattarat Nedarim English direction (s7/s8)",
+      "issue": "Kept from the first review. Justified text at mobile width leaves wide word gaps. The line that starts 'אחרים בכל־לשון' after the line-end maqaf break looks slightly indented."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "browser.json / frozen-inventory.json evidence",
+      "issue": "Kept from the first review. There is no field and no inventoried screenshot showing the Contents panel open. HTML link geometry gives only left/right, so vertical ordering can only be confirmed visually. It looks correct."
+    }
+  ]
+}

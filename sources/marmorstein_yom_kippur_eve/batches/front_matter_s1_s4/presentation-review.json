@@ -1,0 +1,42 @@
+{
+  "overall_status": "approved",
+  "artifact_sha256": {
+    "documentary_hebrew_pdf": "5c74f7e2fcf140e626dcbb1ac766b1c7106b66064dcbb6b06f1b2643b9c2952e",
+    "documentary_hebrew_html": "f7f40558226b1b0660f43eb3415b8e61e8000a2877e76c688907663ef6096ebf",
+    "documentary_parallel_pdf": "97e62f8d7811d929729ab154ccab35cc5e1c67eeb777a44d3f28d37c1cbbe590",
+    "documentary_parallel_html": "bcdee9c830bf6ac3fe1693e043dc6e05c16dd397c7a8224ab332f70e968c5853"
+  },
+  "files_examined": [
+    "stage2-review.json",
+    "mechanical.json",
+    "documentary_hebrew-physical-page-02.png",
+    "documentary_hebrew-physical-page-04.png",
+    "documentary_hebrew-physical-page-06.png",
+    "documentary_hebrew-physical-page-08.png",
+    "documentary_hebrew-physical-page-09.png",
+    "documentary_hebrew-physical-page-10.png",
+    "documentary_parallel-physical-page-02.png",
+    "documentary_parallel-physical-page-04.png",
+    "documentary_parallel-physical-page-06.png",
+    "documentary_parallel-physical-page-08.png",
+    "documentary_parallel-physical-page-09.png",
+    "documentary_parallel-physical-page-10.png"
+  ],
+  "resolution_of_prior_blocking_issue": {
+    "id": "unreviewed-pdf-pages",
+    "status": "resolved",
+    "evidence": "mechanical.json now lists all 10 physical pages for each PDF profile, with role, extracted text and screenshot filename, and gives the PDF page for each s1-s4 image (pages 1, 3, 5, 7, which match the pdf_scan_links pages). Rendered pages: 2, 6, 8 are entirely blank. 4 is the distribution notice (Open Siddur logo, 'Distributed by The Open Siddur Project', opensiddur.org and github.com/opensiddur links), positioned in the lower half and centred. 9 is the colophon (folio '1', Metadata / Legal CC0 / Contributor credits / Sources [1]). 10 holds the two notices about printing and genizah disposal. Each image matches its extracted_text. Hebrew and parallel profiles are visually identical on every one of these pages. No title, credit or imprint line from leaves 1-4 is repeated on any of these pages, and nothing collides or is clipped."
+  },
+  "actionable_issues": [],
+  "nonblocking_observations": [
+    "Carried forward from stage2-review.json: the arrow scan links are only about 10.3-10.6 CSS px wide, well below the usual 24px minimum touch target on mobile, although they pass the hit-test.",
+    "Carried forward: the 1280 and 390 s1 and s2 screenshots are pixel-identical in both profiles, so s2 adds no evidence of a separate scroll position.",
+    "Carried forward: the Hebrew title leaf uses a plain sans-serif Hebrew font in the PDF and a heavier serif Hebrew font in the HTML, so the formats look different. Both are legible.",
+    "Carried forward: the arrow's position relative to the line differs by script but is consistent within each script, so this is only cosmetic.",
+    "Carried forward: leaf 1 (cover) is aligned top-left while leaves 2-4 are centred, which looks intentional for a cover transcription.",
+    "Carried forward and now also confirmed in the PDF (physical page 9 of both profiles): 'Codex' is listed as both Markup editor and Transcriptionist. Confirm this is the attribution you intend.",
+    "Carried forward: the parallel profile renders the same as the Hebrew profile, which is expected for this front-matter-only batch.",
+    "New, informational: the colophon folio on PDF page 9 is the Arabic numeral '1', while leaf 1 carries the roman folio 'i'. This looks deliberate (front matter in roman numerals, back matter in Arabic) and is not a problem.",
+    "Process note: SHA-256 values were not recomputed in this pass. They are taken from mechanical.json and match stage2-review.json exactly."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "overall_status": "approved",
+  "pdf_status": "approved",
+  "html_status": "approved",
+  "model": "claude-opus-5-5",
+  "reviewed_images": [
+    "documentary_parallel-390-frankfurt-pairing.png",
+    "documentary_parallel-1280-frankfurt-pairing.png",
+    "source-s61.jpg",
+    "documentary_parallel-pdf-3.jpg",
+    "documentary_parallel-pdf-4.jpg",
+    "documentary_parallel-pdf-5.jpg",
+    "documentary_parallel-html-390-3.jpg",
+    "documentary_parallel-html-390-4.jpg"
+  ],
+  "findings": [
+    {
+      "severity": "resolved",
+      "artifact": "documentary_parallel_html",
+      "location": "390px stacked layout, scans 61–62, last Frankfurt penalty (מכת מרדות)",
+      "issue": "The previous blocking problem is fixed. The order is now: the Hebrew 'ועל חטאים שאנו חייבים עליהם מכת מרדות:', then its English 'And for the sins for which we have incurred blows of chastisement.', then the Hebrew-only cue 'ועל כלם וכו׳.', then the section rules, then the next refrain '↗ועל כלם אלוה סליחות… / ↗And for all these, O God of forgiveness…'. The browser QA agrees: frankfurt_pairing has samePair=true, the English sits after the Hebrew (y 480→514), the cue starts where the English ends (571), dividerBeforeCue=false and emptyEnglishCue=true."
+    },
+    {
+      "severity": "non-blocking / cosmetic",
+      "artifact": "documentary_parallel_html",
+      "location": "390px, between 'ועל כלם וכו׳.' and the next refrain",
+      "issue": "Two short rules still sit one above the other here. They are the Hebrew-column and English-column dividers stacked together. Both come after the paired row and the cue, so they don't break the pairing. They only reinforce the break before the next refrain, which reads clearly. No correction is needed."
+    },
+    {
+      "severity": "verified / no defect",
+      "artifact": "documentary_parallel_pdf, documentary_parallel_html",
+      "location": "Parallel PDF printed p.37 (physical page 45) top; 1280px HTML first line; source scan 61",
+      "issue": "Source scan 61 (printed page 31) clearly reads 'And for all these, O God of faithfulness, forgive us, pardon us, grant us atonement' in the first refrain after the confession. The output matches it, so 'faithfulness' is correct as printed and the earlier verify note is closed."
+    },
+    {
+      "severity": "info",
+      "artifact": "documentary_parallel_pdf",
+      "location": "Rebuilt PDF pages 45–47 (printed 37–39)",
+      "issue": "Pages 45–47 show no regression. At the 1280px desktop layout and in the PDF, both alternate Frankfurt sequences are in source order with paired Hebrew and English rows and the bold Judeo-German / English rubrics. Each column has one divider. 'ועל כלם וכו׳.' appears only on the Hebrew side. On p.38 the next refrain and its scan 62/63 markers come right after the rule. Psalm 19:15 (↗פי / May ↗the words) and the 'אם שבת / On the Sabbath' Vayekhulu and Me'ein Sheva sequence on pp.39–40 are unchanged. In mechanical.json, every scan link from 44 to 65 is center-hit and on its page, with no duplicates. The outline has 6 entries with valid targets (אלהינו ואלהי אבותינו → p.41)."
+    }
+  ],
+  "artifact_sha256": {
+    "documentary_hebrew_pdf": "983efe41242e44e476554c3915e11988e4e88ae51b21f8d6510eebae1e569306",
+    "documentary_hebrew_html": "54b34ec04ae53c4dae072a77a2fb216374582890206f237bbc39af203b9c1d3d",
+    "documentary_parallel_pdf": "d5a736d1a4acb74b4faf7ed67a59787d9df46cccc7d48149ddd2e4b9c00e9f69",
+    "documentary_parallel_html": "3752274282c31ab7ec1d50a8f84745341edc12236e3bef5ffeb9bb43c1e95843"
+  },
+  "summary": "Approved for all four final formats: Hebrew PDF approved, Hebrew HTML approved, parallel PDF approved, parallel HTML approved. In the 390px parallel HTML, the English for the last Frankfurt penalty (מכת מרדות) now sits right under its Hebrew line. After that come the untranslated cue 'ועל כלם וכו׳.' and the dividers, then the next refrain, so the pairing and the break are both clear. The 1280px layout and the rebuilt parallel PDF pages 45–47 (printed 37–39) keep the two-column pairing, show both alternate sequences in order, and have no clipping, separated rows or duplicate markers. Scan links and outline targets also pass in the QA data. Source scan 61 confirms 'O God of faithfulness' in the first refrain, so that rendering is correct. Two short dividers stack one above the other at 390px, which is cosmetic only. Unaffected presentation relies on the earlier full independent review, and these rebuilt artifacts show no regressions."
+}

@@ -1,0 +1,84 @@
+{
+  "overall_status": "changes_required",
+  "artifact_sha256": {
+    "documentary_hebrew_pdf": "f7e901f660b2eda6d99c2cfe18ce7503834907aaeba99a6fc28f86f2bfdf4077",
+    "documentary_hebrew_html": "f798fbcdad66fb8325e64ac777774537ca8bca4971ed3a43d13a00facc947d97",
+    "documentary_parallel_pdf": "3298affc509044099ab986b9d06b1cda8f8b4ac8a36876b5f252d951a563e3a5",
+    "documentary_parallel_html": "e2ed4bd6d1b788a8dad445ba1516491ac764e14d631385e12ff6d8cf070c9e93"
+  },
+  "files_examined": [
+    "mechanical.json",
+    "browser.json",
+    "choices.json",
+    "frozen-inventory.json",
+    "documentary_hebrew-pdf-09.png",
+    "documentary_hebrew-pdf-10.png",
+    "documentary_hebrew-pdf-11.png",
+    "documentary_hebrew-pdf-12.png",
+    "documentary_parallel-pdf-09.png",
+    "documentary_parallel-pdf-10.png",
+    "documentary_parallel-pdf-11.png",
+    "documentary_parallel-pdf-12.png",
+    "documentary_hebrew-390-s5.png",
+    "documentary_hebrew-390-s6.png",
+    "documentary_hebrew-390-s7.png",
+    "documentary_hebrew-390-s8.png",
+    "documentary_hebrew-390-s9.png",
+    "documentary_hebrew-1280-s5.png",
+    "documentary_hebrew-1280-s7.png",
+    "documentary_hebrew-390-note.png",
+    "documentary_hebrew-1280-note.png",
+    "documentary_parallel-390-s5.png",
+    "documentary_parallel-390-s6.png",
+    "documentary_parallel-390-s7.png",
+    "documentary_parallel-390-s8.png",
+    "documentary_parallel-390-s9.png",
+    "documentary_parallel-1280-s5.png",
+    "documentary_parallel-1280-s7.png",
+    "documentary_parallel-390-note.png",
+    "documentary_parallel-1280-note.png"
+  ],
+  "verified": [
+    "Pages 1–8: opening_pdf_comparison reports same_pixels_at_100_dpi=true for all eight pages in both profiles, and the frozen-inventory hashes for pdf-01..08 match current_image_sha256. No opening page changed, so no page needed re-inspection.",
+    "The Hebrew and parallel PDF page images and HTML screenshots are byte-identical pair by pair (same inventory hashes). Each was still viewed. Both profiles set the body full-width in one column, and no facing or borrowed English prayer translation appears anywhere.",
+    "PDF p.9 (Kapparot, s5–6): the heading, the English opening direction with 'three times', the full verse block, and seven formulas in printed order, each under its original English rubric. The spelling 'ones own behalf' is kept. Footnote marker 1 sits after כפרתי in the self formula, not on the opening verses, and the footnote reads 'Here one takes the כפרה in the left hand and puts the right hand on the head of the כפרה'. Short rules after the conditions are generated delimiters.",
+    "PDF p.10 (Hattarat Nedarim, s7–9): the heading, the English direction with the documentary spelling 'to annual in advance', the full declaration, 'His hearers recite the following passage three times in reply:' with its response, and 'He then recites the following passage:' with the closing text. Both threefold directions are present.",
+    "PDF p.11–12: a generated colophon (Metadata, Legal, Contributor credits, Sources), then a verso with the genizah notice. The PDF outline has two distinct entries: page 9 and page 10.",
+    "HTML at 390 and 1280 in both profiles: both headings are legible, all seven rubrics and formulas show, the marker follows כפרתי, Hebrew terms read plausibly inside the English directions (e.g. 'on ערב ראש השנה or on ערב יום כפור to annual'), and the note popover opens and shows the full English note. browser.json reports count=9, visible=9 and hit=true for all nine links at both widths in both profiles. Every left/right value lies inside the viewport, and navigation goes to the distinct targets #os-heading-0 and #os-heading-1.",
+    "choices.json: the unselected route prints all seven formulas over scans 1–9. Every route keeps both repetition directions, and the self footnote appears only where the self formula is printed."
+  ],
+  "actionable_issues": [
+    {
+      "severity": "material",
+      "artifacts": ["documentary_hebrew_pdf", "documentary_parallel_pdf"],
+      "location": "physical page 10, scan links 7 and 9 (documentary_hebrew-pdf-10.png / documentary_parallel-pdf-10.png)",
+      "issue": "The link rectangles that mechanical.json reports for scans 7 and 9 on page 10 do not line up with the ↗ markers you can see. Both rects are x=492.46–502.84pt, which is about 684–698px at 100 dpi. But the ↗ before 'שמעו נא רבותי' and the ↗ before 'רבים הם' both render at the right text margin, about 735–749px, the same place as on page 9. On page 9 the s5/s6 rects (x=529.18–539.56pt) do land on their arrows. The page 10 rects are about 36pt too far left and fall on the prayer words. The y values match the right lines. Either the PDF link annotations are offset on this even page, or mechanical.json measured them wrongly. Scan 8 (x=239.14–249.51pt) seems to land on the inline '↗אותם' at this resolution, but it should be re-measured with 7 and 9.",
+      "required_action": "Re-measure the page 10 annotation rects against the ↗ glyph positions. If the annotations are offset, fix the PDF link placement on even pages. Then regenerate mechanical.json and the page images."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "HTML note popover, 390 and 1280, both profiles",
+      "issue": "The open popover covers the text it annotates. At 390 it hides the self rubric and the first line of the self formula, including marker 1. At 1280 it hides the start of the self rubric and the opening verses. browser.json still reports within=true and anchor=true."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "PDF p.9 footnote and HTML popover",
+      "issue": "The footnote text is set in bold, probably inheriting the instruction style, and has no final period. Check the period against the scan. If it is a documentary feature, ignore it."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "PDF p.10 top and bottom",
+      "issue": "The delimiter after the seventh (several-fowls) condition fell to the top of page 10, away from its formula on page 9. A full-width rule also sits under the last Hattarat Nedarim line. Both are generated layout, not printed text. The top one is only a cosmetic orphan."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "HTML 390, Hattarat Nedarim English direction (s7/s8 screenshots)",
+      "issue": "Justified English at mobile width leaves wide word gaps ('on oneself impulsively and without due consideration'). It is still legible. Also in s7/s8, the line that starts 'אחרים בכל־לשון' after the line-end maqaf break looks slightly indented."
+    },
+    {
+      "severity": "nonblocking",
+      "location": "browser.json / frozen-inventory.json evidence",
+      "issue": "browser.json records navigation results but has no field and no inventoried screenshot showing the Contents panel open. The geometry entries give left/right but no top/bottom, so vertical ordering and non-overlap of the nine links can only be judged from the screenshots. They look correct there."
+    }
+  ]
+}

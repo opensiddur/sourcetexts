@@ -1,0 +1,39 @@
+{
+  "status": "approved scope decision",
+  "reviewer": "Independent GPT source reader, scans 88–91",
+  "unit": "Opening acrostic and repeated penitential prayers",
+  "source_scan_range": [88, 91],
+  "works": [
+    {
+      "observed": "סלח נא אשמות ופשעי לאמך … לעון תמימיך העבר כגדל רחמיך",
+      "extent": "A 22-line alphabetic acrostic, 11 complete couplets across Hebrew scans 88 and 90 and English scans 89 and 91. The opening אלהינו ואלהי אבותינו and the printed authorial scheme description precede the acrostic words.",
+      "decision": "Do not use prayer:selach_na. If assigning a new title-specific identity, use poem:selach_na_ashamot or a semantic equivalent. The work has eleven עון response lines, including the last marked קו״ח; these role labels are source performance paratext.",
+      "comparison": {
+        "different_existing_identity": "urn:x-opensiddur:text:prayer:selach_na",
+        "extent_of_existing_identity": "Numbers 14:19 and 20: סלח נא לעון העם הזה כגדל חסדך … ויאמר יי סלחתי כדברך, with brief narrative introduction. Not a poem and not textually congruent.",
+        "checked_projects": ["selichoth-asher-1912-he/selach_na.xml", "selichoth-asher-1912-en/selach_na.xml", "metsudah_selichot-davis-1986-he/selach_na.xml", "metsudah_selichot-davis-1986-en/selach_na.xml"],
+        "remaining_search": "Compared the local URN registry and standalone project XML, removing Hebrew points and markup for searching. No match for the full incipit or the distinct fragments גולם ויחיו ממקור and סלופים וגוננם, nor the English incipit or distinctive last couplet phrase, before this batch."
+      }
+    },
+    {
+      "observed": "אל מלך יושב על כסא רחמים … ויקרא בשם יהוה",
+      "decision": "Reuse urn:x-opensiddur:text:prayer:el_melekh_yoshev for the first paragraph through the complete Exod 34:5 quotation. Do not stop canonical scope at וכן כתוב. The small parenthetical מדות is printed in the Hebrew, as are minor differences such as תִּגְמוֹל לָהֶם and שֶׁהוֹרֵיתָנוּ. Do not replace the reading or import another translator.",
+      "checked_projects": ["selichoth-asher-1912-he/el_melekh_yoshev.xml", "selichoth-asher-1912-en/el_melekh_yoshev.xml", "metsudah_selichot-davis-1986-he/el_melekh_yoshev.xml", "metsudah_selichot-davis-1986-en/el_melekh_yoshev.xml"],
+      "scripture": ["bible:exodus/34/5"]
+    },
+    {
+      "observed": "ויעבר יהוה על פניו ויקרא … כי אתה אדני טוב וסלח ורב חסד לכל קראיך",
+      "decision": "Reuse urn:x-opensiddur:text:prayer:vayaavor from the centered Vayaavor (opening of Exodus 34:6) through Psalm 86:5 and close before the layout divides into alternative verse orders. This extent matches Asher and Metsudah despite normal small differences. Interposed ושם נאמר belongs to this witness's transition and is not a canonical scripture quotation or a text that should be supplied in English.",
+      "checked_projects": ["selichoth-asher-1912-he/vayaavor.xml", "selichoth-asher-1912-en/vayaavor.xml", "metsudah_selichot-davis-1986-he/vayaavor.xml", "metsudah_selichot-davis-1986-en/vayaavor.xml", "prayerbook_for_the_eve_of_atonement-heidenheim-1965-he/evening_selichot_opening.xml"],
+      "scripture": ["bible:exodus/34/6", "bible:exodus/34/7", "bible:exodus/34/9", "bible:psalms/86/5"]
+    }
+  ],
+  "encoding": [
+    "The Hebrew attribution מיוסד ע״ס א״ב. should be a standoff annotation with callout inside the aligned opening couplet, immediately after its Hebrew opening line or initial substantive phrase. Do not attach before the shared milestone where parallel compilation would extract the anchor as an orphan row.",
+    "The English italic direction says the Reader and Congregation alternate. Preserve it as an English instruction. Align each entire printed English couplet with two alternating Hebrew lines, not with the first of those Hebrew lines by itself. Put the small role labels only in Hebrew.",
+    "The introductory Hebrew phrase אלהינו ואלהי אבותינו and Our God and God of our Fathers. are matched text before the acrostic, not part of the acrostic identity.",
+    "The Hebrew cues printed beside translated text (אל מלך, יי, למען, אל) remain in transcription evidence and not in generated English prayer words.",
+    "Scripture attributions use bounded local chapter/verse milestones, with adaptations distinguished from verbatim quotations; Ps25:11 and Ps143:2 replace singular with communal plurals. Preserve each physical break.",
+    "The ordinary sequence starts in the Hebrew right column and English left column on scans 90–91. The Frankfurt alternative begins in the other column with German in Hebrew script and English instructions. Do not let these tracks interleave; each independent scope continues past the physical page boundary."
+  ]
+}
