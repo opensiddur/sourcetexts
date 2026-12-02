@@ -1,0 +1,279 @@
+{
+  "status": "approved",
+  "blockers": [],
+  "recipe_sha256": "7c67e5b62edf978595cfb5dfa38d3d60c4a0938f5168feee9d911f1744599d02",
+  "xml_manifest_sha256": "56abc5f4de48eebd757b264c742013fb916eb06948d83e387bc624517a9352ef",
+  "expanded_settings_sha256": "6f6ba2b173a31d3491dba4a886b1269cdcf073587b201b57efc38500f78a4481",
+  "unchanged_scope": {
+    "status": "approved",
+    "blockers": [],
+    "recipe_sha256": "546a037ec291a55ed0ed97c61553c4e538e724927de25ad5c40d3e31abde4eb5",
+    "xml_manifest_sha256": "ff2ae81b1f49cedc0705e93a8b755c03f11d75201b01e701d4ff83d85f559240",
+    "expanded_settings_sha256": "6f6ba2b173a31d3491dba4a886b1269cdcf073587b201b57efc38500f78a4481",
+    "scopes": {
+      "sequence": {
+        "result": {
+          "status": "approved",
+          "blockers": [],
+          "checked": {
+            "recitation_order": "The Hebrew and English documentary files transclude the same texts in the same order. Every transclusion in documentary-he.xml lines 2-4 appears in expanded-structure.xml lines 2-4 in that same order. The expanded file adds only two things: the Lael Orekh Din insertion right after repetition_gevurot_close, which is where the documentary rubric at n223/n224 puts it, and the cantor's aloud repeat of hu eloheinu (expanded line 4, div day_two_expanded_cantor_aleinu_repeat), which follows attah_horeta_quiet and comes before 'the ark is closed' and heyeh_im_pifiyot.",
+            "lael_orekh_din": "Source: 'In einigen Gemeinden wird hier lael orekh din gebetet' (he line 2, n223) and 'In some communities ... is here inserted' (en line 2). Expanded line 2 makes it an opt-in variant (lael_orekh_din/musaf_recite=true). Treating it as optional is correct. Dropping the page-reference rubric in expanded is an editorial choice.",
+            "addir": "Source: 'In Frankfurt they do not say Addir Adirenu here' (n235). Expanded line 2 makes only addir_first conditional on frankfurt_am_main=false. addir_repeat and tehillot_kevodekha stay unconditional. QA case 3 (Frankfurt) asserts addir false and addir_repeat true, which matches.",
+            "tisgav": "Source: Frankfurt a.M., Metz and many communities omit it (n239 German), and 'Frankfurt a. M. and many congregations' omit it (n240 English). The English names only Frankfurt, but the stricter German includes Metz. Expanded line 3 requires the recite variant to be true and both frankfurt and metz to be false. That matches 'many omit'. QA cases 3, 4 and 10 agree.",
+            "veyetayu": "Source: Fürth and some other communities sing it; Frankfurt, Metz and many communities omit it (n241/n242). Expanded line 3 requires (recite variant OR fuerth) AND not frankfurt AND not metz. QA case 10 (Fürth on, recite variant off) asserts veyetayu true and tisgav false, which matches.",
+            "al_yevoshu": "Source: 'In Frankfurt, Metz and most communities it is not said' (n247). Expanded line 4 requires the recite variant to be true and both frankfurt and metz to be false. expanded_settings.yaml:15 declares recite false, with a comment citing the rubric. Correct.",
+            "frankfurt_offerings": "offering_formula stays unconditional, as in documentary-he line 4. offering_formula/standard is gated on frankfurt=false. The Frankfurt branch (rubric n243 'In the holy community of Frankfurt and its daughter communities they say', then useir_lekhapper) is gated on frankfurt=true. So the standard final formula is dropped in full for Frankfurt and the substitute takes its place. QA case 3 asserts standard false and useir true.",
+            "malkhuyot_sunday": "Expanded line 4 gates second_day_malkhuyot_other_days with j:none hebrew-day=1 and second_day_malkhuyot_sunday with j:all hebrew-day=1. The two conditions are exact complements, so exactly one poem appears. QA case 1 (day 1) gives ansikhah only; cases 2 and 5 give ahallelah only. This agrees with source_closure.json split_bands. The documentary general Sunday rubric (German and English n249/n250) is left out of expanded because the conditionals replace it. That is an acceptable editorial choice.",
+            "german_aleinu_directive": "Expanded line 4 is identical to documentary-he line 4. It reads 'Während die Gemeinde hu eloheinu usw. sagt, spricht der Chazan folgendes', followed by sic 'ווייזע' / corr 'לייזע' (leise). So the typo is preserved and the directive says the cantor reads quietly while the congregation says hu eloheinu. The codex English note ('While the congregation says \"He is our God\", the cantor says the following verses quietly') says the same thing.",
+            "page_turns": "Expanded contains no tei:pb, milestone or optional-page-reference elements. Scan references appear only as facs attributes. No stray page turn.",
+            "non_blocking_notes": [
+              "Expanded line 4 swaps the source rubric 'the cantor repeats aloud hu eloheinu etc.' (n245, with facs) for a codex rubric plus a range transclusion. That is an editorial choice. The range starts at musaf/aleinu/text/hu_eloheinu but targetEnd is musaf/repetition/aleinu/quotes/.../39. The two URNs are under different path prefixes. Please confirm they resolve inside one document; the target files are not in this review set, so I could not check.",
+              "expanded_settings.yaml:22 declares service-time musaf: false for second_day_morning.xml. The QA scenarios have no field labels, so I can't tell from these files whether this suppresses musaf in print. Worth confirming. Not a sequence error in this batch.",
+              "Tisgav, Veyetayu and Lael have no print-default declaration, unlike al_yevoshu. Whether to add one is a print-policy choice, not an error.",
+              "The Addir, Tisgav and Veyetayu rubrics that say 'not said in Frankfurt' sit inside conditionals, so readers see them only when the text is said. This is an editorial choice.",
+              "The acrostic description at n227 is typed 'instruction', but the similar one at n237 is typed 'description'. This inconsistency is the same in the documentary file. Cosmetic."
+            ]
+          },
+          "files_viewed": [
+            "expanded-structure.xml",
+            "documentary-he.xml",
+            "documentary-en.xml",
+            "source_closure.json",
+            "candidate_routing_qa.json",
+            "expanded_settings.yaml"
+          ],
+          "recipe_sha256": "546a037ec291a55ed0ed97c61553c4e538e724927de25ad5c40d3e31abde4eb5",
+          "xml_manifest_sha256": "ff2ae81b1f49cedc0705e93a8b755c03f11d75201b01e701d4ff83d85f559240",
+          "hash_note": "These hashes are the ones you supplied, returned unchanged. I didn't recompute them because this review used Read only."
+        },
+        "raw_sha256": "187117f1f82c8a95ee1eb7192600d6b063f1f6b2cedee24ad906f7e699180d84",
+        "reviewer": {
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 4,
+              "outputTokens": 9128,
+              "cacheReadInputTokens": 7752,
+              "cacheCreationInputTokens": 42199,
+              "webSearchRequests": 0,
+              "costUSD": 0.5217184,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 6371,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 42199,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "is_error": false,
+          "stop_reason": "end_turn"
+        }
+      },
+      "poems": {
+        "result": {
+          "status": "approved",
+          "blockers": [],
+          "checked": {
+            "prior_conditional_blocker_resolved": "Resolved. The day-of-week choice is encoded in the parent structures, not in the poem files. Keeping it out of the poem files is correct, so the conditional blocker in review-missing-parent.json (B1) no longer applies.",
+            "calendar_alternative_encoding": "expanded-structure.xml:4 has div second_day_malkhuyot_other_days. It holds j:conditional second_day_malkhuyot_other_days_condition, which is j:none over fs type='opensiddur:day-of-week' with f name='hebrew-day' numeric value='1'. It wraps j:transclude urn:x-opensiddur:text:poem:ahallelah_elohai and closes with j:endConditional target='#second_day_malkhuyot_other_days_condition'. Div second_day_malkhuyot_sunday holds j:conditional second_day_malkhuyot_sunday_condition, which is j:all over the same feature (hebrew-day=1). It wraps j:transclude urn:x-opensiddur:text:poem:ansikhah_malki and closes with a matching j:endConditional. The two conditions are exact complements, so exactly one alternative is selected. Second-day Rosh Hashanah can fall on Sunday (when the first day is Shabbat), so the Sunday branch can actually occur. Assignment: Ansikhah Malki is the Sunday track and Ahallelah Elohai covers other days. This matches source_closure.json:131-133 and the earlier finding that lekhol (s257) belongs to the Sunday poem. It is a separate day-of-week axis, not a Shabbat toggle, which matches source_closure.json:131.",
+            "source_instructions_documentary_he": "documentary-he.xml:4 keeps the printed rubrics as notes, with facs n249. (1) Before both divs, in the shared parent: a de-Hebr instruction 'אם זאננטאג ווירד דא: אונטענסטעהענדע אנסיכה געבעטעט.' ('on Sunday the Ansikhah below is prayed here'). (2) Inside second_day_malkhuyot_other_days: a he instruction 'מיוסד ע״פ א״ב כפול בראשי החרוזות.' and a role/congregation 'קהל.' cue, then the Ahallelah transclude. (3) Inside second_day_malkhuyot_sunday: a de-Hebr instruction 'אם זאננטאג.' and a role/congregation 'קהל.' cue, then the Ansikhah transclude. The documentary files rightly carry no j:conditional.",
+            "source_instructions_documentary_en": "documentary-en.xml:14 has the en instruction 'On Sunday the prayer below the line is said.' (facs n250) in the shared parent, before both divs. second_day_malkhuyot_other_days holds only the Ahallelah transclude; no English other-days rubric is transcribed. second_day_malkhuyot_sunday has the en instruction 'On Sunday' (n250), then the Ansikhah transclude.",
+            "expanded_structure_instructions": "Inside the conditionals, expanded-structure.xml:4 keeps the Hebrew 'מיוסד…' instruction and the קהל cue for other days. For Sunday it keeps de-Hebr 'אם זאננטאג.', en 'On Sunday' and קהל. It adds editorial heads (he and en) with resp='urn:x-opensiddur:contributor:opensiddur.org/codex' on both divs. The poem files have no tei:head (hemusaf_ahallelah_elohai.xml:3-5, hemusaf_ansikhah_malki.xml:8-10, enmusaf_ahallelah_elohai.xml:3-5, enmusaf_ansikhah_malki.xml:3-5), so the heads are not duplicated.",
+            "layout_rubrics_dropped_in_expanded": "Not a blocker. The expanded structure leaves out the print-layout rubrics 'אם זאננטאג ווירד דא: אונטענסטעהענדע אנסיכה געבעטעט.' and 'On Sunday the prayer below the line is said.', because the day-of-week conditionals do their job there. The same file treats other page or layout rubrics the same way: the n223 Lael Orekh Din page-reference note in documentary-he.xml:2 becomes the lael conditional in expanded-structure.xml:2. Both documentary files still keep these rubrics in full.",
+            "poem_files_unchanged_scope": "The leaf, stanza and verse encoding passed in review-missing-parent.json, and I did not re-audit it stanza by stanza. I spot-checked the poem files: they start with stanza milestones and contain no day-of-week rubric, which is correct now that the parent carries it.",
+            "source_closure_consistency": "The split bands (source_closure.json:130-134) match the parent encoding: both alternatives are kept in full, and each runs to the Shema on s262-263.",
+            "non_blocking_notes": [
+              "In documentary-he.xml:4 and expanded-structure.xml:4, 'מיוסד ע״פ א״ב כפול בראשי החרוזות' is typed as an instruction. It describes the acrostic, so type='description' might fit better. This is an editorial choice.",
+              "It assumes Open Siddur's day-of-week convention, where hebrew-day 1 means Sunday (Yom Rishon). The feature definition was not in this review set.",
+              "There were no scan images, so I could not check the rubric wording against the print. I could not recompute the recipe or manifest hashes because only Read was available; they are copied from the request."
+            ]
+          },
+          "files_viewed": [
+            "review-missing-parent.json",
+            "source_closure.json",
+            "expanded-structure.xml",
+            "documentary-he.xml",
+            "documentary-en.xml",
+            "hemusaf_ahallelah_elohai.xml (lines 1-12)",
+            "hemusaf_ansikhah_malki.xml (lines 1-12)",
+            "enmusaf_ahallelah_elohai.xml (lines 1-8)",
+            "enmusaf_ansikhah_malki.xml (lines 1-8)"
+          ],
+          "recipe_sha256": "546a037ec291a55ed0ed97c61553c4e538e724927de25ad5c40d3e31abde4eb5",
+          "xml_manifest_sha256": "ff2ae81b1f49cedc0705e93a8b755c03f11d75201b01e701d4ff83d85f559240"
+        },
+        "raw_sha256": "3197426ccbe13b5c32b41ab425ed27c0cd2c7c7aaf9b88c065a45a0509889137",
+        "reviewer": {
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 8,
+              "outputTokens": 5206,
+              "cacheReadInputTokens": 81310,
+              "cacheCreationInputTokens": 52670,
+              "webSearchRequests": 0,
+              "costUSD": 0.541774,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 2071,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 52670,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "is_error": false,
+          "stop_reason": "end_turn"
+        }
+      },
+      "quotations": {
+        "result": {
+          "status": "approved",
+          "blockers": [],
+          "checked": [
+            "Aleinu quotation, both languages: the Deut 4:39 verse is wrapped in a chapter milestone (n=4) and a verse milestone (n=39), in that order, each with a matching empty closing milestone (verse closes, then chapter). The seg source is urn:x-opensiddur:text:bible:deuteronomy/4/39. The milestone corresp URNs are identical in he and en (hemusaf_repetition_aleinu.xml:5, enmusaf_repetition_aleinu.xml:5).",
+            "Aleinu verse range: the Hebrew seg holds the whole verse, from וְיָדַעְתָּ הַיּוֹם to מִתָּחַת אֵין עוֹד:, ending at the sof pasuq. Nothing is cut short and no other verse spills in. The divine names are wrapped in j:divineName. The lead-in ככתוב בתורתו and 'As it is written in His Torah:' sit outside the quotation. The English seg covers the same single verse. The un-tagged allusion נוטה שמים ויוסד ארץ (Isa 51:13) is left as liturgical text. Tagging it would be optional, not a fix.",
+            "Aleinu he/en alignment: both files have the prayer-part units opening and hu_eloheinu with the same corresp. The page is n=119 in both (Hebrew image n245, English image n246, which matches header_order 'Hebrew then English' for scans 224–253). The English is a faithful rendering and adds nothing to the source.",
+            "Unetaneh he/en alignment: stanza milestones 1–10 have the same corresp in both languages. The sentence הנה יום הדין / לפקוד על צבא מרום בדין is split across stanzas 3 and 4 the same way in both, with the English open quote in stanza 3 and the close quote in stanza 4. Pages: Hebrew n223, n225, n227 and English n224, n226, n228 both map to n=108–110.",
+            "No word broken by a page break: every pb sits after a space or a sentence end. Hebrew: תעבירן ⎵pb (line 25) and עובר. ⎵pb (line 29). English: 'come ⎵pb' and 'cloud, ⎵pb'. The English page breaks fall at different words than the Hebrew ones. That is normal for separately typeset facing pages and is not an error.",
+            "Gloss anchors in Unetaneh: gloss_3 צום comes right after ותשובה, gloss_4 קול after ותפלה, and gloss_5 ממון after וצדקה (line 27). These are the correct words for the standard gloss. All three notes have facs n225, the page where the text appears.",
+            "Variant notes: variant_opening נ״א יעברון is anchored right after תעבירן, the word it modifies (yaʿavrun is the known alternative reading). variant_extra_2 is the choice ירום/יורם with note נ״א יורם. v228_2_0 is the choice קצבה/קץ with note נ״א קץ, and its facs n227 matches page 110. Each abbreviation נ״א is correctly expanded as נוסח אחר.",
+            "Role boundaries: the reader role note sits before stanza 5 (חזן), stanza 8 (ח׳→חזן) and stanza 9. The reader_and_congregation note (קו״ח→קהל וחזן) sits before stanza 10. The congregation instructions before stanza 1 (until מעבירין את רוע הגזרה, the end of stanza 6) and before stanza 7 (until ושמנו קראת בשמך, the end of stanza 9) end at the right place in the text.",
+            "Optional readings: the j:conditional/j:endConditional pairs for tzom (צום), chayyah (ומי בחיה), tzama (ומי בצמא) and chaniqah_useqilah are each correctly closed, and each wraps whole words. The English does not translate any of these four optional items. That matches the source and adds no translation of its own.",
+            "sic/corr: neither file has any sic/corr. The only editorial markup is abbr/expan and choice/j:option. Nothing was invented or emended.",
+            "No made-up translation: I checked every English stanza and the Aleinu English against the Hebrew. No English text lacks a Hebrew source, and the English leaves out exactly the optional and variant items."
+          ],
+          "non_blocking_observations": [
+            "Stanzas 6 and 8 have no closing <tei:milestone unit=\"stanza\"/>, in Hebrew (hemusaf_unetaneh_toqef.xml:27, :29) and English (enmusaf_unetaneh_toqef.xml:7, :9). Every other stanza has one. The omission is the same in both languages, and the next stanza's opening milestone makes each boundary clear, so I treat it as a consistency fix rather than an error.",
+            "Each stanza or prayer-part opening milestone is followed by a pb with the same n as the pb before it. This looks like a pipeline convention, so it's a style matter.",
+            "The Yiddish instructions are tagged xml:lang=\"de-Hebr\" rather than \"yi\". Which tag to use is an editorial choice. It doesn't affect the quotations.",
+            "variant_opening uses an anchor plus a note, while the other variants use inline choice. The two methods are inconsistent, but both are valid."
+          ],
+          "files_viewed": [
+            "hemusaf_unetaneh_toqef.xml",
+            "enmusaf_unetaneh_toqef.xml",
+            "hemusaf_repetition_aleinu.xml",
+            "enmusaf_repetition_aleinu.xml",
+            "source_closure.json"
+          ],
+          "limitations": "Read-only review. I could not see the scan images, so I judged the optional and variant markings against the source_closure.json approval and the internal consistency of the files. I copied the recipe and manifest hashes from your request without recomputing them.",
+          "recipe_sha256": "546a037ec291a55ed0ed97c61553c4e538e724927de25ad5c40d3e31abde4eb5",
+          "xml_manifest_sha256": "ff2ae81b1f49cedc0705e93a8b755c03f11d75201b01e701d4ff83d85f559240"
+        },
+        "raw_sha256": "4ef4cc65ea6a2782f83f7aba89500918e1353b0114d2ed1bcbfc66236e8971cf",
+        "reviewer": {
+          "modelUsage": {
+            "claude-opus-5-5": {
+              "inputTokens": 4,
+              "outputTokens": 8855,
+              "cacheReadInputTokens": 7707,
+              "cacheCreationInputTokens": 32767,
+              "webSearchRequests": 0,
+              "costUSD": 0.4407934,
+              "contextWindow": 1000000,
+              "maxOutputTokens": 128000,
+              "thinkingTokens": 6254,
+              "cacheCreationEphemeral5mInputTokens": 0,
+              "cacheCreationEphemeral1hInputTokens": 32767,
+              "canonicalModel": "claude-opus-5-5",
+              "provider": "firstParty",
+              "costBasis": "list"
+            }
+          },
+          "is_error": false,
+          "stop_reason": "end_turn"
+        }
+      }
+    }
+  },
+  "changed_scope": {
+    "result": {
+      "status": "approved",
+      "blockers": [],
+      "checked": {
+        "scope": "I checked all 7 changed files listed in change_manifest.json, which reports 7 changes and 105 unchanged files. As instructed, the accepted v3 review (v3-approved.json) still covers the units and wording that did not change.",
+        "gevurot_open_milestones": "The Hebrew and English files each have three prayer-part units in the same order: attah_gibbor, then mekhalkel_chayyim, then mi_khamokha. The corresp URNs are the same in both languages, under urn:x-opensiddur:text:siddur:rosh_hashanah/musaf/repetition_gevurot_open/. Each unit opens with a milestone that has a corresp and closes with a bare <tei:milestone unit=\"prayer-part\"/>, all inside one tei:p (he lines 5-7, en lines 5-7). The milestones are local to each volume file. Hebrew is on page n223 and English on n224, both p.108, which follows the Hebrew-then-English scan order.",
+        "gevurot_open_boundaries": "The boundaries match in both languages. Attah Gibbor ends at 'רב להושיע.' / 'great to save.' Mekhalkel runs through 'מי כמוך בעל גבורות … ומצמיח ישועה.' / '…causes salvation to spring forth.' Mi Khamokha is 'מי כמוך אב הרחמים. זוכר יצוריו לחיים ברחמים.' / 'Who is like Thee, Father of compassion … in compassion;'. No text was added or dropped at any boundary, and the change only adds markup.",
+        "ark_directions_units": "The new ark_directions unit has the same corresp (…/musaf/repetition/aleinu/ark_directions) in both volumes. Both are on p.119: Hebrew n245, English n246. The Hebrew is a single compound instruction: open at עלינו, close at שלא שם חלקנו, reopen at ואנחנו כורעים. The English has only 'The Holy Ark is opened.' Each language keeps its own wording, so neither is padded to match the other.",
+        "ark_sequence_he": "The order in he-musaf_service.xml:4 is: the offerings (the standard formula, and the Frankfurt div with useir_lekhapper), then ark_directions, then aleinu, then the de-Hebr directive with sic/corr ווייזע/לייזע, then attah_horeta_quiet, then 'הש״ץ חוזר בקול רם הוא אלהינו', then 'סוגרים הארון', then 'הש״ץ לומר בנגון', then heyeh_im_pifiyot. Later, after al_yevoshu, comes 'פותחים הארון', then ochilah, then 'סוגרים הארון', then al_ken. Every ark opening is followed by its closing in the right place.",
+        "ark_sequence_en": "The order in en-musaf_service.xml:14 is: offerings, then ark_directions, then aleinu, then attah_horeta_quiet, then 'The Holy Ark is closed.' (n246), then heyeh_im_pifiyot. That is the same relative order as the Hebrew. The English has none of the extra Hebrew directions (cantor aloud, sing, the ochilah open and close), which matches the source.",
+        "ark_sequence_expanded": "The order in he-second_day_morning.xml:4 is: ark_directions, then aleinu, then the de-Hebr directive, then the codex note, then attah_horeta_quiet, then the cantor's aloud-repeat div (with the hu_eloheinu…deut 4:39 range transclusion), then 'סוגרים הארון' and 'The Holy Ark is closed.', then 'הש״ץ לומר בנגון', then heyeh_im_pifiyot. This matches both documentary files, and the closing direction never comes before the opening.",
+        "route_semantics_unchanged": "Every conditional the v3 review described is still in place and unchanged. Lael is opt-in (lael_orekh_din/musaf_recite=true) and placed after gevurot_close. addir_first is gated on frankfurt=false, while tehillot, addir_repeat and later are unconditional. Tisgav requires the recite variant, with frankfurt=false and metz=false. Veyetayu requires (recite OR fuerth), with frankfurt=false and metz=false. offering_formula is unconditional, the standard formula requires frankfurt=false, and the Frankfurt useir_lekhapper requires frankfurt=true. al_yevoshu requires recite, with frankfurt=false and metz=false. Malkhuyot is j:none for hebrew-day=1 (Ahallelah) and j:all for hebrew-day=1 (Ansikhah). Each j:conditional has a matching j:endConditional, and they close in nested order.",
+        "documentary_transclusion_parity": "The Hebrew and English musaf_service.xml files transclude the same URNs in the same order, each pinned to its own volume suffix (heidenheim-1965-he or marmorstein-1965-en). That includes the new ark_directions transclusion in the same slot. The expanded file adds only the Lael conditional and the cantor-repeat div, as before.",
+        "no_source_text_changes": "No source text changed. Apart from the new ark_directions notes, the rubric wording, sic/corr, abbr/expan and facs values in the service files match the v3-reviewed content."
+      },
+      "files_viewed": [
+        "change_manifest.json",
+        "v3-approved.json",
+        "he-musaf_repetition_gevurot_open.xml",
+        "en-musaf_repetition_gevurot_open.xml",
+        "he-musaf_aleinu_ark_directions.xml",
+        "en-musaf_aleinu_ark_directions.xml",
+        "he-musaf_service.xml",
+        "en-musaf_service.xml",
+        "he-second_day_morning.xml"
+      ],
+      "recipe_sha256": "7c67e5b62edf978595cfb5dfa38d3d60c4a0938f5168feee9d911f1744599d02",
+      "xml_manifest_sha256": "56abc5f4de48eebd757b264c742013fb916eb06948d83e387bc624517a9352ef",
+      "expanded_settings_sha256": "6f6ba2b173a31d3491dba4a886b1269cdcf073587b201b57efc38500f78a4481",
+      "hash_note": "I did not recompute these hashes; they are copied from your request. This review used read-only access, so I also did not check the files against the per-file hashes in change_manifest.json. I had no scan images, so the ark-direction wording was checked for internal consistency only, not against the printed page."
+    },
+    "raw_sha256": "de72003fe654d142e8e728dd7c61538c58087b1c64d865ecf015382da0272a22",
+    "reviewer": {
+      "modelUsage": {
+        "claude-opus-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 5670,
+          "cacheReadInputTokens": 25517,
+          "cacheCreationInputTokens": 47226,
+          "webSearchRequests": 0,
+          "costUSD": 0.4963354,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2629,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 47226,
+          "canonicalModel": "claude-opus-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "is_error": false,
+      "stop_reason": "end_turn"
+    },
+    "diff": {
+      "changes": {
+        "prayerbook_for_the_new_year_second_day-heidenheim-1965-he/musaf_repetition_gevurot_open.xml": [
+          "6c3ede15240613be257c8cb3709e173701638a074ed6814fbc280ca75cdb3a81",
+          "dd84e5d11e445a40b254ab7675f1a75568ba00e47117108edf02da737f17735a"
+        ],
+        "prayerbook_for_the_new_year_second_day-marmorstein-1965-en/musaf_repetition_gevurot_open.xml": [
+          "84f37a97e12aa7d3c99d801f524aa26f5271b9a3598fffd0af5330dd07747c97",
+          "2a96a1048cafbcdebdb8623ce5b78ec56ff129e1634f9cd668cd5b07d0918fd8"
+        ],
+        "prayerbook_for_the_new_year_second_day-heidenheim-1965-he/musaf_aleinu_ark_directions.xml": [
+          null,
+          "b6bf5d54e3d30f9a2a6ba94b37a62689fd7ebc9bb0f8d3f983f3e324bfb298c9"
+        ],
+        "prayerbook_for_the_new_year_second_day-marmorstein-1965-en/musaf_aleinu_ark_directions.xml": [
+          null,
+          "c115b460156210f41dfd32b9c56c1f016f9badab503a83bc06c21a8c7518a901"
+        ],
+        "prayerbook_for_the_new_year_second_day-heidenheim-1965-he/musaf_service.xml": [
+          "317c53b6add7dc69e0be3ee4c6a4b857d790e0b6f9da6148eb5bbcfa022a36c5",
+          "ea0020d2401093b6dea4ae61e005106f1acf30a0f7468c5b29e2da4f925a2768"
+        ],
+        "prayerbook_for_the_new_year_second_day-marmorstein-1965-en/musaf_service.xml": [
+          "71e103888fdca4b646666db9a683a495cfa92a48fb205b011a4b54f149ff56ab",
+          "a05dceb7e80f7d20c7caf07081558cc543dc627b553a82d65e4e57182935f685"
+        ],
+        "machzor_expanded-opensiddur-he/second_day_morning.xml": [
+          "bc2b0035c34e20c968bf511e0522e061b970c7e2e901cf1de74c67c61f2369e1",
+          "36580cd5812bff02ef948a80472fe4653c6510a998d950f3a2ea0402aff15225"
+        ]
+      },
+      "unchanged": 105
+    }
+  }
+}

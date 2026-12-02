@@ -1,0 +1,49 @@
+requires_processor: '>=0.9.0.dev0'
+annotations:
+- prayerbook_for_the_new_year_second_day-heidenheim-1965-he
+- prayerbook_for_the_new_year_second_day-marmorstein-1965-en
+book:
+  project: machzor_expanded-opensiddur-he
+  file_name: second_day_morning.xml
+  title: Prayerbook for the New Year — second-day morning prayers
+declarations:
+  # Generic print follows the main witness. Electronic readers can select
+  # the source's distinct Fürth order in their own settings.
+  opensiddur:variant:
+    urn:x-opensiddur:condition:siddur:rosh_hashanah/day_two/torah/furth_avinu_malkenu: false
+  opensiddur:holiday:
+    rosh-hashana: 2
+  opensiddur:service-time:
+    shaharit: true
+    minha: false
+    maariv: false
+    musaf: false
+    neila: false
+    slihot: false
+  opensiddur:holiday-aggregate:
+    aseret-ymei-tshuva: true
+description: Expanded second-day morning sequence using source-attested printings
+  and canonical prayer transclusions.
+electronic:
+  day: none
+parallel:
+  projects:
+  - prayerbook_for_the_new_year_second_day-marmorstein-1965-en
+priority:
+  transclusion:
+  - prayerbook_for_the_new_year_second_day-heidenheim-1965-he
+  - prayerbook_for_the_new_year-heidenheim-1965-he
+  - machzor_expanded-opensiddur-he
+  instructions: []
+typography:
+  line_numbers:
+    enabled: false
+  markers:
+    scan_links:
+      placement: margin
+  notes:
+    anchor: superscript
+  paragraphs:
+    line_spacing: 1.15
+  instructions:
+    from: both

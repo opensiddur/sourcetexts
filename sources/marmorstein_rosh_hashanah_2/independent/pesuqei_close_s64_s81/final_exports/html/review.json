@@ -1,0 +1,117 @@
+{
+  "status": "approved_presentation_scope",
+  "scope": "Final independent HTML presentation review, second-day mahzor scans 64–81, from actual browser screenshots. Source frontier: scan 81, ending before Yishtabach (82). No PDF, source, reading, production-XML or whole-book approval.",
+  "reviewer": {
+    "model": "claude-opus-5-5 (Opus 5.5)",
+    "effort": "not exposed to the reviewer",
+    "tools": "Read only. I could not compute SHA-256 myself, so hashes are bound by the manifest strings for the root reviewer to post-verify."
+  },
+  "frozen_inputs_bound_by_manifest": {
+    "manifest": "exports/frozen_exports.json",
+    "html": {
+      "documentary_hebrew/book.html": "68eabf3e15bb044b588ae12f8a3e972be8d45e709e7a7abe4a441d865a31533f",
+      "documentary_parallel/book.html": "dca19b8f4e0ccd6313d2d5fe4620c2a1a9d686cc7119b688da99006d2eab29ec",
+      "expanded/book.html": "cbe83026b5775816bd75d1b273369327c20237435db748f3951108d1b7bcaa59",
+      "night_expanded/book.html": "0882cd343296ad3793df5a01da3f51fb4fd21382974aa11240767af6d704c3db"
+    },
+    "reports": {
+      "browser_qa.json": "d10a14203253c18898ab1cf03729cec44cf7d23f641245f32367afb469c02289",
+      "independent_browser/report.json": "ac6045f8dce4dc0ced436d16f649c979cdf9ed3abf1bc5f7ab3ca411eb13f8e2"
+    },
+    "hash_crosscheck": "In the independent report, all 4 htmlSha256 values and all 34 capture sha256 values exactly match the manifest strings. The report states htmlFrozenManifest.allFourMatch=true. The manifest lists 58 screenshots: 34 independent and 24 from the root reviewer. Of the root screenshots, 16 are byte-identical to independent captures by hash. I did not view the other 8, the parallel and expanded wide captures, because they were not requested."
+  },
+  "viewed_captures": {
+    "documentary_hebrew": [
+      "psalm150-1280",
+      "psalm150-390",
+      "exodus_gap_ki_ladonai-1280",
+      "exodus_gap_ki_ladonai-390",
+      "nishmat-1280",
+      "nishmat-390",
+      "hael_befi_leaf81-1280",
+      "hael_befi_leaf81-390",
+      "citation-1280",
+      "citation-390"
+    ],
+    "documentary_parallel": [
+      "psalm150-1280",
+      "psalm150-390",
+      "exodus_gap_ki_ladonai-1280",
+      "exodus_gap_ki_ladonai-390",
+      "nishmat-1280",
+      "nishmat-390",
+      "hael_befi_leaf81-1280",
+      "hael_befi_leaf81-390",
+      "citation-1280",
+      "citation-390"
+    ],
+    "expanded": [
+      "psalm150-1280",
+      "psalm150-390",
+      "exodus_gap_ki_ladonai-1280",
+      "exodus_gap_ki_ladonai-390",
+      "nishmat-1280",
+      "nishmat-390",
+      "hael_befi_leaf81-1280",
+      "hael_befi_leaf81-390",
+      "citation-1280",
+      "citation-390"
+    ],
+    "night_expanded": [
+      "evening-1280",
+      "evening-390",
+      "citation-1280",
+      "citation-390"
+    ],
+    "total": 34
+  },
+  "mechanical_report_checks": {
+    "errors": "[] in both browser_qa and the independent report",
+    "duplicateIds_missingFragmentLinks": "none in any of the 4 profiles",
+    "horizontal_overflow": "false at desktop and mobile in all profiles. scrollWidth is 1265 at the 1280 viewport and 390 at the 390 viewport.",
+    "client_settings_matrix": "27 cases (german × gender × shabbat, each true, false or undecided). Torah blessings count 1 when the rite is decided and 2 when undecided. The female wording appears exactly when gender is not male. barukhShem is 1 in every case.",
+    "missing_anchors": "missing=[] in every viewport",
+    "titles": "Documentary: 'Prayerbook for the New Year — second day'. Expanded: '— second-day morning prayers'. Night: '— second-night evening service'."
+  },
+  "visual_findings_pass": [
+    "Psalm 150 repeat: the closing line כל הנשמה תהלל יה הללויה appears twice in every profile. In documentary_hebrew the repeat is unnumbered on its own line. In documentary_parallel at 1280 the repeat has an empty English cell. In expanded at 1280 it is a full-width Hebrew-only row marked 6. No profile invents an English counterpart (en150=1 in parallel and expanded, 0 in documentary_hebrew).",
+    "Exodus 15:19 → כי לה׳: 15:19 is Hebrew-only, with no English in parallel or expanded at either width. The next row, 29 כי לה׳ המלוכה with 'For dominion is the Lord’s…', resumes correctly paired, followed by ועלו מושיעים, והיה ה׳, ובתורתך / 'And in Thy Torah it is written:' and Shema 4. Nothing has drifted.",
+    "Mobile empty carriers: at 390 there are no blank English rows and no doubled dividers after the Hebrew-only 15:19 or the 150:6 repeat. Parallel shows a single row divider. Expanded continues the Hebrew-only line straight into the next Hebrew row.",
+    "Nishmat: legible and unclipped at both widths. The Hebrew and English paragraph pairs line up as 'Let the breath…', 'O God of the first…', 'Were our mouth…', 'Therefore the limbs…', 'all my limbs say…' and 'By David…'. Verse markers 10 (כל עצמותי) and 1 (לדוד) sit before their words.",
+    "Shared leaf 81: HaEl bete’atzumot, HaMelekh, Shokhen ad / 'as it is written:', Ranenu 1, the four Befi lines against the English paragraph, and Uvemakhalot all display and pair correctly. Every capture ends at עבדך משיחך, followed by the footer. Nothing past scan 81 appears.",
+    "Source arrows at 1280: all sit in the gutters, Hebrew on the right (about x=1209 documentary, x=1122 parallel and expanded) and English on the left (about x=105). None overlaps the words. Hebrew and English arrows mark their own column's page change, for example Nishmat n79 at the Hebrew first line versus the English second line.",
+    "Source link destinations: n79 and n80 are full-size Archive JPEG links with target=_blank. Each has a verified window.open event (noopener, userGesture=true). The links bind to cached s80.jpg and s81.jpg and to the pages ledger, which uses the _medium variant of the same IA item and leaf. Counts: documentary_hebrew has n79=1 and n80=1. Parallel and expanded have n79=2 and n80=2, one per language on the same physical leaf. The embedded viewer is unavailable by existing design; I make no claim that it passes.",
+    "Direction and spacing: Hebrew is RTL and right-aligned, English is LTR and justified. Column order is Hebrew right, English left. Word boundaries are clear and I saw no word broken by a marker. Verse numbers attach to their words.",
+    "Citation popovers: open and inside the viewport at both widths in all 4 profiles. They show '60 שמות ט״ו.' (documentary), '54 שמות ט״ו.' (expanded) and '6 Numbers XV:37' (night). The citation text is plain, which is existing behavior for unqualified Bible URN citations and not a regression.",
+    "Night expanded regression control: title page, תפלה / Entrance prayers, On entering the Synagogue, then מעריב with bilingual Reader and Congregation rubrics. It looks unchanged and shows no newly added morning content.",
+    "Section order, from report headings: documentary goes תפלה, מעריב, קידוש, עטיפת טלית, תפלות, שחרית. Parallel adds English heads. Expanded goes tallit, Prayers, Morning Prayer, פסוקי דזמרה / Verses of song."
+  ],
+  "open_observation_for_root": [
+    {
+      "id": "O1",
+      "severity": "needs root confirmation; does not affect layout",
+      "observation": "In documentary_hebrew-psalm150-1280, citation markers appear as adjacent pairs inside the Hebrew-only text: 52/53 after Ps 150:1, 54/55 after 1 Chr 29:10, 56/57 after Neh 9:6, and 58/59 at Ex 14:31. In documentary_parallel the same numbers are split by column: even numbers in Hebrew (54, 56) and odd numbers in English (55, 57). Expanded shows the same split (48 Hebrew, 49 English). The odd-numbered markers in the Hebrew-only profile may therefore be English-column citation notes.",
+      "assessment": "Visually the markers are legible, ordered right to left, spaced and outside words. I could not open those popovers or search the HTML. Root should check the popover text of the odd markers in documentary_hebrew. If they turn out to be English-language citations newly appearing in the Hebrew-only profile, this approval does not cover them and the status becomes changes_required. If the behavior is inherited and unchanged, record it as an existing limitation."
+    }
+  ],
+  "nonblocking_limitations": [
+    "Mobile arrows: at 390 there is no gutter, so arrows are inline. A mid-paragraph page change in documentary_hebrew Nishmat (n79, rect x≈194, y≈457) puts the arrow at the real word boundary שנפחת | באפינו, not inside a word. Arrows at paragraph starts are inline in every profile, including the unchanged night control ('↗Let…', '8 ↗ ואני'). This is existing narrow-layout behavior.",
+    "Expanded full-width rows: at 1280, Hebrew-only full-width rows (the 150:6 repeat and Ex 15:19) right-align to the page edge (about x=1190) rather than the Hebrew column edge (about x=1110). The English side is blank by design. This is existing full-width behavior and does not misalign any counterparts.",
+    "Popover position: popovers are centered in the viewport (identical rects across profiles) and overlay text. The anchor marker is off-screen in these captures, so I could not judge from images that the popover sits next to its anchor.",
+    "Contents panel: never opened in the 34 captures. Title and section order come from browser_qa headings, not from images. I did not see the known inherited English Contents labels in expanded, so I neither assessed nor ruled them out. The visible expanded headings are bilingual.",
+    "Label gaps: browser_qa reports 4.39 px gaps in concatenated innerText for conditional labels such as 'לזכרMen'. That reflects how innerText is built; the label pairs are visually separated.",
+    "The independent capture report gives its own model as 'Default inherited model; actual model identifier not exposed'."
+  ],
+  "exclusions": [
+    "Earlier root captures with bad selectors or scrolling are excluded as history.",
+    "Missing 'he' text for Ps 136:26 in browser_qa documentary_hebrew rows is excluded. It is consistent with content-visibility skipping off-screen rows and is not evidence that the text is absent.",
+    "The Ps 136:25 English gap (outside these captures) is not assessed here.",
+    "Source readings, the closed blemishes at human1024 and human1025, the 43 production XML files, the registry and source approval were reviewed separately and are not reopened here.",
+    "PDF exports, pdf_qa, the expanded_weekday and expanded_shabbat profiles, the 8 unviewed root wide captures and whole-book acceptance are out of scope."
+  ],
+  "raw_response_sha256": "983da46fdf0abf304b17c05a058db6121c502904ab317c6c6d87eaeea9fe65f0",
+  "root_post_verification": {
+    "frozen_manifest_sha256": "4783db698be6763701118b905df6c863b9e7e71bc95c9cd9e9e595dccf58da11",
+    "all_artifacts_unchanged": true
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "Ofan closer spacing only (khevodo_ihel.xml, stanza 5, segments khevodo_ihel_segment_5 / khevodo_ihel_segment_6). This does not approve the overall ordering, the transcription or the batch.",
+  "disposition": "resolved",
+  "remaining_blocker": null,
+  "findings": {
+    "no_trailing_space_inside_shabbat_phrase": {
+      "result": "pass",
+      "evidence": "khevodo_ihel.xml:43 — segment_6 text is 'heed the memory of the Shofar blast of those who commemorate before Thee this day' and ends right before <j:endConditional target=\"#khevodo_ihel_segment_6\"/>, with no space. Both HTML samples (m6 expanded, m19 documentary_parallel) show '...this day</span><span class=\"cm cm-close ...\">' with no space before the closer."
+    },
+    "word_separation_after_close": {
+      "result": "pass",
+      "evidence": "In the XML, the text right after the segment_6 endConditional starts ' O King.' with a leading space. Both HTML samples show '...]</span></span> O King.' with the space outside the closer span. The expanded and documentary_parallel evidence files both have spacing_passed: true."
+    },
+    "separation_before_open": {
+      "result": "pass (from the XML)",
+      "evidence": "The segment_5 weekday phrase ends 'this day ' with a trailing space inside segment_5. So in the undecided state the output reads 'this day [heed'. The HTML samples start at the opener span, so they don't show this junction directly."
+    },
+    "compile_states": [
+      {
+        "profile": "expanded",
+        "shabbat": false,
+        "counts_weekday_shabbat": [
+          1,
+          0
+        ],
+        "matches_expected": true,
+        "derived_text": "...remember them kindly, O King. Heed the sound ... before Thee this day  O King. Arouse...",
+        "spacing": "words separated; double space (see notes)"
+      },
+      {
+        "profile": "expanded",
+        "shabbat": true,
+        "counts_weekday_shabbat": [
+          0,
+          1
+        ],
+        "matches_expected": true,
+        "derived_text": "...remember them kindly, O King. heed the memory ... before Thee this day O King. Arouse...",
+        "spacing": "pass"
+      },
+      {
+        "profile": "expanded",
+        "shabbat": null,
+        "marked_scope_count": 1,
+        "counts_weekday_shabbat": [
+          1,
+          1
+        ],
+        "matches_expected": true,
+        "derived_text": "...this day [heed the memory ... this day] O King...",
+        "spacing": "pass (confirmed by the HTML sample for the closer side)"
+      },
+      {
+        "profile": "documentary_parallel",
+        "shabbat": false,
+        "counts_weekday_shabbat": [
+          1,
+          0
+        ],
+        "matches_expected": true,
+        "spacing": "same as expanded/false"
+      },
+      {
+        "profile": "documentary_parallel",
+        "shabbat": true,
+        "counts_weekday_shabbat": [
+          0,
+          1
+        ],
+        "matches_expected": true,
+        "spacing": "same as expanded/true"
+      },
+      {
+        "profile": "documentary_parallel",
+        "shabbat": null,
+        "marked_scope_count": 1,
+        "counts_weekday_shabbat": [
+          1,
+          1
+        ],
+        "matches_expected": true,
+        "spacing": "pass (confirmed by the HTML sample for the closer side)"
+      }
+    ],
+    "printed_source_comparison": {
+      "result": "consistent",
+      "evidence": "primary-90-93.json, scan 93, cue פדם: '...before Thee this day (heed the memory of the Shofar blast of those who commemorate before Thee this day) O King.' The printed text has a space before '(', none inside ')', and a space after ')'. The encoding matches this. The printed parentheses are replaced by aria-hidden [ ] markers, and the text contains no literal parentheses (has_parenthesis_on_shabbat_wording: false in all six states)."
+    },
+    "source_backlinks": "n90 and n92 are the correct archive.org leaf IDs for the one-based English scans 91 and 93 (printed pages 38 and 39). No change needed."
+  },
+  "non_blocking_notes": [
+    "Shabbat false (both profiles): the trailing space in segment_5 plus the leading space after the segment_6 close gives 'this day  O King.' (two spaces). HTML collapses this. Plain-text or other non-HTML output may keep it unless the compiler normalizes whitespace. The words are still separated, so this is not a closer-spacing blocker.",
+    "Shabbat true (both profiles): the Shabbat wording begins with lowercase 'heed', right after 'O King.'. This is faithful to the printed parenthetical, but in Shabbat-only output a sentence starts lowercase. It's an editorial or transcription question, outside this scope.",
+    "Evidence limit: the markers check gives only phrase counts for the true and false states. The HTML spacing samples cover only the undecided (marked) state, and each starts at the opener. My spacing results for the true/false states and for the space before the opener come from reading the source XML, not from compiled output.",
+    "Outside this scope, not assessed: the repeated <tei:pb> elements (lines 38–44) and the bare <tei:milestone unit=\"stanza\"/> at the end of stanza 6 (line 44)."
+  ]
+}
