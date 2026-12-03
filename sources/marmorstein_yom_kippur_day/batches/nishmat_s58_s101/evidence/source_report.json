@@ -1,0 +1,190 @@
+{
+  "status": "source candidate; not accepted",
+  "reader": {
+    "identity": "Codex delegated common-source agent",
+    "model": "not exposed in session",
+    "effort": "not exposed in session"
+  },
+  "scope": [
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+  ],
+  "sequence": [
+    "Read complete target page images freshly without donor or blind transcription.",
+    "Saved immutable common_fresh.json.",
+    "Then inspected RH2 donor metadata and blind reader output.",
+    "Inspected overlapping enlarged bands1–3 for Hebrew-bearing58,60,61,62,64,78,80,82; inspected targeted complete-word/line enlargements for donor disagreements.",
+    "Retargeted exact physical boundaries and contextual main Shema scopes."
+  ],
+  "fresh_sha256": "30d9ecf744a0744def804d3e51aeb7531635f33c786a487ac79f826334461ebd",
+  "candidate_sha256": "a73d3723d1c4e5d0c2b9df1e119d28c8d6b007953df35e8f19103b12b588b569",
+  "independent_review_qualification": "Claude blind58/60/61/62/64/78/82 generally omits metegs;78/82 also omits cantillation. Those omissions are not evidence that source omits them and do not complete independent verification of those mark classes. Candidate direct band comparison supplements the primary reading, not an independent second full mark review.",
+  "visible_corrections": [
+    {
+      "scan": 58,
+      "context": "על אחת מאלף אלף אלפי",
+      "reading": "מֵאֶֽלֶף אֶֽלֶף אַלְפֵי אֲלָפִים",
+      "evidence": "crops/s58_elef.png",
+      "note": "Fresh reading accidentally omitted line-final אלף. Initial message removing donor second אלף retracted; retained immutable history."
+    },
+    {
+      "scan": 58,
+      "context": "ולברך את שמך",
+      "reading": "וּלְבָרֵךְ אֶת־שִׁמְךָ.",
+      "evidence": "bands/s58-band2.png",
+      "note": "Target hiriq under shin and sheva under mem differs donor sheva/segol."
+    },
+    {
+      "scan": 60,
+      "context": "עני ואביון מגזלו",
+      "reading": "מִגֹּזְלוֹ",
+      "evidence": "bands/s60-band2.png",
+      "note": "Target defective spelling, not donor מגוזלו."
+    },
+    {
+      "scan": 64,
+      "context": "after מלך העולם before יוצר אור",
+      "reading": "הַפּוֹתֵחַ לָֽנוּ שַׁעֲרֵי רַחֲמִים. וּמֵאִיר עֵינֵי הַמְחַכִּים לִסְלִיחָתוֹ.",
+      "evidence": "bands/s64-band2.png",
+      "note": "Prayer words absent from English. Three alignment ranges required."
+    },
+    {
+      "scan": [
+        78,
+        80,
+        82
+      ],
+      "context": "full-spelled Divine Names in Scripture",
+      "reading": "יְהוָה plus source cantillation; no holam",
+      "evidence": [
+        "crops/s78_shema.png",
+        "crops/s80_deut17.png",
+        "crops/s82_numbers_tail.png"
+      ],
+      "note": "Removed donor holam from every target Scripture occurrence because target dot absent. Intermediate editorial restoration rejected after guideline verification; see rejected_correction_audit."
+    },
+    {
+      "scan": 82,
+      "context": "ודבריו חיים וקיימים",
+      "reading": "חָיִים",
+      "evidence": "crops/s82_chayyim4.png",
+      "note": "Qamatz under het, no dagesh on yod; differs donor."
+    },
+    {
+      "scan": 82,
+      "context": "מלכנו מלך אבותינו גואלנו",
+      "reading": "גּוֹאֲלֵֽנוּ",
+      "evidence": "bands/s82-band2.png",
+      "note": "Target full spelling with vav; donor defective."
+    },
+    {
+      "scan": 83,
+      "context": "From Egypt has Thou redeemed us",
+      "reading": "has",
+      "evidence": "full source83",
+      "note": "Keep source mistake; encode sic/corr if normalized."
+    },
+    {
+      "scan": 65,
+      "context": "Barekhu side column Barukh Shem translation",
+      "reading": {
+        "sic": "Blessed be Him, His Name is exalted above and ever.",
+        "proposed_corr": "Blessed be His glorious royal Name for ever and ever.",
+        "evidence": {
+          "scan": "s79",
+          "source": "same book main Shema Barukh Shem",
+          "text": "Blessed be His glorious royal Name for ever and ever."
+        },
+        "rationale": "Source65 repeats immediately preceding line Him, His Name is exalted above where this response belongs, leaving and ever. Source79 supplies exact same-book translation of the corresponding Hebrew Barukh Shem.",
+        "status": "proposed correction pending independent encoding review; retain actual sic"
+      },
+      "evidence": "crops/s65_side_ending.png",
+      "independent_support": "blind_s65.json explicitly reads same repeated-line anomaly; fresh65 also same."
+    }
+  ],
+  "unresolved_dedicated_readings": [
+    {
+      "id": "common62_rubric",
+      "scan": 62,
+      "crop": "/tmp/yk-day/nishmat_s58_s101/crops/s62_half_kaddish_rubric.png",
+      "neutral_question": "Read the complete small Hebrew-script instruction below the rule, preserving each printed letter, vowel and rafe. What exactly is printed? Give confidence and visible evidence.",
+      "status": "requested root arrange dedicated reader"
+    },
+    {
+      "id": "common82_join",
+      "scan": 82,
+      "crop": "/tmp/yk-day/nishmat_s58_s101/crops/s82_join_rubric.png",
+      "neutral_question": "Read the complete small Rashi-script instruction beside the end of the Scripture paragraph, preserving printed words and punctuation. What exactly is printed? Give confidence and visible evidence.",
+      "status": "requested root arrange dedicated reader"
+    },
+    {
+      "id": "common78_shema_marks",
+      "scan": 78,
+      "crop": "/tmp/yk-day/nishmat_s58_s101/crops/s78_shema.png",
+      "neutral_question": "Read this complete enlarged line, recording every visible vowel, cantillation sign, meteg and punctuation mark and identifying each sign attachment. Give confidence and visible evidence. Distinguish actually printed marks from any editorial convention.",
+      "status": "requested root arrange dedicated reader"
+    }
+  ],
+  "encoding_notes": [
+    "Repeated main Shema scopes contextual under Yom Kippur daytime; retain source canonical references, no second global canonical provider.",
+    "Yotzer opening three contextual ranges; Hebrew-only mercy has no English placeholder.",
+    "LaEl78/79 and Emet82/83 are fragments requiring adjacent-page merge.",
+    "Place-specific role labels and ark actions outside reusable prayer words.",
+    "From Egypt has Thou printed English83; preserve sic/corr if corrected."
+  ],
+  "candidate_partial_units": {
+    "yotzer_lael_barukh": "tail78/79 to merge preceding76/77",
+    "emet_veyatziv": "opening82/83 to append84/85"
+  },
+  "repository_edits": false,
+  "rejected_correction_audit": [
+    {
+      "action": "restored absent holams editorially at root request",
+      "reason": "Root recalled earlier user convention.",
+      "resolution": "Rejected after root checked SCAN75–78 and RH2spec73–74: user723 combined shin-dot/holam shalosh does not authorize absent DivineName holam. Candidate reverted to source absence.",
+      "intermediate_rejected_candidate_hash": "ac1c77dfe2eb2bbf69b6b0345dece5cd1cc7dbaacd0eb62b4810b86f05d8c668"
+    }
+  ],
+  "dedicated_reader_manifest": "dedicated_reader_manifest.json",
+  "dedicated_results": [
+    {
+      "id": "common62_rubric",
+      "reading": "דער פֿאָרבעטער שפריכֿט דאַ: האַלבע קדיש.",
+      "confidence": 0.6,
+      "conclusion": "Not settled: dedicated reader uncertain letters, vowel marks, rafe and fourth-word punctuation. Preserve raw response; human adjudication may be needed.",
+      "raw": "dedicated_common62_rubric.json"
+    },
+    {
+      "id": "common82_join",
+      "reading": "יש נצרף אלהיכם לאמת, אכן יתן רוח מעט שלא יבולע הא׳.",
+      "confidence": 0.85,
+      "conclusion": "Not fully settled: second word explicitly medium and may be another letterform. Do not apply whole line confidently.",
+      "raw": "dedicated_common82_join.json"
+    },
+    {
+      "id": "common78_shema_marks",
+      "reading": "שְׁמַ֖ע יִשְׂרָאֵ֑ל יְהוָ֥ה אֱלֹהֵ֖ינוּ יְהוָ֥ה ׀ אֶחָֽד׃",
+      "confidence": 0.8,
+      "conclusion": "Supports candidate accent sequence and absent Name holams. Specific shin dot, אלהינו holam, tipcha/merkha identifications remain below confident threshold; independent fine-mark supplement required.",
+      "raw": "dedicated_common78_shema_marks.json"
+    }
+  ],
+  "reader_execution_audit": {
+    "first_attempt": "Sandboxed CLI readers produced no response and were interrupted (exit130); empty outputs retained until retrial.",
+    "retry": "Network escalation approved; separate CLI reader per neutral question; all returned successfully.",
+    "model": "claude-opus-5-5",
+    "effort": "medium"
+  }
+}

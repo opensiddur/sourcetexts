@@ -1,0 +1,100 @@
+{
+  "scan": 90,
+  "reader_model": "claude-opus-5-5 (Opus 5.5)",
+  "reader_effort": "Single pass at low reasoning effort. I compared each candidate part against source.png and the four enlarged bands at the size they were shown to me (about 0.73x of the original band resolution). I did no pixel-level zoom beyond that.",
+  "inspected_images": [
+    "/tmp/yk-day/nishmat_s58_s101/fine_s90/source.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s90/band_1.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s90/band_2.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s90/band_3.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s90/band_4.png"
+  ],
+  "complete_all_word_marks_review": false,
+  "coverage_first_last": {
+    "first_source_line": "וְיָנוּחוּ בָה(ּ) יִשְׂרָאֵל מְקַדְּשֵׁי שְׁמֶךָ) וְטַהֵר לִבֵּנוּ לְעָבְדְּךָ בֶּאֱמֶת.  (the first four words are in smaller parenthetical type. The opening parenthesis is on the previous scan and the closing parenthesis is printed after שְׁמֶךָ)",
+    "last_source_line": "בְ(ּ)אוֹר פָּנֶיךָ נָתַתָּ לָּנוּ יְיָ אֱלֹהֵינוּ תּוֹרַת חַיִּים וְאַהֲבַת חֶסֶד  (no final punctuation; continues on the next page)",
+    "running_head": "47 תְּפִלַּת שַׁחֲרִית לְיוֹם כִּפּוּר 47 (not mapped in the candidate; probably out of scope)",
+    "all_source_lines_mapped": true,
+    "note": "Every Hebrew body line on the scan maps to a candidate part. No source text is missing from the candidate. The problems found are in punctuation, maqaf and one dagesh."
+  },
+  "corrections": [
+    {
+      "key": "qaddeshenu",
+      "part_index": 3,
+      "source_text_exact": "וְיָנֽוּחוּ בָהּ יִשְׂרָאֵל מְקַדְּשֵׁי שְׁמֶֽךָ.",
+      "replacement_full_part": "וְיָנֽוּחוּ בָהּ יִשְׂרָאֵל מְקַדְּשֵׁי שְׁמֶֽךָ",
+      "reason": "The source has a closing parenthesis after שְׁמֶךָ, not a period. This part is a conditional (Shabbat) parenthetical, so the parentheses are carried by the condition, as in meqaddesh_yisrael part 1. The candidate's period does not appear in the source.",
+      "confidence": "high",
+      "image_evidence": "band_1 line 1, right side: 'שְׁמֶךָ)' in small type, followed directly by 'וְטַהֵר'. There is no period between them."
+    },
+    {
+      "key": "qaddeshenu",
+      "part_index": 4,
+      "source_text_exact": "וְטַהֵר לִבֵּֽנוּ לְעָבְדְּךָ בֶּאֱמֶת. כִּי אַתָּה סָלְחָן לְיִשְׂרָאֵל וּמָחֳלָן לְשִׁבְטֵי יְשֻׁרוּן בְּכָל־דּוֹר וָדוֹר וּמִבַּלְעָדֶֽיךָ אֵין לָֽנוּ מֶֽלֶךְ מוֹחֵל וְסוֹלֵֽחַ",
+      "replacement_full_part": "וְטַהֵר לִבֵּֽנוּ לְעָבְדְּךָ בֶּאֱמֶת. כִּי אַתָּה סָלְחָן לְיִשְׂרָאֵל וּמָחֳלָן לְשִׁבְטֵי יְשֻׁרוּן בְּכָל־דּוֹר וָדוֹר וּמִבַּלְעָדֶֽיךָ אֵין לָֽנוּ מֶֽלֶךְ מוֹחֵל וְסוֹלֵֽחַ.",
+      "reason": "The source prints a period after וְסוֹלֵחַ at the end of line 3. The candidate leaves it out.",
+      "confidence": "high",
+      "image_evidence": "band_1 line 3, left end: 'וְסוֹלֵחַ.' with a clear period."
+    },
+    {
+      "key": "meqaddesh_yisrael",
+      "part_index": 0,
+      "source_text_exact": "בָּרוּךְ אַתָּה יְיָ מֶֽלֶךְ מוֹחֵל וְסוֹלֵֽחַ לַעֲוֹנוֹתֵֽינוּ וְלַעֲוֹנוֹת עַמּוֹ בֵּית יִשְׂרָאֵל. וּמַעֲבִיר אַשְׁמוֹתֵֽינוּ בְּכָל־שָׁנָה וְשָׁנָה. מֶֽלֶךְ עַל־כָּל־הָאָֽרֶץ מְקַדֵּשׁ ",
+      "replacement_full_part": "בָּרוּךְ אַתָּה יְיָ, מֶֽלֶךְ מוֹחֵל וְסוֹלֵֽחַ לַעֲוֹנוֹתֵֽינוּ וְלַעֲוֹנוֹת עַמּוֹ בֵּית יִשְׂרָאֵל, וּמַעֲבִיר אַשְׁמוֹתֵֽינוּ בְּכָל־שָׁנָה וְשָׁנָה. מֶֽלֶךְ עַל כָּל־הָאָֽרֶץ מְקַדֵּשׁ ",
+      "reason": "Three differences from the source: (1) a comma after יְיָ is missing; (2) the source has a comma after בֵּית יִשְׂרָאֵל, not a period; (3) the source has a space between עַל and כָּל, not a maqaf. The maqaf in כָּל־הָאָרֶץ is real.",
+      "confidence": "high",
+      "image_evidence": "band_1 line 4: 'אַתָּה יְיָ, מֶלֶךְ'. band_1/band_2 line 5: 'בֵּית יִשְׂרָאֵל, וּמַעֲבִיר'. band_2 line 2: 'עַל כָּל־הָאָרֶץ' with a word space after עַל and a maqaf after כָּל."
+    },
+    {
+      "key": "retzeh",
+      "part_index": 1,
+      "source_text_exact": "וְהָשֵׁב אֶת־הָעֲבוֹדָה לִדְבִיר בֵּיתֶֽךָ וְאִשֵּׁי יִשְׂרָאֵל וּתְפִּלָּתָם בְּאַהֲבָה תְקַבֵּל בְּרָצוֹן וּתְהִי לְרָצוֹן תָּמִיד עֲבוֹדַת יִשְׂרָאֵל עַמֶּֽךָ.",
+      "replacement_full_part": "וְהָשֵׁב אֶת הָעֲבוֹדָה לִדְבִיר בֵּיתֶֽךָ וְאִשֵּׁי יִשְׂרָאֵל וּתְפִלָּתָם בְּאַהֲבָה תְקַבֵּל בְּרָצוֹן וּתְהִי לְרָצוֹן תָּמִיד עֲבוֹדַת יִשְׂרָאֵל עַמֶּֽךָ.",
+      "reason": "(1) The source has אֶת הָעֲבוֹדָה with no maqaf. (2) The candidate puts a dagesh in the pe of וּתְפִּלָּתָם. The source pe has no dagesh, the same as וּבִתְפִלָּתָם in the line above.",
+      "confidence": "high for the maqaf; medium-high for the dagesh",
+      "image_evidence": "band_2 line 4: 'אֶת הָעֲבוֹדָה' at the right edge, with no horizontal stroke. 'וּתְפִלָּתָם' before בְּאַהֲבָה shows a plain pe with no inner dot."
+    },
+    {
+      "key": "modim",
+      "part_index": 0,
+      "source_text_exact": "מוֹדִים אֲנַֽחְנוּ לָךְ שָׁאַתָּה הוּא יְיָ אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ לְעוֹלָם וָעֶד. צוּר חַיֵּֽינוּ מָגֵן יִשְׁעֵֽנוּ אַתָּה הוּא לְדוֹר וָדוֹר נוֹדֶה לְךָ וּנְסַפֵּר תְּהִלָּתֶֽךָ עַל חַיֵּֽינוּ הַמְּסוּרִים בְּיָדֶֽךָ וְעַל נִשְׁמוֹתֵֽינוּ הַפְּקוּדוֹת לָךְ וְעַל נִסֶּֽיךָ שֶׁבְּכָל־יוֹם עִמָּֽנוּ וְעַל נִפְלְאוֹתֶֽיךָ וְטוֹבוֹתֶֽיךָ שֶׁבְּכָל־עֵת עֶֽרֶב וָבֹֽקֶר וְצָהֳרָֽיִם. הַטּוֹב כִּי לֹא־כָלוּ רַחֲמֶֽיךָ וְהַמְרַחֵם כִּי לֹא־תַֽמּוּ חֲסָדֶֽיךָ מֵעוֹלָם קִוִּֽינוּ לָךְ:",
+      "replacement_full_part": "מוֹדִים אֲנַֽחְנוּ לָךְ שָׁאַתָּה הוּא יְיָ אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ לְעוֹלָם וָעֶד צוּר חַיֵּֽינוּ מָגֵן יִשְׁעֵֽנוּ אַתָּה הוּא לְדוֹר וָדוֹר נוֹדֶה לְךָ וּנְסַפֵּר תְּהִלָּתֶֽךָ עַל חַיֵּֽינוּ הַמְּסוּרִים בְּיָדֶֽךָ וְעַל נִשְׁמוֹתֵֽינוּ הַפְּקוּדוֹת לָךְ. וְעַל נִסֶּֽיךָ שֶׁבְּכָל־יוֹם עִמָּֽנוּ וְעַל נִפְלְאוֹתֶֽיךָ וְטוֹבוֹתֶֽיךָ שֶׁבְּכָל־עֵת עֶֽרֶב וָבֹֽקֶר וְצָהֳרָֽיִם. הַטּוֹב כִּי לֹא־כָלוּ רַחֲמֶֽיךָ וְהַמְרַחֵם כִּי לֹא־תַֽמּוּ חֲסָדֶֽיךָ מֵעוֹלָם קִוִּֽינוּ לָךְ:",
+      "reason": "(1) There is no period after לְעוֹלָם וָעֶד in the source; the candidate adds one, probably carried over from another printing. (2) The source has a period after הַפְּקוּדוֹת לָךְ; the candidate leaves it out.",
+      "confidence": "high",
+      "image_evidence": "band_3 line 2: 'לְעוֹלָם וָעֶד צוּר' with no point after וָעֶד. band_3 line 4: 'הַפְּקוּדוֹת לָךְ. וְעַל נִסֶּיךָ' with a clear period."
+    },
+    {
+      "key": "hatov_shimkha",
+      "part_index": 0,
+      "source_text_exact": "וְכֹל הַחַיִּים יוֹדֽוּךָ סֶּֽלָה וִיהַלֲלוּ אֶת־שִׁמְךָ בֶּאֱמֶת הָאֵל יְשׁוּעָתֵֽנוּ וְעֶזְרָתֵֽנוּ סֶֽלָה. בָּרוּךְ אַתָּה יְיָ הַטּוֹב שִׁמְךָ וּלְךָ נָאֶה לְהוֹדוֹת:",
+      "replacement_full_part": "וְכֹל הַחַיִּים יוֹדֽוּךָ סֶּֽלָה וִיהַלֲלוּ אֶת שִׁמְךָ בֶּאֱמֶת הָאֵל יְשׁוּעָתֵֽנוּ וְעֶזְרָתֵֽנוּ סֶֽלָה. בָּרוּךְ אַתָּה יְיָ הַטּוֹב שִׁמְךָ וּלְךָ נָאֶה לְהוֹדוֹת:",
+      "reason": "The source has אֶת שִׁמְךָ with no maqaf. The type is tightly set but there is no maqaf stroke.",
+      "confidence": "medium-high",
+      "image_evidence": "band_4 line 2: 'וִיהַלֲלוּ אֶת שִׁמְךָ' with no raised horizontal between ת and ש."
+    }
+  ],
+  "source_rubrics_exact": [
+    "Parenthetical Shabbat variant in small type: '(הַשַּׁבָּת וְ)' (band_2 line 2). The candidate maps it as meqaddesh_yisrael part 1 'הַשַּׁבָּת וְ' with condition holiday-aggregate/shabbat, which is correct.",
+    "Tail of a parenthetical in small type: 'וְיָנוּחוּ בָה(ּ) יִשְׂרָאֵל מְקַדְּשֵׁי שְׁמֶךָ)' (band_1 line 1). The opening parenthesis is on the previous scan. Mapped as qaddeshenu part 3 with the Shabbat condition.",
+    "There are no Hebrew-script German labels, Rashi-script rubrics, footnotes or instructions on this scan. וּכְתוֹב לְחַיִּים is set as an indented separate line but has no rubric text."
+  ],
+  "uncertainties": [
+    "Meteg marks: I could not reliably confirm or rule out the many candidate metegs (e.g. וְיָנֽוּחוּ, שְׁמֶֽךָ, לִבֵּֽנוּ, וּמִבַּלְעָדֶֽיךָ, לָֽנוּ, לֹא־תַֽמּוּ, נָתַֽתָּ, לָּֽנוּ, סֶּֽלָה) at this resolution. Several sit close to the vowels or are filled with ink. I have not verified meteg as a class, and the candidate metegs may come from another printing.",
+    "וָחֶסֶד in sim_shalom: the candidate has no meteg. There may be a meteg under the ח in the source, but I could not resolve it.",
+    "בָהּ (qaddeshenu part 3): I cannot confirm the mappiq in the small type.",
+    "לְךָ after נוֹדֶה at the start of Modim line 3: there may be a dagesh in the lamed (לְּךָ). I cannot confirm it. The candidate has none.",
+    "סֶּֽלָה (first occurrence in hatov_shimkha): a dot appears inside the samekh, but it may be ink. I left the candidate's dagesh as is, with low confidence.",
+    "בְאוֹר at the start of the last line (sim_shalom, after כִּי): the bet may show a dagesh (בְּאוֹר). I could not confirm it, so I left the candidate's rafe reading.",
+    "There is a damaged or extra mark between אַתָּה and הוּא in Modim line 2. I read it as damage, not a maqaf or a letter.",
+    "There is a damaged glyph at הָאֵל in hatov_shimkha. I read it as הָאֵל.",
+    "Hataf patah under the first lamed of וִיהַלֲלוּ looks present in the source. I accept the candidate; the blind reading had shewa.",
+    "Holam on the vav of לַעֲוֹנוֹתֵינוּ / וְלַעֲוֹנוֹת and possible extra marks under the lamed: I accepted the candidate, but these are not fully resolved.",
+    "Shin/sin dots, dagesh in the common words, and the qamatz/patah vowels appear to match the candidate everywhere except where corrected. This was a visual check at the displayed resolution, not a pixel-level one.",
+    "No Jerusalem occurrence is on this scan."
+  ],
+  "potential_omissions": [
+    "None in the Hebrew body: every source line is covered by a candidate part.",
+    "The running head (תְּפִלַּת שַׁחֲרִית לְיוֹם כִּפּוּר, page 47) is not mapped. It is probably out of scope."
+  ],
+  "accepted": false
+}
