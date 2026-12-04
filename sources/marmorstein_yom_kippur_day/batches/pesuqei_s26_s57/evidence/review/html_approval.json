@@ -1,0 +1,108 @@
+{
+  "status": "approved_html_presentation_only",
+  "review": {
+    "verdict": "approved",
+    "scope": "Presentation-only review of the frozen documentary_hebrew and documentary_parallel HTML for the YK daytime volume: accepted-earlier s1–25 plus new s26–57, ending before s58 (Nishmat). Not a transcription or source approval. No expanded route was reviewed or expected.",
+    "reviewer": {
+      "model": "claude-opus-5-5 (Opus 5.5)",
+      "effort": "single read-only pass in the Claude Agent SDK; no separate effort setting was exposed to me"
+    },
+    "blockers": [],
+    "nonblocking_observations": [
+      "Hebrew documentary, Ps 136: the Hebrew-only 136:25 (נתן לחם לכל־בשר) is its own line group. This adds extra space before 136:25 and before 136:26 (documentary_hebrew-390-s40 and -1280-s40). It comes from splitting off the untranslated verse. It is readable and in order, but the gap is not a printed stanza break.",
+      "Parallel, English Ps 33:6 shows the printed reading 'Though' as <span class=choice><span class=sic> with no correction displayed (parallel book.html line 843). This is consistent with a documentary presentation, but readers get no visible sign of the sic.",
+      "Hebrew documentary at 1280: the single full-width column makes lines very long (about 1150 px). It is readable and matches the earlier accepted presentation, but it is not ideal.",
+      "Contents has only three entries: סדר עטיפת הטלית / תפלות / תפלת שחרית. There is no separate Pesuqei de-Zimrah entry. That is acceptable if the source prints no body heading there; I did not check against the scan images.",
+      "Parallel scan-link order n44 → n46 → n45 (browser.json refs) is correct. The English page break falls at Ps 145:5 and the Hebrew one at 145:6, as seen in parallel-1280-s47 and 390-s47. It is not a wrong target."
+    ],
+    "requirement_checks": {
+      "bilingual_direction_alignment": "Pass in the screenshots I viewed. Hebrew columns are RTL with right-aligned text; English is LTR. Verse-by-verse rows line up at 390 (stacked) and 1280 (two columns). Barukh she'amar is split correctly at the /yachid part boundary.",
+      "rubrics": "The English rubric 'The following until after ברכו is recited standing.' in the Hebrew witness is a block <p lang=en dir=ltr> with an embedded <span lang=he dir=rtl>ברכו</span>. It stays inside the Hebrew column in the parallel export (not a page-wide box). It is not clipped at 390 or 1280. Hebrew-documentary shots s52/s54/s56; parallel 1280-s53/s55.",
+      "notes": "Numbered in reading order, Hebrew before English in each row (e.g. 29/30, 35/36, 46/47, 48/49, 50/51, 52/53). Markers sit at the verse ends. The attribution-note popup opens with the right text in both exports.",
+      "scan_provenance_margins": "↗ links sit in the outer gutters: the right gutter for Hebrew, the left gutter for English in the parallel export. No overlap with text or clipping was visible in any screenshot I viewed.",
+      "partial_english_unfilled": "Ps 136:25: English cell empty (parallel-1280-s41). Ex 15:19: the parallel export has col-parallel col-empty (book.html line 943). Both are correct.",
+      "repeats_without_english": "Ps 91:16 repeat (parallel line 819) and Ps 150:6 repeat (line 913; screenshots 390/1280-s53) are Hebrew-only with an empty English column. Correct.",
+      "psalms_92_93_unconditional": "Ps 92 sits in a plain .tr with no cm/conditional wrapper (parallel line 843). The screenshots show no condition brackets for Ps 92/93. Correct.",
+      "earlier_offering_conditions": "browser_controls.json: unknown → offering and rubric shown; shabbat → offering shown, rubric suppressed; weekday → offering hidden; gender male/female are mutually exclusive. Same in both exports. I did not exercise these myself.",
+      "poetry_readable": "Shirat ha-Yam and Ps 136/145 render as Hebrew lg/l lines. English line breaks in Ps 136 vary between verses; I assume that follows the approved source.",
+      "hierarchy_contents": "The Contents dialog opens and 'תפלת שחרית' lands at its heading in both exports (#os-heading-2 for Hebrew, #os-heading-3 for parallel, per the destination screenshots).",
+      "credit_licence": "The footer in both files credits the Basle 1965 edition with an archive.org URL, Heidenheim (arrangement), Marmorstein (translation) and Varady (imaging and preparation). It lists the CC0 text licence and the LGPL software notice.",
+      "no_implementation_warnings_in_product": "None found in either footer or in any screenshot I viewed."
+    },
+    "files_viewed": {
+      "reports": [
+        "/tmp/yk-day/pesuqei_s26_s57/review/frozen_html.json",
+        "/tmp/yk-day/pesuqei_s26_s57/review/browser.json (lines 1–834 and 1290–1873; lines 835–1289, the rest of the parallel-390 geometry block, were not read)",
+        "/tmp/yk-day/pesuqei_s26_s57/review/browser_controls.json",
+        "/tmp/yk-day/pesuqei_s26_s57/review/backlink_return_checks.json",
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md"
+      ],
+      "html_sections": {
+        "documentary_parallel/book.html": "lines 1–60, 700–707, 770–781, 819, 823, 827, 843, 900–915, 928–964 (body end and footer), 4330–4441",
+        "documentary_hebrew/book.html": "lines 930–932, 1060–1062, 1130–1210 (body end and footer)"
+      },
+      "screenshots": [
+        "documentary_hebrew-390-s26/s34/s40/s46/s52/s54/s56.png",
+        "documentary_hebrew-1280-s26/s34/s40/s46/s52/s54/s56.png",
+        "documentary_parallel-390-s27/s35/s41/s47/s53/s55/s57.png",
+        "documentary_parallel-1280-s27/s35/s41/s47/s53/s55/s57.png",
+        "documentary_parallel-contents.png, documentary_parallel-contents-destination.png",
+        "documentary_hebrew-contents.png, documentary_hebrew-contents-destination.png",
+        "documentary_parallel-attribution-note.png, documentary_hebrew-attribution-note.png"
+      ],
+      "source_scan_images": "none viewed"
+    },
+    "coverage": {
+      "my_visual_sampling": "The 34 screenshots listed: 7 positions × 2 widths × 2 exports, plus Contents and attribution views. Each is one viewport of roughly 1000 px tall, so it does not cover a whole page. I read about 12 HTML sections in full.",
+      "root_mechanical_coverage_as_reported_not_reproduced": "browser.json: every scan link visible and hit-tested at 390 and 1280 (Hebrew 35/35, parallel 59/59, page width equal to viewport, so no horizontal overflow). Return-to-earlier-page links: Hebrew n22, parallel n4 and n22. Controls: Shabbat true/false/undecided, gender, Contents, note popup, page-reference anchors. Root also produced 390/1280 screenshots for every page s1–57 (listed in the manifest). I did not view most of them."
+    },
+    "input_artifact_sha256_from_manifest_not_computed_by_me": {
+      "exports/documentary_hebrew/book.html": "39baa8d7a84b45734d34224f97afd6588dbd83f8a87256ede741a453f9470fb0",
+      "exports/documentary_parallel/book.html": "6f205e2262a1ced1265d7a108ff7eb1fe04f0044abb8f480cbeaefb23d660a07",
+      "exports/documentary_hebrew/electronic.xml": "63e7497e57f3ce2cfe46bab771d9f75d5bb688f6fd4b0533dd01b47daf4febca",
+      "exports/documentary_parallel/electronic.xml": "508d2526fe88462386e4a9a97af0024d5d04225d7dda6c5f68207eb81d0ad08e",
+      "review/browser.json": "9a91e67e61c3096d5c00ff328d838b6221aafa9c656904bde52614cdd121af46",
+      "review/browser_controls.json": "9782d46e87a169b35820e3110a767e21de3dd4b116d3f5aa1776b7664a28afe6",
+      "review/backlink_return_checks.json": "c19fd79f1d44d6cdde533c0d816a94f2e0cf03a8a3dbc6a742ea97b962bc5b0a",
+      "review/html_semantics.json": "93e661eccae1b5353496b9d666b71618a99106e6706b522ca6c92a29ef99ffef (listed in the manifest; not read)",
+      "encoding_freeze.json": "ccf39a151c790d2b2a57a274a5c896e960490ce9c4cb38d2a813c7a54334dfc7",
+      "encoding_approval.json": "a1025b2b683351aadda7abc5a2618d21f6912c077f8888a386bc5739490d528a",
+      "code_approval.json": "1c6555a39a7ea4b27f20298f317f3607a611eb54b3558968835c4644a972c1db",
+      "adjudication/source_approval.json": "32ab785f780fd0583550b304ffebfef9826e4e18126a77655df8334f30585ee5",
+      "screenshot_hashes": "as listed per file in frozen_html.json",
+      "processor": "17f63399756deac8259958d7db18ece674eab804 (PR365)"
+    },
+    "limitations": [
+      "The Read tool cannot compute SHA-256. I cannot confirm that the files I read, or the screenshots, match the manifest hashes, or that the screenshots were rendered from these exact HTML bytes. This approval must not carry over to any artifact whose hash differs.",
+      "I could not run a browser or click anything. All interactive and geometric claims come from root's reports.",
+      "Without search I read selected HTML regions rather than the whole body, and part of browser.json was skipped.",
+      "I viewed no source scans, so source line breaks, headings, the two s46 blemish classifications and documentary typography were not checked against the images. I relied on the stated source and encoding approvals.",
+      "I did not open the encoding or source approval JSONs or html_semantics.json.",
+      "Screenshots are viewport crops; content outside the sampled viewports was not inspected visually.",
+      "No PDF output was in scope or reviewed."
+    ]
+  },
+  "model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 74,
+      "outputTokens": 20845,
+      "cacheReadInputTokens": 4993875,
+      "cacheCreationInputTokens": 206747,
+      "webSearchRequests": 0,
+      "costUSD": 3.069947,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 9735,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 206747,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "raw_review_sha256": "0ffe8f9504119957f22c2a93f6b24cea7c4f5aaf7acb0069fe70f233324d7406",
+  "frozen_manifest_sha256": "fe73a2e1c563141e937564a454e7a450d47a80c7626547dbdd24b91915836244",
+  "root_verified_all_frozen_file_hashes": true
+}

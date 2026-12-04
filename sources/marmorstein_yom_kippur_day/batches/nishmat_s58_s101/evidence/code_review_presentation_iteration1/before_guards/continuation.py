@@ -1,0 +1,265 @@
+"""Render an adjudicated daytime Shacharit continuation and its service order."""
+
+import argparse
+import hashlib
+import json
+from copy import deepcopy
+from pathlib import Path
+
+from lxml import etree
+
+from opensiddur.common.constants import PROJECT_DIRECTORY, SOURCETEXTS_ROOT
+from opensiddur.importer.marmorstein_rosh_hashanah_1.build import (
+    feature_structures,
+    rubric_words,
+    unit_urn,
+    words,
+)
+from opensiddur.importer.marmorstein_yom_kippur_eve.build import (
+    normalize_document_names,
+)
+from opensiddur.importer.scan.authoring import (
+    XML,
+    apply_corrections,
+    element,
+    write_documents,
+)
+from opensiddur.importer.util.internet_archive import page_image_url
+from opensiddur.importer.util.validation import validate
+
+from . import BOOK, IDENTIFIER, PROJECTS, ROOT_URN
+from .morning import T, witness_header
+from .pesuqei import source_witness as plain_witness
+
+BATCH = "batches/nishmat_s58_s101"
+SERVICE_URN = ROOT_URN + "/shacharit/nishmat_through_silent_amidah"
+
+
+def source_witness(unit, lang):
+    """Render responsive words separately from the service's speaker directions."""
+    if not unit.get("responsive"):
+        return plain_witness(unit, lang)
+    root, body = witness_header(lang, PROJECTS[lang], unit["title"][lang], unit["urn"])
+    if citations := unit.get("citations", {}).get(lang):
+        notes = element(root, "standOff", type="notes")
+        root.remove(notes)
+        root.insert(list(root).index(root.find(T + "text")), notes)
+        for citation in citations:
+            note = element(notes, "note", type="commentary", target=citation["target"])
+            note.set(XML + "lang", lang)
+            element(
+                element(note, "p"), "seg", citation["text"].strip("()"), type="variant"
+            )
+    section = element(body, "div", corresp=unit["urn"])
+    group = element(section, "lg") if lang == "he" else section
+    for number, segment in enumerate(unit["languages"][lang], 1):
+        (fragment,) = segment["fragments"]
+        line = element(group, "l" if lang == "he" else "p")
+        attributes = {
+            "facs": page_image_url(IDENTIFIER, int(fragment["scan"][1:]) - 1, size=""),
+            "ed": "1965",
+        }
+        if fragment.get("printed_page") is not None:
+            attributes["n"] = fragment["printed_page"]
+        reader = segment["responsive_parts"]["reader"]
+        response = segment["responsive_parts"]["congregation"]
+        element(line, "milestone", unit="prayer-part", corresp=segment["corresp"])
+        element(line, "pb", **attributes)
+        words(element(line, "seg", type="prayer"), reader, lang)
+        element(line, "milestone", unit="prayer-part")
+        context = (
+            ROOT_URN
+            + "/shacharit/responsive_occurrences/"
+            + unit["stem"]
+            + "/response_"
+            + str(number)
+        )
+        element(line, "milestone", unit="prayer-part", corresp=context)
+        element(line, "pb", **attributes)
+        span = element(line, "seg", type="prayer", source=unit["response_source"])
+        words(span, " ", lang)
+        if abbreviation := segment.get("abbreviation"):
+            choice = element(span, "choice")
+            element(choice, "abbr", abbreviation["printed"])
+            words(element(choice, "expan"), abbreviation["expansion"], lang)
+        else:
+            words(span, response, lang)
+        element(line, "milestone", unit="prayer-part")
+    return root
+
+
+def source_instruction(parent, instruction, lang):
+    if lang not in instruction["witnesses"]:
+        return
+    note = element(parent, "note", type=instruction.get("type", "instruction"))
+    note.set(XML + "lang", instruction["language"])
+    if instruction.get("facs"):
+        note.set("facs", instruction["facs"])
+    if target := instruction.get("reference"):
+        element(note, "ref", instruction["text"], target=target + "@" + PROJECTS[lang])
+    else:
+        rubric_words(note, instruction, instruction["language"])
+
+
+def service_document(recipe, lang):
+    """Keep place-specific directions and choices around reusable source calls."""
+    units = {unit["stem"]: unit for unit in recipe["units"]}
+    if len(units) != len(recipe["units"]):
+        raise ValueError("Duplicate continuation source filename")
+    root, body = witness_header(
+        lang, PROJECTS[lang], recipe["title"][lang], SERVICE_URN
+    )
+    section = element(body, "div", corresp=SERVICE_URN)
+    groups = {}
+    for number, item in enumerate(recipe["order"]):
+        caller = section
+        if group := item.get("group"):
+            if group not in groups:
+                groups[group] = element(section, "div", corresp=group)
+                if heading := item.get("heading", {}).get(lang):
+                    element(groups[group], "head", heading)
+            caller = groups[group]
+        caller = element(caller, "div")
+        conditions = item.get("conditions", [])
+        if conditions:
+            marker = element(caller, "j:conditional")
+            marker.set(XML + "id", f"daytime_continuation_{number}")
+            feature_structures(element(marker, "j:all"), conditions)
+        for instruction in item.get("instructions", []):
+            if not instruction.get("before_target"):
+                source_instruction(caller, instruction, lang)
+        unit = units[item["key"]]
+        if lang in unit["languages"]:
+            ranges = item.get("ranges")
+            targets = (
+                [span for span in ranges if lang in span["witnesses"]]
+                if ranges is not None
+                else [
+                    {
+                        "target": item.get(
+                            "documentary_target", unit.get("start", unit_urn(unit))
+                        )
+                    }
+                ]
+            )
+            flow = (
+                element(caller, "p")
+                if lang in item.get("continuous_prose", [])
+                else caller
+            )
+            line_group = (
+                element(flow, "lg") if lang in item.get("poetry_wrapper", []) else None
+            )
+            for span in targets:
+                target = span["target"]
+                destination = (
+                    element(line_group, "l")
+                    if line_group is not None
+                    else element(flow, "p")
+                    if item.get("prose_range")
+                    else flow
+                )
+                for instruction in item.get("instructions", []):
+                    if instruction.get("before_target") == target:
+                        source_instruction(destination, instruction, lang)
+                for instruction in span.get("instructions", []):
+                    source_instruction(destination, instruction, lang)
+                parts = span.get("parts", [{"target": target}])
+                for part in parts:
+                    for instruction in part.get("instructions", []):
+                        source_instruction(destination, instruction, lang)
+                    placement = (
+                        element(destination, "seg", ana=part["role"])
+                        if part.get("role")
+                        else destination
+                    )
+                    element(
+                        placement,
+                        "j:transclude",
+                        type="external",
+                        target=part["target"] + "@" + PROJECTS[lang],
+                    )
+                for instruction in span.get("instructions_after", []):
+                    source_instruction(destination, instruction, lang)
+        for instruction in item.get("instructions_after", []):
+            source_instruction(caller, instruction, lang)
+        if conditions:
+            element(
+                caller, "j:endConditional", target=f"#daytime_continuation_{number}"
+            )
+    return root
+
+
+def append_sequence(root, lang):
+    root = deepcopy(root)
+    parents = root.xpath(
+        './/tei:div[@xml:id="morning_blessings"]',
+        namespaces={"tei": T[1:-1], "xml": XML[1:-1]},
+    )
+    if len(parents) != 1:
+        raise ValueError("Require the unique documentary Shacharit container")
+    target = SERVICE_URN + "@" + PROJECTS[lang]
+    if any(node.get("target") == target for node in root.iter()):
+        raise ValueError("Daytime continuation already appended")
+    element(parents[0], "j:transclude", type="external", target=target)
+    return root
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, default=SOURCETEXTS_ROOT)
+    parser.add_argument("--project-directory", type=Path, default=PROJECT_DIRECTORY)
+    args = parser.parse_args(argv)
+    batch = args.source_root / BOOK / BATCH
+    recipe = json.loads((batch / "encoding_recipe.json").read_text(encoding="utf-8"))
+    resolved_bytes = (batch / "resolved.json").read_bytes()
+    digest = hashlib.sha256(resolved_bytes).hexdigest()
+    resolved = json.loads(resolved_bytes)
+    approval = json.loads((batch / "source_approval.json").read_text(encoding="utf-8"))
+    if (
+        digest != recipe["resolved_sha256"]
+        or approval.get("status") != "approved_source_only"
+        or approval.get("working_readings_sha256") != digest
+    ):
+        raise ValueError("Daytime continuation source approval is missing or stale")
+    if any(
+        recipe.get(key, []) != resolved.get(key, [])
+        for key in ("units", "order", "corrections")
+    ):
+        raise ValueError("Continuation recipe differs from the adjudicated source")
+    documents = []
+    for unit in recipe["units"]:
+        for lang in unit["languages"]:
+            documents.append(
+                (
+                    args.project_directory / PROJECTS[lang] / (unit["stem"] + ".xml"),
+                    source_witness(unit, lang),
+                )
+            )
+    apply_corrections(
+        {
+            str(path.relative_to(args.project_directory)): root
+            for path, root in documents
+        },
+        recipe.get("corrections", []),
+    )
+    for lang in PROJECTS:
+        documents.append(
+            (
+                args.project_directory / PROJECTS[lang] / "nishmat_service.xml",
+                service_document(recipe, lang),
+            )
+        )
+        path = args.project_directory / PROJECTS[lang] / "morning_prayers_service.xml"
+        documents.append(
+            (path, append_sequence(etree.parse(str(path)).getroot(), lang))
+        )
+    for path in write_documents(
+        normalize_document_names(documents), validator=validate
+    ):
+        print(path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

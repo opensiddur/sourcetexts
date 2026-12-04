@@ -1,0 +1,79 @@
+{
+  "status": "encoding_review_complete_source_question_pending",
+  "reviewer": {
+    "model": "GPT-6.2 Astra",
+    "effort": "medium",
+    "method": "in-product independent agent; exact source span coverage, source plans, draft authoring logic and registry scope inspection"
+  },
+  "input_sha256": {
+    "source_pages_resolved.json": "264ae75224fe7d419d405de1337c1470d247ce42ae02291002e98ff7cc22fe46",
+    "recipe_draft.json": "c33b0a8c28181693f0304db49beb5db09dd08a77d62ffa26c6c681b1f77dbd5d",
+    "source_derivation_ledger.json": "b38c55a21623c8e90458b80f5fcc92a2665797247c18d4c8c57853abfc9ff329",
+    "alignment_front_plan.json": "9dbf20dabbcf4cc18888f28f3be47ee591c1236c09675e90e9f7b1c08633faff",
+    "alignment_back_plan.json": "69cb0ef3215e191f22001bab88f6d17634dfbf10b8e363c7b0b5e04dea93154e",
+    "scripture_plan.json": "62799c8246a10cca6c9543ebb361f3bcbd973ba101591a3e2cfd2020d5a67be6",
+    "human_adjudications.json": "b0a97af2fb024b1db44ff67776661e472fc5bb8bc7f2c2e68d6a46a9d42e37f6",
+    "independent_identity_lookup.json": "3756e9d0c0e3ff741af2092beeb294680d884702c36227ff14d4c80573689321"
+  },
+  "closures": [
+    {
+      "id": "A1",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A2",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A3",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A4",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A5",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A7",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A8",
+      "status": "resolved: all quoted occurrence contexts shared across HE/EN; Isaiah33 has exact clay/potter subdivisions in both languages."
+    }
+  ],
+  "verified": [
+    "1380 ledger spans match exact current source; every nonwhitespace source character accounted once, no gaps or overlaps.",
+    "No duplicate prayer-part correspondences remain. Avot begins102, resumes104; Gevurot begins106, resumes110.",
+    "All232 language-quotation occurrences have one or more bounded source pieces; exact char matching prevents repeated-phrase cross-product.",
+    "Each of5 canonical full verses occurs exactly once per language.",
+    "Three HE-only alternate source modules are leaf nodes transcluded by apparatus; none refers back to its host or to another source, so this graph has no cycle.",
+    "No EN counterpart has been invented for alternate prefatory readings. Maaseh canonical1 remains HE-only, missing7/8 remain absent.",
+    "Seven source repeat cues retained at exact preceding logical row and source page; including trailing period on אך וכו׳.",
+    "External notes sorted by original physicalsource order, followed by actual in-text role labels.",
+    "Optional shared Misod wording and HE-only optional connector/bnei retain reviewed extent.",
+    "First/reprise Anna selections retain source punctuation and original physicalpage markers with locally scoped declarations.",
+    "All232 language-quotation occurrences have matching semantic occurrence identities, with no char-offset-derived bilingual identity differences.",
+    "Independent lookup against86644 existing incipits and registry confirms reused Misod/Veattah/AttahHu/Maaseh/Asher/Haadderet roots and no existing match for newly named whole poems.",
+    "Uvekhen prefatory frames remain distinct from underlying Scripture and from longer existing Torah-service prayers; exact Bible extents are bounded and attributed inside the frames.",
+    "New roots use incipit names and names independent of occasion/edition/placement; no new numbered canonical stanza identities for unnumbered poems.",
+    "Source ז׳ is removed from recited words and retained as an unexpanded role instruction; no unsupported expansion/correction supplied."
+  ],
+  "findings": [
+    {
+      "id": "A6",
+      "severity": "source_acceptance_blocker",
+      "status": "pending human image adjudication",
+      "problem": "Source role-like siglum ז׳ / damaged ק׳ on114-b2 remains unresolved by neutral dedicated reader. Literal source reading retained as instruction without guessed expansion.",
+      "required": "Record user decision and bind source/recipe amendment before source acceptance."
+    }
+  ],
+  "limitations": [
+    "This closes authoring-data alignment/coverage/order/identity issues other than A6. It does not approve unresolved source or claim batch acceptance.",
+    "Generated XML validation/refdb range-extraction verification and independent final PDF/HTML reviews still required."
+  ],
+  "identity_lookup": "independent_identity_lookup.json"
+}

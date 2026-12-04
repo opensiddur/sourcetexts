@@ -1,0 +1,25 @@
+{
+  "status": "implemented_tested_pending_independent_review_and_data_application",
+  "changed_code": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "8017753901c80537cec08ee7be5fd1aa8782f15ae9578cbe28239f79eb9f7a7d",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "790f19b3b11a2788b6190e9c8551e87b33939dcefe6e635555f1fb82c72f9438"
+  },
+  "tests": "42 passed,40 subtests; schema and actual ExternalCompilerProcessor heading range checked in both languages",
+  "baseline": "Same regression fails both languages when new heading marker emission removed in-memory; no repository rollback",
+  "logs": {
+    "heading_alignment_tests.log": "0dad57bfebd48cad7adf1d23529b89a526f00109b535ac52bca4a7b32060a8cd",
+    "heading_alignment_baseline_failure.log": "795e6ae29d5d976f1a6187b56d91b41ec350167d302d49ca57912c2be727352f"
+  },
+  "reference_semantics": "unit heading is semantically specific; adjacent bare same-unit terminator closes scope under existing refdb.milestone_terminates and ExternalCompilerProcessor; no exporter unit hierarchy change",
+  "source_words_changed": false,
+  "enclosing_section_preserved": true,
+  "empty_heading_only_div_added": false,
+  "unapplied_recipe_patch": "patch_heading_alignment.py",
+  "new_identity": "Existing structural section /heading context only; no canonical prayer identity minted",
+  "remaining": [
+    "independent code review",
+    "root-coordinated recipe/registry context update",
+    "fresh source closure and XML binding",
+    "new PDF/HTML presentation review"
+  ]
+}

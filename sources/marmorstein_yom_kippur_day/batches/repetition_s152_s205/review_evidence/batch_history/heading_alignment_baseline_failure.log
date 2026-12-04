@@ -1,0 +1,62 @@
+test_paired_heading_range_ends_before_either_opening_preface (opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface) ... 
+  test_paired_heading_range_ends_before_either_opening_preface (opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface) (lang='he') ... FAIL
+  test_paired_heading_range_ends_before_either_opening_preface (opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface) (lang='en') ... FAIL
+
+======================================================================
+FAIL: test_paired_heading_range_ends_before_either_opening_preface (opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface) (lang='he')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py", line 244, in test_paired_heading_range_ends_before_either_opening_preface
+    self.assertEqual(
+AssertionError: Lists differ: ['{ht[21 chars]/1.0}head', '{http://jewishliturgy.org/ns/jlpt[49 chars]div'] != ['{ht[21 chars]/1.0}milestone', '{http://www.tei-c.org/ns/1.0[44 chars]one']
+
+First differing element 0:
+'{http://www.tei-c.org/ns/1.0}head'
+'{http://www.tei-c.org/ns/1.0}milestone'
+
++ ['{http://www.tei-c.org/ns/1.0}milestone',
+- ['{http://www.tei-c.org/ns/1.0}head',
+? ^
+
++  '{http://www.tei-c.org/ns/1.0}head',
+? ^
+
+-  '{http://jewishliturgy.org/ns/jlptei/2}conditional',
+-  '{http://www.tei-c.org/ns/1.0}div']
+?                                ^ ^
+
++  '{http://www.tei-c.org/ns/1.0}milestone']
+?                                ^ ^^^^^^^
+
+
+======================================================================
+FAIL: test_paired_heading_range_ends_before_either_opening_preface (opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface) (lang='en')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py", line 244, in test_paired_heading_range_ends_before_either_opening_preface
+    self.assertEqual(
+AssertionError: Lists differ: ['{ht[21 chars]/1.0}head', '{http://jewishliturgy.org/ns/jlpt[49 chars]div'] != ['{ht[21 chars]/1.0}milestone', '{http://www.tei-c.org/ns/1.0[44 chars]one']
+
+First differing element 0:
+'{http://www.tei-c.org/ns/1.0}head'
+'{http://www.tei-c.org/ns/1.0}milestone'
+
++ ['{http://www.tei-c.org/ns/1.0}milestone',
+- ['{http://www.tei-c.org/ns/1.0}head',
+? ^
+
++  '{http://www.tei-c.org/ns/1.0}head',
+? ^
+
+-  '{http://jewishliturgy.org/ns/jlptei/2}conditional',
+-  '{http://www.tei-c.org/ns/1.0}div']
+?                                ^ ^
+
++  '{http://www.tei-c.org/ns/1.0}milestone']
+?                                ^ ^^^^^^^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.630s
+
+FAILED (failures=2)
