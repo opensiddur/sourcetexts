@@ -1,0 +1,106 @@
+{
+  "status": "changes_requested",
+  "reviewer": {
+    "model": "GPT-6.2 Astra",
+    "effort": "medium",
+    "method": "in-product independent agent; exact source span coverage, source plans, draft authoring logic and registry scope inspection"
+  },
+  "input_sha256": {
+    "source_pages_resolved.json": "264ae75224fe7d419d405de1337c1470d247ce42ae02291002e98ff7cc22fe46",
+    "recipe_draft.json": "242db5dfc98e107fe9ba1f0714288e01f5659ea4db5ed5e57017c902df8acb40",
+    "source_derivation_ledger.json": "da7108b123a4e5c87bd1d3dd6bc8cd7a72b0329af56aee93782466066e73c267",
+    "alignment_front_plan.json": "9dbf20dabbcf4cc18888f28f3be47ee591c1236c09675e90e9f7b1c08633faff",
+    "alignment_back_plan.json": "69cb0ef3215e191f22001bab88f6d17634dfbf10b8e363c7b0b5e04dea93154e",
+    "scripture_plan.json": "62799c8246a10cca6c9543ebb361f3bcbd973ba101591a3e2cfd2020d5a67be6",
+    "human_adjudications.json": "b0a97af2fb024b1db44ff67776661e472fc5bb8bc7f2c2e68d6a46a9d42e37f6"
+  },
+  "previous_report": "recipe_independent_audit.json",
+  "closures": [
+    {
+      "id": "A1",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A2",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A3",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A4",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A5",
+      "status": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A7",
+      "status": "resolved in refreshed recipe"
+    }
+  ],
+  "verified": [
+    "1380 ledger spans match exact current source; every nonwhitespace source character accounted once, no gaps or overlaps.",
+    "No duplicate prayer-part correspondences remain. Avot begins102, resumes104; Gevurot begins106, resumes110.",
+    "All232 language-quotation occurrences have one or more bounded source pieces; exact char matching prevents repeated-phrase cross-product.",
+    "Each of5 canonical full verses occurs exactly once per language.",
+    "Three HE-only alternate source modules are leaf nodes transcluded by apparatus; none refers back to its host or to another source, so this graph has no cycle.",
+    "No EN counterpart has been invented for alternate prefatory readings. Maaseh canonical1 remains HE-only, missing7/8 remain absent.",
+    "Seven source repeat cues retained at exact preceding logical row and source page; including trailing period on אך וכו׳.",
+    "External notes sorted by original physicalsource order, followed by actual in-text role labels.",
+    "Optional shared Misod wording and HE-only optional connector/bnei retain reviewed extent.",
+    "First/reprise Anna selections retain source punctuation and original physicalpage markers with locally scoped declarations."
+  ],
+  "findings": [
+    {
+      "id": "A6",
+      "severity": "major",
+      "problem": "Literal ז׳ role-like siglum remains in recited text.",
+      "evidence": "last Moreh response in114-b2 starts ז׳ כבוד מלכותך; ROLE_RE only removes known ק׳/ח׳.",
+      "required": "Check enlarged source using dedicated neutral reader; preserve actual siglum appropriately as role instruction, with typo encoding only if supported. Do not recite siglum as prayer text.",
+      "closure": "pending source adjudication by user; neutral dedicated reader inconclusive"
+    },
+    {
+      "id": "A8",
+      "severity": "blocking",
+      "problem": "Quote contextual IDs include language-specific fragment character starts (piece_<a>), causing65 HE/EN quotation correspondence mismatches.",
+      "evidence": [
+        {
+          "index": 3,
+          "he": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_3/piece_82/verse"
+          ],
+          "en": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_3/piece_98/verse"
+          ]
+        },
+        {
+          "index": 4,
+          "he": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_4/piece_195/verse"
+          ],
+          "en": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_4/piece_242/verse"
+          ]
+        },
+        {
+          "index": 5,
+          "he": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_5/piece_306/verse"
+          ],
+          "en": [
+            "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/moreh_chattaim/quote_5/piece_357/verse"
+          ]
+        }
+      ],
+      "required": "Use shared semantic occurrence identities. For the one split Isaiah quotation, preserve two separately bounded attributed pieces without advertising them as equivalent to the complete English extent, or provide one whole envelope shared across both language parts. Re-run quotation alignment after change."
+    }
+  ],
+  "limitations": [
+    "Final generated XML range extraction and independent PDF/HTML review remain required.",
+    "A6 prevents source acceptance; this is not an approval of unresolved siglum.",
+    "A8 shared quote identities must be corrected before encoding approval."
+  ]
+}

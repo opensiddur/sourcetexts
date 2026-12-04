@@ -1,0 +1,26 @@
+{
+  "status": "approved_code_review",
+  "scope": "B1: single-paragraph source transclusions inside caller paragraphs",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed",
+    "reasoning_setting": "Inherited setting not separately exposed"
+  },
+  "files_sha256": {
+    "opensiddur/exporter/html/assets/reader.css": "cc4d6aaa73ce20f36fa78c66f797cb25db4026910679b2bd2d14354419a5d81b",
+    "opensiddur/tests/exporter/test_html_poetry_layout.py": "f2fcf39e823ff83813264b9860dfc22e9d20b70b78bdf65c2b8da6546b15f46b"
+  },
+  "findings": [],
+  "selector_review": [
+    "Both rules require a caller p and a transclusion wrapper .tr. They target the direct source span.div and its sole direct span.np child.",
+    "The parent :has(>span.np:only-child) and child :only-child restrictions exclude multiple source paragraphs and source wrappers containing a heading or another element. Standalone source blocks outside a caller p do not match.",
+    "The rules inline only these source containers, reset redundant margins/text indentation, and preserve their text, language, source identities and note content.",
+    "This addresses paragraph callers omitted from the earlier geometry scope; the earlier .l .lg measurements were not evidence about B1 prose-preface wrappers."
+  ],
+  "independent_browser_proof": {
+    "fixed": "Real headless Chrome passes prose-role/response top equality, prior direct and div-wrapped poetry cases, separate standalone poem lines, separate multiple source paragraphs and separate standalone prose blocks.",
+    "previous_css": "Removing only the new single-source-paragraph rules reproduces prose-label separation: top147 vs171,24px gap.",
+    "browser": "/usr/bin/google-chrome"
+  },
+  "separate_gate": "Actual regenerated exact-release paragraph geometry and four B1 source-preface positions still require fresh hash binding after merge/build. This is code approval, not artifact approval."
+}

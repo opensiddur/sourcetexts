@@ -1,0 +1,27 @@
+{
+  "status": "approved_code_review",
+  "scope": "PR370 extension for transcluded source div wrappers inside arranged poetry lines",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed",
+    "reasoning_setting": "Inherited parent setting not separately exposed"
+  },
+  "worktree": "/home/efeins/.codex/worktrees/fix-inline-poetry-groups/master",
+  "files_sha256": {
+    "opensiddur/exporter/html/assets/reader.css": "579103ac34eef4eddf58b15bf64b2fc6125090db754eb0f010b5d46489441ec1",
+    "opensiddur/tests/exporter/test_html_poetry_layout.py": "6827f6d3f0de4eaa639494db6fe6122d371cc2132dd01ff598860b01bfbe8df3"
+  },
+  "findings": [],
+  "review": [
+    "Additional selector .l .tr .div targets source div containers only inside a transclusion inside an already arranged line. Standalone source divisions and standalone poem lines remain outside this scope.",
+    "Inline source-wrapper behavior completes the earlier lg fix for actual parallel DOM. It retains direction/language/content/URN anchors and changes only layout and redundant margin.",
+    "The new synthetic fixture reproduces the real additional span.div wrapper, alongside the earlier direct lg case and two standalone poem lines."
+  ],
+  "independent_browser_proof": {
+    "fixed": "Passed direct-role/response and wrapped-role/response top equality; standalone lines remain separated.",
+    "baseline": "Removing only .l .tr .div from selector while retaining the earlier lg fix reproduces failure: wrapped labeltop107 vsresponsetop131,24px separation.",
+    "browser": "/usr/bin/google-chrome",
+    "execution": "Real headless Chrome with local fixture, temporary isolated profile; restricted sandbox requires approved escalation."
+  },
+  "separate_gate": "Exact regenerated final Hebrew and parallel HTML geometry still needs refresh after dependency merge and artifact rebuild; old report describes prior artifact hashes and remains historical."
+}
