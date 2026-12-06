@@ -13,4 +13,4 @@ for(const target of ['duchaning_dream_prayer','duchaning_addir_bamarom','duchani
 result.links.push(await evaluate(`(()=>{const x=document.querySelector('section[id*="/service_occurrences/${target}/"]'),r=x?.closest('.par')||x;return {target:'${target}',columns:[...(r?.querySelectorAll(':scope > .col')||[])].map(c=>[c.lang,c.innerText.trim().slice(0,100),c.getBoundingClientRect().x,c.getBoundingClientRect().width]),shown:r?.getBoundingClientRect().height}})()`));}
 const btn=await evaluate(`(()=>{const x=[...document.querySelectorAll('button.note-ref')].reverse().find(x=>x.getBoundingClientRect().height>0);x.scrollIntoView({block:'center',behavior:'instant'});x.click();return{x:x.getAttribute('popovertarget'),open:document.getElementById(x.getAttribute('popovertarget')).matches(':popover-open')}})()`);result.popover=btn;await screenshot(id+'-citation.jpg');await evaluate("document.querySelector(':popover-open')?.hidePopover()");
 await fs.writeFile(out+'/browser-inspection.json',JSON.stringify(log,null,2));}
-}); 
+});
