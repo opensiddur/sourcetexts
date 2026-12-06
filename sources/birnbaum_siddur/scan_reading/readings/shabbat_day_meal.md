@@ -46,7 +46,7 @@ Remember the Sabbath day, to keep it holy.
 
 Six days you shall labor and do all your work;
 
-וְיוֹם הַשְּׁבִיעִי שַׁבָּת לַיְיָ אֱלֹהֶֽיךָ; לֹא תַעֲשֶׂה כָל מְלָאכָה, אַתָּה וּבִנְךָ וּבִתֶּֽךָ, עַבְדְּךָ וַאֲמָתְךָ וּבְהֶמְתֶּֽךָ, וְגֵרְךָ אֲשֶׁר בִּשְׁעָרֶֽיךָ.
+וְיוֹם הַשְּׁבִיעִי שַׁבָּת לַייָ אֱלֹהֶֽיךָ; לֹא תַעֲשֶׂה כָל מְלָאכָה, אַתָּה וּבִנְךָ וּבִתֶּֽךָ, עַבְדְּךָ וַאֲמָתְךָ וּבְהֶמְתֶּֽךָ, וְגֵרְךָ אֲשֶׁר בִּשְׁעָרֶֽיךָ.
 
 but on the seventh day, which is a day of rest in honor of the Lord your God, you shall not do any work, neither you, nor your son, nor your daughter, nor your male or female servant, nor your cattle, nor the stranger who is within your gates;
 
@@ -324,7 +324,7 @@ My comrades, bless the Lord whose food we ate!|We ate and have some left, as God
 
 ### Stanza 1
 
-הַזָּן אֶת עוֹלָמוֹ, רוֹעֵֽנוּ אָבִֽינוּ, אָכַֽלְנוּ אֶת לַחְמוֹ וְיֵינוֹ שָׁתִֽינוּ, עַל כֵּן נוֹדֶה לִשְׁמוֹ, וּנְהַלְלוֹ בְּפִֽינוּ, אָמַֽרְנוּ וְעָנִֽינוּ: אֵין קָדוֹשׁ כַּיְיָ.
+הַזָּן אֶת עוֹלָמוֹ, רוֹעֵֽנוּ אָבִֽינוּ, אָכַֽלְנוּ אֶת לַחְמוֹ וְיֵינוֹ שָׁתִֽינוּ, עַל כֵּן נוֹדֶה לִשְׁמוֹ, וּנְהַלְלוֹ בְּפִֽינוּ, אָמַֽרְנוּ וְעָנִֽינוּ: אֵין קָדוֹשׁ כַּייָ.
 
 He feeds his world—our Shepherd, our Father;|His was the bread we ate, his the wine we drank;|Hence, let us thank and praise him with our lips,|Chanting: There is none holy like the Lord!
 
