@@ -1,0 +1,131 @@
+{
+  "status": "approved",
+  "scope": "Independent final HTML acceptance supplement only. Approves the two exact artifacts listed below. Original H HTML remains rejected; this supplement closes its two HTML defects without modifying source XML or PDFs.",
+  "reviewed_utc": "2026-12-06T03:11:09.789220+00:00",
+  "model": "Exact model identity unavailable to this agent runtime.",
+  "outputs": [
+    {
+      "profile": "documentary_hebrew",
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/documentary_hebrew/book.html",
+      "sha256": "6114af594a89b25e4dd0eb5783b9ad9b4a0c37242e06e19ba27ce3a8292e6467"
+    },
+    {
+      "profile": "documentary_parallel",
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/documentary_parallel/book.html",
+      "sha256": "347c36da2c39c707945fc7e62d852b9580fb5f267f4195f740d18cc67549cc74"
+    }
+  ],
+  "inputs_json": {
+    "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/inputs.json",
+    "sha256": "9db5ac92f8b2a850886d82cdc50f0b54e91cf1a66ccc64029773fd5dd865f9c8"
+  },
+  "inputs_json_sha256": "9db5ac92f8b2a850886d82cdc50f0b54e91cf1a66ccc64029773fd5dd865f9c8",
+  "inputs_sha256": "9db5ac92f8b2a850886d82cdc50f0b54e91cf1a66ccc64029773fd5dd865f9c8",
+  "artifacts": [
+    {
+      "profile": "documentary_hebrew",
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/documentary_hebrew/book.html",
+      "sha256": "6114af594a89b25e4dd0eb5783b9ad9b4a0c37242e06e19ba27ce3a8292e6467"
+    },
+    {
+      "profile": "documentary_parallel",
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/documentary_parallel/book.html",
+      "sha256": "347c36da2c39c707945fc7e62d852b9580fb5f267f4195f740d18cc67549cc74"
+    }
+  ],
+  "findings": [],
+  "fixed_defects": [
+    {
+      "id": "paired_heading_navigation",
+      "result": "All6 TOC destinations clear the fixed toolbar at1280/390 widths in Hebrew and parallel both/primary/translation modes;48 actual jumps pass. Later-heading and ordinary body anchors stay at their own passage rather than the opening row;16 neutral DOM-fixture cases pass.",
+      "raw": "final_navigation.json"
+    },
+    {
+      "id": "hidden_condition_caption_rows",
+      "result": "All17 caption rows have actual height0 in True and False states; Unknown labels/rules remain. Across84 setting cases, all41664 source-target visibility checks and1428 caption-state checks pass. All31 marker-only rows checked in all42 parallel cases:1302 observations; rows collapse exactly when their inner text/rules have no output.",
+      "raw": "final_states.json"
+    }
+  ],
+  "new_visual_review": {
+    "changed_navigation_screenshots": 48,
+    "focused_caption_state_screenshots": 36,
+    "contact_sheets_inspected": 16,
+    "result": "Fresh screenshots visually inspected for every TOC destination/mode and all representative True/False/Unknown caption groups at both widths. No clipped heading, blank resolved-caption divider, lost unknown rubric/rule or new overlap found.",
+    "screenshot_manifest": {
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/qa/screenshots_manifest.json",
+      "sha256": "d8ba4e6c3410dc5d2d397fd0019979a244d69f51fdc21f44249d488d6f15f010",
+      "count": 284
+    }
+  },
+  "additional_prefix_marker_states": {
+    "cases": 12,
+    "features": [
+      "gender Unknown/female/male",
+      "old Selach include Unknown/True/False"
+    ],
+    "marker_row_observations": 372,
+    "result": "All31 marker classifier rows have their own controlling feature states covered; no remaining failures.",
+    "raw": "prefix_marker_states.json"
+  },
+  "fresh_reprise_checks": {
+    "actual_clicks": 136,
+    "links_per_layout": 34,
+    "result": "All destinations exist, remain visible, and land by displayed source words after marker-row collapse.",
+    "raw": "reprise_results_reconciled.json",
+    "startup_followups": [
+      "reprise_followup.json",
+      "reprise_fast_start.json"
+    ]
+  },
+  "content_equivalence": {
+    "raw": "DOM_equivalence.json",
+    "result": "Entire DOM element order, all text (including whitespace and note payload), and attributes exactly equal original H after excluding only new mrN row classes. All previous book JSON fields exactly equal after excluding markerRows. Static CSS exactly equal after removing the new .mr0{display:none} rule; runtime state CSS and JS contain the two reviewed reader fixes.",
+    "marker_row_classification": {
+      "documentary_hebrew": {
+        "rows": 0,
+        "prayer_segments": 0,
+        "links_buttons_popovers": 0
+      },
+      "documentary_parallel": {
+        "rows": 31,
+        "prayer_segments": 0,
+        "links_buttons_popovers": 0
+      }
+    },
+    "code_compiled_binding": "input_binding.json verifies all5 R code hashes, both same-H compiled electronic XML hashes and both final HTML hashes against inputs.json."
+  },
+  "inherited_H_evidence": {
+    "report": {
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/qa/html/H_html_qa_report.json",
+      "sha256": "7c7b488307112a4fa2aee2b27e69888c795c700b2666755a015ca32ff1c22d31",
+      "status_preserved": "changes_required"
+    },
+    "screenshot_manifest": {
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/qa/html/screenshots_manifest.json",
+      "sha256": "61b3e868652f6e2f8f0be57cb3d30ae6b129aca9f121b82c489bc72a806ba487"
+    },
+    "reuse_proof": "Entire word/note/condition DOM equivalence above, plus36/36 exact full-viewport old-H/final PNG pairs at9 representative works across4 layouts. Pixel comparisons used the same QA-only eager rendering of lazy rows in both versions; changed navigation and resolved states were separately tested with native rendering.",
+    "pixel_raw": "pixel_chain.json",
+    "inherited_checks": [
+      "All167 continuous H service screenshots visually reviewed, with zero uncovered pixels for all496 source targets.",
+      "All483 bilingual targets actually paired;13 HE-only invocations retained;504 source segments mapped to496 targets.",
+      "All122 HE role cues, including both midpoint K labels, stay with words;0 EN role labels.",
+      "All20 source-caption attachments and17 paired caption contexts passed exact source-part glyph/row checks.",
+      "All22 new note popovers per layout and all164 printed citation-popover interactions passed; exact note DOM/native popover controls unchanged.",
+      "Source margin controls for scans206–261 and contextual branch-entry arrows unchanged in exact DOM; no classified marker row contains a link, button, popover or prayer segment.",
+      "Accepted205 file-hash chain and complete displayed prefix DOM proof remain bound by original H report.",
+      "Credits and documentary default settings unchanged."
+    ]
+  },
+  "reader_condition_policy": "Documentary defaults remain Unknown; Shofet stays all days, Sarei interleaves only on Shabbat. Frankfurt/full_selichot/brit-milah and optional middot/vesham/fear choices preserve exact H selection semantics in all84 fresh cases.",
+  "provenance": {
+    "dependency_pr": 373,
+    "source_commit": "24e2bf9",
+    "digitization_commit": "7e242931cd28b7497cd0d0535ce7d605bf59d0f7",
+    "evidence_manifest": {
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_H/final_html/qa/evidence_manifest.json",
+      "sha256": "381400f07b55c22ce3ac2e8399b4ea1c410752451fbfa9e3cdecc07562bf2400"
+    }
+  },
+  "limitations": "This approval is for the bound HTML artifacts and documented inherited presentation evidence. PDF approval and source/encoding approval remain the separate independent reviews; they are not asserted by this report."
+}

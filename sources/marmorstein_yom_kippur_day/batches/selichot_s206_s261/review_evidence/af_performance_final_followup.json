@@ -1,0 +1,112 @@
+{
+  "status": "pass_targeted_Af_performance_followup_not_batch_approval",
+  "reviewer": {
+    "model": "GPT-6-based Codex; exact runtime model not exposed",
+    "scope": "Code path attach_performance_labels/lift_service_roles and finish_draft_recipe, final recipe and newly generated staged Af source/service XML at14:49. No source glyph reading or global batch approval."
+  },
+  "inputs": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "sha256": "776e8ad823e868f27e38992c3c8b6c995ce0bb54f5b78eda547f1a6426a6b1c4"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/authoring.py",
+      "sha256": "f35761eaf9ab5f4654244b05e84d6fba01124b505a3a2e25034c70b5c4124769"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "sha256": "c608b5743fab9fa8577122d7da2e06dbb4fe7a75e60ac857079c9199424d130b"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/finish_draft_recipe.py",
+      "sha256": "666152a324b94ad86beef6ed3658e7fbef6ef18eea4674833ee41e0aa15a2f17"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/make_recipe.py",
+      "sha256": "261ffad6657706fea47642856dec8750825aa0f2d1c94a2168633a3894641234"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/apply_reviewed_structure.py",
+      "sha256": "46bf6376ad3fb040c77c23d44124124f07962bf6148d18caba6be7968a593a02"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_source_pages.json",
+      "sha256": "e8c580f7c3b3cdc1138fd1be4425a951a1007f529fbeff59b0463e4a167844e8"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_encoding_plan.json",
+      "sha256": "136c28073635351709a288bdb10d33bf45e9cdc41189c001506169287c057388"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/recipe_draft.json",
+      "sha256": "591428be227ea8db827afadb12a7f7fd6e69732624367bed4264ca3e976c6f16"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/draft_render_validation.json",
+      "sha256": "30be6465dc34fed7c0eb31ae013aba011d02bd4daa2b8960474dfd25d41617f2"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/staged/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/af_bemathah_din.xml",
+      "sha256": "464288893331e50c2bd7bfe6a4e0720b74dbd8378d1b7387118316c4a90e90dc"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/staged/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/selichot_opening_service.xml",
+      "sha256": "93b8df9a06cf73c83007d50139d7017238d45ae777b45c27127edf093ce8fda6"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/staged/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/af_bemathah_din.xml",
+      "sha256": "0a94675172b7ddce5f5966ab3fce592aef2ad33e977698d827ff6e2edc22e0e2"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/staged/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/selichot_opening_service.xml",
+      "sha256": "af98d3884f48c4ba34e84128cabea3cc629abda924fdb141607ab0d5efbd8fb0"
+    }
+  ],
+  "checks": [
+    {
+      "language": "he",
+      "words_unchanged": true,
+      "one_shared_row_one_direct_transclusion": true,
+      "row_role_reader_then_congregation": true,
+      "front_H_count": 1,
+      "front_K_count": 0,
+      "midpoint_K_count": 1,
+      "performance_true_at_call": true,
+      "performance_scope_closed_before_following_frame": true
+    },
+    {
+      "language": "en",
+      "words_unchanged": true,
+      "one_shared_row_one_direct_transclusion": true,
+      "row_role_reader_then_congregation": true,
+      "front_H_count": 0,
+      "front_K_count": 0,
+      "midpoint_K_count": 0,
+      "performance_true_at_call": true,
+      "performance_scope_closed_before_following_frame": true
+    }
+  ],
+  "resolved_initial_blocker": {
+    "finding": "Initial performance-label locator needle contained entire b10, crossing split stanza nodes; shortened36char variant still included stripped trailing space. Both fail-closed cases were reproduced in memory without editing files.",
+    "final_state": "Current generator uses source b10[:36].rstrip(); final recipe needle matches the one rendered first-response text node, and fresh staged HE contains exactly one midpoint K note at its opening."
+  },
+  "code_review": [
+    "attach_performance_labels gates only the description note on performance-rubrics=true, closes the conditional before response words, and retains the remainder as endConditional tail. This preserves all spoken words under true/false/undefined label states. _locate requires one exact text/tail-node match and fails on ambiguous or stale occurrences.",
+    "finish_draft_recipe skips the b10 printed_role_in_layout_metadata front attachment. Initial b9 H remains only once with reader-specific meaning. It does not change the continuous English sentence or add another alignment boundary.",
+    "make_recipe preserves existing reader_then_congregation role rather than reducing it to both. Current recipe records the registered composite role and exactly one initial H instruction.",
+    "lift_service_roles promotes the role onto the existing p/l while retaining one direct j:transclude. Its shape checks reject multipart or conflicting-role wrappers, and tail text is preserved. Final output has one outer semantic bilingual row with the composite role.",
+    "Current local service declarations enable performance-rubrics around the Af occurrence in both language spines and close before the following frame; standalone poem source contains no true declaration and relies on registered false default. Existing full_selichot gate remains outside the complete occurrence."
+  ],
+  "evidence": {
+    "he_literal_first_row": "<tei:l xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:milestone unit=\"stanza\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/af_bemathah_din/stanza_1\"/><tei:milestone unit=\"prayer-part\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/af_bemathah_din/1/part_1\"/><tei:pb ed=\"1965\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n227.jpg\" n=\"116\"/><tei:seg source=\"urn:x-opensiddur:text:poem:af_bemathah_din\" type=\"prayer\">אַךְ בְּמֶתַח דִּין וּמֵרוּץ חֶבֶל.</tei:seg> <tei:seg source=\"urn:x-opensiddur:text:poem:af_bemathah_din\" type=\"prayer\"><j:conditional xml:id=\"selichot_performance_af_opening_congregation\"><tei:fs type=\"opensiddur:paratext\"><tei:f name=\"performance-rubrics\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:conditional><tei:note type=\"description\" corresp=\"urn:x-opensiddur:instruction:role/congregation\" xml:lang=\"he\"><tei:choice><tei:abbr>ק׳</tei:abbr><tei:expan>קהל</tei:expan></tei:choice></tei:note><j:endConditional target=\"#selichot_performance_af_opening_congregation\"/> בְּנֵי אֱמוּנֶיךָ אַל נָא\nתְחַבֵּל׃</tei:seg> </tei:l>\n            ",
+    "he_service_first_row": "<tei:l xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" ana=\"urn:x-opensiddur:instruction:role/reader_then_congregation\"><tei:milestone unit=\"stanza\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_alignment/af_bemathah_din/performance_37\"/><tei:milestone unit=\"prayer-part\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_alignment/af_bemathah_din/performance_37/part_1\"/><tei:note type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n227.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader\"><tei:choice><tei:abbr>ח׳</tei:abbr><tei:expan>חזן</tei:expan></tei:choice></tei:note><j:transclude type=\"external\" target=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/af_bemathah_din/1/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he\"/><tei:milestone unit=\"prayer-part\"/></tei:l>\n                ",
+    "en_service_first_row": "<tei:p xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" ana=\"urn:x-opensiddur:instruction:role/reader_then_congregation\"><tei:milestone unit=\"stanza\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_alignment/af_bemathah_din/performance_37\"/><tei:milestone unit=\"prayer-part\" corresp=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_alignment/af_bemathah_din/performance_37/part_1\"/><j:transclude type=\"external\" target=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/af_bemathah_din/1/part_1@prayerbook_for_the_day_of_atonement-marmorstein-1965-en\"/><tei:milestone unit=\"prayer-part\"/></tei:p>\n              "
+  },
+  "remaining_findings": [],
+  "validation_limits": [
+    "Actual rendered PDF/HTML geometry and compiled-row visual attachment are not checked by this bounded code/XML followup.",
+    "All word checks use exact NFC-equivalent strings after whitespace reflow; no new glyph or pointing approval.",
+    "Synthetic regression tests were inspected, including midpoint scope and ambiguous fail-closed coverage; this reader did not rerun the complete test suite.",
+    "No whole-batch/source acceptance or final export approval is implied."
+  ]
+}

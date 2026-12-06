@@ -1,0 +1,101 @@
+{
+  "status": "scoped_authoring_application_approved_not_batch_acceptance",
+  "scope": "Independent read-only authoring-stage review. Not source image, batch, or export acceptance.",
+  "bindings": [
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/apply_reviewed_structure.py",
+      "sha256": "e559fbfafeb15ebbac2d48e2ccc4099eb124be084c630773df1a2738d2dc8dab"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/adabberah_structure_repair.json",
+      "sha256": "eb82515f09d3d8b5ba019bc2b351e3f351aa0eaa937d8a2cf423ba36f9cb1967"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_source_pages.json",
+      "sha256": "c550fc46447e7e2191fe57db05b5effac9f98e02d7c54049502cc2382a5793ce"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_encoding_plan.json",
+      "sha256": "8a21885e21a69cc22f39b2daeddcca8023906472e32262794737bc84b50c6646"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/reviewed_structure_receipt.json",
+      "sha256": "75db2965b70cb0961d244d4ecb6321715d294cad93dcd0dca276f04e85982f8a"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/make_recipe.py",
+      "sha256": "f5f3fff726022efd452e2263cff0daacaa071695bef40f5cb11cf48052250a14"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/recipe_draft.json",
+      "sha256": "04ebe6f27ad12f9ebfe65f65c4a59352b3a6f43bd9f205fbf961300abe91574b"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/B/composite_identity_design_review.json",
+      "sha256": "c410a91161fcbca4f8a454ea99ac6e27a08e46862fc2f25f69920af0161b5872"
+    }
+  ],
+  "source_binding": {
+    "unchanged_from_review": true,
+    "sha256": "c550fc46447e7e2191fe57db05b5effac9f98e02d7c54049502cc2382a5793ce"
+  },
+  "invocation": {
+    "count": 13,
+    "identity": [
+      "urn:x-opensiddur:text:prayer:even_haroshah/1"
+    ],
+    "canonical_map_root_true": [
+      "invocation_s208_b2"
+    ],
+    "all_English_rows_absent": true,
+    "publication_contexts_distinct": true,
+    "decision": "Matches prior recommendation at plan level: existing exact formula identity, one canonical source provider, literal distinct printing contexts, absent English stays absent."
+  },
+  "adabberah": {
+    "stanzas": 34,
+    "performance_parts": 51,
+    "rows_match_repair_coordinates_and_ids": true,
+    "coverage": {
+      "he": {
+        "coordinates": 4879,
+        "max_multiplicity": 1,
+        "asterisk_owned": false
+      },
+      "en": {
+        "coordinates": 6682,
+        "max_multiplicity": 1,
+        "asterisk_owned": false
+      }
+    },
+    "source_less_overlays": 0,
+    "quote_duplicate_source_and_bounds": 0,
+    "asterisk_documentary_markers": 1,
+    "mosaic_URI_list_verified": "In-memory source_witness(recipe adabberah unit, he/en) generated a bounded type=quotation seg whose source contains both deuteronomy/7/13 and deuteronomy/30/5. Both milestone scopes are local occurrence identities, have explicit bare terminators, and no printed n. No canonical Bible corresp introduced by mosaic."
+  },
+  "resolved_during_review": [
+    {
+      "issue": "Nine interior audit entries use sources[] rather than source; initial apply stage dropped this field.",
+      "resolution": "Current script joins sources with spaces into source; current plan has zero source-less overlays and source_witness retains both mosaic URIs."
+    },
+    {
+      "priority": "P2",
+      "file": "/tmp/yk-day/selichot_s206_next/apply_reviewed_structure.py",
+      "lines": [
+        19,
+        22
+      ],
+      "title": "Use reviewed incipit stanza names or record deliberate deviation",
+      "evidence": "adabberah_structure_repair.encoding_rules[0] requires incipit-named stanza milestones; proposed_stanzas supplies adabberah, bekheh, geroni etc. Script instead creates root/stanza_1 through root/stanza_34. Boundaries match but these names do not implement reviewed identity design.",
+      "required_change": "Use canonical root + / + s[name] for canonical_parts_by_stanza values, keeping ordinal keys for lookup, or have structural reviewer explicitly approve ordinal canonical naming before registration.",
+      "resolution": "Parent explicitly confirmed deliberate stable ordinal stanza_N policy consistent with other new poems, retained incipit/performance IDs and no prior canonical stanza identities. Reviewer approves this documented design choice: boundaries correct and no canonical rename/duplicate is introduced.",
+      "receipt_note": "At last inspected receipt hash no rationale field yet present; approval binds parent explicit decision, not an inferred existing receipt field."
+    }
+  ],
+  "findings": [],
+  "operational_limits": [
+    "Script is one-shot: appended quote overlays and documentary marker are not deduplicated if rerun against already-applied plan. Current checked plan has no duplicate overlay bounds and one star marker. Apply to original bound plan or add idempotent checks before rerun.",
+    "Script binds unchanged source but does not verify input plan hash from repair inputs. Source unchanged is verified; current row assignment matches reviewed coordinates. Guard changed-plan reruns explicitly if used as repeatable pipeline stage.",
+    "Actual staging may contain stale files from older passes; provider uniqueness claim here covers current plan and in-memory emitted unit, not arbitrary leftover staged directory inventory.",
+    "Canonical provider resolver/index report, independent encoding review, source acceptance and PDF/HTML remain outside this review."
+  ]
+}
