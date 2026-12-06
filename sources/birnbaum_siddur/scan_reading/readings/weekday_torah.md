@@ -68,7 +68,7 @@ Let me also be counted among the righteous, so that thou mayest have compassion 
 
 ### gadelu — Hebrew 121–121; English 122–122
 
-גַּדְּלוּ לַיְיָ אִתִּי, וּנְרוֹמְמָה שְׁמוֹ יַחְדָּו.
+גַּדְּלוּ לַייָ אִתִּי, וּנְרוֹמְמָה שְׁמוֹ יַחְדָּו.
 
 Exalt the Lord with me, and let us extol his name together.
 
@@ -120,7 +120,7 @@ The way of God is perfect; the word of the Lord is pure; he is a shield to all w
 
 ### veatem — Hebrew 121–121; English 122–122
 
-וְאַתֶּם הַדְּבֵקִים בַּיְיָ אֱלֹהֵיכֶם, חַיִּים כֻּלְּכֶם הַיּוֹם.
+וְאַתֶּם הַדְּבֵקִים בַּייָ אֱלֹהֵיכֶם, חַיִּים כֻּלְּכֶם הַיּוֹם.
 
 And you who cling to the Lord your God are all alive today.
 
@@ -220,7 +220,7 @@ He has raised the honor of his people, the glory of his faithful followers, the 
 
 ### psalm24 — Hebrew 127–127; English 128–128
 
-לְדָוִד מִזְמוֹר. לַיְיָ הָאָֽרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹֽשְׁבֵי בָהּ.
+לְדָוִד מִזְמוֹר. לַייָ הָאָֽרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹֽשְׁבֵי בָהּ.
 
 A psalm of David. The earth and its entire contents belong to the Lord, the world and its inhabitants.
 
