@@ -1,0 +1,108 @@
+{
+  "status": "changes_required",
+  "approved": false,
+  "review_scope": "Frozen candidate A generated XML and service semantics for scans 282–303. Physical PDF/HTML proof excluded.",
+  "hashes": {
+    "/tmp/yk-day/selichot_s262_next/review_candidate_A/manifest.json": "cecd0fb0e7a591e2233b0a8e4093dbbe69b9831ca20c67c049e426f08694d30d",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_A/source_pages_resolved.json": "704ddfe59b1fdec48fd18b5bb566eceda5ba065dfc69fa30b5229bac9e17ea7b",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_A/recipe_draft.json": "ac0e439fb620be45af6ea0c58802c51a5b34e209bc23b4766c9eb564efa4e8f4",
+    "/tmp/yk-day/selichot_s262_next/paratext_plan_282_303.json": "5f61dae251ec78aee97c74038702f06522ca3f01f68d089decdb818195933889",
+    "/tmp/yk-day/selichot_s262_next/scripture_plan_282_303.json": "cf4e3149e1977a6780504c76b5882b963a440c036ee32f2f24db40eafc3e6dd4"
+  },
+  "verified": {
+    "frozen_manifest_files_matching": 1020,
+    "source_paragraphs_matched": {
+      "he": 140,
+      "en": 136
+    },
+    "comparison": "Compared source words, all Hebrew points and punctuation in all selected generated paragraphs (canonical Unicode equivalence, whitespace/wrap flow normalization, marked parenthesis apparatus and choice/abbr handled separately).",
+    "planned_quotation_spans_checked": 162,
+    "source_text_mismatches": [],
+    "quotation_span_mismatches": [],
+    "condition_profiles_per_witness": 32,
+    "condition_profiles_checked": 64,
+    "priests_calls_per_witness": 15,
+    "broad_responses_per_witness": 15,
+    "priestly_printed_notes_found": {
+      "he": 30,
+      "en": 30
+    },
+    "he_only_works_without_english": 4,
+    "avinu_malkenu_petitions_each_witness": 38,
+    "pardon_forgiveness_pair_included": true,
+    "early_or_late_seal_exclusive": true,
+    "frankfurt_alternate_placement": true,
+    "hayom_canonical_unit_sequence": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "21",
+      "teqabbel",
+      "23",
+      "24"
+    ],
+    "quote_boundaries": "Call quotation terminated inside each narrow fragment, and opposite responses independently sourced.",
+    "not_assessed": "No proof approval. No PDF, HTML or live resolver execution was performed in this pass."
+  },
+  "issues": [
+    {
+      "id": "repeated-provenance-as-label",
+      "scope": "source text fidelity",
+      "witnesses": [
+        "he",
+        "en"
+      ],
+      "evidence": "Each service emits 30 visible tei:note[@type=description] inside the thirty priestly row paragraphs (one per row). Each printed witness has only two headings. Rows 3..30 should carry semantic roles, without 28 duplicated literal labels per witness. Five additional literal role-metadata words in each Torah-procession witness repeat printed direction blocks, e.g. lowercase English reader printed even in the Hebrew service after s300-b6.",
+      "affected": [
+        "priestly_blessing_responses",
+        "torah_gaddelu",
+        "torah_lekha_haggedullah",
+        "torah_al_hakol",
+        "torah_vayaazor",
+        "torah_veattem_haddeveqim"
+      ],
+      "repair": "Handle metadata-only rows with semantic roles only. Use the source block for visible labels and deduplicate by physical impression. Check Kaddish and priestly formula metadata similarly."
+    },
+    {
+      "id": "frankfurt-direction-in-inactive-branch",
+      "scope": "conditional instruction placement",
+      "witnesses": [
+        "he",
+        "en"
+      ],
+      "evidence": "The starred s284-b11/s285-b9 note occurs only as a standoff commentary attached to repetition_vetechezeinah_closing. The Frankfurt service excludes that work, and neither Vetearav nor the service spine prints the direction while the priests approach.",
+      "repair": "Keep marker-to-note evidence while associating the note with the selected Frankfurt place or the unbiased branch junction. Verify a Frankfurt standalone route contains the complete direction once."
+    },
+    {
+      "id": "source-headings-emitted-as-description",
+      "scope": "source structure",
+      "witnesses": [
+        "he",
+        "en"
+      ],
+      "evidence": "No tei:head in either service. S292-b2 Avinu Malkenu and the page-top Torah-opening headings s298-b1/s299-b1 are descriptive notes. The Avinu Malkenu hierarchy and Torah-service divs exist, but the titles carry no heading semantics.",
+      "repair": "Use structural tei:head at the corresponding service div for actual titles, keeping Hebrew-only title unpaired where appropriate; do not double print running-head metadata."
+    },
+    {
+      "id": "priestly-occurrence-projection",
+      "scope": "resolvable biblical reference boundaries",
+      "witnesses": [
+        "he",
+        "en"
+      ],
+      "evidence": "All 15 call fragments are accurately attributed with separate bounded seg/@source, correctly excluding the broad responses. There is no addressable single occurrence-specific projection for each of the 3/5/7 calls. The existing numbers_6_24_to_26.xml canonical provider is the earlier n11/n12 printing and has different English wording. Neither that document nor any other source witness is a substitute for these exact distributed calls.",
+      "repair": "Expose occurrence-qualified, resolver-verified complete verse projections using the existing source spans, preserving one service reading and avoiding two canonical providers for the same edition-qualified URN."
+    },
+    {
+      "id": "missing-semantic-speaker-scopes",
+      "scope": "speech ownership",
+      "witnesses": [
+        "he",
+        "en"
+      ],
+      "evidence": "Both services omit role annotations on the reader’s Modim and its congregational companion. That makes a serial work list insufficient to recover their paired voices. Addir has no congregation role in either service and the Hebrew departure prayer has no kohanim role, despite their explicit printed directions. The Hebrew cantor direction introducing Shema continues through Echad; no ana applies to that continuation.",
+      "repair": "Apply place-specific semantic roles throughout those spans, using only printed notes for visible wording; represent the two Modim tracks at their common entry."
+    }
+  ]
+}

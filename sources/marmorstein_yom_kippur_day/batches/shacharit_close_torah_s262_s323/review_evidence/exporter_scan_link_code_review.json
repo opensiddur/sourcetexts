@@ -1,0 +1,78 @@
+{
+  "status": "changes_required",
+  "scope": "Independent review of the uncommitted exporter change in fix-conditional-scan-links. Release output and candidate E review are separate.",
+  "reviewer": {
+    "actual_model": "GPT-6.2 Astra",
+    "effort": "medium"
+  },
+  "worktree": "/home/efeins/.codex/worktrees/fix-conditional-scan-links/master",
+  "head": "94f3c227d155c959de26825d6b28a61347628188",
+  "diff_sha256": "6ec0a1e61630563396578a04cd5b7aff1163c1550a3c4e75ac02fadc8d8365f3",
+  "files": {
+    "opensiddur/exporter/html/assets/scan_links.js": "74ab59de1b7976b026b337c76852e5582285523153e11e33b85ee517bc13a8e9",
+    "opensiddur/tests/exporter/test_scan_links_js.py": "42be25686a1c87d84e5362c3279f907ef007d12b415b6e85d32878cfd114ae4b",
+    "opensiddur/exporter/cli_common.py": "dad7c621da62512f8187aaa92ef217f4a7b13258eb2d85ed728409b039a3b36a",
+    "opensiddur/exporter/html/assets/book.html": "d422b74d55c215bb28e1eb34824ce1db96933a1adfd407e3e1f40e5877852a9c",
+    "opensiddur/exporter/html/assets/reader.css": "4f15b1183f12f5840f51cd9f6e206a91a9c8b308712484474fc71e8afa592186",
+    "opensiddur/exporter/html/assets/reader.js": "cf45f9a3a6549e3cc199f05a5d5068eb2f450a185faad22d80fadb197f7d02fb",
+    "opensiddur/exporter/html/html.py": "dcf80463046c23fafe4bd376550d3adbe733b128213c205ca32d31e566f05bed",
+    "opensiddur/exporter/html/html.xslt": "f178f4d4958735be50fb02f3bae8aefd9ada4a24c0996c3dc5c1dd9869b4198e",
+    "opensiddur/exporter/scan_links.py": "5a3950aac0ab52ec465f930aad193e0d3b9d6adc1e89266bf3fc9bf81adfc842",
+    "opensiddur/exporter/tex/latex.py": "40c9e7349c98a67d280861fef172862901e16945e6f20bd1c4e74085eca38c59",
+    "opensiddur/tests/exporter/test_scan_links.py": "7e603ee68f757d2514d2129d2dc23a62ef959e71e87067f09d302962641ea660"
+  },
+  "findings": [
+    {
+      "severity": "blocking",
+      "id": "fixed-print-loses-scan-when-rubric-discarded",
+      "source": [
+        "opensiddur/exporter/scan_links.py:324",
+        "opensiddur/exporter/tex/latex.py:399",
+        "opensiddur/exporter/tex/reledmac.xslt:2777",
+        "opensiddur/exporter/tex/reledmac.xslt:4057"
+      ],
+      "actual_experiment": "Constructed an interleaved compiled pair with Hebrew words in the primary column. The English column begins with a source-marked English instruction followed by a separately marked English body paragraph on the same page, en10.jpg. Ran mark_scan_links(reader_may_hide=False), then the actual reledmac stylesheet via its test helper. instructions-from=both: one link, both English texts. instructions-from=primary: zero en10 links, rubric dropped, English body still visible.",
+      "expected": "One en10 link in the surviving English text on either setting. Determine the candidates on the actual emitted leaf sequence after rubric selection. combined matching echoed rubrics can be suppressed by the same XSLT stage."
+    },
+    {
+      "severity": "blocking",
+      "id": "static-default-html-repeats-visible-scan",
+      "source": [
+        "opensiddur/exporter/html/html.py:817",
+        "opensiddur/exporter/html/assets/scan_links.js:4",
+        "opensiddur/exporter/html/html.xslt:396"
+      ],
+      "evidence": "Progressive no-script HTML currently embeds only scope_css for its initial state. The build emits all conservative scan candidates without any precomputed repeat class. The sole writer of scan-link-repeat is the script. For the verified optional scan-300 cluster and unconditional scan-300 Gadlu, the default unresolved/visible cluster therefore still gives two successive page-300 controls.",
+      "expected": "Compute default/documentary-path repeat suppression at build time. The live helper should then replace or remove the default repeat flags when the reader changes settings. Recheck with scripting disabled."
+    },
+    {
+      "severity": "medium",
+      "id": "unmatched-end-clears-fixed-print-state",
+      "source": [
+        "opensiddur/exporter/scan_links.py:356"
+      ],
+      "actual_experiment": "Ran the new fixed print scan pass on source page 1, words Alpha, an endConditional whose start lies outside the extraction, source page 1, words Beta. Both pbs retained scan-link=true. This occurs because index is None clears all states even in fixed print mode.",
+      "expected": "A sliced conditional delimiter cannot alter the visible print path; the one transition to page 1 suffices."
+    },
+    {
+      "severity": "low",
+      "id": "double-live-scan-pass",
+      "source": [
+        "opensiddur/exporter/html/assets/reader.js:357",
+        "opensiddur/exporter/html/assets/reader.js:362"
+      ],
+      "evidence": "On every actual stylesheet or column change the first refresh runs before keepInPlace and the second immediately afterwards. Each call clears repeat flags, queries computed styles and reapplies repeat flags across the entire book.",
+      "expected": "Run the final CSS/columns update and refresh once per apply, retaining the order required by scroll anchoring."
+    }
+  ],
+  "positive_checks": [
+    "The live helper restores previous candidates before computing visible pages, reads actual CSS visibility, scopes the last URL by lane, and allows genuine returns to a previously visited page.",
+    "The project, role and edition lane key follows primary full-width passages and separates witnesses.",
+    "The new reversible route test covers changing the hidden optional passage. It uses a simulated DOM, so release HTML requires actual browser testing."
+  ],
+  "regression_verification": [
+    "No-JavaScript default output and JS-enabled live toggles must each expose the first and subsequent page changes exactly once per witness/edition.",
+    "Exercise primary/alt/both/combined instruction selection with same-page and changed-page fixture URLs through the final TeX transformation.",
+    "Use actual candidate E outputs for print and HTML acceptance after the implementation is revised."
+  ]
+}
