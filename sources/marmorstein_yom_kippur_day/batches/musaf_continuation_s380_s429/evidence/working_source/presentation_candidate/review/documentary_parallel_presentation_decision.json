@@ -1,0 +1,70 @@
+{
+  "decision": "approve",
+  "scope": "Presentation acceptance only: documentary_parallel PDF and HTML for Yom Kippur daytime scans 380–429. Not a claim that the 703-scan volume is complete. Source readings, bilingual word streams, canonical identities/stanzas, encoding and runtime conditions are left to the other reviews.",
+  "reviewer_model": "claude-opus-5-5",
+  "requested_reasoning": "medium",
+  "blockers": [],
+  "nonblocking_limitations": [
+    "Running head 'סדר.' continues past Ammitz Koach onto the later epilogues (PDF 337–353, printed 329–345) and onto the end-matter pages (PDF 354 Metadata/Legal/Credits, PDF 355 Sources). The source's running head is מוסף ליום כפור. This is a carried-over page mark, not a structural problem: the heading itself is placed correctly with no English head, and it comes after the Ark closure (PDF 326, HTML s398/s399, Contents jump).",
+    "Marked conditional and small-print groups that the source prints in parentheses are shown in square brackets in both PDF and HTML. Example: s416 prints '(אשרי עין ראתה טירות … נפשנו:)'; PDF 342 shows '[…]'. The marked types are kept. This is the renderer's normal convention.",
+    "The English rubrics printed on the Hebrew page ('In Frankfurt a. M. …', '(In Frankfurt a. M. they begin again here)', 'In most communities …', '(Here follow the סליחות)') appear in both columns. I checked scans s414 and s416: the source really does print them in italic English on the Hebrew page, followed by 'ובמיץ אומרים זה.', so the duplication is faithful. The output sets them in bold rather than the source's italic.",
+    "Note popovers at 1280 and 390 (note-132, note-160) have a horizontal scrollbar, and the note's own number inside the popover is partly cut off ('16…', '13…'). The note text is fully visible, and the anchor number in the running text is complete. Cosmetic only.",
+    "In HTML, Hebrew is set noticeably smaller than English at both widths. Vowels, dagesh and other pointing are still legible in every screenshot I opened.",
+    "PDF and HTML note numbers differ by about +2 (for example, PDF 130 is HTML 132). Each is in reading order within its own medium.",
+    "The font/box report lists 2494 underfull boxes, 0 overfull boxes and no missing glyphs. I found no visible damage on any new page."
+  ],
+  "qa_assessment": {
+    "boundary": "Pages 1–309 are pixel-identical to the baseline (previous-page comparison report). New content starts at PDF 310 with the אליך תלויות row (s380). The earlier Frankfurt note, bracketed Adir Adirenu block and divider sit just before it.",
+    "title_and_book_metadata": "Page 1 shows the title, WH, וואלף ב\"ר שמשון ז\"ל איש היידנהיים, Volume IV, and a source backlink. Page 2 is blank. Running heads, page numbers and recto/verso margins alternate correctly.",
+    "clipping_overlap_lost_words": "None found on PDF 310–356 or on any 1280/390 screenshot. Rows that run across a page break continue correctly in both columns.",
+    "hebrew_pointing": "Legible in PDF and HTML at both widths.",
+    "columns_and_rows": "Call/response rows (ח'/ק'/קו\"ח, חזן/קהל, 'וכל מאמינים', שנת, אשרי עין, Mar'eh Kohen) line up row by row. On mobile, every call and every response is shown Hebrew first, then its translation; whole poems are never stacked as one block.",
+    "translation_gaps": "Bracketed Hebrew with no English counterpart is shown as an empty column, not filled with substitute English. No invented English heading for סדר.",
+    "notes_and_anchors": "Numbered in reading order: PDF 130–158, HTML 132–160. The s420 signed alternate is footnote 145 on PDF 337 (HTML note 147). The period before the anchor and the sof-pasuq after it are both kept, and the parentheses are gone from the recited text.",
+    "printed_errors": "'rebulid' (PDF 322, HTML s392), 'jov' (PDF 347, HTML s422), 'May it by Thy will' and 'shew' all appear exactly as printed.",
+    "source_backlinks": "Margin arrows appear only at page changes, with one marker per scan from 380 to 429. Scan 385 (English) starts on PDF 313 and scan 384 (Hebrew) on PDF 314 because the two languages break pages independently; this is expected. Archive URLs n379–n428 match scans 380–429.",
+    "reprise_links": "PDF 325 has the link on 'החזן חוזר בקול רם הוא אלהינו וכו׳'; the red box around it is a non-printing viewer overlay. Its target, section*.39, is on PDF 324. The HTML reprise screenshots land on the 'הוא אלהינו, אין עוד' row, as recorded in the supplied click report.",
+    "ritual_roles_and_conditions": "Role labels are in colour. Frankfurt/Metz rubrics, Sabbath conditionals with '(On the Sabbath)' paired to '(אם שבת:)', nested Ashrei and small-print blocks are marked. English counterparts with no source marking stay unbracketed.",
+    "contents_and_bookmarks": "No printed Contents in the PDF, as intended. The HTML Contents jump lands on 'סדר.'. section*.40 sits on the heading page (PDF 326).",
+    "colophon": "Metadata and Legal pages show the CC0 licence URL. Credits list Codex as markup editor and transcriptionist, from opensiddur.org. Sources cite Marmorstein 1965 (Basle, Victor Goldschmidt Publishers), Heidenheim arrangement, Marmorstein translation, Varady imaging, with the archive.org URL. Genizah notice on the last page.",
+    "medium_convention": "Hebrew on the left in the PDF and on the right in HTML, as established."
+  },
+  "images_inspected": {
+    "manifest": "/tmp/yk-day/musaf_s380_next/presentation_candidate/review/documentary_parallel_presentation_manifest.json",
+    "pdf_pages": "review/pdf/documentary_parallel/page-001.png, page-002.png, page-309.png through page-356.png (all 48)",
+    "desktop_1280": "review/documentary_parallel-1280-s380.png through -s429.png (all 50; hash-identical pairs opened separately)",
+    "mobile_390": "review/documentary_parallel-390-s380.png through -s429.png (all 50)",
+    "interaction": "interaction-documentary_parallel-{1280,390}-{contents,note-132,note-160,reprise}.png (all 8)",
+    "source_scans_checked": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s380.jpg, s406.jpg, s407.jpg, s414.jpg, s416.jpg",
+    "failed_opens": 0
+  },
+  "reports_read": [
+    "review/pdf_qa_documentary_parallel.json (partial: page map, s380–405 backlink entries, named destinations, internal links)",
+    "review/previous_page_comparison_documentary_parallel.json",
+    "review/documentary_parallel_font_and_box_qa.json",
+    "review/browser.json (first 120 lines only)",
+    "musaf_s380_next/s420_variant_reading_addendum.json",
+    "musaf_s380_next/questions/s420_variant_context.json"
+  ],
+  "reports_not_opened": [
+    "review/accepted379_compiled_prefix.json",
+    "presentation_candidate/compiled_row_qa.json",
+    "musaf_s380_next/runtime_conditional_closure_review.json",
+    "musaf_s380_next/canonical_stanza_resolution_review.json",
+    "musaf_s380_next/closure_generated_review.json",
+    "musaf_s380_next/signed_variant_completion_review.json"
+  ],
+  "artifact_hashes_from_manifest": {
+    "exports/documentary_parallel/book.pdf": "c05f31bb1c1eb6508d82673ca1c0f3b35fb39c96b7145b1f2959d0a6b01b4192",
+    "exports/documentary_parallel/book.html": "df2f5d2388d06987acaeedcbe2be85150889055103d66c678564ca6857eb45a7",
+    "exports/documentary_parallel/print.xml": "7136377fffe8912c62d2eba69b9158fcb2862ec1e8a19a544ce4a839804aee94",
+    "exports/documentary_parallel/electronic.xml": "38093c4582709884e1de264cc29e58a145ceed9714b655b53d67ee93f152fa4e",
+    "hash_check": "Not recomputed (no shell). The book.pdf value matches pdf_sha256 in pdf_qa_documentary_parallel.json and final_pdf_sha256 in the previous-page comparison."
+  },
+  "not_independently_verified": [
+    "Bookmark outline nesting and extent (not visible in page images).",
+    "The 1222 runtime checks, the 264 Haochez transclusions, and the 366 rows / 732 word streams of bilingual text.",
+    "Browser clicks (only the supplied trusted-click results were relied on).",
+    "Six of the eleven supplied reports were not opened (listed above); the PDF QA and browser reports were read only in part."
+  ]
+}
