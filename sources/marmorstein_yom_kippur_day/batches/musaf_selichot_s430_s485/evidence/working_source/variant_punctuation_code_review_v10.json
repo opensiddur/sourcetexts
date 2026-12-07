@@ -1,0 +1,42 @@
+{
+  "status": "changes_requested_control_boundary_exit",
+  "code_sha256": "68c7c884dd501c46576d0d0648f9c34d87e1927eacc1e480e6f6f0ad1fdddbb6",
+  "test_sha256": "9ca3e2024e3fb192b376f4e3641800f67dc98f099d6b0ebbe9b9d1b07e03a6fc",
+  "validation_sha256": "b79867a2f1ceb61d3865458e241cf1faaa527acb1e7d16e9e9d99febb273c1a6",
+  "tests": {
+    "exit_code": 0,
+    "output": "................                                                [100%]\n16 passed, 9 subtests passed in 0.20s\n"
+  },
+  "native_record_projection": {
+    "files_verified_and_exercised": 250,
+    "changed": [
+      "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main.xml",
+      "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main_service_rows.xml"
+    ],
+    "effect": "Only two ASCII separator spaces disappear in each file, immediately after the Al Chet variant anchor and enclosing segment."
+  },
+  "probe_cases": [
+    {
+      "input": "מלה<anchor xml:id=\"v\"/> <j:conditional><seg>:</seg></j:conditional>",
+      "changed": false,
+      "output": "מלה<anchor xml:id=\"v\"/> <j:conditional><seg>:</seg></j:conditional>"
+    },
+    {
+      "input": "<j:conditional><seg>מלה<anchor xml:id=\"v\"/> </seg></j:conditional> :",
+      "changed": true,
+      "output": "<j:conditional><seg>מלה<anchor xml:id=\"v\"/></seg></j:conditional>:"
+    },
+    {
+      "input": "<choice><expan>שנית</expan><abbr>מלה<anchor xml:id=\"v\"/> </abbr></choice> :",
+      "changed": true,
+      "output": "<choice><expan>שנית</expan><abbr>מלה<anchor xml:id=\"v\"/></abbr></choice>:"
+    }
+  ],
+  "findings": [
+    "When the variant anchor is inside a conditional or last branch of a choice, the flat stream has no exit events. It can cross out and consume whitespace belonging to a different visibility scope. For example if the conditional is hidden, outside text ending with a space before the printed colon changes. The base citation matcher permits anchors inside retained conditional or abbr text.",
+    "The three added tests cover field/attribute preservation, ordinary word and paragraph boundaries and unrelated notes. Add entry and exit boundary probes."
+  ],
+  "limitations": [
+    "The corpus check applies the actual helper to all 250 hashed v9 generated trees. It does not claim a v10 build or schema validation."
+  ]
+}

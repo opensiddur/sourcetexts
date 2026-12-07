@@ -1,0 +1,15 @@
+{
+  "status": "historical_receipt_binding_failure_resolved",
+  "prior_failed_report_sha256": "599b3478d2122e3a95e137095e1be177fce0974bd2624ae545e6e2a77e273675",
+  "scope": "Recorded observation of the failed first guard-review run; this is an explicit history receipt, not a reconstructed byte copy of the superseded report.",
+  "observed_failures": [
+    "final code hash mismatch",
+    "code changed during guard"
+  ],
+  "clarification": "The second check message compared code to a stale closure hash; no actual during-guard code mutation was independently established. All XML equivalence checks already passed.",
+  "stale_closure_code_sha256": "541cc6f9c4b09b9813dc9ad1e1be4972aa4cd5ccf817cd64bf0e2ffd5e6fce05",
+  "actual_final_code_sha256": "b6a327445a48c432a33ec0ac8284ab8b994ade75389af9ccd16112da0c3d6123",
+  "resolution": "Independent code reviewer refreshed the closure receipt; explicit collector output argument was also independently reversed to the former local events closure, recovering the former code hash exactly. Final guard checks rerun.",
+  "failed_binding_did_not_mask_project_or_source_change": true,
+  "later_timing_disclosure": "Parent subsequently confirmed applying explicit collector-parameter refactor during active guard. See guard_collector_refactor_equivalence_v10.json for the complete honest execution/equivalence binding; the earlier clarification records what was known at that failed run, not a claim that code remained frozen."
+}

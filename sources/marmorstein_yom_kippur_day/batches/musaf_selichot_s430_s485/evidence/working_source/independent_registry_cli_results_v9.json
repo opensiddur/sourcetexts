@@ -1,0 +1,88 @@
+{
+  "results": {
+    "registry": {
+      "exit_code": 0,
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "/home/efeins/.codex/visualizations/2026/11/08/01a1bd21-7b3c-7f01-87c4-2a96842e88bc/musaf_s430_working_cache/independent_registry_cli_v9.py",
+        "--project-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/project",
+        "--registry",
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry",
+        "--reference-db",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/reference.db",
+        "--check"
+      ],
+      "log": "independent_registry_v9.log",
+      "sha256": "89e67f285b1e6dbd2b320462c017ccb3048d7f327c4b2fcb575df36ceb28c533",
+      "tail": [
+        "INFO: prayerbook_for_the_eve_of_atonement-heidenheim-1965-he still emits 1 URN(s) recorded as aliases; pending migration",
+        "INFO: prayerbook_for_the_eve_of_atonement-marmorstein-1965-en still emits 1 URN(s) recorded as aliases; pending migration",
+        "INFO: tanakh-jps-1917-en/isaiah.xml: urn:x-opensiddur:contributor:en.wikisource.org/EFeinstein is credited but not registered; add a line to give it a label",
+        "72210 record(s): 38401 canonical, 10 alias, 33799 context. 0 error(s), 0 warning(s), 3 note(s)."
+      ]
+    },
+    "names": {
+      "exit_code": 0,
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.common.validate_names",
+        "--project-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/project",
+        "--settings-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/settings",
+        "--registry",
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry",
+        "--check",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      ],
+      "log": "independent_names_v9.log",
+      "sha256": "9f39b95a41e9a24388d8b4c20a0031163bf04e2588723d72e818d234ce50fa0f",
+      "tail": [
+        "0 naming error(s); see specs/NAMING_SCHEME.md"
+      ]
+    },
+    "features": {
+      "exit_code": 0,
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.exporter.validate_features",
+        "--project-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/project",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      ],
+      "log": "independent_features_v9.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tail": []
+    },
+    "books": {
+      "exit_code": 0,
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.exporter.books",
+        "--project-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/project",
+        "--settings-directory",
+        "/tmp/yk-day/musaf_s430_next/presentation_candidate/settings",
+        "--check",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_hebrew",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_parallel"
+      ],
+      "log": "independent_books_v9.log",
+      "sha256": "ca77e90abdac116be3d850b171764b310b70027a625daddf254484a5e0ca3752",
+      "tail": [
+        "ok      prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_hebrew: prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml",
+        "ok      prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_parallel: prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml",
+        "2 of 2 books ok"
+      ]
+    }
+  },
+  "registry_cli": "Public urn_registry.main, replacing only the database constructor with SQLite mode=ro and query_only after inspecting its unconditional schema/version stamp write. Current index version checked on open.",
+  "db_sha256_before": "9f45700d30a309bcaf0e4c26d2eac7f287103e3fc0d7bffeb2ad038b4749b747",
+  "db_sha256_after": "9f45700d30a309bcaf0e4c26d2eac7f287103e3fc0d7bffeb2ad038b4749b747"
+}
