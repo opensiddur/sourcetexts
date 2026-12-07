@@ -1,0 +1,99 @@
+{
+  "status": "approved_registry_only_CI_completion",
+  "reviewer": {
+    "agent": "/root/musaf_generated_scope_review",
+    "model": "inherited; exact runtime identifier not exposed",
+    "reasoning": "inherited; not exposed"
+  },
+  "inputs": [
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/registry_ci_completion.json",
+      "sha256": "020a0fad5721e1eaa5f0a1202c7619ab6851799f6e74db680765f82c114f0c84"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/registry_ci_completion_check.log",
+      "sha256": "a476168ab0f36e52a249f2f05dd7d9a4da8b4878ec2d76d1f9f56169317d4a10"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/accepted_input_freeze.json",
+      "sha256": "dddf0f60a6bb5b024baee4494d453befa9516e065056e62b184897472671e3fd"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+      "sha256": "778a85b19efd2eb7123c19fe50d11d334c10b3d298f62fc4d6777b1bb2e75fa1"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/siddur.jsonl",
+      "sha256": "3dfd218e07ce7522f45583130e84f1daea7e29bea6c7283666ebe5468c982c72"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/contributor.jsonl",
+      "sha256": "1722a4e9bbdd0c4b99575f611004c26f58b7b6e8d96597e4c12950e8872d6b2e"
+    }
+  ],
+  "registry_deltas": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/siddur.jsonl",
+      "HEAD_sha256": "58121198a4780fd6835cb4b1fb64a70f5fc2a45cd4e428278eae24f8c944ed77",
+      "current_sha256": "3dfd218e07ce7522f45583130e84f1daea7e29bea6c7283666ebe5468c982c72",
+      "added_records": 3610,
+      "removed_records": 0,
+      "modified_existing_records": 0
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/contributor.jsonl",
+      "HEAD_sha256": "cf406ddbd5117feb2a1e1788a47a37202726b4b49dea701a73382b37afec6db4",
+      "current_sha256": "1722a4e9bbdd0c4b99575f611004c26f58b7b6e8d96597e4c12950e8872d6b2e",
+      "added_records": 1101,
+      "removed_records": 0,
+      "modified_existing_records": 0
+    }
+  ],
+  "verified": {
+    "new_structural_context_records": 3610,
+    "actual_accepted_unique_contexts_now_registered": 2405,
+    "additional_required_ancestor_contexts": 1205,
+    "new_canonical_prayer_poem_or_Bible_identities": 0,
+    "missing_parents": 0,
+    "global_duplicate_URN_records": 0,
+    "all_registry_records": 65464,
+    "status_counts": {
+      "context": 27063,
+      "canonical": 38391,
+      "alias": 10
+    },
+    "contributor_file_byte_exact_to_origin_main_and_merged_94077ef": true,
+    "accepted_XML_files_unchanged": 1474,
+    "accepted_staged_PDF_HTML_compiled_artifacts_unchanged": 8,
+    "frozen_processor_inputs_unchanged_except_expected_registries_and_guide": 19,
+    "guide_added_lines": 6
+  },
+  "refreshed_reference_database": {
+    "path": "/home/efeins/.codex/visualizations/2026/11/08/01a1bd21-7b3c-7f01-87c4-2a96842e88bc/musaf_s380_working_cache/presentation_candidate/reference.db",
+    "size_bytes": 287961088,
+    "project_count": 5699,
+    "accepted_book_indexed_files_exact_hash_match": 1474,
+    "unique_emitted_contexts_equal_to_actual_XML": 2405,
+    "mode": "SQLite URI mode=ro"
+  },
+  "upstream_contributors": {
+    "origin_main_commit": "e1db5a863caedba35dcf3886c4b6be7239ffaede",
+    "merged_contributor_commit": "94077ef8d9b2a435216ccd85ff9d895db9c827e5",
+    "contributor_sha256": "1722a4e9bbdd0c4b99575f611004c26f58b7b6e8d96597e4c12950e8872d6b2e"
+  },
+  "findings": [],
+  "decisions": [
+    "All new text records are explicitly context status under the continuation prefix; their canonical prayers, poems and Scripture remain separately identified. Every added record has its exact slash-parent, and all parents resolve.",
+    "The1101contributor record additions are an exact upstream file synchronization, not new local credits. The receipt correctly reports1101delta lines;1100missing-credit diagnostics need not equal all upstream-added records.",
+    "All2405actual XML-emitted contexts match the refreshed database; all1474indexed file hashes equal accepted XML. The final full registry log is consistent with65464records and zero errors/warnings.",
+    "The six-line instruction addition accurately requires actual DB/project cross-checks, preserves context/canonical distinction and documents upstream contributor reconciliation."
+  ],
+  "nonblocking_notes": [
+    "Two already-known YomKippur-eve alias-emission notes remain.",
+    "The existing JPSIsaiah EFeinstein foreign-namespace credit note remains; this delta introduces no new warning/error."
+  ],
+  "limitations": [
+    "This review is registry metadata and hash-preservation closure only; no source/export rereview or regeneration was performed.",
+    "No code, registry, source, project or export edits were made. Read-only DB access only."
+  ]
+}
