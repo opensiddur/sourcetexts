@@ -1,0 +1,29 @@
+{
+  "status": "schema_change_and_one_importer_guard_requested",
+  "schema": {
+    "reason": "The guide documents tei:num value=4 for written source numbering and distinguishes it from a divine-name abbreviation. The core module include list at jlptei.odd.xml line 133 omits the standard TEI num element; numeric from iso-fs handles values in feature structures and is unrelated.",
+    "fix": "Include num in the TEI core module; retain its standard value attribute and phrase class. No local element or special relaxation of the instruction-note content model needed. Regenerate the derived RNG, Schematron and compiled Schematron using scripts/build-schema.sh, and add a compiled-schema regression for a num in an instruction note with the printed letter and geresh. Verify in the actual failing selichot_opening_service plus full build."
+  },
+  "exporters": {
+    "probe": "probe_num_render.py",
+    "actual_html_and_TeX_transforms": "An instruction containing <tei:num value=\"5\">ה׳</tei:num> emitted the literal once; its HTML text and complete TeX transformation respectively matched the identical input with plain literal text. No display change is required for the number. The source and compiled XML retain its numeric semantics; current HTML does not expose @value as machine-readable metadata."
+  },
+  "printing_guards": {
+    "finding": "Current changes verify the raw recipe hashes, compare owner rerenders via shared normalized_xml against normalized verified snapshots, and match exact on-disk candidate bytes only against trusted historical or current trees. Additional trailing LF on the provider, caller, or initial module still fails the existing guard tests. Full preflight progressed beyond the prior failure in attempt 2.",
+    "focused_tests": "13 passed and 18 subtests passed across test_marmorstein_yom_kippur_day_printed_reprises and scan/test_numbered_words."
+  },
+  "numbering_findings": [
+    {
+      "severity": "actionable",
+      "scope": "rubric_source_pages / rubric_words in marmorstein_rosh_hashanah_1/build.py",
+      "problem": "Paginated rubric takes a separate early return above numeric marking and rubric_source_pages does not include numbers in its forbidden combinations. A valid two-page rubric with one explicit Hebrew number silently emitted zero num elements.",
+      "requested": "Reject nonempty numbers on a paginated rubric in its existing incompatible-field check and add a regression, or explicitly support number decisions across page boundaries. Current scope needs only the rejection."
+    },
+    {
+      "scope": "source number helper",
+      "finding": "The direct helper enforces explicit literal/value/count, rejects ambiguous and overlapping matches and preserves matched spelling. In an English rubric the helper passes surrounding chunks to mixed_words but writes the num literal directly; if such cross-language tokens are later introduced, assert language/direction handling for the printed Hebrew numerals."
+    }
+  ],
+  "scope_limits": "Verified exact transforms with one synthetic Hebrew instruction and the focused importer tests. No full PDF or interactive review performed here.",
+  "source_log_sha256": "77ca6bdbb2d3aaa784e1d95645abf1d28d911ff0fcd89f1cccb68aa16241359c"
+}
