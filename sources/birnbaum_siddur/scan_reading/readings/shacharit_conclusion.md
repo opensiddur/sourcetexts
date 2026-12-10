@@ -194,7 +194,7 @@ They receive it from one another, and say: “Holy in the highest heavens, his d
 
 Then a wind lifted me up, and I heard behind me a mighty sound: “Blessed be the glory of the Lord from his abode.”
 
-וּנְטָלַֽתְנִי רוּחָא, וּשְׁמָעִית בַּתְרַי קָל זִֽיעַ שַׂגִּיא דִּמְשַׁבְּחִין וְאָמְרִין: בְּרִיךְ יְקָרָא דַיְיָ מֵאֲתַר בֵּית שְׁכִינְתֵּהּ.
+וּנְטָלַֽתְנִי רוּחָא, וּשְׁמָעִית בַּתְרַי קָל זִֽיעַ שַׂגִּיא דִּמְשַׁבְּחִין וְאָמְרִין: בְּרִיךְ יְקָרָא דַייָ מֵאֲתַר בֵּית שְׁכִינְתֵּהּ.
 
 Then a wind lifted me up and I heard behind me a great moving sound of those who uttered praises, saying: “Blessed be the glory of the Lord from the {pb:134}place of his divine abode.”
 
@@ -250,11 +250,11 @@ O Lord, save us; may the King answer us when we call.
 
 So that my soul may sing praise to thee, and not be silent; Lord my God, I will thank thee forever.
 
-בָּרוּךְ הַגֶּֽבֶר אֲשֶׁר יִבְטַח בַּיְיָ, וְהָיָה יְיָ מִבְטַחוֹ.
+בָּרוּךְ הַגֶּֽבֶר אֲשֶׁר יִבְטַח בַּייָ, וְהָיָה יְיָ מִבְטַחוֹ.
 
 Blessed is the man who trusts in the Lord; the Lord will be his protection.
 
-בִּטְחוּ בַיְיָ עֲדֵי עַד, כִּי בְּיָהּ יְיָ צוּר עוֹלָמִים.
+בִּטְחוּ בַייָ עֲדֵי עַד, כִּי בְּיָהּ יְיָ צוּר עוֹלָמִים.
 
 Trust in the Lord forever and ever, for the Lord God is an everlasting stronghold.
 
@@ -504,7 +504,7 @@ He will requite them for their crime, and destroy them for their wickedness; the
 
 ### psalm_95_opening — Hebrew 143–145; English 144–146
 
-לְכוּ נְרַנְּנָה לַיְיָ, נָרִֽיעָה לְצוּר יִשְׁעֵֽנוּ.
+לְכוּ נְרַנְּנָה לַייָ, נָרִֽיעָה לְצוּר יִשְׁעֵֽנוּ.
 
 Come, let us sing to the Lord; let us acclaim our saving Stronghold.
 
@@ -630,7 +630,7 @@ One thing I ask from the Lord, one thing I desire—that I may dwell in the hous
 
 Surely, he will hide me within his own tabernacle in the day of distress; he will conceal me in the shelter of his tent; he will set me safe upon a rock.
 
-וְעַתָּה יָרוּם רֹאשִׁי עַל אֹיְבַי סְבִיבוֹתַי, וְאֶזְבְּחָה בְאָהֳלוֹ זִבְחֵי תְרוּעָה; אָשִֽׁירָה וַאֲזַמְּרָה לַיְיָ.
+וְעַתָּה יָרוּם רֹאשִׁי עַל אֹיְבַי סְבִיבוֹתַי, וְאֶזְבְּחָה בְאָהֳלוֹ זִבְחֵי תְרוּעָה; אָשִֽׁירָה וַאֲזַמְּרָה לַייָ.
 
 Thus my head shall be high above all my foes around me; I will offer sacrifices within his tabernacle to the sound of trumpets; I will sing and chant praises to the Lord.
 
@@ -646,7 +646,7 @@ In thy behalf my heart has said: “Seek you my presence”; {pb:150}thy presenc
 
 Hide not thy face from me; turn not thy servant away in anger; thou hast been my help; do not abandon me, forsake me not, O God my Savior.
 
-כִּי אָבִי וְאִמִּי עֲזָבֽוּנִי, וַיְיָ יַאַסְפֵֽנִי.
+כִּי אָבִי וְאִמִּי עֲזָבֽוּנִי, וַייָ יַאַסְפֵֽנִי.
 
 Though my father and mother have forsaken me, the Lord will take care of me.
 
@@ -754,7 +754,7 @@ The man who lives in splendor and understands not is like the beasts that perish
 
 ## Sunday Psalm 24 — Hebrew 139; English 140
 
-לְדָוִד מִזְמוֹר. לַיְיָ הָאָֽרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹֽשְׁבֵי בָהּ.
+לְדָוִד מִזְמוֹר. לַייָ הָאָֽרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹֽשְׁבֵי בָהּ.
 
 A psalm of David. The earth and its entire contents belong to the Lord, the world and its inhabitants.
 

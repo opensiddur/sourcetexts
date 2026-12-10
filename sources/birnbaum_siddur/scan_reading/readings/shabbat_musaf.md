@@ -183,7 +183,7 @@ Following are the psalms which the Levites used to recite in the Temple.
 
 ### Tamid: sunday — 409/410
 
-בַּיּוֹם הָרִאשׁוֹן הָיוּ אוֹמְרִים: לַיְיָ הָאָרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹשְׁבֵי בָהּ.
+בַּיּוֹם הָרִאשׁוֹן הָיוּ אוֹמְרִים: לַייָ הָאָרֶץ וּמְלוֹאָהּ, תֵּבֵל וְיֹשְׁבֵי בָהּ.
 
 On Sunday they used to recite: “The earth and its entire contents belong to the Lord; the world and its inhabitants.”
 
@@ -423,7 +423,7 @@ This is the burnt-offering of each Sabbath, in addition to the daily burnt-offer
 
 ### Offerings: numbers/28/11 — 397/398
 
-וּבְרָאשֵׁי חָדְשֵׁיכֶם תַּקְרִיבוּ עֹלָה לַיְיָ: פָּרִים בְּנֵי בָקָר שְׁנַיִם, וְאַיִל אֶחָד, כְּבָשִׂים בְּנֵי שָׁנָה שִׁבְעָה, תְּמִימִם.
+וּבְרָאשֵׁי חָדְשֵׁיכֶם תַּקְרִיבוּ עֹלָה לַייָ: פָּרִים בְּנֵי בָקָר שְׁנַיִם, וְאַיִל אֶחָד, כְּבָשִׂים בְּנֵי שָׁנָה שִׁבְעָה, תְּמִימִם.
 
 And on your new moon festivals you shall offer as a burnt-offering to the Lord two young bullocks, one ram and seven yearling male lambs without blemish.
 
@@ -435,7 +435,7 @@ Hope in the Lord; be strong and brave, and hope in the Lord.
 
 ### Kaveh: samuel_1/2/2 — 405/406
 
-אֵין קָדוֹשׁ כַּיְיָ, כִּי אֵין בִּלְתֶּךָ, וְאֵין צוּר כֵּאלֹהֵינוּ.
+אֵין קָדוֹשׁ כַּייָ, כִּי אֵין בִּלְתֶּךָ, וְאֵין צוּר כֵּאלֹהֵינוּ.
 
 None is holy like the Lord; there is none but thee; no stronghold is steadfast like our God.
 

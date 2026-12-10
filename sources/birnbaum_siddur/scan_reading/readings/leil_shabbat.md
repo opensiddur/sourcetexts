@@ -273,7 +273,7 @@ My comrades, bless the Lord whose food we ate!|We ate and have some left, as God
 
 ### Tzur Mishelo
 
-הַזָּן אֶת עוֹלָמוֹ, רוֹעֵֽנוּ אָבִֽינוּ, אָכַֽלְנוּ אֶת לַחְמוֹ וְיֵינוֹ שָׁתִֽינוּ, עַל כֵּן נוֹדֶה לִשְׁמוֹ, וּנְהַלְלוֹ בְּפִֽינוּ, אָמַֽרְנוּ וְעָנִֽינוּ: אֵין קָדוֹשׁ כַּיְיָ.
+הַזָּן אֶת עוֹלָמוֹ, רוֹעֵֽנוּ אָבִֽינוּ, אָכַֽלְנוּ אֶת לַחְמוֹ וְיֵינוֹ שָׁתִֽינוּ, עַל כֵּן נוֹדֶה לִשְׁמוֹ, וּנְהַלְלוֹ בְּפִֽינוּ, אָמַֽרְנוּ וְעָנִֽינוּ: אֵין קָדוֹשׁ כַּייָ.
 
 He feeds his world—our Shepherd, our Father;|His was the bread we ate, his the wine we drank;|Hence, let us thank and praise him with our lips,|Chanting: There is none holy like the Lord!
 
