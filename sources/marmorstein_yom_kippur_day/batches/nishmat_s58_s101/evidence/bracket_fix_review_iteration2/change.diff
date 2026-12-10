@@ -1,0 +1,237 @@
+diff --git a/opensiddur/exporter/html/markers.py b/opensiddur/exporter/html/markers.py
+index 9223836..af34576 100644
+--- a/opensiddur/exporter/html/markers.py
++++ b/opensiddur/exporter/html/markers.py
+@@ -40,7 +40,11 @@ from opensiddur.exporter.condition_eval import (
+     condition_to_json,
+     parse_condition_element,
+ )
+-from opensiddur.exporter.conditional_markers import check_pairing, mark_silent_scopes
++from opensiddur.exporter.conditional_markers import (
++    check_pairing,
++    is_silent,
++    mark_silent_scopes,
++)
+ from opensiddur.exporter.conditional_settings import (
+     J_CONDITIONAL,
+     J_END_CONDITIONAL,
+@@ -474,6 +478,7 @@ def measure_text(root: etree.ElementBase, book: BookConditions) -> None:
+ def prepare(root: etree.ElementBase) -> BookConditions:
+     """Number, collect and label the undecided scopes in a compiled document, in place."""
+     _conditional_separators(root)
++    _trailing_conditional_separators(root)
+     openers, book = _number_scopes(root)
+     if book.scopes:
+         mark_silent_scopes(root)
+@@ -486,6 +491,94 @@ def prepare(root: etree.ElementBase) -> BookConditions:
+     return book
+ 
+ 
++def _trailing_conditional_separators(root):
++    """Put an inline closing bracket before its conditionally visible space.
++
++    The space keeps the original predicate in an auxiliary silent scope. Moving
++    it unconditionally would change the false reading of an insertion inside a
++    word. Nonbreaking spaces and nested/crossing scope endings are untouched.
++    """
++    identifiers = {node.get(XML_ID) for node in root.iter() if node.get(XML_ID)}
++    for opener in list(root.iter(J_CONDITIONAL)):
++        identifier = opener.get(XML_ID)
++        if not identifier or is_silent(opener):
++            continue
++        parent = opener.getparent()
++        if parent is None or not any(
++            node.tag in (f"{{{TEI_NS}}}p", f"{{{TEI_NS}}}l")
++            for node in [parent, *parent.iterancestors()]
++        ):
++            continue
++        endpoints = [
++            node
++            for node in parent
++            if node.tag == J_END_CONDITIONAL and node.get("target") == "#" + identifier
++        ]
++        if len(endpoints) != 1 or parent.index(endpoints[0]) <= parent.index(opener):
++            continue
++        closer = endpoints[0]
++        previous = closer.getprevious()
++        if previous is None:
++            continue
++        holder, attribute = previous, "tail"
++        value = previous.tail or ""
++        # An inline wrapper can hold the final words rather than its tail.
++        if not value and previous.tag not in (
++            J_CONDITIONAL,
++            J_END_CONDITIONAL,
++            f"{{{TEI_NS}}}note",
++        ):
++            if any(
++                node.tag in (J_CONDITIONAL, J_END_CONDITIONAL, f"{{{TEI_NS}}}choice")
++                for node in previous.iter()
++            ):
++                continue
++            for text in reversed(previous.xpath(".//text()")):
++                node = text.getparent()
++                owner = node.getparent() if text.is_tail else node
++                if any(
++                    ancestor.tag == f"{{{TEI_NS}}}note"
++                    for ancestor in [owner, *owner.iterancestors()]
++                    if ancestor is not parent
++                ):
++                    continue
++                holder = node
++                attribute = "tail" if text.is_tail else "text"
++                value = str(text)
++                break
++        match = re.search(r"[ \t\r\n]+$", value)
++        if not match:
++            continue
++        body = (opener.tail or "") + "".join(
++            "".join(node.itertext()) + (node.tail or "")
++            for node in list(parent)[parent.index(opener) + 1 : parent.index(closer)]
++        )
++        if not body.strip():
++            continue
++        setattr(holder, attribute, value[: match.start()])
++        new_id = identifier + "_trailing_separator"
++        while new_id in identifiers:
++            new_id += "_"
++        identifiers.add(new_id)
++        separator = deepcopy(opener)
++        separator.set(XML_ID, new_id)
++        separator.set(f"{{{PROCESSING_NAMESPACE}}}separator", "true")
++        separator.attrib.pop("type", None)
++        separator.attrib.pop(f"{{{PROCESSING_NAMESPACE}}}silent", None)
++        for child in list(separator):
++            if child.tag == f"{{{TEI_NS}}}note":
++                separator.remove(child)
++        separator.tail = None
++        space = etree.Element(f"{{{TEI_NS}}}seg")
++        space.text = match.group()
++        endpoint = etree.Element(J_END_CONDITIONAL, target="#" + new_id)
++        endpoint.tail, closer.tail = closer.tail, None
++        position = parent.index(closer) + 1
++        parent.insert(position, separator)
++        parent.insert(position + 1, space)
++        parent.insert(position + 2, endpoint)
++
++
+ def _conditional_separators(root):
+     """Hide a separator with an omitted inline insert immediately before punctuation.
+ 
+diff --git a/opensiddur/tests/exporter/test_html_book.py b/opensiddur/tests/exporter/test_html_book.py
+index 1f76d5f..6ad708f 100644
+--- a/opensiddur/tests/exporter/test_html_book.py
++++ b/opensiddur/tests/exporter/test_html_book.py
+@@ -94,6 +94,49 @@ def _classes(element) -> list[str]:
+ 
+ 
+ class TestConditionalRendering(unittest.TestCase):
++    def test_inline_closing_bracket_precedes_its_conditional_separator(self):
++        def displayed(element, state=None):
++            classes = _classes(element)
++            if "cm-silent" in classes:
++                return ""
++            if state is False and any(c in classes for c in ("c0", "c1", "m0", "m1")):
++                return ""
++            if state is True and ("cm-br" in classes or "cm-close" in classes):
++                return ""
++            return (element.text or "") + "".join(
++                displayed(child, state) + (child.tail or "") for child in element
++            )
++
++        cases = [
++            (
++                "sanctifies ",
++                "the Sabbath and ",
++                "Israel",
++                "sanctifies [the Sabbath and] Israel",
++            ),
++            ("מקדש ", "השבת ו ", "ישראל", "מקדש [השבת ו] ישראל"),
++            ("ab", "cd ", "ef", "ab[cd] ef"),
++        ]
++        for before, inside, after, unknown in cases:
++            with self.subTest(inside=inside):
++                for wrapped in (False, True):
++                    content = f"<tei:hi>{inside}</tei:hi>" if wrapped else inside
++                    main = _render(
++                        "<tei:p>"
++                        + before
++                        + _cond("a", "wedding", marked=True)
++                        + content
++                        + '<j:endConditional target="#a"/>'
++                        + after
++                        + "</tei:p>"
++                    )
++                    paragraph = main.find(f".//{{{H}}}p")
++                    self.assertEqual(unknown, displayed(paragraph))
++                    self.assertEqual(
++                        before + inside + after, displayed(paragraph, True)
++                    )
++                    self.assertEqual(before + after, displayed(paragraph, False))
++
+     def test_liturgical_psalm_owns_title_and_suppresses_repeated_chapter_numbers(self):
+         main = _render("""<tei:div type="psalm" n="23">
+             <tei:head xml:lang="he">תהלים כג</tei:head><tei:head xml:lang="en">Psalm 23</tei:head>
+diff --git a/opensiddur/tests/exporter/test_html_markers.py b/opensiddur/tests/exporter/test_html_markers.py
+index 5b5c81d..12ed43c 100644
+--- a/opensiddur/tests/exporter/test_html_markers.py
++++ b/opensiddur/tests/exporter/test_html_markers.py
+@@ -50,6 +50,58 @@ def _labels(root) -> list[tuple[str, str]]:
+ 
+ 
+ class TestNumbering(unittest.TestCase):
++    def test_inline_wrappers_keep_the_actual_final_text_run(self):
++        cases = [
++            ("<tei:hi>Sabbath <tei:note>n</tei:note>and</tei:hi>", 1),
++            ("<tei:hi><tei:seg><tei:w>word </tei:w></tei:seg>more</tei:hi>", 1),
++            ("<tei:hi>Sabbath<tei:note>n</tei:note> and </tei:hi>", 2),
++        ]
++        for content, scope_count in cases:
++            with self.subTest(content=content):
++                root = _tree(
++                    "<tei:p>x "
++                    + _cond("a", marked=True)
++                    + content
++                    + _end("a")
++                    + "Israel</tei:p>"
++                )
++                before = "".join(root.itertext())
++                book = prepare(root)
++                self.assertEqual(before, "".join(root.itertext()))
++                self.assertEqual(scope_count, len(book.scopes))
++
++    def test_trailing_separator_keeps_the_original_condition_and_pinned_values(self):
++        root = _tree(
++            "<tei:p>before "
++            + _cond("a", marked=True, pinned='{"t:y":{"q":true}}')
++            + 'inside <j:endConditional target="#a"/>after</tei:p>'
++        )
++        book = prepare(root)
++        self.assertEqual([0, 0], book.scopes)
++        self.assertEqual({"t:y": {"q": True}}, book.expressions[0]["pinned"])
++        closer = root.find(f'.//{{{J}}}endConditional[@target="#a"]')
++        self.assertFalse((closer.getprevious().tail or "").endswith(" "))
++        auxiliary = closer.getnext()
++        self.assertEqual("true", auxiliary.get(f"{{{P}}}separator"))
++        self.assertEqual("true", auxiliary.get(f"{{{P}}}silent"))
++        space = auxiliary.getnext()
++        self.assertEqual(" ", space.text)
++        self.assertEqual("1", space.get(P_SCOPES))
++        self.assertEqual("after", space.getnext().tail)
++
++    def test_trailing_nonbreaking_space_and_silent_scope_are_not_rewritten(self):
++        for marked, text in ((True, "inside\u00a0"), (False, "inside ")):
++            with self.subTest(marked=marked):
++                root = _tree(
++                    "<tei:p>"
++                    + _cond("a", marked=marked)
++                    + text
++                    + _end("a")
++                    + "after</tei:p>"
++                )
++                book = prepare(root)
++                self.assertEqual([0], book.scopes)
++
+     def test_scopes_are_numbered_in_order_on_both_markers(self):
+         root = _tree(
+             _cond("a")

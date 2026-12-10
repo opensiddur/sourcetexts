@@ -1,0 +1,27 @@
+{
+  "status": "source_confirmed_changes_required_patch_prepared_not_applied",
+  "reviewer": "/root/source114_final_role",
+  "hashes": {
+    "/tmp/yk-day/repetition_close_s152_s205/recipe_draft.json": "3a46083ecb8ff768f7f223f1ed9639f36780c21e76740e2911c78fb0c6eea3be",
+    "/tmp/yk-day/repetition_close_s152_s205/source_derivation_ledger.json": "0398753256642d4cb20c64721c3411450d671d2230507a1e9b810f75b4350a7c",
+    "/tmp/yk-day/repetition_close_s152_s205/patch_b2_b3_roles.py": "fade4ef0d26eb2d81bc58232917ff54103c0ed67903226977540e3f98108ba11"
+  },
+  "findings": [
+    {
+      "id": "B2",
+      "severity": "blocking",
+      "evidence": "Direct full image192/194 inspection: ח׳ before בכל זוית מקטר on192; continuation ומגש לך starts194 without role, then actual inline ק׳ before ברוך response. Recipe wrongly carries auto-derived ק׳ with reader corresp before combined reader range7.",
+      "fix": "Remove only auto-derived provenance-free ק׳ from range7 instructions and ledger954 roles; retain printed ח׳ at192-b19 and actual later ק׳ at194-b1."
+    },
+    {
+      "id": "B3",
+      "severity": "blocking",
+      "evidence": "Direct full image188/198 inspection: English Frankfurt caption precedes printed ח׳ and ובכן in source. Current part instructions reverse attachment by inserting caption between role and words.",
+      "fix": "Move source188-b1/198-b2 caption objects to order item instructions prelude, paragraph:true; retain printed role in aligned spoken line."
+    }
+  ],
+  "source200_check": "Direct full image200 inspected: no analogous caption there; ח׳ belongs directly with Shema line. No additional correction.",
+  "patch": "patch_b2_b3_roles.py",
+  "apply_instruction": "Root should run once sequentially after other recipe writer completes. Script preserves current unrelated recipe amendments, checks Lael move/critical uncertainty, updates ledger placement metadata, asserts source/encoding_rows bytes unchanged, writes b2_b3_role_amendment.json with exact before/after hashes.",
+  "candidate_untouched": true
+}

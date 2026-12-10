@@ -1,0 +1,36 @@
+{
+  "status": "approve_latest_heading_content_delta",
+  "reviewer": {
+    "agent": "/root/source114_final_role",
+    "model": "Runtime model identifier not independently exposed",
+    "reasoning_effort": "Inherited setting not exposed"
+  },
+  "hashes": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "0ce8bbed410da976c48f2e54ca1264ffbd27831d65f6f1eb80c474a5333375a1",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "53ee3d7aa68a6acc665f8bc07eb917a12fd4c9c6560db38a27b4f2b5341fbbd7"
+  },
+  "scope": "Latest inner bounded shared /content division after closed heading, plus actual paired compiler regression. Earlier heading_alignment_code_independent_review.json remains historical bounded-refdb-scope approval and does not certify real parallel layout by itself.",
+  "findings": [],
+  "assessment": {
+    "actual_parallel_boundary": "Bare same-unit terminator only bounds reference lookup, not paired service row. New corresponding content division gives a concrete shared split after both headings and before either opening preface.",
+    "outer_ownership_preserved": "Original outer group div correspondence remains on original parent with heading and all content descendants; groups[group] only redirects subsequent callers into its child. Existing whole-group resolution still includes both, not merely head.",
+    "no_empty_carrier_in_exercised_use": "New content div receives all caller divs, notes, condition scope markers and prayer transclusions; actual regression proves both language prayer words emitted. Heading has no artificial separate empty division. Caller conditions and their matching closers now sit within same content parent.",
+    "source_semantics": "No literal words, translations, existing text identity or role metadata changed by code. Added /content identity is structural edition context, must be registered as such; not a canonical prayer.",
+    "opt_in_scope": "Only items supplying heading_alignment_corresp and an actual local heading get the new wrapper; other groups/output unchanged. Existing caller markup remains intact."
+  },
+  "test_review": {
+    "new_actual_parallel_test": "Uses synthetic source documents and a private temporary actual ReferenceDatabase with XMLCache, both HE/EN projects, real ExternalCompilerProcessor parallel compilation. Asserts both heads exactly once/in order, no preface inside any heading-containing row, preface row later, both prayer texts retained. No dependence on mutable book data.",
+    "original_bounded_test": "Still explicitly validates schema returned (True,[]) for both languages, preserves outer group transclusion ownership and exact bounded head extraction.",
+    "independent_execution": "Ran both named tests independently against current hashes: PASS, 2 tests, both-language subtests, 0.538seconds.",
+    "baseline_evidence_inspected": "Read heading_actual_parallel_baseline.log: actual preface incorrectly in כותרתOpening prefaceHeading row, one assertion failure. This confirms real paired compiler regression, not only XML-shape mirroring."
+  },
+  "required_final_gates": [
+    "Register new structural /content context and verify actual provider graph uniqueness.",
+    "Freeze regenerated source/XML/recipe and compile all final profiles.",
+    "Independently review final mobile/desktop/PDF heading, regional caption and abbreviated role placement against exact new artifacts."
+  ],
+  "not_approved_here": [
+    "Source transcription or recipe changes",
+    "Final whole-book PDF/HTML presentation"
+  ]
+}

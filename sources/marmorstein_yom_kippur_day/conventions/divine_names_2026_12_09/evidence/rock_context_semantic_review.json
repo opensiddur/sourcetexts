@@ -1,0 +1,870 @@
+{
+  "status": "PASS_43_DIVINE_ROCK_CONTEXTS_REVIEWED_WITH_CONSERVATIVE_POSITIVE_RULES",
+  "input_sha256": "f2e6c661d6b8d013a31fe3b040983875773e6cfaf1f9b9d58e2c59ac0a74f71a",
+  "decisions": [
+    "Remove unrestricted the/The Rock, their Rock and bare eternal Rock lookbehinds.",
+    "Keep our/my/O Rock and exact Rock-of divine epithets; add bounded predicates/contexts below for remaining source instances.",
+    "Patterns consume only Rock. English whitespace normalization with exact original-offset mapping remains appropriate.",
+    "No generic King rule or universal creator metaphysics is proposed.",
+    "These conservative rules intentionally leave unfamiliar ambiguous Rock uses for an encoder decision; that is preferable to treating a physical rock or another god as the God of Israel."
+  ],
+  "proposed_rules": [
+    {
+      "id": "possessive_our_my_or_vocative",
+      "regex": "(?:(?<=\\bour )|(?<=\\bOur )|(?<=\\bmy )|(?<=\\bMy )|(?<=\\bO ))Rock\\b"
+    },
+    {
+      "id": "explicit_named_rock_of",
+      "regex": "\\bRock(?=\\s+of\\s+(?:(?:my|our)\\s+(?:salvation|life|fortress)|the\\s+worlds|Jacob|Israel|Ages|eternit(?:y|ies)|all\\s+eternity)\\b)"
+    },
+    {
+      "id": "perfect_rock_predicate",
+      "regex": "\\bRock(?=\\s+(?:who\\s+is\\s+perfect|whose\\s+work\\s+is\\s+perfect)\\b)"
+    },
+    {
+      "id": "righteous_rock_predicate",
+      "regex": "\\bRock(?=\\s+is\\s+righteous\\s+and\\s+abundant\\s+in\\s+deeds\\b)"
+    },
+    {
+      "id": "rock_knows_trusting_worshippers",
+      "regex": "\\bRock(?=\\s+knows\\s+those\\s+who\\s+trust\\s+in\\s+Him\\b)"
+    },
+    {
+      "id": "rock_clothes_creatures",
+      "regex": "\\bRock(?=\\s+has\\s+clothed\\s+the\\s+creatures\\b)"
+    },
+    {
+      "id": "hear_will_of_rock",
+      "regex": "(?<=\\bwill of the )Rock\\b"
+    },
+    {
+      "id": "swift_servants_then_creator",
+      "regex": "(?<=\\bserve their )Rock(?=,\\s+call\\s+their\\s+Creator\\b)"
+    },
+    {
+      "id": "confession_before_rock",
+      "regex": "(?<=\\bconfess his sins and those of his tribe before the )Rock\\b"
+    },
+    {
+      "id": "kindnesses_of_eternal_rock",
+      "regex": "(?<=\\bkindnesses of the eternal )Rock\\b"
+    }
+  ],
+  "source_occurrences_reviewed": [
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/adonai_elohai_rabbat_tzeraruni.xml",
+      "file_sha256": "8139f64602ff28241c8bcc30d84651f995cc87455f8b0d3d8c89e08721b78dc6",
+      "language": "en",
+      "line": 59,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[5]/tei:seg[1]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Redeem and deliver\nThy people and Thy beloved from the hand of those that rise\nup against them. O Rock, righteous, great, mighty, and awe-inspiring God their helper,",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 1,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/adonai_elohai_rabbat_tzeraruni.xml",
+      "file_sha256": "8139f64602ff28241c8bcc30d84651f995cc87455f8b0d3d8c89e08721b78dc6",
+      "language": "en",
+      "line": 88,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[10]/tei:seg[4]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Strengthen and fortify those who\nbelieve in Thee, my Redeemer, Rock of my salvation, my God\nand my father’s God.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 2,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/al_na_teyasser.xml",
+      "file_sha256": "8a94abc29a45ee0463dbb9b410cd6d25a21e8ea29d612c517d614278c9024258",
+      "language": "en",
+      "line": 81,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[18]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "O Rock of Ages, ever living and enduring, in Thee alone is\nour trust and Thou art our hope.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 3,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative",
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/amareinu_haazinah.xml",
+      "file_sha256": "c7904736d13dc4c762062f0b5842d529662cd6368f02a4aaad646929b7b1aea8",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg/tei:seg[2]/tei:pb[2]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "May the words of our mouth and the meditation of our\nheart be acceptable before Thee, O Lord, our Rock and our\nRedeemer.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 4,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/ammitzei_shechaqim.xml",
+      "file_sha256": "8b257a19f5b2a970715f614b8b9623a5c69cef5db7ef74cafb39e5362321aa1e",
+      "language": "en",
+      "line": 73,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[2]/tei:p[23]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Those that walk the way in perfection, call the Rock who is\nperfect,",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 5,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "perfect_rock_predicate"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/ammitzei_shechaqim.xml",
+      "file_sha256": "8b257a19f5b2a970715f614b8b9623a5c69cef5db7ef74cafb39e5362321aa1e",
+      "language": "en",
+      "line": 76,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[2]/tei:p[25]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Those that run to and fro to hear the will of the Rock,",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 6,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "hear_will_of_rock"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/ammitzei_shechaqim.xml",
+      "file_sha256": "8b257a19f5b2a970715f614b8b9623a5c69cef5db7ef74cafb39e5362321aa1e",
+      "language": "en",
+      "line": 159,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[2]/tei:p[91]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Those that swiftly serve their Rock, call their Creator",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 7,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "swift_servants_then_creator"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/chatanu_tzurenu.xml",
+      "file_sha256": "213275b6d4c666a37f744ecbd16b15358de21cca9497300437073e3a26afabac",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Our Rock, we have sinned, forgive us, our Creator. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 8,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/ein_mispar_ligdudei.xml",
+      "file_sha256": "fbde44a1273f7047cf49d1281acbe2d73136f3e454a2b42f13e8aa157cc076d5",
+      "language": "en",
+      "line": 48,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[10]/tei:seg[1]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "The wondrous thousands of thousands and myriads of myriads burst forth in praise and song to the God of Hosts, the Rock of the worlds, who stands out in the midst of His host.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 9,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/elekha_teluyot.xml",
+      "file_sha256": "bc75bb38db9f9bdfbd8eff46d8fab058fb46a26b083b15e9a15894b35e8ef05c",
+      "language": "en",
+      "line": 47,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[9]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Redeem us and favour us, O Lord our Master, Rock of the worlds is Thy Name, how mighty is Thy Name.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 10,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/elekha_veadekha.xml",
+      "file_sha256": "09098a2805a494af9af8be0fec1f1f48294f3639b7828cae9ecb71f1ac0fbcc1",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[2]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Thou wert angry and didst say: They are but flesh: When Thou art angry because of the sins of the flesh, O Rock, remember that they are flesh.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 11,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/emet_veyatziv.xml",
+      "file_sha256": "31725b93fde0caecb42dadf150465a5330dc44f32e2832552072f6066b386e94",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[1]/tei:pb",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "True and firm and established and everlasting and upright and faithful and pleasant and precious and delightful and glorious and awe-inspiring and powerful and ordered and favoured and good and comely is this word for us for ever and ever. In truth He is the God of the world, our King, the Rock of Jacob, the shield of our salvation. From generation to generation does He endure and His Name endures, His throne is firmly founded and His realm and His faithfulness endure for ever. And His words are living and eternal, faithful and delightful always and in all eternity for our fathers and for us, for our children and our coming generations and all the generations of the seed of Israel Thy servants. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 12,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/emet_veyatziv.xml",
+      "file_sha256": "31725b93fde0caecb42dadf150465a5330dc44f32e2832552072f6066b386e94",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[2]/tei:pb",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "For the first and the last it is a good and everlasting word, truth and faithfulness, a statute that never passes away. It is truth that Thou, O Lord, art our God and the God of our fathers, our King, the King of our fathers, our Redeemer, the Redeemer of our fathers, our Creator, the Rock of our salvation, our deliverer and rescuer, that is Thy Name since eternity, there is no God except Thee. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 13,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/emet_veyatziv.xml",
+      "file_sha256": "31725b93fde0caecb42dadf150465a5330dc44f32e2832552072f6066b386e94",
+      "language": "en",
+      "line": 44,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[6]/tei:pb[1]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "Rock of Israel, rise to the help of Israel and redeem according to Thine utterance Judah and Israel. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 14,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/eshpokh_sichi_lefanekha_tzuri.xml",
+      "file_sha256": "b7ae6badeb2c07c49d1542b6c6645cc1a14ea81bb6200467e78307d80b8aacb5",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[1]/tei:seg[1]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "I shall pour out my plaint before Thee, my Rock,\nwith a broken heart and not in sound health;",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 15,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/haaddir_bishmei_aliyyot.xml",
+      "file_sha256": "caafcf060810f1fa1a5197de1c85dae4a57af881619054f391fa92985cbd3d46",
+      "language": "en",
+      "line": 56,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[18]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "The Rock is righteous and abundant in deeds.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 16,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "righteous_rock_predicate"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/haftarah_tzur.xml",
+      "file_sha256": "2e5adc21ef747a73393d86de28cc67e7c543fea2b0c7c7f74414f2916c314f9f",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Blessed art Thou, O Lord our God, King of the World,\nRock of all eternity, just in all generations, faithful God who\nsays and acts, speaks and fulfils, for all His words are truth\nand righteousness.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 17,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/maaseh_eloheinu_meshullam.xml",
+      "file_sha256": "14c62868a6202b674bfaad7e1397cb90b60a6537609a8a8ffcd5ea13c90dce2b",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[1]/tei:seg[2]/tei:seg/tei:pb[2]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "The Rock whose work is perfect.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 18,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "perfect_rock_predicate"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/maaseh_eloheinu_meshullam.xml",
+      "file_sha256": "14c62868a6202b674bfaad7e1397cb90b60a6537609a8a8ffcd5ea13c90dce2b",
+      "language": "en",
+      "line": 47,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[5]/tei:seg[1]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "The work of our God: He redeems from the pit those carried by Him, the Rock knows those who trust in Him, the Holy One performs His miracles, He is merciful towards those who appease Him and provoke Him.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 19,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "rock_knows_trusting_worshippers"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/mefalleti_eli_tzuri.xml",
+      "file_sha256": "9bf0d9725dac6a96ed4e5550d6a2ff692a9c11dc45c73a34cb1fdfc70ecdf8f2",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[1]/tei:seg[1]/tei:seg/tei:pb[2]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "My rescuer, my God, my Rock",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 20,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/mefalleti_eli_tzuri.xml",
+      "file_sha256": "9bf0d9725dac6a96ed4e5550d6a2ff692a9c11dc45c73a34cb1fdfc70ecdf8f2",
+      "language": "en",
+      "line": 87,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[11]/tei:seg[2]/tei:seg[1]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": " so that they may not be\nrecalled. O Rock, remove our iniquity from before Thee ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 21,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_ammitz_koach.xml",
+      "file_sha256": "396eafa79371af9e364c696afb875aa31deb1cea793d3d0e0b948ca5693db52d",
+      "language": "en",
+      "line": 181,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div/tei:p[28]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "He fastened a\ncrimson thread around the head of the goat that was to be\nsent forth and made it ready at the place of despatch. He then\nhastened and came again to his own bullock in order to\nconfess his sins and those of his tribe before the Rock.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 22,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "confession_before_rock"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_ammitz_koach.xml",
+      "file_sha256": "396eafa79371af9e364c696afb875aa31deb1cea793d3d0e0b948ca5693db52d",
+      "language": "en",
+      "line": 325,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div/tei:p[57]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "They\nrejoice and find pleasure in His Name all the day, appearing\njoyfully before His countenance; the radiance of their light\nbreaks forth like dawn, they raise their voices and triumph\nin the glory of the Rock of eternities.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 23,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_cantor_el_melekh_neeman.xml",
+      "file_sha256": "65f48c9d227e2226f67ace2032bb80cc24df355aa07e08fa2ca4f95da19518d8",
+      "language": "en",
+      "line": 54,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg[2]/tei:seg/tei:seg[1]/tei:pb",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "May the words\nof my mouth find favour and the meditation of my heart before Thee,\nO Lord, my Rock and my Redeemer",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 24,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_elekha_teluyot.xml",
+      "file_sha256": "0ae44b3212e2319e4411af70f6e8d7e06e9dd630f488417fc78bb83b6483b973",
+      "language": "en",
+      "line": 64,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[9]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Redeem us and favour us, O Lord our Master, Rock\nof the worlds is Thy Name, how mighty is Thy Name. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 25,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_emet_mah_nehdar.xml",
+      "file_sha256": "935c3833acf5ef963984574e93df4aa006c6091840c3ada5c72ffcd0f798de1e",
+      "language": "en",
+      "line": 51,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div/tei:p[6]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Like the splendour with which the Rock has clothed the\ncreatures was the appearance of the Priest. Like a rose set in a delightful garden was the appearance of the Priest. Like the diadem set on\nthe brow of a king was the appearance of the Priest. Like the glow\nfound on a bridegroom’s face was the appearance of the Priest. Like\nthe purity of his pure headdress was the appearance of the Priest.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 26,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "rock_clothes_creatures"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_adonai_elohai_rabbat_tzeraruni.xml",
+      "file_sha256": "9536a8c81308159a227b02d7f9710a58b2eb9e3896c4327c6ebaa7681a7f4494",
+      "language": "en",
+      "line": 57,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg[6]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Redeem and deliver\nThy people and Thy beloved from the hand of those that rise\nup against them. O Rock, righteous, great, mighty and awe-inspiring God their helper, sanctify the holiness of Thy Name,\nO Most High, who art near to justify them, let Thy compassion be stirred for them and their children. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 27,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_adonai_elohai_rabbat_tzeraruni.xml",
+      "file_sha256": "9536a8c81308159a227b02d7f9710a58b2eb9e3896c4327c6ebaa7681a7f4494",
+      "language": "en",
+      "line": 79,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg[11]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Hasten to my help, take up\narms to meet my enemy and my foe, let those who shelter\nwith Thee, rejoice and exult when Thou bindest my wound\nand let those who delight in my downfall, be shamed, disgraced and turned back. Strengthen and fortify those who\nbelieve in Thee, my Redeemer, Rock of my salvation, my\nGod and my father’s God.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 28,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_ani_hu_hashoel.xml",
+      "file_sha256": "d0b60b66d25f50e1e51ee0511755317a0a4ddc1ea0450b95c64e14b94db969d7",
+      "language": "en",
+      "line": 42,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div/tei:p/tei:seg[2]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "My sighs\nare numerous in the chambers of my heart but how shall I\nturn my heart to my God, the Rock of my salvation. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 29,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_chatanu_472.xml",
+      "file_sha256": "59284d99c595b030af60788d34e406305dec625e1716234c3d006aaf74c50d26",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Our Rock, we have sinned, forgive us, our Creator.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 30,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/psalm_19.xml",
+      "file_sha256": "da22e242ef1fb09762164cc3d708b7e515385b73499b2d3e9feb5c5d0e876452",
+      "language": "en",
+      "line": 46,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "May the words of my mouth be pleasing and the meditation of my heart before Thee, O Lord my Rock and my Redeemer.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 31,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/psalm_92.xml",
+      "file_sha256": "e65a4e010c529b2053068b62be7c3e4d8f37a8a75b2e5beb13c9c0c72bdece6c",
+      "language": "en",
+      "line": 46,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:pb[16]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "so as to proclaim that the Lord is upright, my Rock in whom there is no wrong. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 32,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/repetition_modim_closing.xml",
+      "file_sha256": "ac3edb710375c2ff342122ae78c9a3229addd11ba1ec18100117e352e6426cd0",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[1]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "We thank Thee for\nThou art the Lord our God\nand the God of our fathers\nfor ever and ever. The Rock\nof our life, Shield of our\nsalvation art Thou from generation to generation. We\nthank Thee and tell of Thy\nfame for our life that is\ndelivered in Thy hand and for\nour souls that are entrusted\nto Thee and for Thy miracles\nthat are daily with us and for",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 33,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/scriptural_supplications_after_shofet.xml",
+      "file_sha256": "005d1cbb7a9144a94130328d39bdd0136fc43f52d4fc36081992f1dd8d75d56d",
+      "language": "en",
+      "line": 67,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[5]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Our Rock, we have sinned, forgive us, our Creator.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 34,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_elohai_netzor.xml",
+      "file_sha256": "24448612cbbf3f439b92e23173d4d4ac15efc3abdd7ee7a47c6d55f16178dbcd",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:seg[4]",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "the words of my mouth and the meditation of my heart find favour before Thee, O Lord, my Rock and my Redeemer.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 35,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_modim.xml",
+      "file_sha256": "2cd289d5f691e634eb82b5358245b1270a1de983f184cc87513fe17d752ec996",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "We thank Thee for Thou art the Lord our God and the God of our fathers for ever and ever. The Rock of our life, the Shield of our salvation art Thou from generation to generation. We thank Thee and tell of Thy fame for our life that is delivered in Thy hand and for our souls that are entrusted to Thee and for Thy miracles that are daily with us and for Thy wonders and benefits at all times, evening, morning and noon. O Thou who art good for Thy mercies never end, O Thou who showest mercy for Thy kindnesses never cease, ever have we trusted in Thee. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 36,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_elohai_netzor.xml",
+      "file_sha256": "609840f4e62a9fa45ef8744f54c6abdb47f3448556a0db05f9348a3a72c94660",
+      "language": "en",
+      "line": 49,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p/tei:seg/tei:seg/tei:seg[2]/tei:pb",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "May\nthe words of my mouth and the meditation of my heart find\nfavour before Thee, O Lord, my Rock and my Redeemer.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 37,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_modim.xml",
+      "file_sha256": "0e8e8b1d01f9994faaff9feec5bdb52ad9d26e26b6c1ae3a2b50682b2fa968b9",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[1]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "We thank Thee for Thou art the Lord our God and\nthe God of our fathers for ever and ever. The Rock of our\nlife, the Shield of our salvation art Thou from generation to\ngeneration. We thank Thee and tell of Thy fame for our life\nthat is delivered in Thy hand and for our souls that are\nentrusted to Thee and for Thy miracles that are daily with\nus and for Thy wonders and benefits at all times, evening,\nmorning and noon. O Thou who art good for Thy mercies\nnever end, O Thou who showest mercy for Thy kindnesses\nnever cease, ever have we trusted in Thee.",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 38,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/torah_al_hakol.xml",
+      "file_sha256": "b5204bac49c196151b9ea81cbe9a25e91d006fabbe272d42755081ab4b8066bd",
+      "language": "en",
+      "line": 40,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:p[1]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Above all things let there be magnified, sanctified,\npraised, glorified, exalted and elevated the Name of the King\nof all kings, the Holy One, blessed be He, in the worlds that\nHe created in this and the future world, according to His will\nand the will of those who fear Him and the will of the whole\nhouse of Israel. Rock of eternity, Lord of all creatures, God",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 39,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/yaatah_tehillah.xml",
+      "file_sha256": "59731b6a3141e4640ae8b8f55cf7122cab7781963138790e8216564e191f9590",
+      "language": "en",
+      "line": 53,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p[15]/tei:seg",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "It is fitting to recall the kindnesses of the eternal Rock,",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 40,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "kindnesses_of_eternal_rock"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/yotzer_hakol_yodukha.xml",
+      "file_sha256": "2dc28dab36df7571636e46e5251d3146f74829a8cc4524ad712ca94af78a64b7",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "All thank Thee, all praise Thee, all say: None is holy like the Lord. All exalt Thee, Selah, Creator of all, God who opens daily the portals of the Eastern gates and throws open windows of the firmament, brings forth the sun from its place and the moon from the site of its dwelling. He illuminates the whole world and its inhabitants whom He created through the attribute of mercy. He illuminates the earth and those who dwell on it with mercy, and in His goodness renews daily and constantly the work of creation. O King, who alone is exalted from of old, extolled and praised and glorified since days of antiquity. O God of eternity, in Thy great mercy have mercy upon us, Lord of our might, Rock of our fortress, shield of our salvation, a fortress around us. None can be compared with Thee, there is none except Thee, none beside Thee, and who resembles Thee? None can be compared with Thee, O Lord our God, in this world and there is none except Thee, our King, in the life of the future world. There will be nought besides Thee, our Redeemer, in the days of the anointed one and none resembles Thee, our Helper, at the revival of the dead. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 41,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/yotzer_hameir_weekday.xml",
+      "file_sha256": "fb9c0473013c1d08f18c8ba6e15688b4283948490f5374a7793d8f3f6ec66d7b",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:pb[2]",
+      "field": "tail",
+      "phrase": "Rock",
+      "context": "Lord of our might, Rock of our fortress, shield of our salvation, a fortress around us. ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 42,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "explicit_named_rock_of"
+      ]
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/yotzer_titbarakh.xml",
+      "file_sha256": "29e807a96fb79145c425761cf9b296d95535c634819efffb15308de2af5a8126",
+      "language": "en",
+      "line": 39,
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p",
+      "field": "text",
+      "phrase": "Rock",
+      "context": "Blessed art Thou, our Rock, our King and our Redeemer, Creator of holy beings. May Thy Name be extolled for ever, O our King, who has formed the ministering angels; and all His ministering angels stand on the summit of the world and loudly proclaim in awe together the words of the living God and King of the world. All of them are loved, all are selected, all are mighty and all perform in reverence and fear the will of their Creator. All of them open their mouth in sanctity and purity, in song and melody, and bless and praise, glorify and revere, sanctify and crown the Name of God, the great, mighty and awe-inspiring King, holy is He. And all accept upon themselves the yoke of the Kingdom of Heaven, one from the other, and grant each other permission to sanctify their Creator in tranquillity of spirit with pure speech and pleasantness, they all chime the sanctification together and say in fear: ",
+      "shared_marker_covers_phrase_in_this_slot": false,
+      "semantic_decision": "God-reference epithet in this actual context; mark the bounded name/title, keep articles/vocative outside. Do not globally mark ordinary human kings, makers, physical rocks or pronouns.",
+      "priority": "context-dependent divine epithet; review bounded extent, avoid generic-global replacement",
+      "occurrence": 43,
+      "manual_decision": "The God of Israel is the referent in this accepted source context; mark only Rock, not O/the/our/my or neighboring pronouns.",
+      "proposed_bounded_rules": [
+        "possessive_our_my_or_vocative"
+      ]
+    }
+  ],
+  "uncovered": [],
+  "negative_controls": [
+    {
+      "text": "The Rock is a boulder.",
+      "marked": [],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    },
+    {
+      "text": "their Rock is not like our Rock.",
+      "marked": [
+        [
+          27,
+          31,
+          "Rock"
+        ]
+      ],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    },
+    {
+      "text": "their Rock in whom they trusted.",
+      "marked": [],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    },
+    {
+      "text": "He stood before the Rock.",
+      "marked": [],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    },
+    {
+      "text": "the Rock rolled down the hillside.",
+      "marked": [],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    },
+    {
+      "text": "They served their Rock, an idol made of stone.",
+      "marked": [],
+      "decision": "Only our Rock denotes God in the comparative control; other controls mark nothing."
+    }
+  ],
+  "source_or_code_edits": false
+}

@@ -1,0 +1,83 @@
+{
+  "status": "responsive_generated_data_and_scoped_code_approved_final_presentation_pending",
+  "reviewer": {
+    "agent": "/root/musaf_generated_scope_review",
+    "model": "inherited; exact runtime identifier not exposed",
+    "reasoning": "inherited; not exposed"
+  },
+  "inputs": [
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/recipe_final_candidate.json",
+      "sha256": "28fd610c1ec2ee3e1d818d3ad076c66451f662cd3d404d1dc4a9f14ae9d5be00"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/final_encoding_candidate/validation.json",
+      "sha256": "37e67153c9d616d1dbe507f3c8d152f60352ed1f85ac4b5dbf52eb83313b5313"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/final_encoding_candidate/row_membership.json",
+      "sha256": "ff4cf9411ea908602cd2eb6111f49c8c3b244afb17cd2351b20ee7b183d5430e"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/responsive_granularity_review.json",
+      "sha256": "0f46d62d9f400d4cc6125553c627c70c69ca29c41e79e5b3301ffc5ca6e04bad"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/responsive_split_resolution.json",
+      "sha256": "29286ce02af11b617889104023cb1877d0d247eb1a9bb5fee9d0c53ec8577921"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "sha256": "094cd65dfbb55f69bb76d145426dc41ef15dafdbdce9cc4b3749fee402ae0a53"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+      "sha256": "a9e429a5cc0fb1718948d6a940be34c92cc3978e8b24b16963e2aff84334030b"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/annotation_support_tests_v4.log",
+      "sha256": "1a132d7ec60cd04500e4fe5a27d730b5713f4f90bd0140ee39727d9475e7b936"
+    },
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/final_existing_identity_binding.json",
+      "sha256": "1919fd804c6ee6fb85075edc904c9085804ff8deeeeb06784bbccd1fe787864c"
+    }
+  ],
+  "verified": {
+    "current_generated_XML_hashes_verified": 172,
+    "paired_logical_rows_with_shared_targets": 366,
+    "exact_ordered_source_members": 885,
+    "derived_language_rows_preserve_source_words": 732,
+    "independently_reviewed_pair_splits_exact": 66,
+    "pure_responsive_paragraph_layout_and_words_unchanged": 10,
+    "explicit_Adonai_scoped_correctly": 1,
+    "editorial_title_responsibility_correct": 2,
+    "source_heading_page_scope_correct": 1,
+    "leading_semantic_child_fail_closed_probes": 3,
+    "existing_identity_source_only_wrappers_match_receipt": 53,
+    "existing_identity_range_assignments": 32
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "topic": "pair_level_responsive_granularity",
+      "resolution": "66reviewed pairs now have separate shared call and response targets,366total paired rows. Source word stream and10pure responsive paragraph layouts preserved."
+    },
+    {
+      "topic": "leading_semantic_children_in_documentary_views",
+      "resolution": "Helper now rejects unassigned leading anchor/page/word spans without mutating pure source. Independently repeated3probes; synthetic test covers all3."
+    }
+  ],
+  "code_review": {
+    "decision": "approved for the current supported input shapes",
+    "documentary_views": "Deepcopies recipe and affected source trees; leaves pure source roots and ordinary units untouched. Preserves part marker, page provenance, quoted segments, intrinsic scopes and their tails while repacking only display view paragraphs. Rejects partial/invalid row metadata, noncontiguous row membership, outer source setting scopes and leading unassigned content. Pure sources remain the published canonical providers.",
+    "additional_divine_names": "Bound to one exact quotation source scope and one exact NFKD word, checks letter/mark boundaries and avoids double wrapping existing DivineNames. Neighboring words unchanged.",
+    "titles_headings": "Editorial service title carries explicit resp; actual Hebrew סדר heading retains its exact source page marker/facs; no invented English printed heading.",
+    "tests": "Read synthetic assertions and annotation_support_tests_v4.log:39tests OK. No rerun of broad tests during export work. Additional3fail-closed probes run independently without refdb/compiler mutation."
+  },
+  "limitations": [
+    "This closes generated encoding and helper code scope only; final compiled parallel PDF and desktop/mobile HTML presentation review remains required.",
+    "All53source wrappers implementing32existing-identity assignments match the independent binding receipt and generated scopes; complete literary identity conclusions belong to the separate semantic identity review.",
+    "No source/code/recipe edits made."
+  ]
+}

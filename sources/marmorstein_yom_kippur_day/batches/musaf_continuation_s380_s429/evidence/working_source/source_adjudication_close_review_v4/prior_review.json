@@ -1,0 +1,35 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "severity": "medium",
+      "block": "s418_b5",
+      "evidence": "Current text: 'לֹא קְטֹרֶת דַּקָּה לְעָשָׁן' (qamatz under ayin, qamatz under shin). In check_4.png (dedicated_414_expanded/418-1.png, sha256 6503aabe…), on the top line '…דקה לעשן. ולא רחיצת', the ayin seems to carry a plain bar (patah) and the shin seems to carry two side-by-side dots (tsere), i.e. לְעַשֵּׁן. The resolution is too low to be certain. The only dedicated reader for this block (questions/s418_betuv_astra.json) examined בטוב alone. The adjudication ledger has no entry for this word, so the frozen-primary pointing has never been checked against an image. The עָשָׁן in s428_b21 is a different occurrence and must not decide this one.",
+      "required_change": "Make an enlarged crop of this one word and run a dedicated neutral reader on it. If the reader is not conclusive, put a pointing question to the user and show that crop with it. Keep the change bound to this occurrence and add a ledger entry for whichever reading results. Close the source layer only once this is settled."
+    }
+  ],
+  "human_decisions_verified": [
+    "1: s394_b6 contains 'פֿאָלגענדעז' with final ז (ledger: confirm existing literal reading).",
+    "2: s396_b1 reads 'לְשַׁכֵּךְ כַּֽעַס וְחֵמָה'. The ledger records כַּֽעַם → כַּֽעַס, citing human #2 and English s397_b1 'anger and wrath'. The Hebrew was not taken from the translation alone.",
+    "3: s410_b1 reads 'פַּזִּים' (ledger: פַּיִּים → פַּזִּים).",
+    "4: The s380 running_head reads 'מוּסָף לְיוֹם כִּפּוּר'. The human file and ledger keep the qualified wording 'looks like qamatz'.",
+    "5: s394_b6 reads 'הוא אֱלֹהֵֽינוּ אז״וו' (ledger: אֵלֹקֵינו → אֱלֹהֵֽינוּ).",
+    "6: s394_b8 reads 'החזן חוזר בקול רם הוא אלהינו וכו׳.'",
+    "7: s428_b4 reads 'ע״ס א״ב משולש.' (ledger: from מסוכל).",
+    "8: s416_b10 reads 'חַי בּוֹ שָׁכָן'."
+  ],
+  "remaining_source_questions": [
+    "s418_b5: is it לְעָשָׁן (current) or לְעַשֵּׁן (as check_4 appears to show)? Settle it from an enlarged crop of this occurrence. If it goes to the user, show that crop with the question."
+  ],
+  "limitations": [
+    "Earlier findings closed: (1) The s382_b6/b8 and s384_b2/b4 column-header bindings carry literal_block (s382_b5/b7, s384_b1/b3), physical_layout and a rendering_rule saying the binding owns the label and the speaker block is not emitted again. The s414_b4/b5/b16/b17 headers have literal_block null and the same 'separate column header above its words' layout. role_policy states both cases. (2) s402_b1 now has source_continuity_note, whose status reads 'not authoritative service voice metadata', and role_policy confirms this. printed_roles stays []. (3) s384_b4 before_word_chars is [0,5], covering all of וְ״מַ, in both the page record and the bindings file. (4) The restored-role bindings s398_b3, s400_b2, s400_b4, s402_b2–b4 and s404_b1–b5 cite relative crop paths plus crop_sha256, and these match the ledger. The s400_roles and s402_roles hashes match check_2 and check_3 in the manifest. I found no /tmp paths in the ledger.",
+    "Image checks: check_2 shows the full word חזן before מַזִּים and ק׳ before נִלְוִים. check_3 shows ח׳ before פָּגַשׁ and חו״ק before וְכַךְ. check_1 shows 'כנם הצופה. עליו פרשו זו מסך' with no role cue, which agrees with the neutral reader file and with the ledger entry rejecting the cue. check_4 shows a dot above the vav of בְּטוֹב (holam). check_5 shows sof pasuq after פִּיךָ, and s424_b7 now reads 'מֵאִמְרֵי פִּיךָ׃'. s412_b26 opens with '(' and its binding anchor [1,7] skips the parenthesis correctly.",
+    "s402_b2 binding and text both give ח׳. No current field keeps the stale ק׳. The supersession of the s400_b4 conjecture is recorded only as history.",
+    "The ע״ס audit's policy and its zero current matches are accepted as reported. Every current caption I saw reads ע״ס. The s398_b2 ledger entry ע״פ → ע״ס is a single image-supported correction. I could not re-run the cross-repository search.",
+    "Counts: there are 50 leaves (s380–s429), and I read all of the binding entries. I did not independently count all 616 blocks or all 256 role cues. I read the page records in large sections, not every line.",
+    "Pointing beyond the words in the five crops was not re-verified. I had no crop for s382_b1 יְרוּשָׁלַֽ͏ִם (patah + meteg + CGJ + hiriq), so I could not confirm patah against qamatz. s418_b2 correctly keeps the printed-yod form יְרוּשָׁלַיִם.",
+    "Minor normalization, not a source issue: s416_b15 has a trailing space before its line break ('רָאֲתָה \\n'). ASCII ':' (s380–s413) against U+05C3 (s414–s429) comes from the frozen primaries and is an encoding matter.",
+    "Signed variant sigla (נ״א) stay as literal source text until apparatus encoding.",
+    "Scope: only this source-adjudication layer. No code, generated TEI, canonical consolidation, compiled alignment or PDF/HTML was reviewed. No files were edited."
+  ]
+}

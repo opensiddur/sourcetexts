@@ -1,0 +1,39 @@
+{
+  "status": "approved_code_review",
+  "scope": "Final new-part source-page ownership and marker-tail safety guard",
+  "reviewer": {
+    "service": "in-product independent agent",
+    "model": "Inherited in-product parent model; exact runtime identifier not exposed to this child",
+    "reasoning_setting": "inherited parent setting; not explicitly exposed to this child",
+    "task": "independent importer code review"
+  },
+  "input_sha256": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "50c3a0f7a138efa74fdf01d8bc458554bf99d90f430a64961b6f890159e763af",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "77f42715ff5c556b51a66aed5409fb738ef7a8db3f29c45a3821c0478733b406",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "8c45f5aa62062eff764a1801e6a88b987bbbec2ded97e1d9bcde01f24c6b07ef",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py": "9fd17d43639d6108f86cc9bd3ddb685c163d86446e0537ed99d69bd79e77ce8f",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "31ed445f1d599a94b19efcff9f34101bdc5698637a503360c7c3f0aa789bb8fb",
+    "opensiddur/exporter/refdb.py": "933cbe7cbe06ead7a789b06d39c9b402cb71e8be8e167de46e79485297f382a4"
+  },
+  "prior_approval": "code_independent_review_final.json",
+  "findings": [],
+  "amendment": "Before a prayer-part marker, delete only an immediately adjacent redundant opening PB whose full attributes match the immediately following PB; both removed PB tail and intervening marker tail must contain no words. Keep the matching PB after the new part marker, assigning page ownership to the newly beginning part.",
+  "verification": [
+    "Independently inspected the guard: exact sibling adjacency, prayer-part unit, identical full attributes and both whitespace-only tails are required. No nonwhitespace source text is removed.",
+    "Independently executed the actual compiler range regression: page2 does not appear at the end of first part, and both parts extract exact source words.",
+    "Independently executed all four negative cases: before-PB tail words, marker tail words, different page attributes, and non-prayer-part interior marker all retain both PBs.",
+    "Independently rendered a synthetic first part continuing from scan2 toscan4 before a second part atscan4. The real scan4 continuation PB remains inside first part; actual compiler extraction preserves First Continued and Second exactly.",
+    "Independently compared complete source_witness renderer output before versus after the additional marker.tail guard for all93 current language source modules; every document is byte-for-byte identical."
+  ],
+  "equivalence_receipt": {
+    "file": "page_marker_guard_equivalence.json",
+    "sha256": "331e9bafb1d74aee417f290652edcaeb00e7f982e59e47c97b6836a9eced77a5",
+    "source_documents": 93,
+    "result": "all byte-identical"
+  },
+  "limitations": [
+    "This approves importer page-marker ownership code, not the rebuilt final PDF/HTML images. Independent final presentation review remains required.",
+    "The93 compared sources plus2 service files account for95 batch-generated documents; services are not affected by the marker-tail guard.",
+    "Parent owns the current all-YK-day test suite run. Focused guard/range checks above were independently executed without reference-database mutation."
+  ]
+}

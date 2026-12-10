@@ -1,0 +1,75 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "severity": "high",
+      "block": "s400_b2",
+      "evidence": "Text prefix is 'חזן מַזִּים…' and speaker_if_printed is 'חזן'. The block's own printed_roles says literal 'ח׳', inherited from printed_role_inventory_independent.json. smalltype_inventory_380_405.json says 'חזן'. The global ledger records literal_inserted 'חזן'. The two independent inventories disagree on the printed label, and no image in this manifest shows it.",
+      "required_change": "Settle ח׳ versus חזן from the s400 source crop (smalltype_inventory_crops/s400_roles.png or the full s400.jpg). Then make text prefix, speaker_if_printed, printed_roles and the ledger agree, and record which inventory is superseded."
+    },
+    {
+      "severity": "high",
+      "block": "s402_b2 (with s402_b1)",
+      "evidence": "Text prefix 'ח׳ פָּגַשׁ…' and printed_roles 'ח׳' contradict speaker_if_printed 'ק׳'. The corrected s400_b4 places 'ח׳' before 'זוּ מָסָךְ', which runs on into s402_b1, yet s402_b1 has inherited_speaker 'congregation'. That gives two ח׳ labels in a row with a congregation continuation between them.",
+      "required_change": "Check against the s402 crop (s402_roles.png) and fix speaker_if_printed on s402_b2. Re-derive s402_b1's inherited speaker after the corrected s400_b4 ח׳, or record why the congregation inheritance stands."
+    },
+    {
+      "severity": "medium",
+      "block": "s400_b4",
+      "evidence": "The current text ends 'עָלָיו פֵּרְשׂוּ ח׳ זוּ מָסָךְ', which matches the required correction: ח׳ before זו, not before מסך. The ledger anchor is 'זוּ' with a note that the coordinator corrected the מסך anchor. But the block's printed_roles has only the opening 'ק׳'; the mid-block 'ח׳' has no entry. smalltype_inventory still gives the old anchor 'מָסַךְ' (with patah, unlike the text's מָסָךְ) and is not marked superseded in place. stanza_spans offsets (0–167 … 680–748) ignore the inserted 'ק׳ ' and 'ח׳ ', and span texts leave out both labels.",
+      "required_change": "Add a printed_roles entry {literal 'ח׳', anchor before 'זוּ'}. Mark the smalltype anchor 'מָסַךְ' as superseded. Recompute stanza_spans (or declare them as computed on label-stripped text). The same offset issue affects s398_b3 and s402_b2."
+    },
+    {
+      "severity": "medium",
+      "block": "s394 (page-level records for b6, b8)",
+      "evidence": "Block text has all three human answers. But the page's current 'uncertainties' still lists אֵלֹקֵינו, פֿאָלגענדעז ('Final glyph pending user reading.') and החזן חוזר. completion.all_disputed_points_settled is false. Resolutions index 9 still says after 'אֵלֹקֵינו', confidence 'unresolved', with stale final_block_context ('אֵלֹקֵינו … ספריכט'). Index 11 is still 'unresolved'. Only the global ledger (human_adjudications_1_8.json:1,5,6) records that these are superseded.",
+      "required_change": "Keep the historical entries, but mark each as superseded by human_adjudications_1_8.json #1, #5 and #6. Update the stale resolution after-values and context, and fix the settled flag or note why it stays false. Human #5's exact אֱלֹהֵֽינוּ supersedes the earlier ק reading."
+    },
+    {
+      "severity": "low",
+      "block": "s396_b1 / s410_b1",
+      "evidence": "Block texts read כַּֽעַס and פַּזִּים. But the s396 fine_marks meteg entry still names 'כַּֽעַם', and the s396 uncertainty 'כַּֽעַם וְחֵמָה' has no supersession marker. s410_b1 stanza_spans[0] text still reads 'פַּיִּים'.",
+      "required_change": "Regenerate or patch these derived fields to match the adjudicated text, and mark the retained uncertainties as superseded by human #2 and #3."
+    },
+    {
+      "severity": "low",
+      "block": "s380 running_head",
+      "evidence": "The text has 'מוּסָף' with qamatz, as decided. The ledger entry says only 'confirm existing literal reading'. The user's qualification ('looks like qamatz') appears only as confidence_note in human_adjudications_1_8.json.",
+      "required_change": "Have the ledger record keep the qualified wording, so it reads as a qualified human reading and not as human certainty."
+    },
+    {
+      "severity": "low",
+      "block": "ledger role insertions (s398_b3, s400_b2, s402_b2–b4, s404_b1–b5)",
+      "evidence": "Every insertion entry repeats the evidence note 's400_last_role_corrected.png shows ח׳ immediately before זו (coordinator corrects proposed מסך anchor)', even where it doesn't apply.",
+      "required_change": "Give each entry its own evidence crop (for example s398_caption_and_opening.png, s402_roles.png, s404_top_roles.png, s404_confession_role.png, s404_response_role.png) and keep the s400 note only on the s400_b4 ח׳ entry."
+    },
+    {
+      "severity": "low",
+      "block": "role-label representation, s380–s428",
+      "evidence": "From s380 to s404 the labels are literal text prefixes (including the new 'ק׳ אַמִּיץ', 'חזן מַזִּים', 'ח׳ זוּ'). From s406 onward they exist only in speaker_if_printed/printed_roles; for example, s406_b1's text has no ח׳ although its fields do. Labels are meant to be structured paratext, not prayer words.",
+      "required_change": "State one rule (the structured field is authoritative, text prefixes are legacy or to be stripped) so later encoding cannot treat labels as recited words or drop them. חו״ק (s402_b3, s404_b4, s408_b4) and קו״ח (the responses) are preserved exactly; keep them that way."
+    }
+  ],
+  "human_decisions_verified": [
+    "1: s394_b6 reads 'פֿאָלגענדעז' with final ז; rafe on the first פ kept.",
+    "2: s396_b1 reads 'כַּֽעַס וְחֵמָה' with samekh. English s397_b1 reads 'to soften anger and wrath', which supports samekh. Ledger evidence cites the translation, and no Hebrew wording was taken from the translation alone.",
+    "3: s410_b1 reads 'פַּזִּים' (stale stanza span noted above).",
+    "4: s380 running_head reads 'מוּסָף לְיוֹם כִּפּוּר' with qamatz. This is a qualified human reading ('looks like qamatz'), not a certain one.",
+    "5: s394_b6 reads exactly 'הוא אֱלֹהֵֽינוּ אז״וו'; it supersedes the earlier אֵלֹקֵינו (ק) reading.",
+    "6: s394_b8 reads 'החזן חוזר בקול רם הוא אלהינו וכו׳.'",
+    "7: s428_b4 reads exactly 'ע״ס א״ב משולש.' (before: 'ע״ס א״ב מסוכל.'). Accepted as the user wrote it; I did not reinterpret it from the crop.",
+    "8: s416_b10 reads 'חַי בּוֹ שָׁכָן' (confirmed; no change)."
+  ],
+  "remaining_source_questions": [
+    "s400_b2: is the printed label ח׳ or חזן? Needs s400_roles.png or the full s400.jpg.",
+    "s402_b2: is the label ח׳ (text, printed_roles) or ק׳ (speaker_if_printed)? And which speaker governs the s402_b1 continuation after the corrected s400_b4 ח׳? Needs s402_roles.png and s400_last_role_corrected.png, or the full s400/s402 images."
+  ],
+  "limitations": [
+    "Approval is limited to this source-adjudication layer. It does not cover canonical provider consolidation, generated TEI guideline/alignment/order, or PDF/HTML.",
+    "I read working_source_pages_v2.json selectively (83,361 lines, too large to read whole, no search tool): pages s380, s394–s404, s406, s410, s416, s428 and the global ledger. Pages I did not open may hold more stale derived fields.",
+    "Only the nine check crops were available. On check_9, at its resolution, I could not pick out the small ח׳ between פרשו and מסך myself. Placing it before זו rests on the user's statement and the coordinator crop s400_last_role_corrected.png, which is not in this manifest.",
+    "The reports were made against older inputs: the role and conditions reviews against 3f356c…, the receipt against df3dc…, the combined-dot audit against 8d94…; this snapshot is d7b38…. Per the receipt correction, the 'GPT-6.2 Astra' reviewer labels are unverified metadata.",
+    "Combined-dot audit: the three וְשָׁלֹשׁ entries (s406_b4, s406_b7, s408_b1) plus s382_b2 יֹֽשֶׁר and s418_b10 מֵעֲשֹׂת follow the explicit project convention and claim no separate printed dot. I found nothing wrong with it.",
+    "ע״ם audit: I accept the policy as stated. Current authoring/metadata and project XML have 0 hits; the raw OCR and independent-reader history are kept with explicit supersession; the only ע״פ→ע״ס change (s398_b2) is a single image-supported correction, not a blanket replacement. I could not re-run the cross-repository search myself."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "status": "approved",
+  "method": "Read and AST-parse only; independent hashes read from actual files. No imports/execution of finalizer, no production/source/frozen edits.",
+  "facts": {
+    "frozen_input_entries": 157,
+    "frozen_input_mismatches": [],
+    "production_xml_count": 828,
+    "unique_xml_paths": 828,
+    "production_xml_mismatches": [],
+    "final_gate_file_exists": false,
+    "final_html_approval_exists": false,
+    "source_current_matches_frozen_recipe": true,
+    "source_current_matches_frozen_pages": true,
+    "final_html_outputs": [
+      {
+        "profile": "documentary_hebrew",
+        "html_matches": true,
+        "compiled_matches": true
+      },
+      {
+        "profile": "documentary_parallel",
+        "html_matches": true,
+        "compiled_matches": true
+      }
+    ],
+    "pdfs": [
+      {
+        "profile": "documentary_hebrew",
+        "status": "approved",
+        "findings": [],
+        "pdf_matches": true,
+        "tex_matches": true,
+        "completion_3passes": true
+      },
+      {
+        "profile": "documentary_parallel",
+        "status": "approved",
+        "findings": [],
+        "pdf_matches": true,
+        "tex_matches": true,
+        "completion_3passes": true
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "gate_set",
+      "severity": "blocker_before_finalization",
+      "location": "finalize_batch_H.py: closure/approval preflight",
+      "problem": "all_final_gates_approved plus loop over arbitrary approvals is vacuous for empty/missing gate set; no required gate identities or statuses asserted. Separate final_html approval currently only checks status, not hashes of exact inputs/artifacts/profiles.",
+      "fix": "Require named expected approvals (source/encoding closures, range/conditions, both final PDFs, final HTML, exporter code reviews). Verify their status/findings and artifact/input bindings; require both exact HTML profiles and exactly both settings. Final approval must bind final_html/inputs.json hash and each delivered artifact.",
+      "status": "fixed_and_reviewed_in_final_followup"
+    },
+    {
+      "id": "durable_evidence",
+      "severity": "blocker_before_finalization",
+      "location": "candidate copy loops",
+      "problem": "Copies qa/encoding_reviews/production_equivalence/release_review but omits H/evidence, packets, guidelines and frozen_settings referenced by retained H/inputs.json. Current finalizer also excludes .txt reader prompts. Missing exact identity reports are not durably supplied by another current D filename.",
+      "examples": [
+        "evidence/bible_provider_inventory_concise.json",
+        "evidence/selach_identity_followup.json",
+        "evidence/metadata_title_derivation.json",
+        "evidence/remaining_identity_reprise_followup.json",
+        "packets/s206_213_source.json",
+        "guidelines/SIDDUR_URN_SCHEME.md"
+      ],
+      "fix": "Verify all H/inputs.json entries and copy nonimage frozen evidence preserving relative paths, including .txt; retain source-image paths/hashes but images outside Git. Preserve excluded binary originals under durable output as appropriate; verify copied hashes.",
+      "status": "fixed_and_reviewed_in_final_followup"
+    },
+    {
+      "id": "source_binding",
+      "severity": "blocker_before_finalization",
+      "location": "source_sha256 acceptance fields",
+      "problem": "Records hashes of current D source without checking they equal approved H input source; XML equality alone does not bind changed source evidence. Current hashes match, so guards can be added without content edits.",
+      "fix": "Before any write assert D/resolved==H/evidence/recipe_draft and D/source_pages_resolved==H/evidence/working_source_pages, encoding_recipe.resolved_sha256==sha(resolved), approval recorded source/readings hashes and scans206..261/pending=[]; bind approval document by final gate hash.",
+      "status": "fixed_and_reviewed_in_final_followup"
+    },
+    {
+      "id": "prewrite_checks",
+      "severity": "blocker_before_finalization",
+      "location": "progress assertion and late copy prerequisites",
+      "problem": "First write occurs well before accepted205 progress assertion, metadata JSON reads and all copy-source existence checks. A late failure leaves partially written accepted artifacts or evidence.",
+      "fix": "Move every input/hash/schema/gate/progress/spec replacement and required source existence check into a complete read-only preflight before first put/copy; stage output transaction or write acceptance/progress last.",
+      "status": "fixed_and_reviewed_in_final_followup"
+    },
+    {
+      "id": "rejected_html_preservation",
+      "severity": "change_requested",
+      "location": "durable output copies",
+      "problem": "Original rejected H HTML is never copied to durable O; only final_html book.html is delivered. Frozen original lives under temporary H although metadata says original retained.",
+      "fix": "Copy original H HTML to a distinct durable rejected/original_H path with hashes and rejection report, or narrow retention statement to precise retained artifacts.",
+      "status": "fixed_and_reviewed_in_final_followup"
+    }
+  ],
+  "supported_assertions": [
+    "Both current PDF/TeX hashes equal independent approved reports; both actual logs show completed3passes. Historical launcher running status can remain a clearly labeled snapshot.",
+    "All828 unique XML entries currently match production; final HTML twooutputs currently match stored hashes and original electronic.xml.",
+    "118/150 book tests,2525/2363 annotation exporter tests,205/753 HTML relevant tests match current saved logs.",
+    "125 generated documents are listed with schema_errors=[] in H evidence; status remains historical provisional, so current approval must come from final gates."
+  ],
+  "unresolved_acceptance": "Final gate file and final HTML approval file absent at audit time. The script currently fails before writes; no acceptance is established.",
+  "scope": "Metadata/finalizer audit only, not fresh source/PDF/HTML acceptance.",
+  "initial_finalizer": {
+    "path": "/tmp/yk-day/selichot_s206_next/finalize_batch_H.py",
+    "sha256": "257b50ae35ea5fd939215b7970cd8f287973d7e602d1481cd41283b6d6db9aeb"
+  },
+  "current_finalizer": {
+    "path": "/tmp/yk-day/selichot_s206_next/finalize_batch_H.py",
+    "sha256": "7b1d5e5f48bf72dfdf4d5cac446637b65f1a6e4c587acd078a632a8b5d292894"
+  },
+  "followup": {
+    "status": "superseded_by_approved_final_followup",
+    "fixed": [
+      "Required13 named gates and count now enforced.",
+      "D source approval/pending/current recipe+pages and recipe resolved bindings verified before writes.",
+      "All157 H frozen inputs verified, copied preserving relative paths, including reader .txt prompts, guidelines, packets, frozen_settings and code.",
+      "Current importer/test bytes checked against H snapshots.",
+      "HTML approval inputs hash now required."
+    ],
+    "remaining": [
+      {
+        "id": "exact_html_artifacts",
+        "problem": "Only parent-name set checked; does not require exactly2 entries or exact final_html/profile/book.html paths and declared hashes.",
+        "fix": "Assert complete expected path->sha map equals2-artifact approval map plus len2; require exact profile set in final_html inputs."
+      },
+      {
+        "id": "prewrite_checks",
+        "problem": "accepted205 progress and late metadata/copy prerequisites remain after writes and accepted artifact manifest.",
+        "fix": "Move all read-only existence/JSON/progress/spec checks before first put/copy; acceptance/progress commit last."
+      },
+      {
+        "id": "rejected_html_preservation",
+        "problem": "Original rejected H HTML absent from durable output copy; claims retained original exceed actual preservation.",
+        "fix": "Copy original HTML separately under durable rejected_original_H with hashes."
+      }
+    ],
+    "recommended": "Map each required gate to its expected report path/status and require matching frozen manifest/input hash, beyond arbitrary hash-correct path tags."
+  },
+  "final_followup": {
+    "decision": "Approved guarded metadata finalizer as reviewed; do not execute until all required exact approvals exist and pass.",
+    "resolved": [
+      "Exact2 HTML path/hash map equals reviewed final_html outputs, with approval inputs hash.",
+      "Required13 gate set maps exact report paths and recognized approval statuses, with report hash verification.",
+      "Metadata/progress205/scope/checklist/working_status/audit prerequisites now read before first mutation.",
+      "All157 frozen inputs verified and preserved including .txt; source/recipe/pages/importer/test bindings checked.",
+      "Original rejected H HTML now copied to durable rejected_original_H paths; launcher snapshots labeled historical.",
+      "Current source/PDF/HTML/hash facts in prior audit remain valid."
+    ],
+    "scope": "Only finalizer code/metadata design approved. Final HTML report and final_gate_approvals absent at recheck; no batch acceptance or execution occurred.",
+    "operational_note": "Use the exact current_finalizer sha256 recorded here; changes require re-review. Filesystem copying is not fully transactional, but acceptance records follow guarded preflight and all currently referenced prerequisites exist."
+  }
+}

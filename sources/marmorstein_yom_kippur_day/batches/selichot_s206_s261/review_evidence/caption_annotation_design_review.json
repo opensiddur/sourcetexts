@@ -1,0 +1,181 @@
+{
+  "status": "design_semantically_valid_but_qualified_annotation_lookup_blocked_by_reproduced_exporter_bug",
+  "scope": "Independent normal-standoff design and actual word-attachment review, schema validation and private DB/realcompiler experiment. No source/production/frozen edits or PDF approval.",
+  "bindings": [
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/probe.py",
+      "sha256": "7cfa6e40a4f05de570ecd9c7be17f33a3ac473ef3012b355d17897878b18f02e"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/report.json",
+      "sha256": "4f4349c37ef490611c350095c9b38d5dabb57c8f631036b6e79db8a3acc40e1c"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "sha256": "873d939ed1e12b0b059b34ab2b71b4832cebeae56558df16bf041fedb38de9f9"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py",
+      "sha256": "54e8edae6018494f120431e23d24c2e9f15a2c4079c6f8c6bef8b1fd6e16bbf9"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/refdb.py",
+      "sha256": "933cbe7cbe06ead7a789b06d39c9b402cb71e8be8e167de46e79485297f382a4"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/milestone_annotations.py",
+      "sha256": "a34954f6e8cabfb04bcf15c42f86cf1261af28e5dec569ff89f8f7cfc0ac463b"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/annotation_placement.py",
+      "sha256": "1ca298b8a55599e03ff45c37bacfd76e3acb4c9cc26d26aa3c4a65ed4cf4aeea"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py",
+      "sha256": "066a9f98d8e0616da011dd846920142a2e479f69c74be844afe03b9944d29a17"
+    }
+  ],
+  "actual_H_prototype": {
+    "path": "/tmp/yk-day/selichot_s206_next/caption_urn_probe/exports_release/documentary_hebrew/print.xml",
+    "sha256": "c44592d24c2a22a1193e32ae12817a9eaad701f7a3526e65c83299eecd56089f",
+    "standOff_commentary_count": 20,
+    "materialized_body_commentary_count": 20
+  },
+  "design_assessment": {
+    "schema_and_target": "Schema-valid: service-file tei:standOff[@type=notes]/tei:note[@type=commentary]/@target may name exact edition-qualified local source prayer-part. Our synthetic qualified target files pass actual validator. No new canonical prayer identity or source-word wrapper is required.",
+    "scope": "Targeting actual local printing part rather than generic poem canonical identity limits the semantic note to the intended documentary witness/range. Keep @edition qualifier for an exact publication requirement.",
+    "word_attachment": "For a milestone prayer-part target, existing milestone_annotations places apparatus after last substantive text slot of that exact addressed part, ignoring note text and ending before next same-unit part. It does not place the mark before the first word. Bare-target positive control attached caption within source seg containing acrostic markup, immediately after final addressed word, before unrelated next part. This avoids empty caller-side anchor rows.",
+    "book_context": "Note stays in service file, enabled by annotation_projects selecting book project. File location does not restrict it to service reuse: it also appears when that exact edition source is compiled standalone with same annotation project enabled. This is documented normal standoff behavior; use explicit j:condition or annotation project selection only if a genuinely place-specific restriction is required. Do not claim service-only scope from standOff file location.",
+    "unchanged_sources": "Keeping notes in service and removing empty service anchors does not require modifying the source text units or introducing source-local caption flags."
+  },
+  "reproduced_defect": {
+    "evidence_cases": [
+      {
+        "target_kind": "bare",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+        "mode": "book",
+        "expected_caption_count": 1,
+        "actual_caption_count": 1,
+        "captions": [
+          "CAPTION"
+        ],
+        "placement": {
+          "parent": "{http://www.tei-c.org/ns/1.0}seg",
+          "preceding_scope_text": "ראשון אחרוןCAPTION",
+          "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+          "tail": ""
+        },
+        "pass": true
+      },
+      {
+        "target_kind": "bare",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+        "mode": "standalone_same_edition",
+        "expected_caption_count": 1,
+        "actual_caption_count": 1,
+        "captions": [
+          "CAPTION"
+        ],
+        "placement": {
+          "parent": "{http://www.tei-c.org/ns/1.0}seg",
+          "preceding_scope_text": "ראשון אחרוןCAPTION",
+          "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+          "tail": ""
+        },
+        "pass": true
+      },
+      {
+        "target_kind": "bare",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+        "mode": "annotations_disabled",
+        "expected_caption_count": 0,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": true
+      },
+      {
+        "target_kind": "same_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+        "mode": "book",
+        "expected_caption_count": 1,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": false
+      },
+      {
+        "target_kind": "same_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+        "mode": "standalone_same_edition",
+        "expected_caption_count": 1,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": false
+      },
+      {
+        "target_kind": "same_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+        "mode": "annotations_disabled",
+        "expected_caption_count": 0,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": true
+      },
+      {
+        "target_kind": "other_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+        "mode": "book",
+        "expected_caption_count": 0,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": true
+      },
+      {
+        "target_kind": "other_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+        "mode": "standalone_same_edition",
+        "expected_caption_count": 0,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": true
+      },
+      {
+        "target_kind": "other_edition_qualified",
+        "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+        "mode": "annotations_disabled",
+        "expected_caption_count": 0,
+        "actual_caption_count": 0,
+        "captions": [],
+        "placement": null,
+        "pass": true
+      }
+    ],
+    "conclusion": "Correct-edition-qualified target produces0body captions in book and standalone cases where1is required. Bare target positive control produces1; disabled annotation selection produces0; wrong-edition target produces0. Actual20-note probe likewise retains all20only in standOff and materializes0in body. Disappearance is not successful attachment.",
+    "exact_code_cause": {
+      "compiler.py:_annotate": "Gets element bare @corresp; calls get_references_to(corresp,...). For elements without xml:id, existing project argument is None.",
+      "refdb.py:get_references_to": "SQL matches target_start = urn literally. add_reference stores target string including @edition without normalizing away that qualifier. Thus source milestone bare URI cannot find qualified standoff target."
+    }
+  },
+  "minimal_justified_exporter_remedy": {
+    "rationale": "This is a reusable schema-valid qualified-URI annotation lookup bug independently reproduced, not a PDF layout special case. A narrow generic fix is justified if exact edition-qualified targets must work.",
+    "design": "Annotation lookup should consider bare target and target qualified with the actual target element source project, while respecting qualifier isolation and preserving deterministic project/file/document order. Pass actual source project separately for URN matching; current project parameter is documented for local IDs and is None on bare-corresp milestones.",
+    "do_not": "Do not globally strip @edition in the database or silently retarget to bare URI: that discards the requested publication constraint. Do not encode these source comments as performance-rubric flags or new spoken identities.",
+    "regressions": [
+      "Schema-valid same-edition qualified target must materialize exactly once on addressed words.",
+      "Same bare URN in another edition must not acquire note qualified to original edition, even if original book annotations are enabled.",
+      "Bare target behavior remains unchanged.",
+      "annotation_projects=[] still suppresses note.",
+      "Milestone scope note must remain inside addressed source word row, after final addressed text and before next unrelated part; nested quotation/acrostic markup must not detach it.",
+      "Two notes on same part must retain order and both attach to same text slot.",
+      "Direct standalone reuse of exact witness behaves as documented; parallel alternate language does not duplicate original-edition note.",
+      "Original20captions keep source notes/facs/content and no empty anchors remain; allspoken rows and conditional extents unchanged."
+    ]
+  },
+  "data_only_alternative_limit": "A bare edition-local-looking occurrence URI works in current compiler, but it is not equivalent to an explicit publication-qualified target. If selected as temporary data-only approach, document broadened semantics and verify no same-URI other-publication/parallel attachment. Preferred exact design requires qualifier-aware lookup.",
+  "required_followup": "After narrow generic fix, rerun private positive/negative qualifier tests, actual20note body-placement/count tests and final parallelPDF notemark geometry. No H acceptance until notes really materialize on addressed words."
+}

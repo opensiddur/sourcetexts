@@ -1,0 +1,108 @@
+{
+  "status": "accepted",
+  "scope": [
+    58,
+    101
+  ],
+  "new_physical_scans": 44,
+  "previously_accepted": 57,
+  "accepted_total": 101,
+  "total_book_scans": 703,
+  "remaining": 602,
+  "next_scan": 102,
+  "next_text": "Shacharit repetition",
+  "gates": {
+    "inventory": {
+      "status": "passed",
+      "physical_scans": 44,
+      "out_of_scope_rows_unchanged": 659
+    },
+    "primary_full_page_reading": {
+      "status": "completed",
+      "scope": "Every scan58–101, both languages and mixed leaves60/61"
+    },
+    "blind_full_page_reading": {
+      "status": "completed",
+      "model": "claude-opus-5-5",
+      "effort": "medium",
+      "audit": "evidence/blind_reading_audit.json"
+    },
+    "fine_marks_and_source_adjudication": {
+      "status": "completed",
+      "records": [
+        "evidence/common_source_adjudication.json",
+        "evidence/primary_astra_adjudication/adjudication.json",
+        "evidence/silent_source_adjudication.json",
+        "source9_context_reader.json"
+      ],
+      "human_answers": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "dedicated_context_reader_answer": [
+        9
+      ],
+      "unresolved": []
+    },
+    "encoding_guidelines_identity_alignment_order": {
+      "status": "approved",
+      "receipt": "evidence/encoding_approval.final.json"
+    },
+    "guarded_production_and_schema": {
+      "status": "passed",
+      "xml_files": 444,
+      "new_or_changed_validated": 276,
+      "earlier_byte_identical": 168,
+      "receipt": "evidence/guarded_production_build.json"
+    },
+    "tests_and_independent_code": {
+      "status": "passed",
+      "tests": 50,
+      "subtests": 41,
+      "receipt": "evidence/code_approval.final.json"
+    },
+    "naming_features_registry_refdb_book_settings": {
+      "status": "passed",
+      "registry_records": 41581,
+      "registry_errors": 0,
+      "book_profiles": 2
+    },
+    "pdf_build_qa_and_independent_review": {
+      "status": "approved",
+      "hebrew_pages": 32,
+      "parallel_pages": 83,
+      "receipt": "evidence/presentation_approval.final.json"
+    },
+    "html_build_qa_and_independent_review": {
+      "status": "approved",
+      "widths": [
+        390,
+        1280
+      ],
+      "source_scans_parallel": 101,
+      "source_scans_hebrew": 57,
+      "silent_shabbat_insertions": 6,
+      "setting_routes": 5,
+      "receipt": "evidence/presentation_approval.final.json"
+    },
+    "final_hash_binding": {
+      "status": "passed",
+      "final_review": "evidence/source9_final_review/freeze.json"
+    },
+    "exporter_dependency": {
+      "status": "independently_approved_green_CI",
+      "pr": 368,
+      "merge_before_current_html_release": true
+    }
+  },
+  "publication": {
+    "phase": "After acceptance: commit and push the three continuing PRs; verify their current heads or the durable output publication receipt.",
+    "processor_pr": "https://github.com/opensiddur/opensiddur-processor/pull/366",
+    "sources_pr": "https://github.com/opensiddur/sourcetexts/pull/62",
+    "projects_pr": "https://github.com/opensiddur/opensiddur-projects/pull/122"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "status": "changes_required",
+  "candidate": "E",
+  "model": "GPT-6.2 Astra",
+  "model_id": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "model_and_effort": "GPT-6.2 Astra, medium",
+  "scope": "Bounded closure of full D importer review, amended isolation and source provenance.",
+  "prior_full_review": {
+    "path": "/tmp/yk-day/selichot_s206_next/review_candidate_D/encoding_reviews/code_review_astra.json",
+    "sha256": "5ba3caf2c3a8f7a1f776c04283e379a162a7a939a91619e167733b6c0fccd9df"
+  },
+  "input_sha256": {
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/code/test_marmorstein_yom_kippur_day_selichot.py": "8829855b47424205d009b52adb1f2ee08efcee31fa9ce65eb12ef0ebd058008e",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/code/continuation.py": "f463da5cc56b68044813c9f09f50034d60c3092918b39f4cb4aea3f76b9be3f2",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/code/selichot_opening.py": "663d49b213f4bf288e037585413fb3d5bfbe5ad033aa3537ce31682d65938448",
+    "/tmp/yk-day/selichot_s206_next/stage_draft.py": "6a916f556642f8cfbb747805aac3463984f552a3e8b90fc1f29037ba5fabe783",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_D/encoding_reviews/code_review_astra.json": "5ba3caf2c3a8f7a1f776c04283e379a162a7a939a91619e167733b6c0fccd9df",
+    "/tmp/yk_e_probe_facs.py": "5eafc4f709587f7f3933ae46a7ae25654c8b3738ec6c4e9a7f07b764b5b5dd65",
+    "/tmp/yk_e_negative_checks.py": "91a405f77dd901446fd37533ee2f732accddfb140e3a4abb092c562272776394",
+    "/tmp/yk_e_internal_isolation.py": "8f0c2b53d06e4b765f52ea38f3d891a9ec74b02c65bfc30b3366d914d5b9821c",
+    "/tmp/yk_e_delta.json": "50bdaa79648d5163ca78cc816ff0d1940ac1033c57c89dfb341c7d8f370ac7d9",
+    "/tmp/yk_e_actual_ranges.json": "ddebe9dcf922d1f0587dc6de16b44ef7c28f2b9c3ebef9e1acf77adfaaad2d11",
+    "/tmp/yk_e_new_isolation.json": "ef8ccab16392873a71fa96a5a662dcd508cff06ea20cd66faf1fd80c37cfe85e",
+    "/tmp/yk_e_internal_isolation.json": "cbaf92b5456a6d254d6b0e200616cc4d3bc8fb492e9cb83f52e148708f061ba4"
+  },
+  "closed_D_findings": [
+    "All ten previously missing direct source page markers in HE/EN now resolve at the correct text, printed page and scan facsimile. Six changed XML files add ten page resumptions; all else in the whole frozen XML set matches D.",
+    "The earlier different-stem Exodus 34:6 collision now raises before writing, as does a separate actual Vidui/15 collision. Both production and staging run validate_amended_batch_isolation after the amendments and before serialization."
+  ],
+  "tests": "Independently ran frozen E tests with matching live importer hashes: 16 passed and 26 subtests passed. The new regression supplies different filenames with identical verse IDs and specifically checks rejection; it does not cover the new source phrase or duplicates within proposed output.",
+  "findings": [
+    {
+      "id": "amended_metsudah_provider_not_isolated",
+      "severity": "medium",
+      "file": "code/continuation.py",
+      "line": 905,
+      "problem": "The amended final-doc check still excludes the actual bounded Aseh canonical phrase since its prefix list omits metsudah. A legitimate different-file pre-existing same-project provider escaped rejection; the reference index kept the earlier file and discarded this edition’s generated Aseh phrase mapping.",
+      "source_evidence": [
+        {
+          "identity": "urn:x-opensiddur:text:bible:exodus/34/6",
+          "amended_source": "exodus_34_6_printing_206",
+          "guard_rejected": true
+        },
+        {
+          "identity": "urn:x-opensiddur:text:metsudah:aseh_immanu_kemah/1",
+          "amended_source": "aseh_immanu_opening",
+          "guard_rejected": false,
+          "retained_direct_mapping": [
+            "earlier_different_file.xml"
+          ]
+        },
+        {
+          "identity": "urn:x-opensiddur:text:prayer:vidui/15",
+          "amended_source": "vidui_15",
+          "guard_rejected": true
+        }
+      ],
+      "required_change": "Include the existing Metsudah phrase namespace or explicit source_phrase_spans identities in overlap checks. Add the analogous phrase regression."
+    },
+    {
+      "id": "same_batch_providers_collapsed_by_set",
+      "severity": "medium",
+      "file": "code/continuation.py",
+      "line": 918,
+      "problem": "Canonical IDs of amended source files collapse to a set; existing paths for this batch are skipped. Two proposed providers of the same ID in distinct files therefore survive. The frozen E candidate itself contains zero such canonical duplicates.",
+      "source_evidence": [
+        {
+          "identity": "urn:x-opensiddur:text:bible:exodus/34/6",
+          "amended_source": "exodus_34_6_printing_206",
+          "guard_rejected": false
+        },
+        {
+          "identity": "urn:x-opensiddur:text:metsudah:aseh_immanu_kemah/1",
+          "amended_source": "aseh_immanu_opening",
+          "guard_rejected": false
+        },
+        {
+          "identity": "urn:x-opensiddur:text:prayer:vidui/15",
+          "amended_source": "vidui_15",
+          "guard_rejected": false
+        }
+      ],
+      "required_change": "Detect repeated canonical identity assignments across final proposed source files per language before comparing them to existing external files. Include an independent regression with distinct proposed paths."
+    }
+  ],
+  "limitations": [
+    "Review covers source/encoding and importer code only. No rendered-output or whole-volume acceptance."
+  ]
+}

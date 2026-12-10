@@ -1,0 +1,9 @@
+{
+  "decision": "changes_required",
+  "blockers": [
+    "PDF page 11 (pixel_equivalence bbox 142,653–612,721), heading row for the Thirteen Principles. In the before image, the Hebrew heading 'שלשה עשר עקרים, בחרוזים מסודרים.' sits in the Hebrew column (about x 190–372 px) on the same line as the English heading 'The Thirteen Principles'. There is a normal gap under the heading before the first stanza row 'יגדל אלהים חי…' / 'Exalted is the living God…'. In the after image, the Hebrew heading has moved out of the Hebrew column. It now sits about x 452–612 px, right-aligned past the English column's right edge (about 595 px) into the outer margin, on its own line (about y 660) above the English heading. The Hebrew column is empty at that height. The English heading (about y 679) now runs straight into the English body line with no heading gap, and the two headings no longer line up across the columns. This bilingual heading layout regression appears inside the reported change area. It is not explained by the stated intended changes (rows keeping their own cues and attachments, whole-stanza entry chain, inline first-word page-break order). It looks like the new f:para-break / milestone-hoisting path in reledmac.xslt or external_compiler.py is splitting or re-parenting this heading pair. No text is lost, and compiled_language_preservation shows exact streams, so this is a layout defect, not a text defect. It needs a renderer fix and a rebuilt PDF with re-rendered before/after images of page 11. That rebuild may also reflow later pages, so the pixel-equivalence receipt must be regenerated."
+  ],
+  "failed_images": [
+    "review-cache/presentation_review/documentary_parallel/after/page-011.png"
+  ]
+}

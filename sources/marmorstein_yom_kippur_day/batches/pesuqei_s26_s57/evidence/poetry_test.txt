@@ -1,0 +1,34 @@
+
+    def test_single_poetry_range_keeps_line_without_wrapping_other_calls(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import service_document
+
+        chapter = "urn:x-opensiddur:text:bible:psalms/1"
+        recipe = {"units": [{"stem": "poem", "urn": chapter,
+                            "poetry": {"he": True, "en": True},
+                            "languages": {"he": [], "en": []}}],
+                  "order": [{"key": "poem", "ranges": [
+                      {"target": chapter + "/1", "witnesses": ["he", "en"], "poetry_wrapper": ["he"]},
+                      {"target": chapter + "/2", "witnesses": ["he", "en"]}]}]}
+        ns = {"tei": TEI, "j": "http://jewishliturgy.org/ns/jlptei/2"}
+        he = service_document(recipe, "he")
+        self.assertEqual([chapter + "/1@" + PROJECTS["he"]], he.xpath('//tei:div/tei:lg/tei:l/j:transclude/@target', namespaces=ns))
+        self.assertEqual([chapter + "/2@" + PROJECTS["he"]], he.xpath('//tei:div/j:transclude/@target', namespaces=ns))
+        self.assertFalse(he.xpath('//tei:p', namespaces=ns))
+        en = service_document(recipe, "en")
+        self.assertEqual(2, len(en.xpath('//tei:div/j:transclude', namespaces=ns)))
+        self.assertFalse(en.xpath('//tei:lg|//tei:p', namespaces=ns))
+
+    def test_printed_repeat_has_its_own_chapter_and_verse_scope(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import source_witness
+
+        unit = {"stem": "psalm_150_repeat", "urn": ROOT_URN + "/repeat", "map_root": True,
+                "title": {"he": "Example"}, "languages": {"he": [{"paragraph": 1,
+                    "source": "urn:x-opensiddur:text:bible:psalms/150/6",
+                    "fragments": [{"scan": "s52", "text": "מלה"}]}]}}
+        root = source_witness(unit, "he")
+        chapter = root.xpath('//tei:milestone[@unit="chapter"][@corresp]', namespaces=N)[0]
+        verse = root.xpath('//tei:milestone[@unit="verse"][@corresp]', namespaces=N)[0]
+        self.assertEqual(ROOT_URN + "/repeat/quote/psalms/150", chapter.get("corresp"))
+        self.assertEqual("urn:x-opensiddur:text:bible:psalms/150", chapter.get("source"))
+        self.assertEqual(ROOT_URN + "/repeat/quote/psalms/150/6", verse.get("corresp"))
+        self.assertTrue(root.xpath('//tei:seg[@source="urn:x-opensiddur:text:bible:psalms/150/6"]', namespaces=N))

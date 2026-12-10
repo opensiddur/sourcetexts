@@ -1,0 +1,188 @@
+{
+  "status": "changes_required",
+  "scope": "Independent desktop/mobile HTML presentation QA only; no PDF, source-text or whole-batch approval. Frozen F and production serialization both inherit the caption attachment defect.",
+  "reviewed_utc": "2026-12-06T01:54:33.326313+00:00",
+  "model": "Model identity not exposed to this agent runtime; no exact model claimed.",
+  "html_inputs": {
+    "documentary_hebrew": {
+      "frozen_sha256": "0a0ceadab4040a8cc32b7d06ce7391d29367e6d8773dfabc278f321916ed5f81",
+      "production_sha256": "a576fb151e418f882db36e8090031da3a18c33eac43a606603ff348b63835df7",
+      "bytes_equal": false,
+      "all_nonblank_DOM_text_attributes_tree_equal": true,
+      "script_style_payloads_equal": true,
+      "scope": "Ignore only all-whitespace text/tail nodes; preserve every nonblank text node, all attributes, element nesting, script/style text verbatim."
+    },
+    "documentary_parallel": {
+      "frozen_sha256": "ee5f8029aa91eb137efc5eeedbaa939769780b08f99e28e09f9e0e541441eba6",
+      "production_sha256": "d50f755a32e316940b6b1d685f90ae4e45dac0c993865d0fff11dccffbe450c4",
+      "bytes_equal": false,
+      "all_nonblank_DOM_text_attributes_tree_equal": true,
+      "script_style_payloads_equal": true,
+      "scope": "Ignore only all-whitespace text/tail nodes; preserve every nonblank text node, all attributes, element nesting, script/style text verbatim."
+    }
+  },
+  "defects": [
+    {
+      "id": "caption_anchor_attachment",
+      "severity": "blocking_presentation",
+      "finding": "Source-caption note markers 77–100 occupy rows without prayer segments. Poem-specific caption markers remain detached from their first source words. The no-missing-words and spoken-pair checks do not detect this.",
+      "evidence": "F_caption_anchor_evidence.json",
+      "visual_examples": [
+        "documentary_parallel-390-continuous-003.jpg",
+        "documentary_parallel-390-continuous-005.jpg",
+        "documentary_parallel-390-continuous-015.jpg",
+        "documentary_parallel-390-continuous-018.jpg",
+        "documentary_parallel-390-continuous-066.jpg",
+        "documentary_parallel-390-continuous-074.jpg"
+      ],
+      "followup": "G must put each applicable caption marker at its exact first source call and independently verify geometry, including paired condition-caption rows at both widths. Note 77 is a broader source rubric and requires its appropriate scope, not automatic assignment to a poem."
+    }
+  ],
+  "coverage_counts": {
+    "recipe_hebrew_segments": 504,
+    "distinct_source_targets": 496,
+    "bilingual_targets": 483,
+    "hebrew_only_invocation_targets": 13,
+    "source_role_labels_total_including_two_midpoint_K": 122,
+    "role_labels_at_part_start": 120,
+    "midpoint_K_labels": 2,
+    "english_role_labels": 0,
+    "explanation": "Conditional fragments and source segments can share one source-part target. Each of the 496 targets was scrolled and compared against adjudicated words; no target omitted."
+  },
+  "layouts": {
+    "documentary_hebrew-1280": {
+      "source_targets": 496,
+      "roles": 122,
+      "reprises_clicked": 34,
+      "note_popovers_opened": 26,
+      "continuous_screenshots": 16,
+      "uncovered_source_pixels": [],
+      "defaults": {
+        "performanceRubrics": false,
+        "britMilah": null,
+        "englishRoleLabels": 0
+      },
+      "scan_unique_pages": 28,
+      "scan_marker_nodes": 42,
+      "headings": [
+        {
+          "text": "סליחות לשחרית של יום כפור",
+          "beforeSource": true,
+          "id": ""
+        }
+      ]
+    },
+    "documentary_hebrew-390": {
+      "source_targets": 496,
+      "roles": 122,
+      "reprises_clicked": 34,
+      "note_popovers_opened": 26,
+      "continuous_screenshots": 22,
+      "uncovered_source_pixels": [],
+      "defaults": {
+        "performanceRubrics": false,
+        "britMilah": null,
+        "englishRoleLabels": 0
+      },
+      "scan_unique_pages": 28,
+      "scan_marker_nodes": 42,
+      "headings": [
+        {
+          "text": "סליחות לשחרית של יום כפור",
+          "beforeSource": true,
+          "id": ""
+        }
+      ]
+    },
+    "documentary_parallel-1280": {
+      "source_targets": 496,
+      "roles": 122,
+      "reprises_clicked": 34,
+      "note_popovers_opened": 26,
+      "continuous_screenshots": 40,
+      "uncovered_source_pixels": [],
+      "defaults": {
+        "performanceRubrics": false,
+        "britMilah": null,
+        "englishRoleLabels": 0
+      },
+      "scan_unique_pages": 56,
+      "scan_marker_nodes": 84,
+      "headings": [
+        {
+          "text": "סליחות לשחרית של יום כפור",
+          "beforeSource": true,
+          "id": ""
+        },
+        {
+          "text": "Selichot for the Morning Service of the Day of Atonement",
+          "beforeSource": true,
+          "id": ""
+        }
+      ]
+    },
+    "documentary_parallel-390": {
+      "source_targets": 496,
+      "roles": 122,
+      "reprises_clicked": 34,
+      "note_popovers_opened": 26,
+      "continuous_screenshots": 91,
+      "uncovered_source_pixels": [],
+      "defaults": {
+        "performanceRubrics": false,
+        "britMilah": null,
+        "englishRoleLabels": 0
+      },
+      "scan_unique_pages": 56,
+      "scan_marker_nodes": 84,
+      "headings": [
+        {
+          "text": "סליחות לשחרית של יום כפור",
+          "beforeSource": true,
+          "id": ""
+        },
+        {
+          "text": "Selichot for the Morning Service of the Day of Atonement",
+          "beforeSource": true,
+          "id": ""
+        }
+      ]
+    }
+  },
+  "settings": {
+    "cases": 84,
+    "source_target_visibility_checks": 41664,
+    "findings": [],
+    "raw": "browser_settings_allscopes.json",
+    "screenshots": "browser_settings.json and *-setting-{condition}-{unknown,true,false}.jpg",
+    "policy": "Unknown retains documentary alternatives. Shofet remains on all days; Sarei additions interleave only on Shabbat. Four named poems remain when full_selichot is false, while all 241 gated source targets suppress. Frankfurt alternatives are evaluated independently. Brit-milah defaults unknown. Middot, vesham and fear optional words were independently tested."
+  },
+  "equivalence": {
+    "accepted205_prefix": "accepted205_prefix_chain.json: accepted 705 XML entries bound to original manifest; 703 unchanged bytes rehashed in F; two service-file changes reduce to the accepted tree after removing exactly one appended Selichot transclusion each. Prior accepted HTML unavailable; this is an explicit XML/source chain, not claimed byte identity to absent old HTML.",
+    "C_to_F_prefix": "prefix_compare.json: whole displayed prefix normalized text unchanged; C is used only as intermediate comparison, not acceptance authority.",
+    "E_to_F": "E_to_F_semantics.json: ordered spoken segments unchanged, 34 cues each in their own paragraph.",
+    "production_DOM": "production_DOM_equivalence.json: all nonblank DOM text, element nesting, attributes and verbatim scripts/styles equal; bytes differ.",
+    "production_browser": {
+      "raw": "production_browser_compare.json",
+      "findings": [],
+      "layouts": {},
+      "method": "Superseded proof stopped at parent request because F is rejected; meaningful DOM equivalence completed separately.",
+      "status": "incomplete_superseded_not_approved; stopped at parent request",
+      "scope": "Equivalence of the 34 changed cue paragraphs only; it does not approve F presentation."
+    }
+  },
+  "visual_review": {
+    "continuous_screenshots_viewed": 169,
+    "contact_sheets_viewed": 33,
+    "observations": "All continuous new-service screenshots visually inspected. Hebrew is continuous at desktop and mobile; parallel is side-by-side at desktop and paired/stacked on mobile. No spoken-word clipping, overlap or missing source-target area found. Caption-only rows remain visible and require repair. Credits and settings panels present.",
+    "files": "*-continuous-NNN.jpg and contact_sheets/*; original full-resolution captures retained."
+  },
+  "method_limitations": [
+    "Native lazy-row rendering was preserved for default all-target/continuous coverage checks; every source part was scrolled before word/visibility inspection. A stalled animation-frame wait on the final mobile run was replaced by bounded timer waits without changing source/export layout.",
+    "Production crop trials using offscreen document coordinates were invalidated because content-visibility changed positions; final production comparison realizes lazy rows eagerly through a QA-only style, then uses stable document-coordinate crops. The final proof was stopped at parent request when G superseded rejected F; no full production pixel proof or approval claimed. Invalid trial JSON is retained as diagnostic evidence and excluded from acceptance evidence.",
+    "Caption counterpart alignment requires a dedicated geometry criterion beyond the spoken-pair tests; this is required for G."
+  ],
+  "raw_browser_findings": [],
+  "acceptance": false,
+  "source_arrows": "All 56 scans 206–261 covered in parallel, 28 Hebrew-facing scans in Hebrew. Margin-link geometry and continuous appearance checked. Repeated URLs at branch entries are retained as local source provenance; raw counts 42 HE/84 parallel are not globally deduplicated. No new source-arrow defect found in this bounded review."
+}

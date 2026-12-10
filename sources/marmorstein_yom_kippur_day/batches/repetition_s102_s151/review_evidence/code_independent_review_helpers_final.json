@@ -1,0 +1,43 @@
+{
+  "status": "approved_code_review",
+  "scope": "Final occurrence-link, punctuation separator and foreign-language rubric paragraph helpers and repository regressions",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed to this child",
+    "reasoning_setting": "Inherited parent setting; not separately exposed"
+  },
+  "files_sha256": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "fd7716f562e4175e89d0bbd9fcf469a4f62059a7bf5e3e533c46af8ee3bbf9fe",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "170af4fc308255f710476000c45732cfab283d3e25e9c25641d1cf37ee58be9e",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "8c45f5aa62062eff764a1801e6a88b987bbbec2ded97e1d9bcde01f24c6b07ef",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "31ed445f1d599a94b19efcff9f34101bdc5698637a503360c7c3f0aa789bb8fb",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py": "4fe39691116c85f218bc81e60208630facfa16c2c9a6f148ab489c89dd75db76"
+  },
+  "findings": [],
+  "prior_approvals": [
+    "code_independent_review_occurrence_punctuation.json",
+    "code_independent_review_page_markers.json",
+    "code_independent_review_final.json"
+  ],
+  "final_amendment_review": [
+    "paragraph:true only wraps ordinary rubric content in a paragraph; both note and paragraph retain exact instruction xml:lang. Existing page-navigation and linked-reference branches remain unchanged.",
+    "rubric_words continues to encode the same raw source text and abbreviations; paragraph option changes its container, not its words or meaning.",
+    "The foreign-language caption can now carry its own paragraph typography inside the Hebrew witness without inheriting the surrounding language at its paragraph boundary.",
+    "Occurrence-link override and punctuation helper retain all previously reviewed narrow guards; no new changes to those helpers since prior approval."
+  ],
+  "independently_executed_repository_regressions": [
+    "TestCitationPunctuation.test_only_annotation_separator_before_punctuation_is_removed",
+    "TestCitationPunctuation.test_repeat_reference_selects_visible_occurrence_without_changing_label",
+    "TestCitationPunctuation.test_explicit_foreign_rubric_paragraph_keeps_its_language"
+  ],
+  "result": "All3 passed independently",
+  "suite_receipt": {
+    "file": "importer_tests_final.log",
+    "sha256": "4f8b4f66c8753c21462e79ce26060815f1d19d29ea3c46b84caeaee1c94de913",
+    "observed_summary": "67 passed,59 subtests passed in4.01s"
+  },
+  "limitations": [
+    "Independent final source-data amendment and regenerated PDF/HTML presentation reviews remain separate.",
+    "This code approval does not claim rebuilt artifact acceptance or override schema/name/registry/reference gates."
+  ]
+}

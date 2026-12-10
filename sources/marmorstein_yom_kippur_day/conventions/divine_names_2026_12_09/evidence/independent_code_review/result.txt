@@ -1,0 +1,57 @@
+```json
+{
+  "decision": "approve",
+  "blockers": [],
+  "nonblocking_limitations": [
+    "HASH BINDING NOT VERIFIED: I could not recompute the SHA-256 values in manifest.json because shell was excluded and the Read tool cannot hash. This approval covers the file content as read, not the manifest hashes. As a partial cross-check, the hashes for divine_names.py, shacharit_close.py and selichot_opening.py match those recorded independently in acrostic_code_planning_review.json. Run `sha256sum` on all 13 files before relying on this approval as hash-bound.",
+    "Diff and manifest don't fully match: test_numbered_words.py (an untracked new file) and JLPTEI-3.md (unchanged) are listed in the manifest but missing from migration.diff. I reviewed test_numbered_words.py from disk.",
+    "shacharit_close.structured_fragment: a name that crosses a quote or conditional is silently skipped instead of raising, so acrostic markup can still split that name later. Also, the scratch marking sees only the fragment text, so a context rule that needs a word from a neighbouring fragment (e.g. an other-gods phrase like אלהים אחרים split across fragments) could give a different result than marking in the full document. Acrostics that cross a name do fail closed: render() raises 'Crossing source interpretations'. Recommend raising on any crossing.",
+    "The new English rules for Creator, Maker, the Cause, unanchored 'Holy One' and 'Master of might/wonders/all souls' are not covered by the independent 43-occurrence Rock review. Under the guideline's 'and the like' they fit this maḥzor, but for future books 'their/the Creator' and bare 'Holy One' could mark non-Israelite referents (idols, angels). Audit these against each new book's corpus.",
+    "The Rock rules match rock_context_semantic_review.json exactly (10 bounded rules; the unrestricted the/their/eternal lookbehinds are removed). The negative controls are covered by tests ('Their Rock is not like our Rock' marks only the second Rock).",
+    "The English marker's context only reaches inline neighbours (hi, c, g, pb, milestone, anchor). A lookbehind such as 'our' + <seg>Rock</seg> across a non-inline element is missed. That fails open as an unmarked name, and the shared checker can't flag it because it uses the same rules.",
+    "No compiled-schema regression test exists for tei:num. The derived RNG and Schematron are gitignored (schema/*.relaxng, *.xslt), so every environment must rerun scripts/build-schema.sh. A stale schema fails closed at validate().",
+    "numbered_words in an English rubric writes the Hebrew numeral literal without foreign/xml:lang='he' (as the number_schema report notes). No current case does this, but future cross-language captions need it.",
+    "Adding תנועות and אבנים to the fallback number-context list is acceptable as a fallback only. The guideline prefers explicit tei:num, which the two captions use. I did not see the caption recipe data, so I have not verified that the 4/5/5 annotations exist or that the source readings are unchanged.",
+    "musaf_continuation: the explicit-name check now confirms that exactly one shared-marker mark in the quotation scope matches the text. It doesn't check position, and it counts marks inside note/expan too. Both fail closed (they raise), which is safe but stricter than before.",
+    "test_divine_names.py: the two new TestCase classes are defined after `if __name__ == '__main__': unittest.main()`, so they never run when the file is executed as a script. Discovery (pytest or unittest) is unaffected. Move them above the guard.",
+    "Tests not executed by me: the 691 tests / 522 subtests result is taken as reported.",
+    "Out of scope and still open: the acrostic report status is PENDING_ACTUAL_CORPUS (final audit of regenerated files); the guideline requires a hash-bound convention-amendment receipt for normalized accepted files (not in this diff); and source images and final export were not visually reviewed."
+  ],
+  "verified_properties": {
+    "shared_marker": "Every changed path uses mark_divine_names: musaf drops its private _insert_at insertion, selichot marks names before acrostics, shacharit marks names on a scratch copy before rendering, and normalized_xml marks everything at the end.",
+    "convention_rules": "Hebrew epithets keep prefix letters outside the mark (divine_names.py:566-571). Hebrew suffixes stay inside. ה׳/ד׳ keep type='circumlocution'. Pronouns and tei:title are excluded. אלהי *אלהים* and אין כמוך *באלהים* are correctly treated as other gods. The added Hebrew epithets (רבון העולם, רבון כל המעשים, אדון כל הנשמות) are liturgical names of God.",
+    "acrostic_whole_name": "selichot: names are marked first, then _field_at requires the grapheme to sit inside one text field, so an acrostic is either nested inside a whole divineName or sits next to it; any crossing raises. shacharit: name items nest with acrostic items, and crossing raises.",
+    "numeric_ownership": "numbered_words requires text, an int value of at least 1 and an exact count. It rejects bool values, partial tokens, wrong counts and overlaps. rubric_words rejects numbers combined with source_pages, language_spans, abbreviations or uncertain_characters. tei:num is in SKIPPED_ELEMENTS. num is added to the ODD core moduleRef with standard @value. JLPTEI-3.md already documents tei:num/@value.",
+    "snapshots": "Raw snapshots are still hash-checked before use. Rerendered output is compared with normalized_snapshot(raw), never with disk bytes. trusted_printing_bytes renders only trusted in-memory trees (normalized_xml deep-copies first). Disk content must match one of a fixed set of exact renderings, each ending in a single LF, so an extra trailing LF cannot match.",
+    "hoisting": "hoist_block_milestones moves only pb and milestone elements, discards only whitespace-only text, never moves reference units (verse/chapter/etc.), and ends scopes using refdb.milestone_terminates. No words, points, @corresp, @facs or conditions change."
+  },
+  "files_read": [
+    "/tmp/yk-day/divine_name_update_2026_12_09/independent_code_review/migration.diff",
+    "/tmp/yk-day/divine_name_update_2026_12_09/independent_code_review/manifest.json",
+    "/tmp/yk-day/divine_name_update_2026_12_09/number_schema_exporter_review.json",
+    "/tmp/yk-day/divine_name_update_2026_12_09/rock_context_semantic_review.json",
+    "/tmp/yk-day/divine_name_update_2026_12_09/acrostic_code_planning_review.json",
+    "ROOT/opensiddur/importer/util/divine_names.py (1-240, 560-1119)",
+    "ROOT/opensiddur/importer/scan/authoring.py (full)",
+    "ROOT/opensiddur/importer/util/block_milestones.py (full)",
+    "ROOT/opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py (1-130)",
+    "ROOT/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py (30-179)",
+    "ROOT/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py (690-768)",
+    "ROOT/opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py (40-99)",
+    "ROOT/opensiddur/tests/importer/scan/test_numbered_words.py (full)",
+    "ROOT/opensiddur/importer/util/validation.py (full)",
+    "ROOT/opensiddur/importer/util/constants.py (full)",
+    "ROOT/schema/jlptei.odd.xml (110-189)",
+    "ROOT/schema/JLPTEI-3.md (1-120, 700-999 incl. 'Special inline tags')",
+    "ROOT/.gitignore"
+  ],
+  "not_read": "repetition_before_selichot.py, marmorstein_rosh_hashanah_1/build.py and test_divine_names.py were reviewed only through the diff (not read in full on disk); also SCAN_DIGITIZATION_INSTRUCTIONS.md beyond the diff, the caption recipe data, and the project XML outputs.",
+  "actual_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "approval_scope": "A code and guidelines review only of the Divine Name convention migration in migration.diff plus test_numbered_words.py, as read from ROOT on 2026-12-09. It approves the changed rules and the code that enforces them as conforming to JLPTEI-3.md 'Special inline tags', so they can be merged to master and applied when the existing book and future books are regenerated. Conditions: (1) each file's SHA-256 matches manifest.json (not verified by me); (2) derived schemas are rebuilt with scripts/build-schema.sh; (3) the full test suite passes as reported (I did not run it). Not covered: whether regenerated project XML is correct, the caption recipe values, the convention-amendment receipts, source-image fidelity, final export or visual approval, or semantic acceptance of the Creator/Maker/Holy One rules for books other than this maḥzor."
+}
+```
+
+I found no blockers. The two things I could not check myself are the manifest hashes, because hashing needs shell, and the test results, because I didn't run anything. So this approval only holds once someone confirms with `sha256sum` that all 13 files match `manifest.json`.
+
+The most useful fix I'd still suggest is in `shacharit_close.py:73-78`: when a name crosses a quote or conditional, the code silently skips the name. It should raise an error instead.

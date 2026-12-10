@@ -1,0 +1,35 @@
+{
+  "status": "approved for frozen v2 hook and final XML delta",
+  "input_sha256": {
+    "paragraph_role_review/v2/manifest.json": "256ef0eff664d9002ad1bc9293af076802e7148e17aa32f789ea70ebfe35bbdc",
+    "paragraph_role_review/v2/musaf_opening.py": "f7d7e30c456dd4778466bc008b9b92b63ef3bd4e55f35e0dc3a6a01c9f1b449f",
+    "paragraph_role_review/v2/test_marmorstein_yom_kippur_day_musaf_opening.py": "7bc02a0d5db5bc9e04687c49b098a9d47112ad38c627762e770f7472534dfb4d",
+    "final_candidate_validation.json": "a79a0b8ba580056733abc4dae65222c12574ea4f641fe3b3cdc93fdfd47c757b",
+    "annotated_draft_v10_validation.json": "25d3eab155df548ade62e66724175689122ea1ad10301692930ce1fd85b58d73",
+    "paragraph_role_code_review_v1.json": "2824202bd50366d01eef0a3bda0a0f1b61fc800bd4fc3f43d465efcf8a1cda2d",
+    "independent_source_324_341/actual_role_delta.py": "c7803e0abb80277e863fe4fec09c37dfe4e8ca9dc898d8d92797863c27cb4180",
+    "independent_source_324_341/actual_role_delta_results.json": "e45e13fca724a0e938d00cad63af41b583806f9e99cd1c3867c00fab50391738",
+    "independent_source_324_341/paragraph_role_adverse.py": "7e4483f6beea00559ab70a3dabd57f1904ba3c881cc579b57517ea32ae2ad64a",
+    "independent_source_324_341/paragraph_role_regen.py": "61a79ba203ca039248bd7d155764a1619d411d94d9fdcfab3dce05b98331bcb5"
+  },
+  "actual": {
+    "generated_documents": 167,
+    "unchanged": 165,
+    "changed_services": 2,
+    "hebrew_promotions": 28,
+    "english_promotions": 323,
+    "hebrew_calls_with_equal_identity_and_effective_role": 511,
+    "english_calls_with_equal_identity_and_effective_role": 482,
+    "notes_in_promoted_hebrew_paragraphs_retained": 17,
+    "source_and_indexes_unchanged": true,
+    "complete_service_tree_after_reversing_only_promotions": "matches v10 modulo element indentation"
+  },
+  "reviewer": "Independent GPT-6.2 Astra medium",
+  "prior_finding": "Resolved. The guard skips spoken call tails. Promotion of a transparent wrapper retains both the call tail and the wrapper tail. Independent cases covering punctuation, whitespace and ordinary call roles passed. Two submitted tests and two subtests independently passed.",
+  "regen": "Regenerated each service from recipe v10 using the frozen-hash-matched module, then applied actual service corrections, document normalization and serialization. Both outputs equal the staged service files byte for byte.",
+  "service_sha256": {
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_opening_service.xml": "a1c81ea2d9ddadf9ec3ba4c846c295318956084003b27f8f92d34247e5ee12ab",
+    "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_opening_service.xml": "75abf9a21be7cea84e7ce06e1e1dd395a33a89309b2aa541c1a57b5740118d9a"
+  },
+  "scope": "XML generation and source-preserving delta, preceding PDF/HTML presentation review."
+}

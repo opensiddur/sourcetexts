@@ -1,0 +1,40 @@
+
+    def test_context_chapters_end_before_unrelated_bounded_quote(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import source_witness
+
+        source = "urn:x-opensiddur:text:bible:psalms/1/1"
+        unit = {"stem": "example", "urn": ROOT_URN + "/example", "title": {"he": "Example"},
+                "languages": {"he": [
+                    {"paragraph": 1, "corresp": ROOT_URN + "/example/1", "reference_unit": "verse", "source": source,
+                     "fragments": [{"scan": "s26", "text": "מלה"}]},
+                    {"paragraph": 1, "source": "urn:x-opensiddur:text:bible:psalms/2/1",
+                     "fragments": [{"scan": "s26", "text": "אחרת"}]}]}}
+        root = source_witness(unit, "he")
+        chapters = root.xpath('//tei:milestone[@unit="chapter"]', namespaces=N)
+        self.assertEqual(2, len(chapters))
+        self.assertEqual("urn:x-opensiddur:text:bible:psalms/1", chapters[0].get("source"))
+        self.assertTrue(chapters[0].get("corresp").startswith(ROOT_URN))
+        self.assertIsNone(chapters[1].get("corresp"))
+        self.assertIsNone(chapters[1].get("source"))
+
+    def test_instruction_retained_even_without_prayer_counterpart(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import service_document
+
+        recipe = {"units": [{"stem": "example", "urn": ROOT_URN + "/example", "languages": {"he": []}}],
+                  "order": [{"key": "example", "instructions": [{"witnesses": ["en"], "language": "en", "facs": "https://example.org/scan", "text": "Printed instruction."}]}]}
+        root = service_document(recipe, "en")
+        self.assertEqual(["Printed instruction."], root.xpath('//tei:note/text()', namespaces=N))
+        self.assertFalse(root.xpath('//*[local-name()="transclude"]'))
+
+    def test_continuation_stays_under_actual_shacharit_heading_once(self):
+        from lxml import etree
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import append_sequence, SERVICE_URN
+
+        root = etree.fromstring(('<div xmlns="'+TEI+'"><div xml:id="morning_blessings"><head>Morning Prayer</head></div></div>').encode())
+        result = append_sequence(root, "en")
+        parent = result.find("tei:div", N)
+        self.assertEqual("Morning Prayer", parent.find("tei:head", N).text)
+        self.assertEqual(SERVICE_URN + "@" + PROJECTS["en"], parent[-1].get("target"))
+        with self.assertRaisesRegex(ValueError, "already appended"):
+            append_sequence(result, "en")
+        self.assertEqual(1, len(root.find("tei:div", N)))

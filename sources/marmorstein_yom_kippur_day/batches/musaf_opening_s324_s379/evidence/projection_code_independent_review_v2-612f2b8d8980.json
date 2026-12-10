@@ -1,0 +1,22 @@
+{
+  "reviewer": "independent GPT-6.2 Astra medium (configuration)",
+  "status": "approved for the two scoped code changes",
+  "scope": "Musaf exact Bible projection segment guard and witness-specific conditional delimiter renderer",
+  "input_sha256": {
+    "projection_code_review/v2/manifest.json": "0d3ec40f30e0dc98e83c3410adbc6a017ace398dd5876c6d20f7ab71c1dc451a",
+    "projection_code_review/v2/musaf_opening.py": "15ffc847a3f8f9e6568087e6a5a57b1616c95790b0b08f0684186be5fdf478a2",
+    "projection_code_review/v2/test_marmorstein_yom_kippur_day_musaf_opening.py": "b1d7136677eb77a2af2fdda4b8bcdb1a3a340ac9e654fb030a33afd77c86cd2c",
+    "projection_code_independent_review.json": "e63f2561b4273454fe306402926ab35f507501395795f7474a38c063b0f17fac",
+    "recipe_annotated_draft_v9.json": "02eb078fd1cc707c305f294fd38a7ca61cad2a31bec5c365b52933e7f92df54a",
+    "recipe_annotations_v8_receipt.json": "48b7f5aff7b7bbd4e39180e4e2e2adc28ea0cabf4e031a48bfc7ea1f752b96d3",
+    "independent_source_324_341/projection_v2_probe.py": "fd17f6378c934d8cdccd87ea210fd6dda210fdca75fa861f03f5d634f0e20fa9"
+  },
+  "findings": [],
+  "prior_finding_disposition": "P2 resolved. The earlier foreign-source reproduction now raises the intended ValueError. Mixed source type, competing continuation identity, and missing initial target are covered by the explicit guarded contract.",
+  "checks": [
+    "Verified frozen manifest against frozen and actual imported source. Ran two focused test methods with three Bible target subtests. All passed.",
+    "Real compiler probe across all 55 v9 Bible projection language witnesses matched expected ordered words and facsimile/page runs and retained quotation attribution.",
+    "Rendered both actual v9 marked units and their service counterparts for Hebrew and English. The offering has marked conditionals in both. Yismechu is marked in Hebrew and unmarked in English at both rendering entry points.",
+    "The unchanged default marked behavior is inherited when no marked_languages field is present. The language override acts on a deep copy. Both private v9 rendering and the product importer call the wrapper."
+  ]
+}

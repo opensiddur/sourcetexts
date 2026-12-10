@@ -1,0 +1,60 @@
+{
+  "status": "approved_encoding",
+  "approval_scope": "Only the JLPTEI encoding, guidelines, identity association, alignment and order of the 250 generated XML files in /tmp/yk-day/musaf_s430_next/private_candidate_v7, bound to the sha256 values in private_candidate_v7/validation.json. I checked the v6→v7 delta directly. The rest of the candidate relies on my v6 review plus generated_semantic_closure_v7.json, not on a fresh exhaustive audit by me. This does not approve PDF, HTML or visual output, and it does not replace the acceptance gates listed under C2, C3 and limitations.",
+  "prior_findings_status": {
+    "F1": "CLOSED. El Melekh 430 and 470, row_3, in both languages, now carry outer @source=urn:x-opensiddur:text:prayer:el_melekh_yoshev. The inner seg type=quotation keeps Exodus 34:5. All 8 affected files show this (pure and _service_rows, HE and EN).",
+    "F2": "CLOSED. yaazov_485 row_1 outer @source is now its own documentary occurrence URN, and Isaiah 55:7 sits only on the bounded quotation. Both the pure and _service_rows files show this.",
+    "F3": "CLOSED. s430_b1 (de-Hebr), s430_b4 (de-Hebr) and s430_b5 (he) are now tei:note containing a tei:p with matching xml:lang, the same standalone pattern as s479_b5. The words are unchanged. See el_melekh_430_service_rows.xml:40 and al_tavo_430_service_rows.xml:40.",
+    "F4": "CLOSED, as evidence only. ahavat_izzuz_evidence_supersession.json corrects the stale claim to the s464_b4 body reading אַהֲבַת עִזּוּז וְתֹקֶף חִבָּה, keeps the existing legacy root poem:ahavat_oz_vetoqef_hafekh, and records no source or XML change.",
+    "C1": "CLOSED. musaf_selichot.py:118-146 service_document now uses has_content(). It excludes an item when the explicit outer witnesses exclude the language, keeps items that have independent item-level directions in that language, requires the unit to exist in that language, and then requires a range and a part available in that language. When parts lack their own witnesses, the range witnesses apply, and when ranges lack them, PROJECTS applies. A missing outer witness list can no longer produce an empty EN scope from an HE-only range.",
+    "C2": "Partly verified; the rest is an acceptance gate. Verified by me: the two new synthetic regressions (test file lines 309-408) assert the missing-outer-witness, monolingual-range and trailing-direction case (EN emits no conditional, note or transclusion; HE keeps the note after the transclusion) and the bilingual gate whose caption is HE-only (one gate in each language, caption only in HE). witness_scope_tests_v7.log reports 12 passed, 7 subtests passed. Gate: runtime_conditional_review_v6.json (status approved_private_v6_compiler_runtime) was run on v6, not v7. The true/false/unset compiler states and the 34 standalone transclusion extents must be re-run or formally equivalence-bound to the v7 hashes. v7 changes only outer @source and note paragraph wrappers, so equivalence is expected, but it has not been demonstrated.",
+    "C3": "Statically verified; the rebuild is an acceptance gate. Call site: musaf_continuation.py:502-516 passes only the continuation SERVICE_STEM documents through preserve_approved_selichot before corrections, isolation, naming and ownership checks. preserve (musaf_selichot.py:73-91) acts only if the existing written continuation already contains the Selichot transclusion. It then requires the approved receipt and an existing, correctly identified Selichot provider, and appends idempotently as the sole final child. build.py:171-180 validates the later receipt before any earlier stage writes, and build.py:371-381 runs musaf_selichot last, where append_to_continuation is idempotent. main() refuses canonical_wrappers and verse projections, so earlier providers cannot be amended. Gate: the guarded 1724-file rebuild at full_private_rebuild_v7 still has to show equivalence and pass the data-ownership checks; I have not reviewed it."
+  },
+  "findings": [],
+  "code_findings": [
+    {
+      "id": "C4",
+      "severity": "low, does not block",
+      "file": "claude_encoding_closure_v7/musaf_selichot.py:126-143",
+      "issue": "has_content treats only item-level instructions and instructions_after as independent directions. A range-level or part-level direction whose witness differs from its range's witness would be dropped. For example, a range witnessed only in HE that carries an EN-witness direction would lose that direction in the EN output. This cannot happen in the current recipe: all such directions, including s479_b5, have witnesses equal to their range's. It is a latent edge case.",
+      "suggestion": "Optionally include range-level and part-level instructions and instructions_after in the independent-direction check, or assert at recipe validation that each direction's witnesses are a subset of its container's witnesses."
+    },
+    {
+      "id": "C5",
+      "severity": "low, does not block",
+      "file": "claude_encoding_closure_v7/musaf_continuation.py:515",
+      "issue": "The language is resolved with `next(k for k, v in PROJECTS.items() if v == path.parent.name)` with no default. A document outside the two projects would surface as a bare StopIteration rather than a clear ValueError. It still fails closed, and every current document lives in the PROJECTS directories.",
+      "suggestion": "Use next(..., None) and raise an explicit ownership error, matching validate_output_ownership."
+    }
+  ],
+  "verified": [
+    "v6→v7 hash delta. I compared all 250 sha256 values in private_candidate_v7/validation.json with private_candidate_v6/validation.json. Exactly 11 files differ: HE and EN el_melekh_430 pure and _service_rows (4); HE and EN el_melekh_470 pure and _service_rows (4); HE yaazov_485 pure and _service_rows (2); HE al_tavo_430_service_rows (1, F3). No other file changed. This matches the claim that only outer associations and note paragraphs changed.",
+    "Independent sweep in both languages over all v7 project files for any outer seg with bible @source and type=prayer whose text before the first child begins with a non-whitespace character. The only hits are three EN cases of a leading opening quotation mark (“) before the Exodus 34:6 quotation (el_melekh_430 pure and rows, el_melekh_470 pure). These are punctuation, with no outside letters, consistent with source_quote_scope_audit_v7.json (52 HE and 52 EN outer Bible scopes, 434 bounded quotations, 0 issues).",
+    "Every remaining occurrence of the introductory formulae וְכֵן כָּתוּב, 'as it is written' and וְנֶאֱמַר in v7 sits under a non-Bible outer @source.",
+    "generated_semantic_closure_v7.json reports all 968 fragment objects identical between v6 and v7, 250 files passing schema with verified hashes, and source_word_changes 0 and quotation_scope_changes 0 in claude_v6_findings_resolution.json.",
+    "The F3 standalone notes keep exact words, facs, instruction type and language. s430_b4 and s430_b5 remain two separate notes in source order before Al Tavo row_1.",
+    "The new regressions exercise the public service_document through the actual renderer, not a mock.",
+    "registry_compiled_preservation_review_v6.json status is PASS_INDEPENDENT_V6_REGISTRY_NAMING_COMPILED_ROWS_AND_PREFIX_PRESERVATION. v7 introduces no new @corresp identities: the changed attributes are @source values on existing occurrences, plus one occurrence self-reference."
+  ],
+  "reviewed_inputs": [
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/claude_v6_findings_resolution.json",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/generated_semantic_closure_v7.json (header keys; lines 8445-8539)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/source_quote_scope_audit_v7.json (checks and the first outer-scope entries)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/ahavat_izzuz_evidence_supersession.json",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/witness_scope_tests_v7.log",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/musaf_selichot.py (lines 90-170)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/musaf_continuation.py (lines 470-539)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/build.py (lines 150-199, 330-387)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/test_marmorstein_yom_kippur_day_musaf_selichot.py (lines 305-408)",
+    "/tmp/yk-day/musaf_s430_next/claude_encoding_closure_v7/runtime_conditional_review_v6.json and registry_compiled_preservation_review_v6.json (status and pass fields only)",
+    "/tmp/yk-day/musaf_s430_next/private_candidate_v7/validation.json (all 250 paths and hashes)",
+    "private_candidate_v7/project: el_melekh_430 and el_melekh_470 (HE and EN, pure and rows, row_3), yaazov_485 (pure and rows), el_melekh_430_service_rows.xml:38-45 (HE), al_tavo_430_service_rows.xml:38-42 (HE)",
+    "My prior v6 review findings as stated in this conversation. I did not open /tmp/yk-day/musaf_s430_next/claude_encoding_review_v6/parsed.json."
+  ],
+  "limitations": [
+    "Read-only review: no shell, so I did not execute tests, the compiler, the schema validator or hashing. Test results come from the logs and receipts.",
+    "My checks cover the v7 delta and the targeted regions. The full 528-row, 968-part and 451-acrostic payload equivalence relies on generated_semantic_closure_v7.json and on my earlier v6 review.",
+    "Not certified here; these remain acceptance gates: (1) re-run the runtime compiler review (true/false/unset Shabbat, regional and independent variants; 16 HE/EN witnesses; 34 standalone transclusion extents) on the v7 hashes, or record an explicit v6→v7 equivalence; (2) equivalence of the guarded full private rebuild at full_private_rebuild_v7 and its ownership checks; (3) final registry and reference-database checks against v7 and provider uniqueness; (4) all PDF, HTML, mobile and navigation acceptance.",
+    "I did not open the source images. No source-image or pointing questions remain."
+  ]
+}

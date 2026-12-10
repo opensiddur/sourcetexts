@@ -1,0 +1,61 @@
+{
+  "frozen_manifest_sha256": "003d141f273b525757802f7f105e0f864b35d1d262cfde90412aa6f1e1776d55",
+  "checks": [
+    {
+      "command": [
+        "-m",
+        "opensiddur.common.validate_names",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en",
+        "--project-directory",
+        "/tmp/yk-day/selichot_s206_next/review_candidate_H/staged/project",
+        "--no-settings",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "0 naming error(s); see specs/NAMING_SCHEME.md\n"
+    },
+    {
+      "command": [
+        "-m",
+        "opensiddur.exporter.validate_features",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en",
+        "--project-directory",
+        "/tmp/yk-day/selichot_s206_next/review_candidate_H/staged/project"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "-m",
+        "opensiddur.common.urn_registry",
+        "--check",
+        "--no-refdb",
+        "--project-directory",
+        "/tmp/yk-day/selichot_s206_next/review_candidate_H/staged/project"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "51586 record(s): 37089 canonical, 10 alias, 14487 context. 0 error(s), 0 warning(s), 0 note(s).\n"
+    },
+    {
+      "command": [
+        "-m",
+        "opensiddur.exporter.books",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "--project-directory",
+        "/tmp/yk-day/selichot_s206_next/review_candidate_H/staged/project",
+        "--settings-directory",
+        "/tmp/yk-day/selichot_s206_next/review_candidate_H/frozen_settings",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "ok      prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_hebrew: prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml\nok      prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_parallel: prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml\n2 of 2 books ok\n",
+      "stderr": ""
+    }
+  ]
+}

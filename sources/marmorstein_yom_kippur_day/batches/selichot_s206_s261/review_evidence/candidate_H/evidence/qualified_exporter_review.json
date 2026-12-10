@@ -1,0 +1,284 @@
+{
+  "status": "approved_focused_qualified_annotation_lookup_fix_with_documented_parallel_policy_limit",
+  "scope": "Independent read-only code/test/design review. No worktree, source or production edits. Approval concerns bare+exact target-edition annotation lookup, particularly primary book-caption notes; not final book/PDF acceptance or arbitrary annotation-range semantics.",
+  "worktree": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master",
+  "head": "94f3c227d155c959de26825d6b28a61347628188",
+  "tracked_diff_sha256": "8e12f94a0b38d575a03fa73152c7d6361bf58e98e453604ff3719f3c7830a7b0",
+  "bindings": [
+    {
+      "path": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/exporter/compiler.py",
+      "sha256": "5ae69ec293e9ad759ce22274b24aa8d451efa965f6800a468a33484a81524fe6"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/exporter/refdb.py",
+      "sha256": "a9f5d0164ee44e3c1f02d673fbe0033160df7065fc5f9b0a2d0c1d487efe8d89"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/tests/exporter/test_refdb.py",
+      "sha256": "31b41eb68460915e70b5eba71e0038ec2d7f8fe008c6fb3e2d834b5142b31703"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/tests/exporter/test_compiler.py",
+      "sha256": "5884dbbb6879670ce581e4748de7f6cef16b91773339950476bc584a6e33b6bc"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/tests/exporter/test_qualified_annotations.py",
+      "sha256": "d79acf831e15172ad11fcd7ce8444e6c11cacca82cae333cd6a150f4ac9b4ad2"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/probe.py",
+      "sha256": "76e8eb04e664372d8da6d077b084f1bec687d97a60c487e27d8dd25a14ef5dd7"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/report.json",
+      "sha256": "954d634e851c2e11863ebda2480bbcee91722f4ec5a78a092190ec0b6f2034fd"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/run_tests_private.py",
+      "sha256": "1a1a68978faae1072a04522b8927c671af67609134e111a7abdfafa9e5663c70"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/tests_private.log",
+      "sha256": "97bac1f34c283a46dd1815d9c66f642158b1ef17241ee6104e782fa350a2d3db"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/parallel_context_probe.py",
+      "sha256": "c41aa75707e52c9f35d2e9e6201ab4373608154a92196a22db64ce97ad789d5f"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/parallel_context_probe.json",
+      "sha256": "1fac6e8d1bc82aa6265f019cdf955151142908bc0facca9a3c65b51ce54381ea"
+    }
+  ],
+  "blocking_findings": [],
+  "code_review": [
+    "target_project is a separate keyword from project owning an annotation/localID; correct source processor self.project is passed. Third-project annotation ownership remains intact.",
+    "Bare query without target_project is backward-compatible. With target_project, query includes bare target and only target@that-edition. Explicit already-qualified query stays exact rather than adding or substituting another qualifier.",
+    "Parameterized IN placeholders are safe and do not concatenate user URI into SQL. Existing element_tag filter remains.",
+    "ORDER BY project,file_name,rowid preserves prior deterministic note order while merging bare/qualified matches; existing project+file+element_path dedup prevents a single multi-target note being selected twice.",
+    "Local #ID lookup and owning-project/file constraints remain unchanged. New keyword does not affect that branch. Existing compiler/refdb tests cover previous call semantics and were updated appropriately.",
+    "Qualified target_end metadata remains stored/returned unchanged; this patch changes lookup of target_start only. Do not describe it as adding new explicit targetEnd range placement semantics.",
+    "Instruction-note replacement branch is unchanged; this fixes commentary/editorial note lookup at annotated source elements.",
+    "No schema or cache schema migration changes needed. Reference cache code-version behavior remains existing implementation."
+  ],
+  "neutral_original_probe": {
+    "prior_failed_probe": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/report.json",
+    "new_results": {
+      "status": "pass_qualified_annotation_attachment",
+      "script_sha256": "76e8eb04e664372d8da6d077b084f1bec687d97a60c487e27d8dd25a14ef5dd7",
+      "execution_code_hashes": {
+        "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/exporter/refdb.py": "a9f5d0164ee44e3c1f02d673fbe0033160df7065fc5f9b0a2d0c1d487efe8d89",
+        "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/exporter/compiler.py": "5ae69ec293e9ad759ce22274b24aa8d451efa965f6800a468a33484a81524fe6",
+        "/home/efeins/.codex/worktrees/fix-qualified-annotation-targets/master/opensiddur/exporter/milestone_annotations.py": "a34954f6e8cabfb04bcf15c42f86cf1261af28e5dec569ff89f8f7cfc0ac463b"
+      },
+      "cases": [
+        {
+          "target_kind": "bare",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+          "mode": "book",
+          "expected_caption_count": 1,
+          "actual_caption_count": 1,
+          "captions": [
+            "CAPTION"
+          ],
+          "placement": {
+            "parent": "{http://www.tei-c.org/ns/1.0}seg",
+            "preceding_scope_text": "ראשון אחרוןCAPTION",
+            "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+            "tail": ""
+          },
+          "pass": true
+        },
+        {
+          "target_kind": "bare",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+          "mode": "standalone_same_edition",
+          "expected_caption_count": 1,
+          "actual_caption_count": 1,
+          "captions": [
+            "CAPTION"
+          ],
+          "placement": {
+            "parent": "{http://www.tei-c.org/ns/1.0}seg",
+            "preceding_scope_text": "ראשון אחרוןCAPTION",
+            "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+            "tail": ""
+          },
+          "pass": true
+        },
+        {
+          "target_kind": "bare",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1",
+          "mode": "annotations_disabled",
+          "expected_caption_count": 0,
+          "actual_caption_count": 0,
+          "captions": [],
+          "placement": null,
+          "pass": true
+        },
+        {
+          "target_kind": "same_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+          "mode": "book",
+          "expected_caption_count": 1,
+          "actual_caption_count": 1,
+          "captions": [
+            "CAPTION"
+          ],
+          "placement": {
+            "parent": "{http://www.tei-c.org/ns/1.0}seg",
+            "preceding_scope_text": "ראשון אחרוןCAPTION",
+            "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+            "tail": ""
+          },
+          "pass": true
+        },
+        {
+          "target_kind": "same_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+          "mode": "standalone_same_edition",
+          "expected_caption_count": 1,
+          "actual_caption_count": 1,
+          "captions": [
+            "CAPTION"
+          ],
+          "placement": {
+            "parent": "{http://www.tei-c.org/ns/1.0}seg",
+            "preceding_scope_text": "ראשון אחרוןCAPTION",
+            "previous_tag": "{http://www.tei-c.org/ns/1.0}seg",
+            "tail": ""
+          },
+          "pass": true
+        },
+        {
+          "target_kind": "same_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@caption-book-he",
+          "mode": "annotations_disabled",
+          "expected_caption_count": 0,
+          "actual_caption_count": 0,
+          "captions": [],
+          "placement": null,
+          "pass": true
+        },
+        {
+          "target_kind": "other_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+          "mode": "book",
+          "expected_caption_count": 0,
+          "actual_caption_count": 0,
+          "captions": [],
+          "placement": null,
+          "pass": true
+        },
+        {
+          "target_kind": "other_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+          "mode": "standalone_same_edition",
+          "expected_caption_count": 0,
+          "actual_caption_count": 0,
+          "captions": [],
+          "placement": null,
+          "pass": true
+        },
+        {
+          "target_kind": "other_edition_qualified",
+          "target": "urn:x-opensiddur:text:siddur:synthetic/caption_source/1/part_1@other-book-he",
+          "mode": "annotations_disabled",
+          "expected_caption_count": 0,
+          "actual_caption_count": 0,
+          "captions": [],
+          "placement": null,
+          "pass": true
+        }
+      ],
+      "scope": "Schema-valid synthetic sources and actual ExternalCompilerProcessor/private DB/publicdefaults. No source or production edits."
+    },
+    "result": "All9cases now pass: bare and correct-edition-qualified notes attach once in book and same-edition standalone; other-edition target and annotations_disabled remain absent. Schema-valid fixtures and public default settings used; caption attaches to returned first-part words with nested acrostic text rather than to empty caller anchor.",
+    "adaptation": "Original fixture/expected logic retained; only temporary output directory, frozen source-header location and execution code-hash paths updated to new worktree."
+  },
+  "tests": {
+    "unchanged_selected_tests": "163 passed,6subtests passed in0.79s",
+    "files": [
+      "test_qualified_annotations.py",
+      "test_refdb.py",
+      "test_compiler.py"
+    ],
+    "private_DB_runner": "In-memory ReferenceDatabase.__init__.__defaults__ relocation to freshTemporaryDirectory; test assertions untouched. No shared reference DB used during successful run.",
+    "initial_environment_issue": "Plain pytest run attempted default worktree database and31tests failed attempt to write a readonly database. A single neutral reproduction confirmed this environment-path issue. PrivateDB runner then passed all163; it was not a code regression."
+  },
+  "test_design_assessment": [
+    "New realcompiler test exercises both structural div and milestone targets, matching/nonmatching text editions, third-project annotation owner, note order and body-word paragraph attachment, and explicit annotation opt-out.",
+    "Directrefdb test protects owner-vs-target edition distinction, bare behavior and explicitqualified behavior.",
+    "Independent original probe additionally uses schema-valid headers, source transclusion, nested acrostic-bearing words, publicsettings initialization, book/standalone reuse and disabledannotations."
+  ],
+  "nonblocking_existing_parallel_context_limit": {
+    "observations": [
+      {
+        "target": "urn:x-opensiddur:text:siddur:synthetic/parallel_annotation",
+        "materialized": 1,
+        "columns": [
+          "primary"
+        ]
+      },
+      {
+        "target": "urn:x-opensiddur:text:siddur:synthetic/parallel_annotation@edition_a",
+        "materialized": 1,
+        "columns": [
+          "primary"
+        ]
+      },
+      {
+        "target": "urn:x-opensiddur:text:siddur:synthetic/parallel_annotation@edition_b",
+        "materialized": 0,
+        "columns": []
+      }
+    ],
+    "cause": "external_compiler._parallel_priority restricts alternate-column annotation_projects to the alternate source project. An enabled third-party commentary project is kept for primary, excluded from alternate. Thus a third-party note targeting alternate edition remains filtered even though qualified lookup itself works.",
+    "scope_decision": "This pre-existing column-owner policy is outside this minimal source-target lookup change; it does not affect the proposed Hebrew primary-book caption notes or matching edition-owned alternate notes. Do not claim all third-party alternate-column annotation policies are fixed by this PR. Consider separate test/policy work if that use case is required."
+  },
+  "publication_caption_guidance": [
+    "Preserve exact@edition qualifier in source-caption targets. Do not retarget to generic canonical poem identities.",
+    "Keep notes service-file standOff and remove redundant empty localanchors only after verifying all20notes materialize on actual returned words.",
+    "Same-edition standalone reuse with annotation project enabled will also carry these notes, by documented normalstandoff semantics. Use explicit note j:condition or annotation selection if a note genuinely needs place-only restriction.",
+    "Rerun actual20caption bodycount/order/row-placement and finalPDF geometry after cherry-pick; this code approval is not source-caption presentation acceptance."
+  ],
+  "neutral_probe_output_hashes": [
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/bare_book.xml",
+      "sha256": "c9a31b78b0d1234167bc9848e65519bb5f0f8ae1ec1004fc63074e9f2b641001"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/other_edition_qualified_book.xml",
+      "sha256": "87c3de7813f995a7047bc5533d2c2a37ebb3c468c520de9deeee785591f15ee1"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/same_edition_qualified_book.xml",
+      "sha256": "a0268280fc6bd1ff5e923bd103f747296566d308c77a8791bff5560a0ceb5277"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/bare_standalone_same_edition.xml",
+      "sha256": "0bd6aab0bd57847b1a19a1eb33c9a92485c42ff9bf05e5dee9430a4aaff3d38e"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/other_edition_qualified_standalone_same_edition.xml",
+      "sha256": "47b05d951f17f351d30ef114beac1a0ec69cdd5af17ca8f07ea3f5b4da7949cc"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/same_edition_qualified_standalone_same_edition.xml",
+      "sha256": "6e3a50ef97e8b32f97a85dfaffef97913b2fadf48eedd31d0fefbdb964ed1657"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/bare_annotations_disabled.xml",
+      "sha256": "c1b5a276f22a6cc40ae0673ba67f92adb901f2939e4e0cb834084d457ebf587b"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/other_edition_qualified_annotations_disabled.xml",
+      "sha256": "87c3de7813f995a7047bc5533d2c2a37ebb3c468c520de9deeee785591f15ee1"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/caption_annotation_design/qualified_fix_review/same_edition_qualified_annotations_disabled.xml",
+      "sha256": "077c4e140b127127901f2c142250b5eef4ea3c5f2773c012498f95398ea2773d"
+    }
+  ],
+  "neutral_execution_code_still_matches": true
+}

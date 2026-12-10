@@ -1,0 +1,79 @@
+opensiddur:gregorian-date is set without an opensiddur:location, so no Hebrew date, holiday or Shabbat is derived from it
+opensiddur:gregorian-date is set without an opensiddur:location, so no Hebrew date, holiday or Shabbat is derived from it
+parallel: he/index.xml declares no URN, so no parallel counterpart can be identified; falling back to per-transclusion parallels
+parallel: compiling entexts/index.xml as the parallel column for urn:x-opensiddur:text:synthetic_passage failed; trying the next configured parallel project
+Traceback (most recent call last):
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 974, in _transclude_parallel
+    parallel_result = parallel_proc.process()
+                      ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1691, in process
+    processed = self._process_element(root, root)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1422, in _process_element
+    result = self._process_element_with_heading_depth(element, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1543, in _process_element_with_heading_depth
+    child_result = self._process_element(child, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1422, in _process_element
+    result = self._process_element_with_heading_depth(element, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1543, in _process_element_with_heading_depth
+    child_result = self._process_element(child, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1422, in _process_element
+    result = self._process_element_with_heading_depth(element, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1543, in _process_element_with_heading_depth
+    child_result = self._process_element(child, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1422, in _process_element
+    result = self._process_element_with_heading_depth(element, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1508, in _process_element_with_heading_depth
+    result = self._process_element_as_marker(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 453, in _process_element_as_marker
+    child_result = self._process_element(child, root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1422, in _process_element
+    result = self._process_element_with_heading_depth(element, root)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 1508, in _process_element_with_heading_depth
+    result = self._process_element_as_marker(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py", line 427, in _process_element_as_marker
+    transcluded = self._transclude(child, type_override="external")
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py", line 563, in _transclude
+    transclude_range = self._get_start_and_end_from_ranges(
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py", line 934, in _get_start_and_end_from_ranges
+    range_start, target = self._resolve_or_coarsen(target, project_priority)
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py", line 910, in _resolve_or_coarsen
+    raise UnresolvedTarget(f"Target URN {urn!r} not found")
+opensiddur.exporter.compiler.UnresolvedTarget: Target URN 'urn:x-opensiddur:text:nowhere' not found
+parallel: he/index.xml declares no URN, so no parallel counterpart can be identified; falling back to per-transclusion parallels
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he', 'hetexts']; leaving out the rest of the conditional front_b17a1372, which the settings file leaves out
+parallel: hetexts/index.xml transcludes urn:x-opensiddur:text:front:dedication, which entexts/index.xml has no counterpart of; it is set without a parallel column
+missing; leaving out the rest of the conditional outer, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['bookhe']; leaving out the rest of the conditional dedication_200a7e0f, which the settings file leaves out
+parallel: bookhe/index.xml transcludes urn:x-opensiddur:text:front:dedication, which booken/index.xml has no counterpart of; it is set without a parallel column
+missing; leaving out the rest of the conditional outer, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_b17a1372, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_c5c16788, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_c5c16788, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_c5c16788, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_c5c16788, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:text:front:dedication' project_priority=['he']; leaving out the rest of the conditional dedication_c5c16788, which the settings file leaves out
+texts/a.xml has changed since it was indexed; references into it may resolve to the wrong text. Sync the reference database (python -m opensiddur.exporter.refdb).
+texts/a.xml has changed since it was indexed; references into it may resolve to the wrong text. Sync the reference database (python -m opensiddur.exporter.refdb).
+book/index.xml: no project in ['book', 'texts'] carries urn:x-opensiddur:text:bible:ruth/1/1/a; falling back to urn:x-opensiddur:text:bible:ruth/1/1, which covers more text than the reference asks for
+book/index.xml: no project in ['book', 'texts'] carries urn:x-opensiddur:text:bible:ruth/1/1/a; falling back to urn:x-opensiddur:text:bible:ruth/1/1, which covers more text than the reference asks for
+No prioritized URNs found: 'urn:x-opensiddur:test:front' project_priority=['book']; leaving out the rest of the conditional gate_463531af, which the settings file leaves out
+No prioritized URNs found: 'urn:x-opensiddur:test:front' project_priority=['book']; leaving out the rest of the conditional gate_463531af, which the settings file leaves out
+----------------------------------------------------------------------
+Ran 61 tests in 0.527s
+
+OK

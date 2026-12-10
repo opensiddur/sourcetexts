@@ -1,0 +1,32 @@
+{
+  "status": "approved_code_and_synthetic_schema_review",
+  "scope": "New per-witness documentary_poetry option and the two added tests only.",
+  "file_sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py": "d7c2576a21b3a40770decddb79b8a261bc5eb08ab27e2b8420371742c6806d9f",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py": "18e1b68e97cd6a40bc67085e44de4e93979a1130c2d183d90325f2081b2aa19e",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/jlptei.odd.xml.relaxng": "a321125ba8005fcd752692fae0c3f463151c71831f1a531ad49fcb086eb6cf4b",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/jlptei.odd.xml.schematron.xslt": "d8cd8477c7df9606c95652137d1a765adb1bb839a1e5f74dc6f1cbc965b5a92c"
+  },
+  "findings": [],
+  "behavior": [
+    "The existing documentary_row path derives a copied view; it retains the source container tag when the witness has no explicit option. The source witness and caller recipe are preserved.",
+    "An explicit true picks a documentary line; false picks a documentary paragraph. Existing bounded source children, note anchors and quotations follow their source part, with matching attributes still required for merges. The final renderer supplies the verse line group.",
+    "Absent witness keys and nonboolean mapping values are rejected; integer 1 is distinguished from true. The option concerns independently numbered documentary rows and does not create row identities for a witness with none."
+  ],
+  "test_commands": [
+    {
+      "command": "./.venv/bin/python -m pytest -p no:cacheprovider -q opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py -k IndependentDocumentaryRows",
+      "result": "10 passed, 14 deselected, 8 subtests passed"
+    },
+    {
+      "command": "./.venv/bin/python -m pytest -p no:cacheprovider -q opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+      "result": "24 passed, 15 subtests passed"
+    }
+  ],
+  "additional_synthetic_schema_check": {
+    "fixture": "MusafFixtures bilingual prose example with one documentary row per witness; documentary_poetry only en=True",
+    "rendering": "source_witness \u2192 documentary_views \u2192 documentary_rows",
+    "validation": "validate() returned True and no errors from Relax NG / Schematron for all four final documents. Both pure witnesses and the Hebrew documentary row retained prose, while the English documentary row contained one lg/l."
+  },
+  "limitations": "Review did not cover a production recipe, reference database, compiled book, or visual output."
+}

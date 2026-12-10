@@ -1,0 +1,1484 @@
+.                                        [100%]
+=================================== FAILURES ===================================
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='rtl', opposite=False, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 484 not less than or equal to 462.5
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='rtl', opposite=False, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 458.40625 not less than or equal to 436.90625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='rtl', opposite=True, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 16 not greater than or equal to 37.5
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='rtl', opposite=True, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 41.59375 not greater than or equal to 63.09375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='ltr', opposite=False, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 16 not greater than or equal to 37.5
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='ltr', opposite=False, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 41.59375 not greater than or equal to 63.09375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='ltr', opposite=True, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 484 not less than or equal to 462.5
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=390, direction='ltr', opposite=True, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 458.40625 not less than or equal to 436.90625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='rtl', opposite=False, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 1241.59375 not less than or equal to 1220.09375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='rtl', opposite=False, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 1154.9375 not less than or equal to 1133.4375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='rtl', opposite=True, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 38.40625 not greater than or equal to 59.90625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='rtl', opposite=True, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 630.40625 not greater than or equal to 651.90625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='ltr', opposite=False, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 38.40625 not greater than or equal to 59.90625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='ltr', opposite=False, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+>                   self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+E                   AssertionError: 125.0625 not greater than or equal to 146.5625
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:111: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='ltr', opposite=True, poetry=True, parallel=False) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 1241.59375 not less than or equal to 1220.09375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+_ TestBidirectionalScanGutters.test_click_box_contains_the_glyph_in_prose_poetry_and_columns (width=1280, direction='ltr', opposite=True, poetry=True, parallel=True) _
+
+self = <opensiddur.tests.exporter.test_html_scan_gutters.TestBidirectionalScanGutters testMethod=test_click_box_contains_the_glyph_in_prose_poetry_and_columns>
+
+    def test_click_box_contains_the_glyph_in_prose_poetry_and_columns(self):
+        css = typography_css(
+            TypographyConfig.model_validate(
+                {"markers": {"scan_links": {"placement": "margin"}}}
+            )
+        )
+        reader_css = (
+            Path(__file__).resolve().parents[2] / "exporter/html/assets/reader.css"
+        ).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            for width, direction, opposite, poetry, parallel in itertools.product(
+                (390, 1280), ("rtl", "ltr"), (False, True), (False, True), (False, True)
+            ):
+                child_direction = (
+                    ("ltr" if direction == "rtl" else "rtl") if opposite else direction
+                )
+                with self.subTest(
+                    width=width,
+                    direction=direction,
+                    opposite=opposite,
+                    poetry=poetry,
+                    parallel=parallel,
+                ):
+                    tag = 'div class="l"' if poetry else "p"
+                    end = "div" if poetry else "p"
+                    content = (
+                        f'<{tag}><a class="scan-link scan-link-margin" href="#source">'
+                        "↗</a>Opposite direction source passage"
+                        f"</{end}>"
+                    )
+                    content = (
+                        f'<div class="par os-near"><div class="col col-primary" dir="{child_direction}">'
+                        + content
+                        + '</div><div class="col col-parallel"></div></div>'
+                        if parallel
+                        else f'<section dir="{child_direction}">{content}</section>'
+                    )
+                    document = directory / "book.html"
+                    # A literal glyph enables Range measurement. Disable only the
+                    # pseudo glyph; inherited indentation and all box CSS are real.
+                    document.write_text(
+                        '<!doctype html><meta charset="utf-8"><style>'
+                        + reader_css
+                        + css
+                        + ".scan-link::before {content:none !important}</style>"
+                        + f'<main class="os-book" dir="{direction}">{content}</main>'
+                        '<pre id="geometry"></pre><script>'
+                        'onload=()=>{const a=document.querySelector("a");'
+                        "const r=a.getBoundingClientRect();const range=document.createRange();"
+                        "range.selectNodeContents(a);const g=range.getBoundingClientRect();"
+                        "const hit=document.elementFromPoint((g.left+g.right)/2,(g.top+g.bottom)/2);"
+                        "const box=b=>({left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width});"
+                        'document.querySelector("pre").textContent=JSON.stringify('
+                        "{box:box(r),glyph:box(g),viewport:innerWidth,hit:hit===a})}"
+                        "</script>",
+                        encoding="utf-8",
+                    )
+                    output = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            "--user-data-dir=" + str(directory / "chrome"),
+                            f"--window-size={width},800",
+                            "--dump-dom",
+                            document.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=30,
+                        check=True,
+                    ).stdout
+                    match = re.search(r'<pre id="geometry">(.*?)</pre>', output)
+                    self.assertIsNotNone(match, output)
+                    geometry = json.loads(html.unescape(match[1]))
+                    box, glyph = geometry["box"], geometry["glyph"]
+                    self.assertGreaterEqual(box["left"], 0)
+                    self.assertLessEqual(box["right"], geometry["viewport"])
+                    self.assertGreaterEqual(box["width"], 8)
+                    self.assertGreater(glyph["width"], 0)
+                    self.assertGreaterEqual(glyph["left"], box["left"] - 0.5)
+>                   self.assertLessEqual(glyph["right"], box["right"] + 0.5)
+E                   AssertionError: 649.59375 not less than or equal to 628.09375
+
+opensiddur/tests/exporter/test_html_scan_gutters.py:112: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(width=390, direction='rtl', opposite=False, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='rtl', opposite=False, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='rtl', opposite=True, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='rtl', opposite=True, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='ltr', opposite=False, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='ltr', opposite=False, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='ltr', opposite=True, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=390, direction='ltr', opposite=True, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='rtl', opposite=False, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='rtl', opposite=False, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='rtl', opposite=True, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='rtl', opposite=True, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='ltr', opposite=False, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='ltr', opposite=False, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='ltr', opposite=True, poetry=True, parallel=False) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+SUBFAILED(width=1280, direction='ltr', opposite=True, poetry=True, parallel=True) opensiddur/tests/exporter/test_html_scan_gutters.py::TestBidirectionalScanGutters::test_click_box_contains_the_glyph_in_prose_poetry_and_columns
+16 failed, 1 passed, 16 subtests passed in 13.77s

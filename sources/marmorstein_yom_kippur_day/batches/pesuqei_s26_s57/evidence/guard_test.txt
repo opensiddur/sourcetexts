@@ -1,0 +1,32 @@
+
+    def test_unapproved_or_stale_source_writes_no_project_files(self):
+        import hashlib
+        import json
+        import tempfile
+        from pathlib import Path
+
+        from opensiddur.importer.marmorstein_yom_kippur_day import BOOK
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import BATCH, main
+
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            batch = directory / BOOK / BATCH
+            batch.mkdir(parents=True)
+            resolved = b'{}\n'
+            digest = hashlib.sha256(resolved).hexdigest()
+            (batch / "resolved.json").write_bytes(resolved)
+            output = directory / "project"
+            cases = [("stale", "approved_source_only", digest),
+                     (digest, "pending", digest),
+                     (digest, "approved_source_only", "stale")]
+            for recipe_hash, status, approved_hash in cases:
+                with self.subTest(recipe_hash=recipe_hash, status=status, approved_hash=approved_hash):
+                    (batch / "encoding_recipe.json").write_text(json.dumps({"resolved_sha256": recipe_hash}))
+                    (batch / "source_approval.json").write_text(json.dumps({"status": status, "working_readings_sha256": approved_hash}))
+                    with self.assertRaisesRegex(ValueError, "approval is missing or stale"):
+                        main(["--source-root", str(directory), "--project-directory", str(output)])
+                    self.assertFalse(output.exists())
+            (batch / "source_approval.json").unlink()
+            with self.assertRaises(FileNotFoundError):
+                main(["--source-root", str(directory), "--project-directory", str(output)])
+            self.assertFalse(output.exists())

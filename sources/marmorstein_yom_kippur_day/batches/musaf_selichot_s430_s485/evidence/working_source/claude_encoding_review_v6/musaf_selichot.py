@@ -1,0 +1,197 @@
+"""Render the reviewed Musaf Selichot and confession in their existing service."""
+
+import argparse
+from copy import deepcopy
+from pathlib import Path
+
+from lxml import etree
+
+from opensiddur.common.constants import PROJECT_DIRECTORY, SOURCETEXTS_ROOT
+from opensiddur.importer.marmorstein_yom_kippur_eve.build import (
+    normalize_document_names,
+)
+from opensiddur.importer.scan.authoring import (
+    apply_corrections,
+    element,
+    write_documents,
+)
+from opensiddur.importer.util.validation import validate
+
+from . import BOOK, PROJECTS, ROOT_URN
+from .continuation import (
+    approved_recipe,
+    rendered_sources,
+    validate_amended_batch_isolation,
+    validate_batch_isolation,
+    validate_documentary_recipe,
+)
+from .musaf_continuation import (
+    SERVICE_STEM as PREVIOUS_STEM,
+)
+from .musaf_continuation import (
+    SERVICE_URN as PREVIOUS_URN,
+)
+from .musaf_continuation import (
+    check_service_provider,
+    documentary_rows,
+    documentary_views,
+    source_witness,
+)
+from .musaf_continuation import (
+    service_document as render_service,
+)
+from .musaf_opening import validate_destinations
+from .shacharit_close import NS, T
+
+BATCH = "batches/musaf_selichot_s430_s485"
+SERVICE_URN = ROOT_URN + "/musaf/selichot"
+SERVICE_STEM = "musaf_selichot_service"
+
+
+def append_to_continuation(root, lang):
+    """Append one edition-qualified entry after the complete preceding sequence."""
+    check_service_provider(root, lang, PREVIOUS_URN)
+    root = deepcopy(root)
+    section = root.find(T + "text/" + T + "body/" + T + "div")
+    target = SERVICE_URN + "@" + PROJECTS[lang]
+    calls = root.xpath(".//j:transclude[@target=$target]", namespaces=NS, target=target)
+    if calls:
+        if (
+            len(calls) != 1
+            or calls[0].getparent() is not section
+            or calls[0] is not section[-1]
+            or calls[0].get("type", "external") != "external"
+        ):
+            raise ValueError(
+                "Musaf Selichot must occur once at the end of its predecessor"
+            )
+        return root
+    element(section, "j:transclude", target=target, type="external")
+    return root
+
+
+def preserve_approved_selichot(root, lang, source_root, project_directory):
+    """Preserve an accepted later entry on a standalone earlier-stage rebuild."""
+    directory = Path(project_directory) / PROJECTS[lang]
+    previous = directory / (PREVIOUS_STEM + ".xml")
+    if not previous.is_file():
+        return root
+    existing = etree.parse(str(previous)).getroot()
+    target = SERVICE_URN + "@" + PROJECTS[lang]
+    if not existing.xpath(
+        ".//j:transclude[@target=$target]", namespaces=NS, target=target
+    ):
+        return root
+    append_to_continuation(existing, lang)
+    approved_recipe(Path(source_root) / BOOK / BATCH)
+    provider = directory / (SERVICE_STEM + ".xml")
+    if not provider.is_file():
+        raise ValueError("Reviewed Musaf Selichot provider is missing")
+    check_service_provider(etree.parse(str(provider)).getroot(), lang, SERVICE_URN)
+    return append_to_continuation(root, lang)
+
+
+def validate_output_ownership(documents):
+    paths = [path for path, _ in documents]
+    if len(set(paths)) != len(paths):
+        raise ValueError("Duplicate Musaf Selichot output destination")
+    validate_destinations(
+        [
+            (path, root)
+            for path, root in documents
+            if path.stem not in {SERVICE_STEM, PREVIOUS_STEM}
+        ],
+        allow_apparatus=True,
+    )
+    for path, root in documents:
+        if path.stem not in {SERVICE_STEM, PREVIOUS_STEM}:
+            continue
+        lang = next((k for k, v in PROJECTS.items() if v == path.parent.name), None)
+        if lang is None:
+            raise ValueError("Unknown Musaf Selichot output project")
+        expected = SERVICE_URN if path.stem == SERVICE_STEM else PREVIOUS_URN
+        check_service_provider(root, lang, expected)
+        if path.is_file():
+            check_service_provider(etree.parse(str(path)).getroot(), lang, expected)
+
+
+def service_document(recipe, lang):
+    """Omit source-only branches from a witness with no corresponding words."""
+    selected = deepcopy(recipe)
+    selected["order"] = [
+        item for item in selected["order"] if lang in item.get("witnesses", PROJECTS)
+    ]
+    return render_service(selected, lang, service_urn=SERVICE_URN)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--source-root", type=Path, default=SOURCETEXTS_ROOT)
+    parser.add_argument("--project-directory", type=Path, default=PROJECT_DIRECTORY)
+    args = parser.parse_args(argv)
+    batch = args.source_root / BOOK / BATCH
+    recipe = approved_recipe(batch)
+    if recipe.get("canonical_wrappers") or recipe.get("canonical_verse_projections"):
+        raise ValueError(
+            "Musaf Selichot does not implicitly amend earlier canonical providers"
+        )
+    for lang, project in PROJECTS.items():
+        previous = args.project_directory / project / (PREVIOUS_STEM + ".xml")
+        if not previous.is_file():
+            raise ValueError(
+                "Musaf Selichot requires its preceding continuation provider"
+            )
+        check_service_provider(etree.parse(str(previous)).getroot(), lang, PREVIOUS_URN)
+    documents, sources = rendered_sources(
+        recipe, args.project_directory, source_witness
+    )
+    validate_documentary_recipe(recipe, sources)
+    validate_batch_isolation(recipe, batch, args.project_directory, sources)
+    row_recipe, row_sources = documentary_views(recipe, sources)
+    row_documents, rows, service_recipe, _ = documentary_rows(
+        row_recipe,
+        row_sources,
+        args.project_directory,
+        service_urn=SERVICE_URN,
+    )
+    documents.extend(row_documents)
+    validate_documentary_recipe(service_recipe, {**sources, **rows})
+    for lang, project in PROJECTS.items():
+        directory = args.project_directory / project
+        documents.extend(
+            [
+                (
+                    directory / (SERVICE_STEM + ".xml"),
+                    service_document(service_recipe, lang),
+                ),
+                (
+                    directory / (PREVIOUS_STEM + ".xml"),
+                    append_to_continuation(
+                        etree.parse(
+                            str(directory / (PREVIOUS_STEM + ".xml"))
+                        ).getroot(),
+                        lang,
+                    ),
+                ),
+            ]
+        )
+    apply_corrections(
+        {
+            str(path.relative_to(args.project_directory)): root
+            for path, root in documents
+            if path.stem == SERVICE_STEM
+        },
+        recipe.get("service_corrections", []),
+    )
+    validate_amended_batch_isolation(
+        service_recipe, batch, args.project_directory, documents
+    )
+    documents = normalize_document_names(documents)
+    validate_output_ownership(documents)
+    for path in write_documents(documents, validator=validate):
+        print(path)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

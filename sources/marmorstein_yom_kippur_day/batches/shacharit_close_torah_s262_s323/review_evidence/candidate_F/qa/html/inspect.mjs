@@ -1,0 +1,16 @@
+import {browserTask,out,delay} from './common_inspect.mjs';import fs from 'node:fs/promises';
+const log={};await browserTask(async({navigate,evaluate,rpc,screenshot,errors})=>{
+for(const profile of ['documentary_parallel','documentary_hebrew'])for(const width of [1280,390]){
+await navigate('exports_release/'+profile,width);
+const id=profile+'-'+width;const result=log[id]={shots:[],links:[],headings:[],conditions:[]};console.log(id);
+result.inventory=await evaluate(`(()=>{
+const shown=x=>x.getBoundingClientRect().height>0,sc=[...document.querySelectorAll('.scan-link-margin')],notes=[...document.querySelectorAll('button[popovertarget]')], ss=[...document.querySelectorAll('section[id*="/service_occurrences/"]')];
+return {window:innerWidth,documentWidth:document.documentElement.scrollWidth,scans:sc.map(x=>({url:x.href,n:x.dataset.n,classes:x.className})),heads:[...document.querySelectorAll('h1.head,h2.head')].map(h=>[h.tagName,h.textContent.trim()]),brokenNoteTargets:notes.filter(n=>!document.getElementById(n.getAttribute('popovertarget'))).length,brokenHrefs:[...document.querySelectorAll('a[href^="#"]')].filter(n=>n.hash.length>1&&!document.getElementById(decodeURIComponent(n.hash.slice(1)))).map(n=>n.hash),noteCount:notes.length,serviceSections:ss.length,wrongDirection:[...document.querySelectorAll('.col[lang="he"]')].filter(n=>getComputedStyle(n).direction!=='rtl').length,features:JSON.parse(document.getElementById('os-book').textContent).features.filter(x=>x.name.includes('/shacharit/')||['metz','shabbat','frankfurt_am_main'].includes(x.name)).map(x=>[x.fs,x.name]),toc:document.querySelector('nav').outerHTML.slice(0,4500)}
+})()`);
+for(const n of [262,270,278,284,286,288,290,294,298,300,304,310,316,322]){
+const found=await evaluate(`(()=>{const x=[...document.querySelectorAll('.scan-link-margin')].find(x=>x.href.endsWith('/n${n-1}.jpg'));if(!x)return null;const row=x.closest('.par')||x.parentElement;row.scrollIntoView({block:'center',behavior:'instant'});return [row.getBoundingClientRect().top,row.textContent.trim().slice(0,100)]})()`);if(!found)continue;await delay(70);const f=id+'-s'+n+'.jpg';await screenshot(f);result.shots.push({f,n,found});}
+for(const target of ['duchaning_dream_prayer','duchaning_addir_bamarom','duchaning_priests_departure','avinu_malkenu_shacharit','torah_echad']){
+result.links.push(await evaluate(`(()=>{const x=document.querySelector('section[id*="/service_occurrences/${target}/"]'),r=x?.closest('.par')||x;return {target:'${target}',columns:[...(r?.querySelectorAll(':scope > .col')||[])].map(c=>[c.lang,c.innerText.trim().slice(0,100),c.getBoundingClientRect().x,c.getBoundingClientRect().width]),shown:r?.getBoundingClientRect().height}})()`));}
+const btn=await evaluate(`(()=>{const x=[...document.querySelectorAll('button.note-ref')].reverse().find(x=>x.getBoundingClientRect().height>0);x.scrollIntoView({block:'center',behavior:'instant'});x.click();return{x:x.getAttribute('popovertarget'),open:document.getElementById(x.getAttribute('popovertarget')).matches(':popover-open')}})()`);result.popover=btn;await screenshot(id+'-citation.jpg');await evaluate("document.querySelector(':popover-open')?.hidePopover()");
+await fs.writeFile(out+'/browser-inspection.json',JSON.stringify(log,null,2));}
+});

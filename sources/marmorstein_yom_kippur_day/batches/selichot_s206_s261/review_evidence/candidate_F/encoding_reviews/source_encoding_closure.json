@@ -1,0 +1,753 @@
+{
+  "status": "approved",
+  "candidate": "F",
+  "model": "GPT-6.2 Astra",
+  "model_id": "gpt-6.2-astra",
+  "reasoning_effort": "medium",
+  "input_sha256": {
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/frozen_xml_manifest.json": "89c0ae0c432dba4e2dc1469f17007d7cd81f5efdb638098b5fda4f4234850a3b",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/frozen_xml_manifest.json": "ec455780eec822b219f2730ffd17fd1d14d8b61cd61314407f62ef9e1b8e3aeb",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/inputs.json": "1098969ebd641ae5ba35636d5e4b106f414c09d1e9de0dacf01c0149048a69ee",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/inputs.json": "b1e310d0a4b582e7d3707a190f4bd8433002957e57f91d2172bf63b9df763691",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/code/test_marmorstein_yom_kippur_day_selichot.py": "929cd50a526f4e9a75e3b0070e197f17441b3f76d6bf2110577d2a4d70889bd8",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/code/continuation.py": "23818293f52679a86e3d369246b7e340f459575004fe24d971be5f1fa854383f",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/code/selichot_opening.py": "dcc8dcb7216322acabfa327f89ef6607e6ca12b5464e54116075798c140890a9",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/code_closure_v2/inputs.json": "493a60e9a91ed957896d1e6e578c8171fa2b5633d304b48855cce8aa3b1e3886",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/code/selichot_opening.py": "663d49b213f4bf288e037585413fb3d5bfbe5ad033aa3537ce31682d65938448",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/code_review_astra.json": "8d30fea5f2dc992374aae203cf99ab585629a6635188e8a0e5754d459bc28095",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/evidence/draft_render_validation.json": "adc3dbdf95c76a8db8af60e08388766b2e002860c054205ce5ee739ffd750a0f",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/staged/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/selichot_opening_service.xml": "149afc57d7d9003bbb7320ea28aa2765eafe9550241c4397762931a45aec0e22",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_F/staged/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/selichot_opening_service.xml": "409a13afc8bcb0b661e56ece813cfbb1f7528fe340f422d12c3c3a8eacb7c844",
+    "/tmp/yk_f_closure.py": "854ff1dfb3d6a0f59f587bbd86059167b1da2de7c62d6af2ee43aa41c3006ca3",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/qa/range_conditional_qa_findings.json": "adfb676bebb10f0eae06ec76c96bc81cc774076606212acea278c555c1ebcf59",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/qa/canonical_facs_qa_report.json": "ac3226764ec2199700bb49c25d23011e77e5041939471878e6afa69e513f2586",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/qa/performance_scope_qa_report.json": "61f9d6b968c5c2ef3b060cc229e79539e8727a8b8617415071248165efc323d6",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/qa/raw_identity_provenance_qa_report.json": "3bf236dce38f88ab6c15e8f6a35db740851b72b6a7213ca3b15f2d606330c469",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s206_213_astra.json": "b688d5910aae163b96485cf2fcb8079b66eb6b7d3e0a3ed35e0d8386d83cc240",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s214_223_astra.json": "76240d82b53e010c9341d43d110c563880e6c57fe4263a8133fb79893c162ec5",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s224_233_astra.json": "c20824b4db38d3425cbaf280263b2b9a13ab7b696d67b61ea7ea6172ac1e9d9a",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s234_243_astra.json": "364c3db308036e1f6643181ebc01876df0cb4153cd2dda5d2cf0c62c738c0a2e",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s244_255_astra.json": "53cdf7262686f2d5465e5a827434d6d12c33204399604644c5eff064ac905fba",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_E/encoding_reviews/s256_261_astra.json": "8b34b1f17db4e71e0710aad1b819760c0915ca3c69722c29101d385e49b8b81d"
+  },
+  "frozen_delta": {
+    "staged/project": {
+      "count": 828,
+      "changed": [
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/selichot_opening_service.xml"
+      ]
+    },
+    "packets": {
+      "count": 18,
+      "changed": []
+    },
+    "evidence": {
+      "count": 125,
+      "changed": [
+        "draft_render_validation.json"
+      ]
+    },
+    "guidelines": {
+      "count": 4,
+      "changed": []
+    },
+    "frozen_settings": {
+      "count": 2,
+      "changed": []
+    }
+  },
+  "prior_E_packet_approvals": {
+    "s206_213_astra.json": {
+      "sha256": "b688d5910aae163b96485cf2fcb8079b66eb6b7d3e0a3ed35e0d8386d83cc240",
+      "scope": "Bounded source/encoding closure of the identified full D packet review",
+      "rows": 170
+    },
+    "s214_223_astra.json": {
+      "sha256": "76240d82b53e010c9341d43d110c563880e6c57fe4263a8133fb79893c162ec5",
+      "scope": "Bounded source/encoding closure of the identified full D packet review",
+      "rows": 263
+    },
+    "s224_233_astra.json": {
+      "sha256": "c20824b4db38d3425cbaf280263b2b9a13ab7b696d67b61ea7ea6172ac1e9d9a",
+      "scope": "Frozen E independent amendment closure for s224_233",
+      "rows": 252
+    },
+    "s234_243_astra.json": {
+      "sha256": "364c3db308036e1f6643181ebc01876df0cb4153cd2dda5d2cf0c62c738c0a2e",
+      "scope": "Frozen E independent amendment closure for s234_243",
+      "rows": 222
+    },
+    "s244_255_astra.json": {
+      "sha256": "53cdf7262686f2d5465e5a827434d6d12c33204399604644c5eff064ac905fba",
+      "scope": "Bounded source/encoding closure of the identified full D packet review",
+      "rows": 134
+    },
+    "s256_261_astra.json": {
+      "sha256": "8b34b1f17db4e71e0710aad1b819760c0915ca3c69722c29101d385e49b8b81d",
+      "scope": "Bounded source/encoding closure of the identified full D packet review",
+      "rows": 52
+    }
+  },
+  "actual_compiled_checks": [
+    {
+      "output": "exports_release/documentary_hebrew/electronic.xml",
+      "E_sha256": "1d0e2565e10b6d1d512fc4086e57f9ae85d8833bd1faa10b29bf60c662469c62",
+      "F_sha256": "c35ec704438b7907da9edeadddd00dfb4d2f712be7f1fef8cd66aee561ae0ce6",
+      "identical_order_and_words_targets_source": true,
+      "sole_note_paragraphs": 34
+    },
+    {
+      "output": "exports_release/documentary_hebrew/print.xml",
+      "E_sha256": "a2cb8a83b5efc72fdd9c11cedd378dab0b5624b447bca0d93bfe4f2167ed4cc9",
+      "F_sha256": "620a3c4c93beed3a9842bed2dc36290548bde338481b6cb9e6f4a2699f066d32",
+      "identical_order_and_words_targets_source": true,
+      "sole_note_paragraphs": 34
+    },
+    {
+      "output": "exports_release/documentary_parallel/electronic.xml",
+      "E_sha256": "ef7e00b45fa9c28a252f715f2faf0d75e3d3544764a9421ce4099ac5cc90f613",
+      "F_sha256": "bb4d756ef4456451b8e10002d367b0c286b8cdd9cc486f39b6ed4920a19f0b67",
+      "identical_order_and_words_targets_source": true,
+      "sole_note_paragraphs": 34
+    },
+    {
+      "output": "exports_release/documentary_parallel/print.xml",
+      "E_sha256": "4d42b9acd8545807974d9e960e11b723d3846e7ad7e23d5b83f33727151579c5",
+      "F_sha256": "b3129b8f4305423c0171aef919082a1cd29c4c9edd8309868e021eb460bad2fa",
+      "identical_order_and_words_targets_source": true,
+      "sole_note_paragraphs": 34
+    }
+  ],
+  "schema_validation": {
+    "prayerbook_for_the_day_of_atonement-marmorstein-1965-en": [
+      true,
+      []
+    ],
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he": [
+      true,
+      []
+    ]
+  },
+  "findings": [],
+  "limitations": [
+    "Bounded E-to-F source/encoding and importer closure. Independent HTML/PDF visual review and whole-volume acceptance are separate."
+  ],
+  "scope": "Bounded source/encoding closure of all six independently approved E packets.",
+  "all_34_cues": [
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n211.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_212/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n213.jpg",
+      "printed_words": "אֵל מֶלֶךְ וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/anna_hoel_seloach_laavadekha/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n213.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_214/6/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n215.jpg",
+      "printed_words": "אֵל מֶלֶךְ וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/omnam_elohei_olam/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n215.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_216/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n215.jpg",
+      "printed_words": "אֵל מֶלֶךְ וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/adon_din_im_yeduqdaq/10/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n217.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_218a/9/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n217.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/adon_beshoftekha_enosh_rimmah/13/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n217.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_218b/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n219.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/taaleh_tefillatenu_limon_shamekha/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n219.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_220/7/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n223.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/eshpokh_sichi_lefanekha_tzuri/25/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n223.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_224/6/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n227.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/tigrat_yad_esof/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n227.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_s228/6/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n229.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/af_bemathah_din/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n229.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_s230/6/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n231.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_na_teyasser/23/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n231.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_s232/6/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n235.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/mefalleti_eli_tzuri/11/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n235.jpg",
+      "printed_words": "לַייָ הַיְשׁוּעָה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_s236/11/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n237.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/adonai_elohai_rabbat_tzeraruni/10/part_4@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:variant",
+              "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/full_selichot",
+              "true"
+            ]
+          ]
+        ],
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/layy_hayeshuah@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n237.jpg",
+      "printed_words": "לייָ הישועה וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/al_tavo_s238/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n241.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/emunim_benei_maaminim/15/part_5@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "declare",
+          [
+            [
+              "opensiddur:paratext",
+              "performance-rubrics",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/sarei_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n243.jpg",
+      "printed_words": "שרי קדש.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/1/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:holiday-aggregate",
+              "shabbat",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/shofet_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n243.jpg",
+      "printed_words": "שפט.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/shofet_kol_haaretz/1/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/sarei_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n243.jpg",
+      "printed_words": "שרי קדש.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/2/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:holiday-aggregate",
+              "shabbat",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/shofet_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n243.jpg",
+      "printed_words": "שפט.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/shofet_kol_haaretz/2/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/sarei_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "שרי קדש.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/3/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:holiday-aggregate",
+              "shabbat",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/shofet_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "שפט.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/shofet_kol_haaretz/3/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/sarei_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "שרי קדש.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/4/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:holiday-aggregate",
+              "shabbat",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/shofet_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "שפט.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/shofet_kol_haaretz/4/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/sarei_refrain@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "שרי קדש וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": [
+        [
+          "conditional",
+          [
+            [
+              "opensiddur:holiday-aggregate",
+              "shabbat",
+              "true"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/shacharit/selichot_opening/reprises/el_melekh_cycle@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "source_page": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n245.jpg",
+      "printed_words": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "preceding_source_call": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/sarei_qodesh_hayom/5/part_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+      "active_scopes": []
+    }
+  ],
+  "checks": "All 34 former direct Hebrew div/note reprise instructions became sole-child paragraphs in situ. Unwrapping them exactly reproduces the E XML tree. Both service transclusion order and active conditional/declaration scopes at every cue match E. English service is byte-identical, as are the other 826 XML files. Each of the four compiled views retains all 34 cues in the original order with original facsimile, wording and target, in separate cue-only paragraphs."
+}

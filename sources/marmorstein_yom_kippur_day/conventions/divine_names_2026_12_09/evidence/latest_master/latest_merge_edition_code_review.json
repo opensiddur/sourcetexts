@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_MERGED_WORKTREE_EDITION_CODE_REVIEW",
+  "scope": "Read-only current working-tree semantic/API reconciliation review. Approval is bound to exact file hashes; it does not claim Git merge/index finalization or final regenerated-output acceptance.",
+  "code_and_test_sha256": {
+    "opensiddur/importer/util/divine_names.py": "a8a0ab73125904b4d958d4cb152a7c4806dead4d73dd58501eebef0ec8a45b23",
+    "opensiddur/importer/util/divine_names_editions.yaml": "297092345623f5f23ae05c0ddf4b138b001205e4eb2a42efb4074e16c603be20",
+    "opensiddur/importer/util/divine_names_verses.yaml": "94cde4f72be302bcaaed726b30775bf08ef63b4926cb5ea756141ba12aecf67a",
+    "opensiddur/importer/util/divine_name_contexts.py": "aea1bd50bca63fac2af428e2de8b33b3f4c3b1455dfb556ae3c9ec73588d3813",
+    "opensiddur/importer/util/divine_name_context_data.py": "57b021de8dc2516348c388353b749c6e0d42d8e620b17bcfafb78ba74663000b",
+    "opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "0ea8f817181b491240fe8998c6771144c92ffcf18ec5eaf46a680da9ec5bdadc",
+    "opensiddur/tests/importer/util/test_divine_names.py": "9c8984da26fcf871df3f1104ebb0b5cd3fbf83f97eb441f8cc263c4215e23359",
+    "opensiddur/tests/importer/util/test_divine_name_contexts.py": "1058bd3b5249de5f800c6587590511e57bf31aef9cb8f489c2cf745898efa1a7"
+  },
+  "decisions": [
+    {
+      "area": "Edition ownership",
+      "verdict": "PASS",
+      "evidence": "PublicationStmt qualified publication URN supplies document project. Nearest processing:project on the slot owner/ancestors overrides that default in mixed parallel content. Tail ownership correctly uses the parent. Explicit project deliberately supplies a detached fragment’s owner."
+    },
+    {
+      "area": "Marmorstein versus Birnbaum own translation",
+      "verdict": "PASS",
+      "evidence": "Psalm86:8 powers/mighty-ones exception removed from DEFAULT_EXCEPTIONS; divine_names_editions.yaml limits it to the two DayIV projects. Same text under Birnbaum or unknown project remains a Name by general vocabulary, matching its own distinct translation."
+    },
+    {
+      "area": "Detached acrostic authoring",
+      "verdict": "PASS",
+      "evidence": "shacharit_close.structured_fragment now passes project=PROJECTS[lang] before acrostic splitting; he/en are the source-project language keys. This prevents detached scratch paragraphs from losing edition semantics."
+    },
+    {
+      "area": "Upstream Scripture API",
+      "verdict": "PASS",
+      "evidence": "verse_exceptions(path) remains explicit, keyed by full bible URN and optionally type=interpretation; _verses retains text and anchored standOff-note scope. mark/check accept verse_exceptions without applying it to liturgy by default. Existing verse tests include comments and anchored notes."
+    },
+    {
+      "area": "Bounded context API and whole Name precedence",
+      "verdict": "PASS",
+      "evidence": "General whole-name vocabulary runs first, then bounded context enlargement, retaining the fix for Adon-all-souls. Point-sensitive reviewed contexts, strict skips, branch scopes, preflight refusal and old inline attributes remain in place."
+    },
+    {
+      "area": "Latest guide semantic exclusions",
+      "verdict": "PASS",
+      "evidence": "Global הררי*אל* superlative and אישבשם*אלהיו* other-god exclusions retained from upstream. No global import of Scripture-only interpretive decisions into translated liturgy."
+    }
+  ],
+  "executed_tests": {
+    "log": "latest_merge_independent_name_tests.log",
+    "sha256": "ed544afd42671d53046d2bfd4a41759879e7802f3dc1cbdb5b0872b552c86a2b",
+    "result": "121 passed, 38 subtests passed",
+    "command": "pytest opensiddur/tests/importer/util/test_divine_names.py opensiddur/tests/importer/util/test_divine_name_contexts.py -q -p no:cacheprovider"
+  },
+  "issues": [],
+  "required_output_followup": "Current regenerated source snapshot still has 6570 Names. Await parent regeneration and verify exactly one false El wrapper removal in ki_todah_yittenu (own English highest mountains), all other words/points/non-Name XML and accepted Names preserved; expected final Name census6569. No output acceptance claimed here.",
+  "constraints": [
+    "Do not auto-apply verse_exceptions() to Marmorstein liturgy; explicit own-edition decisions take its place.",
+    "Future Marmorstein volumes need their own reviewed project entries, not a name-prefix-wide project assumption.",
+    "These are working-tree hashes during the merge; Git still reported the marker path unmerged in the index at inspection time. That is merge bookkeeping to complete before commit, not an unresolved Python conflict marker or test failure."
+  ],
+  "production_modified_by_reviewer": false
+}

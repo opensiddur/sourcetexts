@@ -1,0 +1,296 @@
+{
+  "status": "changes_required",
+  "approval_scope": "Final identity/registry and direct-range audit of frozen D only; registry design and uniqueness pass, direct provenance has two unresolved defect classes. No PDF/HTML or whole-batch acceptance.",
+  "counts": {
+    "frozen_XML_files": 1028,
+    "raw_canonical_and_Metsudah_provider_nodes": 2409,
+    "raw_same_edition_duplicates": 0,
+    "proposed_registry_records": 3519,
+    "registry_categories": {
+      "condition": 10,
+      "poem": 47,
+      "siddur": 3462
+    },
+    "direct_range_cases": 3234,
+    "unique_direct_targets": 3068,
+    "word_mismatches": 0,
+    "facs_mismatches": 532,
+    "checks": 24158,
+    "pending_defect_classes": 2
+  },
+  "bindings": {
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/manifest.json": "af0df39ca9c08e65c8a8fcb0d84d60adbde6e39c0d3078a52e86990017d14886",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/recipe_draft.json": "491a638a32783fe9a1fb10b71ebf7a692ecca6ffded93841e6db4578dea3c727",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/source_pages_resolved.json": "704ddfe59b1fdec48fd18b5bb566eceda5ba065dfc69fa30b5229bac9e17ea7b",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/registry_additions_draft.json": "9626a108829f4d5073f7a2eb6a6f334184167164856fa369900f71d82997abf7",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/raw_canonical_provider_audit.json": "8344c3cfdf12ded40431ab2a1f889249e0fd7e297bd43f23568bdd6e528f00f7",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/release_references.sqlite": "1a55520759363a47b211977538559dcbfa03271f387250fe1ac63fd9563e30ab",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/independent_identity_registry_ranges.py": "6c4fb4860d5a388c8ad75b76e22c5b05ed02bf9c37716d093eec4653ac7bdf5a",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/human_source_answer_11.json": "0d2a28752149f7f2b39d5cd93ac07dc5c700e35c0eb72ea0b8239f61dd18fa52",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/human_source_correction_hapiyyut.json": "fba8fedcbcf21fd40d55130bbbe847affdaf6200c2b40df091349509e9034270",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/final_metz_order_review.json": "6392b4aff69b63d65654e3ce3eb0da63e558a76cf2826c6ce3824ee20a886181",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/independent_identity_registry_range_details.json": "bea248599417f81fe7e2a2f9787afc3caf6813dd9b2da29ad3a1bc4769e55228",
+    "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/inspect_inline_quote.py": "4a8fa4e33ead34befd50ddd6b8fd4f882ed4423f751fd4e18abc43927685bfff"
+  },
+  "specs": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md": "873d939ed1e12b0b059b34ab2b71b4832cebeae56558df16bf041fedb38de9f9",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SIDDUR_URN_SCHEME.md": "b343b448438b1d6e7e6bdc8bdae82371a766d7b753ad107323c4d4db6ea784d9",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "1877e3d60083d9198acae4b97d3538f49263469e8cc6c4b5e72b937f2233d0e0"
+  },
+  "runtime_code": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py": "5ae69ec293e9ad759ce22274b24aa8d451efa965f6800a468a33484a81524fe6",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py": "066a9f98d8e0616da011dd846920142a2e479f69c74be844afe03b9944d29a17",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/urn.py": "2c5a50679e256a73e51a6b2f4b86623ee0b319b640a16d73094c61f23b0e6de4",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/refdb.py": "7954732bbb8d45a43e1620b9003b2127a2883738b06d7d32d70119528c05fb37",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/cache.py": "e82005bb20c03c8b93ae31f7401c050adcd8cc047cec31eda8a0cd894c92c2e3",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/settings.py": "d5c90336bbd051abf6dcd32c32acc762cd216948c99a6d906dada898b296fb40"
+  },
+  "raw_ledger_review": {
+    "status": "approved",
+    "proof": "Independent raw XML enumeration exactly equals provided ledger by project,file,identity,xpath,unit and file hash. Includes the two existing Metsudah bounded phrase providers. Resolver uniqueness was not used to establish raw uniqueness.",
+    "nodes": 2409,
+    "duplicates": [],
+    "all_frozen_manifest_hashes_match": true
+  },
+  "registry_review": {
+    "status": "approved",
+    "proof": "3519 unique proposed records, no production-registry overwrites, complete parent closure, ASCII identifiers; every new siddur placement remains status=context. All actual URI attributes collected, including ana/ref/resp/source/target/corresp; no new unsupported URI is left after namespace-defined Bible/Metsudah and existing baseline references are distinguished.",
+    "poem_records": 47,
+    "context_records": 3462,
+    "condition_records": 10,
+    "identity_decisions": [
+      "Amarti root identifies logical work but has no whole provider; eight complete acrostic parts do not compress omitted alphabet middle. One-p laposheim follows explicit prefix exception in JLPTEI-3.",
+      "Yom-asher11 Atbash pairs and three distinct Baavur refrains retain whole logical work. Ahallel-kha22 printed controlled-variant stanzas retain whole logical work.",
+      "Hinneh and selected Hayom have publication-context scopes and bounded smaller canonical identities, no unsupported whole-root provider.",
+      "No new independent prayer root is minted merely for edition/local placement. New condition identities distinguish anonymous practices without inventing named rites."
+    ],
+    "note": "Generic English record labels could be made more descriptive later; this does not change identity/name/scope and is not a blocker."
+  },
+  "confirmed_direct_scopes": {
+    "positive_case_counts": {
+      "whole_source": 194,
+      "whole_canonical": 89,
+      "stanza_or_part": 837,
+      "complete_chapter": 7,
+      "canonical_verse": 166,
+      "bounded_Bible_segment": 438,
+      "complete_assembly": 4,
+      "source_part": 967
+    },
+    "complete_assemblies": {
+      "status": "pass_HE_EN_words_and_facs",
+      "Vayehi": [
+        "torah_vayehi_binsoa",
+        "torah_barukh_shenatan"
+      ],
+      "Malle": [
+        "torah_ribbono_malle",
+        "torah_yihyu_leratzon",
+        "torah_vaani_tefillati"
+      ],
+      "boundary": "No next attributes/Berikh or repetition instruction included."
+    },
+    "four_same_printing_projections": {
+      "status": "pass_HE_EN_words_and_facs; nonperforming",
+      "members": [
+        "priestly_numbers_6_24_printing_286",
+        "priestly_numbers_6_25_printing_286",
+        "priestly_numbers_6_26_printing_286",
+        "torah_return_psalm_148_13_printing_322"
+      ],
+      "boundary": "Numbers6 projections contain priest verse words only, excluding congregation responses; Psalm148:13 projection joins reader and congregation clause but excludes verse14. Same original fragments/facs, no duplicate canonical owners."
+    },
+    "hayom": {
+      "status": "pass_selected_parts_and_23_24_HE_EN",
+      "boundary": "/23 ends before introducing Deut6:24; /24 crosses physical page and ends before final Amidah seal. Amen responses remain outside canonical phrase parts."
+    },
+    "seals_and_invocations": {
+      "status": "pass_unique_first_provider_and_distinct_literal_printings",
+      "boundary": "Early abbreviated seal has explicit expansion; late full seal retains occurrence scope and source. Existing invocation remains sole canonical owner; new literal instances are source-only."
+    },
+    "Bible_language_asymmetry": {
+      "status": "pass",
+      "boundary": "No EN Psalm29:7, partial10 or whole29 canonical provider; HE complete29 allowed. No English dream/longYehi/priests-departure file created. CompleteLev16/Isa58/Ps24 and partialIsa57/Num29 read extents preserve chapter boundaries."
+    },
+    "all_words": {
+      "status": "pass_all3234_cases",
+      "method": "Canonical Unicode normalization preserves printed letters and combining points; punctuation/layout omitted for word comparison. Explicit j:written branch selected when auditing printed qere/ketiv text, rather than accidentally concatenating j:read+j:written. No failed word comparison was waived."
+    }
+  },
+  "pending": [
+    {
+      "id": "AHALLELKHA_STANZA3_NEXT_PAGE_BLEED",
+      "severity": "required_before_approval",
+      "actual_failures": [
+        {
+          "kind": "direct_stanza_or_part_facs",
+          "identity": "urn:x-opensiddur:text:poem:ahallelkha_beqol_ram/stanza_3",
+          "lang": "he",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n277.jpg",
+              "141"
+            ]
+          ],
+          "actual": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n277.jpg",
+              "141"
+            ],
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n279.jpg",
+              "142"
+            ]
+          ]
+        },
+        {
+          "kind": "direct_stanza_or_part_facs",
+          "identity": "urn:x-opensiddur:text:poem:ahallelkha_beqol_ram/stanza_3",
+          "lang": "en",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n278.jpg",
+              "141"
+            ]
+          ],
+          "actual": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n278.jpg",
+              "141"
+            ],
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n280.jpg",
+              "142"
+            ]
+          ]
+        },
+        {
+          "kind": "direct_source_part_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/ahallelkha_beqol_ram/6/part_1",
+          "lang": "he",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n277.jpg",
+              "141"
+            ]
+          ],
+          "actual": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n277.jpg",
+              "141"
+            ],
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n279.jpg",
+              "142"
+            ]
+          ]
+        },
+        {
+          "kind": "direct_source_part_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/ahallelkha_beqol_ram/6/part_1",
+          "lang": "en",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n278.jpg",
+              "141"
+            ]
+          ],
+          "actual": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n278.jpg",
+              "141"
+            ],
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n280.jpg",
+              "142"
+            ]
+          ]
+        }
+      ],
+      "raw_evidence": [
+        {
+          "file": "/tmp/yk-day/selichot_s262_next/review_candidate_D/staged/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/ahallelkha_beqol_ram.xml",
+          "sha256": "a5f185abe61caccf7dc30a4991702fb3226fdb49c0ef2d536ceb9a9bc0fe3fa3"
+        },
+        {
+          "file": "/tmp/yk-day/selichot_s262_next/review_candidate_D/staged/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/ahallelkha_beqol_ram.xml",
+          "sha256": "37bd46d767a5c4b4a60103af23e4109d88a1f2ba3953ff8b00b1492e61b8914f"
+        }
+      ],
+      "cause": "Next-page pb is before stanza3/prayer-part6 terminators at first weekday stanza4 line. Range therefore includes a page event for following words. Correct text does not excuse wrong ending provenance.",
+      "remedy": "Close stanza3 and its final part before next-page pb, or remove/move redundant leading next-page clone while retaining the new stanza4 part-local pb and conditional resumption semantics. Verify HE/EN direct stanza3 and /6/part_1 contain only printed141 original page event. Do not relax facs assertion."
+    },
+    {
+      "id": "NESTED_QUOTATION_DIRECT_FACS_ABSENT",
+      "severity": "required_or_explicit_scope_adjudication_before_approval",
+      "affected_inline_quote_pieces": 264,
+      "chapter_and_verse_extracts": 528,
+      "actual_examples": [
+        {
+          "kind": "direct_bounded_Bible_inline_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/confession_sarnu/1/part_1/quotation_1/piece_s262_b16_0/chapter",
+          "lang": "he",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n261.jpg",
+              "133"
+            ]
+          ],
+          "actual": []
+        },
+        {
+          "kind": "direct_bounded_Bible_inline_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/confession_sarnu/1/part_1/quotation_1/piece_s262_b16_0/verse",
+          "lang": "he",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n261.jpg",
+              "133"
+            ]
+          ],
+          "actual": []
+        },
+        {
+          "kind": "direct_bounded_Bible_inline_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/confession_sarnu/1/part_1/quotation_1/piece_s263_b11_0/chapter",
+          "lang": "en",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n262.jpg",
+              "133"
+            ]
+          ],
+          "actual": []
+        },
+        {
+          "kind": "direct_bounded_Bible_inline_facs",
+          "identity": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/confession_sarnu/1/part_1/quotation_1/piece_s263_b11_0/verse",
+          "lang": "en",
+          "expected": [
+            [
+              "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n262.jpg",
+              "133"
+            ]
+          ],
+          "actual": []
+        }
+      ],
+      "cause": "Source-part pb lies before nested quotation seg/milestones. Direct registered local quote chapter/verse extraction has correct text but no pb/facs; compiler does not carry the source ancestor into the extracted range.",
+      "proof_example": {
+        "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/close_torah_occurrences/confession_sarnu/1/part_1/quotation_1/piece_s262_b16_0/verse@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "actual_output": "chapter marker, verse marker, Nehemiah9:33 text; no facs or page event",
+        "probe_script": "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/inspect_inline_quote.py"
+      },
+      "remedy": "Provide bounded in-quote provenance after local quote chapter and verse openers, with exact piece-page clone; preserve nested optional-word conditions and semantic source attribution. All264 pieces must pass direct chapter+verse exact-facs check. If these contexts intentionally are not supported as directly reusable ranges, that scope must be explicitly adjudicated; no such exception was authorized in this audit, so approval withheld."
+    }
+  ],
+  "detailed_results": "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/independent_identity_registry_range_details.json",
+  "script": "/tmp/yk-day/selichot_s262_next/review_candidate_D/qa/independent_identity_registry_ranges.py",
+  "method_limits": [
+    "Only candidate files and private copied reference DB were used for compilation. Original release_references.sqlite hash is unchanged. No shared/global refdb, production/source/code edits or frozen XML edits.",
+    "Initial harness assumptions (integer baseline count, unrelated symlink project languages, qere branch concatenation, computed-but-overwritten chapter IDs, old Metsudah prefix inclusion) were corrected against actual schemas/XML. Their intermediate logs/results remain in qa; none is asserted as a candidate defect.",
+    "Source-coordinate recheck found only layout/dehyphenation and the three apparatus asterisks moved into anchored notes; the fully approved source and derivation ledger remain source-word authority. This review does not re-adjudicate small source readings.",
+    "Final source/order Question11 and hapiyyut correction are hash-bound; no open Metz identity issue carried forward.",
+    "New frozen candidate required after data fixes; D approval cannot silently transfer to changed XML or artifacts."
+  ]
+}

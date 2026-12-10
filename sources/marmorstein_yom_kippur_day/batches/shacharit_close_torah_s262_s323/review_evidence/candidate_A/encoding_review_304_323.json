@@ -1,0 +1,88 @@
+{
+  "status": "corrections_required_before_encoding_approval",
+  "scope": "Candidate A generated source encoding scans 304–323. Rendered output not assessed.",
+  "manifest_sha256": "cecd0fb0e7a591e2233b0a8e4093dbbe69b9831ca20c67c049e426f08694d30d",
+  "source_sha256": "704ddfe59b1fdec48fd18b5bb566eceda5ba065dfc69fa30b5229bac9e17ea7b",
+  "recipe_sha256": "ac0e439fb620be45af6ea0c58802c51a5b34e209bc23b4766c9eb564efa4e8f4",
+  "verified_manifest_files": 1020,
+  "work_documents_reviewed": 48,
+  "service_documents_reviewed": 2,
+  "nonempty_work_rows_by_witness": 245,
+  "source_comparison": "All body words matched the corresponding frozen source slices, checking written choice branches. Four rows had canonically equivalent mark ordering on the same letter. Five English compound hyphens were retained across original line wraps. No unmatched source words or vowel hosts.",
+  "quotation_overlays_matched": 54,
+  "chapter_claims_by_file": {
+    "torah_leviticus_16/he": [
+      "urn:x-opensiddur:text:bible:leviticus/16"
+    ],
+    "torah_numbers_29_7_11/he": [],
+    "torah_isaiah_57_14_21/he": [],
+    "torah_isaiah_58/he": [
+      "urn:x-opensiddur:text:bible:isaiah/58"
+    ],
+    "torah_psalm_24/he": [
+      "urn:x-opensiddur:text:bible:psalms/24"
+    ],
+    "torah_psalm_29/he": [
+      "urn:x-opensiddur:text:bible:psalms/29"
+    ],
+    "torah_leviticus_16/en": [
+      "urn:x-opensiddur:text:bible:leviticus/16"
+    ],
+    "torah_numbers_29_7_11/en": [],
+    "torah_isaiah_57_14_21/en": [],
+    "torah_isaiah_58/en": [
+      "urn:x-opensiddur:text:bible:isaiah/58"
+    ],
+    "torah_psalm_24/en": [
+      "urn:x-opensiddur:text:bible:psalms/24"
+    ],
+    "torah_psalm_29/en": []
+  },
+  "additional_checks": [
+    "Marked ends of chapter/verse spans per scripture row and local prayer-part correspondence.",
+    "English Psalm 29 omits verse 7 and includes only its printed part of verse 10, without full canonical chapter or verse-10 claims.",
+    "Both Yequm texts marked arc in Hebrew witness; congregation text spans the physical page, one unit. Both Yequm prayers and two following community/sovereign prayers require Shabbat, ending before Ashrei.",
+    "All 11 aliyah labels placed outside verse text under their respective true/false Shabbat condition.",
+    "Three intrinsic Haftarah insertions per witness under Shabbat. Reader and congregation labels and roles present once each at return in each witness.",
+    "The two qere readings preserve their unpointed note forms. Isaiah 58:14 has an orthographic note with no invented qere."
+  ],
+  "requirements": [
+    {
+      "id": "A1",
+      "files": [
+        "he/torah_leviticus_16.xml",
+        "he/torah_isaiah_57_14_21.xml",
+        "he/torah_isaiah_58.xml"
+      ],
+      "finding": "All three printed marginal-note anchors start the entire verse. They precede respectively the opening of Leviticus 16:21, Isaiah 57:19, and Isaiah 58:14. The source places each asterisk on one particular word.",
+      "repair": "Bind standoff notes at the printed asterisk, after the written/read choice for ידו and נוב, and after the marked במותי word in 58:14. The source coordinate ledger specifies the character site."
+    },
+    {
+      "id": "A2",
+      "files": [
+        "he/torah_return_preface.xml",
+        "en/torah_return_preface.xml"
+      ],
+      "finding": "Psalm 148:13 across the two speakers has only two local fragment correspondences, with no independently resolvable whole-verse range at the returning occurrence. The older psalm_148.xml has different provenance, points/punctuation, and its English verse ends heaven, singular. The reviewed returning occurrence ends heavens, plural.",
+      "repair": "Expose a reusable exact returning-occurrence span across the two turns or a separately bound same-printing projection in each language. Preserve the two source speaker rows. Do not introduce a second performance."
+    },
+    {
+      "id": "A3",
+      "files": [
+        "en/torah_isaiah_57_14_21.xml"
+      ],
+      "finding": "The entire printed composite citation Jes. 57, v. 14—21; 58 v. 1—14. links solely to isaiah/57/14.",
+      "repair": "Retain the original wording and bind the two printed passage ranges to their respective bounds."
+    },
+    {
+      "id": "A4",
+      "files": [
+        "he/torah_leviticus_16.xml",
+        "en/torah_leviticus_16.xml",
+        "he/torah_ashrei.xml"
+      ],
+      "finding": "The generated main title cuts through a word. Examples end in a single ל, English before th, and Hebrew אַשְ.",
+      "repair": "Use complete-word incipits or meaningful printed headings for title metadata. Audit all generated titles using the same algorithm."
+    }
+  ]
+}

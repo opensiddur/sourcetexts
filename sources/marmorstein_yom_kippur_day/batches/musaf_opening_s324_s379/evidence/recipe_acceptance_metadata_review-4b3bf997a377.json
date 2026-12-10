@@ -1,0 +1,46 @@
+{
+  "reviewer": "independent GPT-6.2 Astra medium",
+  "status": "approved for proposed nonrendering recipe metadata deletion",
+  "renderer_commit": "06cc3905b26d07f4c9bfe45c460aa0fbf46e6fb5",
+  "input_recipe": "/tmp/yk-day/musaf_s324_next/recipe_annotated_draft_v10.json",
+  "before_resolved_sha256": "176a9db26eb8dfedc998d0a6c07001af4178603dcd95b00cce881c89051e0fe9",
+  "after_resolved_sha256": "59357abfadbc1372e815df32e3645b90df9f6806527723c9eadc6e0c8baea615",
+  "expected_source_approval_working_readings_sha256": "59357abfadbc1372e815df32e3645b90df9f6806527723c9eadc6e0c8baea615",
+  "expected_encoding_recipe_resolved_sha256": "59357abfadbc1372e815df32e3645b90df9f6806527723c9eadc6e0c8baea615",
+  "example_encoding_recipe_file_sha256_if_resolved_sha256_appended_last": "ba3ab4ad74703051542662405af7f286abae19491fb5ee9cea5af2ae5b4dc083",
+  "serialization": "Original and prospective resolved file use UTF-8 JSON, ensure_ascii=False, indent=2, original key order and one final newline. Encoding recipe must also carry resolved_sha256; its file digest depends on placement of that extra key.",
+  "delta": [
+    {
+      "op": "remove",
+      "path": "/draft_status",
+      "prior_value": "private source and structural corrections complete; final independent delta/range/runtime review and frozen PDF/HTML review pending"
+    }
+  ],
+  "unchanged_top_level_values_and_order": [
+    "title",
+    "units",
+    "order",
+    "corrections",
+    "service_corrections",
+    "source_pages_sha256",
+    "annotation_receipt",
+    "service_source_equivalences"
+  ],
+  "counts": {
+    "units": 86,
+    "service_order_items": 475,
+    "source_corrections": 1,
+    "service_corrections": 1,
+    "documentary_language_rows": 950,
+    "normalized_xml_files_identical_to_each_other_and_frozen_candidate": 274
+  },
+  "checks": [
+    "No draft_status use in production opensiddur package or scripts tree. The loader compares the approved resolved bytes to both binding digests and requires equality to the encoding recipe after excluding resolved_sha256.",
+    "Independently ran rendering, validation of documentary recipes, structural row derivation, both service renders, both index renders, correction application, name normalization and XML serialization twice. Compared complete output path sets and actual byte strings.",
+    "Both distinct recipe inputs produce the exact 950 ordered row records and each normalized file matches the on-disk paired_final result. No source, recipe, index, project or output files were promoted."
+  ],
+  "evidence_sha256": {
+    "paired_final_validation.json": "f65152b5fb8e5d989aa289d7b21da06fe1445e1ee7d5ce3ea4848cce9cf01374",
+    "documentary_row_membership_final.json": "7bb8bf1b7b5ad8c1f02f2126188e7c05e673acf76604b18e277d8d3c689db0d8"
+  }
+}

@@ -1,0 +1,61 @@
+..................F.... [ 79%]
+......                                                            [100%]
+=================================== FAILURES ===================================
+_ TestPrintedOccurrences.test_reprise_keeps_bounded_quotation_without_invented_numerals _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_repetition.TestPrintedOccurrences testMethod=test_reprise_keeps_bounded_quotation_without_invented_numerals>
+
+    def test_reprise_keeps_bounded_quotation_without_invented_numerals(self):
+        root, unit = self.source()
+        verse = "urn:x-opensiddur:text:bible:psalms/1/1"
+        for index, occurrence in enumerate(unit["printed_occurrences"]["en"]):
+            context = "urn:x-opensiddur:text:siddur:example/printing_" + str(index)
+            occurrence["quotations"] = [
+                {
+                    "text": "First",
+                    "source_reference": verse,
+                    "chapter_corresp": context + "/chapter",
+                    "source_reference_corresp": context + "/verse",
+                    "inline_scope": True,
+                }
+            ]
+>       printed_occurrences(root, unit, "en")
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py:528: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/repetition.py:176: in printed_occurrences
+    _verify_printing_fragment(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+fragment = {'printed_page': '1', 'scan': 's2', 'text': 'First.'}
+occurrence = {'condition': 'urn:x-opensiddur:condition:synthetic_printing/first', 'printed_page': '1', 'quotations': [{'chapter_cor...ms/1/1', 'source_reference_corresp': 'urn:x-opensiddur:text:siddur:example/printing_0/verse', ...}], 'scan': 's2', ...}
+label = 'Initial printing'
+
+    def _verify_printing_fragment(fragment, occurrence, label):
+        if set(fragment) - {
+            "text",
+            "scan",
+            "printed_page",
+            "page_start",
+            "source_span",
+            "quotations",
+        }:
+            raise ValueError("Printing choices cannot replace structured source fragments")
+        if (
+            not isinstance(fragment.get("text"), str)
+            or not fragment["text"].strip()
+            or not re.fullmatch(r"s[1-9][0-9]*", str(fragment.get("scan", "")))
+        ):
+            raise ValueError(label + " requires source text and a physical scan")
+        if fragment["text"] != occurrence["text"]:
+            raise ValueError(label + " differs from its source words")
+        if any(fragment.get(k) != occurrence.get(k) for k in ("scan", "printed_page")):
+            raise ValueError(label + " differs from its source page")
+        if fragment.get("quotations", []) != occurrence.get("quotations", []):
+>           raise ValueError(label + " differs from its source quotations")
+E           ValueError: Initial printing differs from its source quotations
+
+opensiddur/importer/marmorstein_yom_kippur_day/repetition.py:151: ValueError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py::TestPrintedOccurrences::test_reprise_keeps_bounded_quotation_without_invented_numerals
+1 failed, 28 passed, 56 subtests passed in 0.77s

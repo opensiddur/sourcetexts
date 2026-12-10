@@ -1,0 +1,68 @@
+{
+  "status": "approved_source_encoding_alignment_amendment",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed",
+    "reasoning_setting": "Inherited parent setting; not separately exposed"
+  },
+  "input_sha256": {
+    "recipe_draft.json": "e1ed1f41e79c8b7c18f827a800f9d3d58553753b8320e8a53c07df6274772f36",
+    "source_pages_resolved.json": "7e6b1663ff635310315a7afd97d9e0f64edefb00c678e184c74dd7c8c9e4c622",
+    "source_derivation_ledger.json": "3541ca1d0dc57bb5de305cb127b6d266fbfc1692f5bf06ef5f6cf530b6ca55f2",
+    "alignment_diff_and_coverage.json": "1f1481587c379a21bd398a5c90948f3fb20e455ab0ccf4955da9b97b8a9f9af9",
+    "alignment_amendment_scope_checks.json": "f1dbbb624bd9068a4ab84366d1bf3ab8265b7c034f73e6662848943c1c7ff5d9",
+    "alignment_guard_review.json": "658043a9f939de44e696b999962072fb5a839f82d3ea59887f792a041edcd21d",
+    "audit_refresh_details.json": "13b313391df3ecd06fd92b7114b6222c7d43f9b1bb3a352d21c102bf56d75732",
+    "parallel_presentation_claude.json": "545d3873a00da86e8d8f95a6eaaf0179f5fc0d61e138313dc88c2027d6309b3b"
+  },
+  "code_sha256": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "ffb188b9c6a521acf4a98169a749c85875729afa9b3228444de6541c95341221"
+  },
+  "prior_approved_authoring_recipe_sha256": "93bf3be9dfe2a5cdc392d93402f4473e47521c91c3684facb44dd8c77d372f5b",
+  "source_readings_unchanged": true,
+  "changes": {
+    "align_parts_flags_added": 46,
+    "new_structural_part_contexts": 660,
+    "new_service_part_markers_per_language": 660,
+    "existing_source_part_and_canonical_identities_unchanged": true,
+    "only_source_unit_with_boundary_metadata_amendment": "anna_elohim_chayyim",
+    "boundary_correction": "Hebrew source120_b18[0:41] supplies complete printedIsaiah64:7 excerpt;[42:61] supplies followingrefrain. English alreadyhas matchingfullquote/refrain extents.",
+    "temporary_split_quote_contexts_removed": "quote33/clay andquote33/potter become one sharedquote33/chapter,quote33/verse inbothlanguages; boundedexcerpt remains attributedIsaiah64:7, notcanonicalfullverseprovider."
+  },
+  "verification": {
+    "exact_source_ledger_spans": 1380,
+    "uncovered_source_characters": 0,
+    "overlapping_source_characters": 0,
+    "duplicate_source_part_ids": 0,
+    "quote_occurrence_mismatches": 0,
+    "missing_quote_occurrences": 0,
+    "service_xml_schema_valid_languages": [
+      "he",
+      "en"
+    ],
+    "structural_part_scope_checks_per_language": 660,
+    "each_structural_scope_contains_one_expected_source_transclusion": true,
+    "trailing_repeat_instructions_outside_bare_part_closer": true,
+    "missing_outer_alignment_rejected": true,
+    "missing_or_empty_part_counterparts_rejected": true,
+    "unset_flag_retains_prior_service_behavior": true
+  },
+  "register_before_final_acceptance": {
+    "status": "pending_new_context_registration",
+    "shared_structural_contexts_missing_at_review": 660,
+    "required_status": "context",
+    "new_canonical_prayer_or_poem_identities": 0,
+    "additional_whole_excerpt_contexts": [
+      "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/anna_elohim_chayyim/quote_33/chapter",
+      "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_occurrences/anna_elohim_chayyim/quote_33/verse"
+    ],
+    "cleanup": "Remove obsolete unmergedclay/potterquote33 contexts ifunusedelsewhere; noaliasneeded."
+  },
+  "findings": [],
+  "approved_scope": "Faithfulsourcewordcoverage, correctedlogicalHebrew/EnglishBible-responseextent and sharedstructuralpartalignment metadata. No newsource reading or recitation words introduced. Suitable forfreshsource/encodingapproval staging afterregistry update.",
+  "remaining_acceptance_gates": [
+    "Refresh registry/context graph and run schema/names/features/refdb checks on actualgeneratedXML.",
+    "Verify actualcompiledpartrow boundaries and complete1323inner/728outerrangeextracts/sourcePBs onnewinputs.",
+    "Rebuild finalPDF/HTML and obtain fresh independent visualapproval closing Claude changes_required. Prior PDFs are not approved by thisrecord."
+  ]
+}
