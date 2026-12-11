@@ -1,0 +1,57 @@
+{
+ "he": [
+  {
+   "corresp": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah",
+   "head": "<tei:head>תְּפִלַּת מִנְחָה לְשַׁבַּת תְּשׁוּבָה</tei:head>",
+   "steps": [
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/opening_direction"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/vaani_tefillati"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/torah_direction"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/amidah_start"
+    },
+    {
+     "conditional": "shuvah_printed_qedushah_minchah_silent",
+     "condition": "<tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"false\"/></tei:f></tei:fs>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/silent_qedushat_hashem"
+    },
+    {
+     "end_conditional": "shuvah_printed_qedushah_minchah_silent"
+    },
+    {
+     "conditional": "shuvah_printed_qedushah_minchah_repeat",
+     "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/repetition_qedushah"
+    },
+    {
+     "end_conditional": "shuvah_printed_qedushah_minchah_repeat"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/amidah_middle"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/modim_start"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/modim_tail_and_shalom"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/closing_amidah"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/minchah/shuvah/closing_direction"
+    }
+   ]
+  }
+ ]
+}
