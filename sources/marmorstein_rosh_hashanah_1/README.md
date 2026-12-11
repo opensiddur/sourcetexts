@@ -97,7 +97,7 @@ Pass this repository's `sources/` as `--source-root` and the projects worktree's
 `download` uses the shared paced Archive client with contact address and agent model,
 checks downloaded derivative size/hash, and writes unchanged metadata/OCR only when
 necessary. `download --regenerate` needs no network. `build` validates all XML before writing.
-It builds from the readings and recipes here alone. The review, approval and adjudication
+It builds from the transcribed readings, corrections and front matter here. The review, approval and adjudication
 records in this directory are the history of the transcription; no importer checks them,
 and the hashes they record are not compared with anything.
 
