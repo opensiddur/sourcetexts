@@ -1,0 +1,87 @@
+{
+ "he": [
+  {
+   "corresp": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah",
+   "head": "<tei:head>תְּפִלַּת מוּסָף לְשַׁבַּת תְּשׁוּבָה</tei:head>",
+   "steps": [
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/half_kaddish"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/amidah_start"
+    },
+    {
+     "conditional": "shuvah_printed_qedushah_musaf_silent",
+     "condition": "<tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"false\"/></tei:f></tei:fs>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/silent_qedushat_hashem"
+    },
+    {
+     "end_conditional": "shuvah_printed_qedushah_musaf_silent"
+    },
+    {
+     "conditional": "shuvah_printed_qedushah_musaf_repeat",
+     "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/repetition_qedushah"
+    },
+    {
+     "conditional": "shuvah_printed_musaf_poem",
+     "condition": "<tei:note type=\"instruction\"><tei:seg xml:lang=\"he\">בפֿפֿר״מ ובהרבה קהלות אין אומרים אלהיכם.</tei:seg></tei:note><j:none><tei:fs type=\"opensiddur:rite\"><tei:f name=\"frankfurt_am_main\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:variant\"><tei:f name=\"urn:x-opensiddur:condition:siddur:shabbat/musaf/shuvah/omit_eloheikhem\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:none>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/eloheikhem_shofet"
+    },
+    {
+     "end_conditional": "shuvah_printed_musaf_poem"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/repetition_qedushah_close"
+    },
+    {
+     "end_conditional": "shuvah_printed_qedushah_musaf_repeat"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/amidah_middle"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/modim_start"
+    },
+    {
+     "conditional": "shuvah_printed_modim_musaf",
+     "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/modim_derabbanan"
+    },
+    {
+     "end_conditional": "shuvah_printed_modim_musaf"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/modim_tail"
+    },
+    {
+     "conditional": "shuvah_printed_cantor_musaf",
+     "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/cantor_blessing"
+    },
+    {
+     "end_conditional": "shuvah_printed_cantor_musaf"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/sim_shalom"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/closing_amidah"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shuvah/closing_direction"
+    }
+   ]
+  }
+ ]
+}

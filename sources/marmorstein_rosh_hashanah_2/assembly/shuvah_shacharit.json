@@ -1,0 +1,210 @@
+{
+ "he": [
+  {
+   "corresp": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah",
+   "head": "<tei:head xml:lang=\"he\">שַׁחֲרִית לְשַׁבַּת תְּשׁוּבָה</tei:head>",
+   "steps": [
+    {
+     "xml": "<tei:head xml:lang=\"en\">Morning Prayer for Sabbath Teshuvah</tei:head>"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/morn_open"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/barekhu"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/barekhu_yitbarakh"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/yotzer_opening"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/or_olam_opening"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/or_olam"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/hakol_el_adon"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/lael_titbarakh"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/ofan"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/yotzer_close_ahavah"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/shema"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/emet_veyatziv"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/zulat"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/redemption"
+    },
+    {
+     "head": "<tei:head>תְּפִלָּה לְשַׁבַּת תְּשׁוּבָה</tei:head>",
+     "steps": [
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/amidah_start"
+      },
+      {
+       "conditional": "shuvah_printed_qedushah_shacharit_silent",
+       "condition": "<tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"false\"/></tei:f></tei:fs>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/silent_qedushat_hashem"
+      },
+      {
+       "end_conditional": "shuvah_printed_qedushah_shacharit_silent"
+      },
+      {
+       "conditional": "shuvah_printed_qedushah_shacharit_repeat",
+       "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/repetition_qedushah"
+      },
+      {
+       "end_conditional": "shuvah_printed_qedushah_shacharit_repeat"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/amidah_middle"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/modim_start"
+      },
+      {
+       "conditional": "shuvah_printed_modim_shacharit",
+       "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/modim_derabbanan"
+      },
+      {
+       "end_conditional": "shuvah_printed_modim_shacharit"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/modim_tail"
+      },
+      {
+       "conditional": "shuvah_printed_cantor_shacharit",
+       "condition": "<j:all><tei:fs type=\"opensiddur:recitation\"><tei:f name=\"repetition\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/cantor_blessing"
+      },
+      {
+       "end_conditional": "shuvah_printed_cantor_shacharit"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/sim_shalom"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/closing_amidah"
+      },
+      {
+       "note": "The reader repeats the Tephilah; then follows the reading from the Torah. The prayers that precede these will be found<tei:seg type=\"optional-page-reference\"> on p. <tei:ref type=\"page\" target=\"urn:x-opensiddur:text:siddur:chol/shacharit/torah/vayehi_binsoa@prayerbook_for_the_new_year_second_day-heidenheim-1965-he\"/>\n            </tei:seg>.",
+       "type": "instruction",
+       "language": "en"
+      }
+     ]
+    },
+    {
+     "corresp": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah",
+     "head": "<tei:head>קְרִיאַת הַתּוֹרָה לְשַׁבַּת תְּשׁוּבָה</tei:head>",
+     "steps": [
+      {
+       "conditional": "shuvah_printed_torah_vayeilech",
+       "condition": "<tei:note type=\"instruction\"><tei:seg xml:lang=\"he\">אם חל יום א׳ של ר״ה ביום ב׳ או ג׳ קוראים בשבת תשובה פ׳ וילך.</tei:seg></tei:note><tei:fs type=\"opensiddur:torah-reading\"><tei:f name=\"diaspora-parsha\"><tei:string>vayeilech</tei:string></tei:f></tei:fs>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/vayelekh"
+      },
+      {
+       "end_conditional": "shuvah_printed_torah_vayeilech"
+      },
+      {
+       "conditional": "shuvah_printed_torah_haazinu",
+       "condition": "<tei:note type=\"instruction\"><tei:seg xml:lang=\"he\">אם חל ר״ה ביום ה׳ או בשבת קורא׳ בשבת תשובה פ׳ האזינו.</tei:seg></tei:note><tei:fs type=\"opensiddur:torah-reading\"><tei:f name=\"diaspora-parsha\"><tei:string>haazinu</tei:string></tei:f></tei:fs>"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/haazinu"
+      },
+      {
+       "end_conditional": "shuvah_printed_torah_haazinu"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/half_kaddish_direction"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/hagbah"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/haftarah_before"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/haftarah_hosea"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/haftarah_joel"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/after_haftarah"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/congregation_prayers"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/ashrei"
+      },
+      {
+       "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/torah/torah_return"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "en": [
+  {
+   "corresp": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah",
+   "steps": [
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/morn_open"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/barekhu"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/barekhu_yitbarakh"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/yotzer_opening"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/or_olam_opening"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/or_olam"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/ofan"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/emet_veyatziv"
+    },
+    {
+     "transclude": "urn:x-opensiddur:text:siddur:shabbat/shacharit/shuvah/zulat"
+    }
+   ]
+  }
+ ]
+}
