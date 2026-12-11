@@ -29,6 +29,10 @@
      "id": "day_two_kohanim_appendix",
      "steps": [
       {
+       "conditional": "day_two_kohanim_appendix_condition",
+       "condition": "<j:all><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs><tei:fs type=\"opensiddur:practice\"><tei:f name=\"birkat-kohanim\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+      },
+      {
        "pb": 376
       },
       {
@@ -178,6 +182,9 @@
       },
       {
        "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/birkat_kohanim/besefer"
+      },
+      {
+       "end_conditional": "day_two_kohanim_appendix_condition"
       }
      ]
     },
@@ -191,100 +198,136 @@
        "xml": "<tei:head xml:lang=\"he\">שיר של יום.</tei:head>"
       },
       {
-       "note": "אַם זאָננטאַג.",
-       "type": "description",
-       "language": "de-Hebr",
-       "facs_scan": 381
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_sunday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם זאָננטאַג.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"1\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/sunday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/sunday"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_sunday"
+        }
+       ]
       },
       {
-       "note": "היום ראשון בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 381
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_monday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם מאָנטאַג.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"2\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/monday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:bible:psalms/48"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_monday"
+        }
+       ]
       },
       {
-       "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/sunday"
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_tuesday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם דיענסטאַג.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"3\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/tuesday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:bible:psalms/82"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_tuesday"
+        }
+       ]
       },
       {
-       "note": "<tei:foreign xml:lang=\"de-Hebr\">אַם מאָנטאַג.</tei:foreign> היום שני בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 381
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_wednesday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם מיטטוואָך.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"4\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/wednesday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:bible:psalms/94"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_wednesday"
+        }
+       ]
       },
       {
-       "transclude": "urn:x-opensiddur:text:bible:psalms/48"
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_thursday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם דאָננערסטאַג.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"5\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/thursday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:bible:psalms/81"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_thursday"
+        }
+       ]
       },
       {
-       "note": "<tei:foreign xml:lang=\"de-Hebr\">אַם דיענסטאַג.</tei:foreign> היום שלישי בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 382
+       "steps": [
+        {
+         "xml": "<tei:pb ed=\"1965\" facs=\"https://archive.org/download/mahzor-lyom-sheni-shel-rosh-hashanah-day-two-jenny-marmorstein-1965/page/n383.jpg\"/>"
+        },
+        {
+         "conditional": "day_two_daily_psalm_friday",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם פֿרייטאַג.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"6\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/psalms/friday/intro"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/93"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_friday"
+        }
+       ]
       },
       {
-       "transclude": "urn:x-opensiddur:text:bible:psalms/82"
-      },
-      {
-       "note": "<tei:foreign xml:lang=\"de-Hebr\">אַם מיטטוואָך.</tei:foreign> היום רביעי בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 382
-      },
-      {
-       "transclude": "urn:x-opensiddur:text:bible:psalms/94"
-      },
-      {
-       "note": "אַם דאָננערסטאַג.",
-       "type": "description",
-       "language": "de-Hebr",
-       "facs_scan": 383
-      },
-      {
-       "note": "היום חמישי בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 383
-      },
-      {
-       "transclude": "urn:x-opensiddur:text:bible:psalms/81"
-      },
-      {
-       "xml": "<tei:pb ed=\"1965\" facs=\"https://archive.org/download/mahzor-lyom-sheni-shel-rosh-hashanah-day-two-jenny-marmorstein-1965/page/n383.jpg\"/>"
-      },
-      {
-       "note": "אַם פֿרייטאַג.",
-       "type": "description",
-       "language": "de-Hebr",
-       "facs_scan": 384
-      },
-      {
-       "note": "היום ששי בשבת שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 384
-      },
-      {
-       "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/93"
-      },
-      {
-       "note": "אַם שבת.",
-       "type": "description",
-       "language": "de-Hebr",
-       "facs_scan": 384
-      },
-      {
-       "note": "היום יום שבת קודש שבו הלויים היו אומרים במקדש",
-       "type": "description",
-       "language": "he",
-       "facs_scan": 384
-      },
-      {
-       "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/92"
+       "steps": [
+        {
+         "conditional": "day_two_daily_psalm_shabbat",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"de-Hebr\">אַם שבת.</tei:note><j:all><tei:fs type=\"opensiddur:day-of-week\"><tei:f name=\"hebrew-day\"><tei:numeric value=\"7\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:shabbat/musaf/shir_shel_yom/introduction"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/daily_psalms/92"
+        },
+        {
+         "end_conditional": "day_two_daily_psalm_shabbat"
+        }
+       ]
       }
      ]
     },
     {
      "id": "day_two_kaddish_appendix",
      "steps": [
+      {
+       "conditional": "day_two_kaddish_appendix_condition",
+       "condition": "<j:all><tei:fs type=\"opensiddur:quorum\"><tei:f name=\"minyan\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+      },
       {
        "xml": "<tei:pb ed=\"1965\" facs=\"https://archive.org/download/mahzor-lyom-sheni-shel-rosh-hashanah-day-two-jenny-marmorstein-1965/page/n384.jpg\"/>"
       },
@@ -318,6 +361,9 @@
       },
       {
        "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom"
+      },
+      {
+       "end_conditional": "day_two_kaddish_appendix_condition"
       }
      ]
     }
