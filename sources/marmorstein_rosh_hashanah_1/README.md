@@ -89,16 +89,17 @@ complete service arrangement. No source text is copied into the expanded project
 
 ## Reproduction
 
-Use the companion processor branch `feat/marmorstein-rosh-hashanah-1`. Its
-`specs/MARMORSTEIN_ROSH_HASHANAH_1.md` records the specification and commands.
+The importer is `opensiddur.importer.marmorstein_rosh_hashanah_1` on opensiddur-processor's
+`main`; its `specs/MARMORSTEIN_ROSH_HASHANAH_1.md` records the specification and commands.
 Pass this repository's `sources/` as `--source-root` and the projects worktree's
 `project/` as `--project-directory`.
 
 `download` uses the shared paced Archive client with contact address and agent model,
 checks downloaded derivative size/hash, and writes unchanged metadata/OCR only when
-necessary. `download --regenerate` needs no network. `build` validates all XML before writing and requires current independent reviews
-for all encoded witnesses. `--draft` is available for explicitly unreviewed work. `verify --check`
-continues to fail until the whole volume is completely transcribed and reviewed.
+necessary. `download --regenerate` needs no network. `build` validates all XML before writing.
+It builds from the transcribed readings, corrections and front matter here. The review, approval and adjudication
+records in this directory are the history of the transcription; no importer checks them,
+and the hashes they record are not compared with anything.
 
 ## Hodu and Psalm 19 continuation
 
