@@ -362,14 +362,24 @@
        "transclude": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/kaddish/before_insertion"
       },
       {
-       "conditional": "appendix_rabbinic_kaddish",
-       "condition": "<tei:note type=\"instruction\" xml:lang=\"en\">After Torah study (Kaddish de-Rabbanan):</tei:note><tei:fs type=\"opensiddur:variant\"><tei:f name=\"urn:x-opensiddur:condition:prayer:kaddish/derabbanan/include_al_yisrael\"><tei:binary value=\"true\"/></tei:f></tei:fs>"
-      },
-      {
-       "transclude": "urn:x-opensiddur:text:prayer:kaddish/derabbanan/al_yisrael"
-      },
-      {
-       "end_conditional": "appendix_rabbinic_kaddish"
+       "steps": [
+        {
+         "conditional": "day_two_derabbanan_insertion",
+         "condition": "<tei:note type=\"instruction\" xml:lang=\"en\">The following is inserted in the <tei:foreign xml:lang=\"he\">קדיש דרבנן</tei:foreign> (after study of the Torah):</tei:note><j:all><tei:fs type=\"opensiddur:variant\"><tei:f name=\"urn:x-opensiddur:condition:prayer:kaddish/derabbanan/include_al_yisrael\"><tei:binary value=\"true\"/></tei:f></tei:fs></j:all>"
+        },
+        {
+         "transclude": "urn:x-opensiddur:text:prayer:kaddish/derabbanan/al_yisrael"
+        },
+        {
+         "note": "יהא שלמא רבא וכו׳.",
+         "type": "instruction",
+         "language": "he",
+         "facs_scan": 385
+        },
+        {
+         "end_conditional": "day_two_derabbanan_insertion"
+        }
+       ]
       },
       {
        "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama"

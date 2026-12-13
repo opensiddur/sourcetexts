@@ -11615,7 +11615,10 @@
           ],
           "type": "description"
         }
-      ]
+      ],
+      "opening_page": {
+        "he": true
+      }
     },
     {
       "stem": "adon_olam",
@@ -89140,7 +89143,11 @@
               }
             ],
             "source": "urn:x-opensiddur:text:prayer:kaddish/yitgaddal",
-            "language": "arc"
+            "language": "arc",
+            "division": {
+              "corresp": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/kaddish/before_insertion",
+              "opening_page": true
+            }
           },
           {
             "paragraph": 2,
@@ -89180,7 +89187,9 @@
             ],
             "corresp": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama",
             "language": "arc",
-            "anchor": "kaddish_yatom_resume"
+            "anchor": "kaddish_yatom_resume",
+            "division": {},
+            "page_marker": true
           },
           {
             "paragraph": 5,
@@ -89193,7 +89202,8 @@
               }
             ],
             "corresp": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom",
-            "language": "he"
+            "language": "he",
+            "page_marker": true
           }
         ]
       }
@@ -93665,16 +93675,54 @@
           "instruction": "closing_kaddish_cantor"
         },
         {
-          "unit": "kaddish_yatom"
+          "reference": {
+            "target": "urn:x-opensiddur:text:siddur:rosh_hashanah/hosafot/kaddish/before_insertion"
+          },
+          "witnesses": [
+            "he"
+          ]
         },
         {
-          "instruction": "closing_derabbanan_insertion"
+          "section": "closing_derabbanan_insertion",
+          "heading": null,
+          "witnesses": [
+            "he"
+          ],
+          "conditions": [
+            {
+              "type": "opensiddur:variant",
+              "features": {
+                "urn:x-opensiddur:condition:prayer:kaddish/derabbanan/include_al_yisrael": true
+              }
+            }
+          ],
+          "condition_instruction": {
+            "he": "closing_derabbanan_insertion"
+          },
+          "order": [
+            {
+              "unit": "kaddish_derabbanan_al_yisrael"
+            },
+            {
+              "instruction": "closing_derabbanan_resume"
+            }
+          ]
         },
         {
-          "unit": "kaddish_derabbanan_al_yisrael"
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama"
+          },
+          "witnesses": [
+            "he"
+          ]
         },
         {
-          "instruction": "closing_derabbanan_resume"
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom"
+          },
+          "witnesses": [
+            "he"
+          ]
         }
       ],
       "conditions": [
