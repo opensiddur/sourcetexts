@@ -18,6 +18,7 @@ module conventions, the `services` the assembly stage arranges with their
 `service_rubrics`, and each batch's own review metadata under `history`. The
 `batches/` directories keep the review evidence. Acceptance records that pinned a
 batch's production recipe now pin `readings.json`.
+
 `primary_opening_s1_s4.json` records the independent primary opening reading;
 its uncertainties are explicit. `independent/opening_s1_s12/` holds the blind
 second-reader prompt and raw response. `progress.json` records current coverage;
