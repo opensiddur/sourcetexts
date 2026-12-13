@@ -23,8 +23,9 @@ It also holds the 47 evening excerpt units (scans 5–24) that were the
 `batches/maariv_s5_s24/*_units.json` and `*_ranges.json` recipes of the retired
 `draft_prayers` stage: they come first, in the evening sequence's order, under the
 `excerpt_witness` module convention, with each recipe's review metadata under
-`history.<recipe>`. The records in `batches/maariv_s5_s24/` and `independent/` that
-pinned those recipes by hash still name the deleted files.
+`history.<recipe>`. Records in `batches/maariv_s5_s24/` and `independent/` that
+pinned a recipe at its last hash now pin `readings.json`; pins of older recipe
+versions are history and still name the deleted files.
 
 `primary_opening_s1_s4.json` records the independent primary opening reading;
 its uncertainties are explicit. `independent/opening_s1_s12/` holds the blind
