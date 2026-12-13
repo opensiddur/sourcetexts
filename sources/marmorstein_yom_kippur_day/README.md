@@ -1,8 +1,8 @@
 # Heidenheim–Marmorstein Yom Kippur daytime maḥzor
 
-Accepted documentary coverage: physical scans 1–485 of 703. 218 remain; continue at scan 486.
+Accepted documentary coverage: physical scans 1–541 of 703. 162 remain; continue at scan 542.
 
-The latest batch receipt is `batches/musaf_selichot_s430_s485/acceptance.json`;
+The latest batch receipt is `batches/musaf_close_minchah_s486_s541/acceptance.json`;
 `progress.json` records the accepted prefix. Earlier batch evidence is historical.
 Missing English remains absent. One samekh vowel in תְּיַסֵּד remains explicitly
 low-certainty tsere, with patah recorded as possible. No complete daytime or
@@ -14,3 +14,7 @@ Historical batch receipts remain intact. The amendment records explicit numeric
 captions, independently reviewed Hebrew/English Name decisions, source and
 acrostic preservation, and refreshed PDF/HTML presentation review. Future batches
 follow the current processor scan-digitization instructions.
+
+The latest batch also records independently reviewed updates to all 2,010
+generated XML files under the current Divine Name conventions, with 8,137 Name
+spans. Its source freeze and final PDF/HTML acceptance have separate exact hashes.

@@ -1,0 +1,79 @@
+{
+  "decision": "approve_B1_through_B6_and_successor_changes",
+  "closed": {
+    "1": {
+      "receipt": "stage_code_review_closure/result.json",
+      "specific_closure": "B1 closed. In build.py:369-381 the musaf_close_minchah block now runs after musaf_selichot, and `return 0` (line 381) comes after it. In roundtrip.py:113-153, stage_cli sends --overwrite through build.main and --check through check_pipeline→build.main, so both now reach the new stage. Because the stage writes through roundtrip.write_documents, its outputs are recorded as owned in the replay. test_full_recipe_chain_reaches_the_new_final_stage runs the real _build with stubs and checks the stage is called exactly once with the source and project arguments. The stage looks up `from .musaf_close_minchah import main` when it is called, so the monkeypatch takes effect."
+    },
+    "2": {
+      "receipt": "stage_code_review_closure/result.json",
+      "specific_closure": "B2 closed. main() (musaf_close_minchah.py:226-229) calls literal_speaker_captions on `documents` only: the source witnesses from rendered_sources, the row documents and the two new service documents. The earlier providers (musaf_selichot_service, index) sit in a separate previous_documents list and are added after stripping, before normalize_document_names. literal_speaker_captions removes only urn:x-opensiddur:instruction:role/ tokens from note[@type='description']/@corresp and keeps any other corresp tokens. test_real_stage_keeps_new_literal_captions_and_earlier_provider_labels runs the real main twice and checks: byte-identical project output after the second run; the role corresp in earlier providers unchanged; no role corresp on description notes in new files; no instruction:role in @ana; abbr קו״ח and expan קהל וחזן kept in the row output. normalize_document_names (encoding.py) still removes role @ana."
+    },
+    "3": {
+      "receipt": "stage_code_review_closure/result.json",
+      "specific_closure": "B3 closed. append_service runs check_service_provider (xml:lang, root div@corresp and publication idno must equal expected@PROJECT) before appending. A missing provider file raises before rendering continues (lines 215-217). An existing call must be type='external', appear exactly once and be the last child of the root div (line 144). validate_output_ownership checks the new service stems, musaf_selichot_service and index with check_service_provider on both the proposed tree and any existing file. Source and row documents go through musaf_opening.validate_destinations(allow_apparatus=True), which compares an existing file's idno and root corresp and rejects existing structural transclusions. Row files hold copied source words and no transclusions, so the second run passes. Every ownership check runs before write_documents. test_stage_refuses_foreign_existing_service_before_writing_anything checks that no bytes change, and test_append_rejects_foreign_publication_identity_or_inline_existing_call covers idno mismatch and an inline existing call."
+    },
+    "4": {
+      "receipt": "stage_code_review_closure/result.json",
+      "specific_closure": "B4 closed. load_recipe has an explicit top-level allowlist, so service_corrections, canonical_wrappers, canonical_verse_projections and unknown amendments raise 'Unsupported' (tested for each). 'corrections' is allowed and is actually applied, by rendered_sources (continuation.py:1024-1027). service_titles must have exactly the musaf_close and minchah keys, each with every PROJECTS language as a non-empty string (tested). The stage doesn't call approved_recipe and doesn't read a hash, status or receipt. Its validation reads encoding_recipe.json only."
+    },
+    "5": {
+      "receipt": "stage_code_review_final/result.json",
+      "specific_closure": "B5 closed. In shacharit_close.source_witness:227-251, every anchor-after id from all substitutions in the language is collected before anything is deferred, and the citation target swap happens after that. A missing, non-string, empty or duplicate id raises ValueError('Deferred source anchor ids must be nonempty and unique'), so the old KeyError and the silent overwrite of deferred_targets are both gone. Each deferred id needs exactly one segment containing its placeholder, and that segment must have a corresp. After all placeholders are restored (271-276), each id must match exactly one //*[@xml:id] and that element must be tei:anchor. That catches collisions with generated ids anywhere in the finished document (conditionals <stem>_<lang>_<si>_<fi>_<n>, <stem>_condition, <stem>_segment_*, _optional_*, choice xml_id). The old per-fragment check in structured_fragment:111-118 is kept but harmless, since it only searches the detached seg."
+    },
+    "6": {
+      "receipt": "stage_code_review_b6_closure/result.json",
+      "specific_closure": [
+        "Only two files differ from previous snapshot. Literal True gate precedes existing conditions; missing flag falls through to legacy repacking. Only new stage sets it on selected units.",
+        "Paired parameterized regression uses same input with absent flag or True. Checks original paragraph id disappears in rebuilt div in default path, versus identical object and bytes on opt-in. Original source remains byte-identical in both cases.",
+        "Frozen 16-file manifest independently hash-checked. Frozen tests.log records 36 passed."
+      ]
+    }
+  },
+  "chain": "First successor closed B1–B4 and raised B5. Second closed B5 and raised B6. Third approved B6. Later independent junction, selection, test conversion, explicit exception and German navigation approvals follow.",
+  "receipt_hashes": {
+    "stage_code_review_closure/result.json": "8f5cd92fc2836efaaa0051f0dd13fd15f125b23438a324b2d79390341c8e85eb",
+    "stage_code_review_final/result.json": "27dd56106516b6463479a378d94fd15ec2cc3c94bbbdff8c37aac5b58e71fd44",
+    "stage_code_review_b6_closure/result.json": "8bed1ee5e8f681f88e0f7bb8833400bbac47693086bd04bb63de95585d76c395",
+    "semantic_review_astra_v1/code_junction_closure.json": "ce97d7d8763efe766c409c1a9ac5eed8788ef5c1f11e12f4a2d7c228dd5c2ffc",
+    "semantic_review_astra_v1/conditional_closure_v6.json": "f65e4cdecbd267ead6875764f184933799b6a8a1be446bb147a5a34f87ece507",
+    "test_discovery_conversion_review.json": "0062c3a34e8c06a9bfa86a4c24cf0112a0f4edae5de774e4ae36f9dcf7693340",
+    "explicit_negative_precedence_closure.json": "2182c892c8f57f042fe525926c1091629d43031f7cc5e31baae76aa371e9fb7e",
+    "navigation_language_review_v35.json": "cae2752f6d8288e327f497ee7f86920b44f40b4682ca5b42a2f234e480626803",
+    "name_variants_v20_closure.json": "f49acbdf7caca7c7040bff2f1cc05d903e5e4a255d977be1e908f0f06d3cabe1"
+  },
+  "current_python_hashes": {
+    "opensiddur/importer/heidenheim_1965/units.py": "6df5e68fa66d584666d06708f4509eb4d181646da9399dffbe754e9bcaac16db",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "2556337d99230715ae8be0505e70129f8265db61163fee9829f4cfc3daf06a4e",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "565b9d55549e93a962519f819fe8671f3b5e067e28e8f33253586de5f82f00a7",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "4e01f217e93d4bf18c1fd44178b8dc3a65267c5143093df754cf69f20eac6cb3",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "1a8d82dc3370055dc095fa1e9ee2be4ee97d7d0835ed03607d5cf17f593e8c43",
+    "opensiddur/importer/marmorstein_yom_kippur_day/morning.py": "bff9238fe1f22c2cc6f4ed590a8f49a44fdc5a251d921f466ab041c5a765f15c",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py": "76b0ebf3536f90908e26dc06ae44e4f8ce32f8c0af82fb3092ac80fbe2ed13e8",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py": "aaeff1caa51536b060d876802fc74dfb8cbee3a709acf077efd76ae5bf159916",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_opening.py": "ccd182b97deb6a1ac40ff13a0132d10acd27ba7019d6482efedacd8ea65449ab",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_selichot.py": "07e286e5d35b370666c741297cca30a3c610ddd556bc23f67fd4be3de0c7007f",
+    "opensiddur/importer/marmorstein_yom_kippur_day/pesuqei.py": "625bbfe5fb4d4d7f918710958ba7456289b68762fb86aad24da2febb47fe951b",
+    "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py": "1aaefaf3b2a687c4ae8b048a94d9a23c0b1d65a26970a1f751f42f6ff1f67e89",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "cd685d49bed33ac4476de4b6d6297ae4a5b4167c3b15bbca0635e290f787ac0d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py": "5850d28f7277875ab7fcad980c3e6b2c71cc596252a0022b2d4663f0f11a42de",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "6b88133d10da4d7ab8887be8658b8d93bd5d2411aa7df563f641a7a922c7d252",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py": "1a70a0bab12911fe11283b4aa35123f1d51f171fd7c09b60117f46bc7a7ed012",
+    "opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "33644b3cf7875f31f11db839e3a0989d9f4ac8fb32e2fb9d84a9b5711a5b7e3e",
+    "opensiddur/importer/util/divine_name_context_data.py": "e45f108322628b0cd3910e2f315153bc9acdf9e56a08ac4ce7850c2a20d483ec",
+    "opensiddur/importer/util/divine_name_contexts.py": "13a4c599d750b438d7fa0f191e90b4171a1529763eae4731ce1db8669e5d836c",
+    "opensiddur/importer/util/divine_names.py": "521ce569867c099504e204838cc9db5edc415e8ecdabb301905d0b95ac7dd8ce",
+    "opensiddur/tests/importer/scan/test_numbered_words.py": "26cefb41f26bdd7b3c4028b2fe42767d99e815ec48d17f84beecb0db6b6492f1",
+    "opensiddur/tests/importer/test_heidenheim_mixed_containers.py": "0e02b834f376cf131da2c3212968fc12cd929ce3c48f9e3072d337720b92540d",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "253deb7432a3d86d1d2c0a159bc82d6787219deac054e92e886c7a44a1713f0f",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py": "b02f546a4c51482c2c3aea32d9b64bcd8658514880fd59d83051dd5c01b67e7f",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py": "8fa5575e39ba4d48090b11fa0407e12e1595a829d4f13b3ec09e2c8a573cbfea",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py": "7b550e59b8579e4281cb9680034ced02cbc339aebdfcbba1dc8cfda57a1ae91e",
+    "opensiddur/tests/importer/util/test_context_exclusion_precedence.py": "5bc0a55859b066388295d95281be7ee3c9a9999d708fa2066a84f51fc0c63f64",
+    "opensiddur/tests/importer/util/test_divine_name_contexts.py": "136e234acab4eee762ecb1e562b034fdc1d237a26b223754718a2a03585b5111",
+    "opensiddur/tests/importer/util/test_divine_names.py": "8c27e058822a2c23b8b49c93048c87ba6411d86c3b71d76edf754b03db426306"
+  },
+  "targeted_regression_command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master /home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python -m unittest opensiddur.tests.importer.test_heidenheim_mixed_containers opensiddur.tests.importer.test_marmorstein_yom_kippur_day_musaf_close_minchah -v",
+  "targeted_log_hash": "ce8b9888d197d0162900c1eebe58b6a8160bcdef9f00721842a5b26d35a44d61",
+  "scope": "Review-chain verification and 28 current targeted regression tests passed. Prior per-snapshot independent reviews retain their documented scope."
+}

@@ -1,0 +1,111 @@
+{
+  "decision": "approve_scoped_rules",
+  "actual_model": "GPT-6.2 Astra (per parent dispatch)",
+  "effort": "medium (per parent dispatch)",
+  "files_read": [
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v4/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_jonah.xml",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v4/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_leviticus_18.xml",
+    "opensiddur/importer/util/divine_names_editions.yaml",
+    "opensiddur/importer/util/divine_names.py",
+    "opensiddur/tests/importer/util/test_divine_names.py",
+    "/tmp/yk-day/musaf_close_s486_next/edition_exclusions_tests.log"
+  ],
+  "verified": [
+    "Both contextual patterns are constrained to the two named 1965 projects; matching compares literal neighboring lexical context, not just the middle name. Scripture-wide verse decisions are not edited by those entries. Exact shared edition lookup falls back to no exclusions for any different project.",
+    "Independently ran both new pytest cases: 2 passed. Supplied full file log reports 120 passed, 38 subtests. Positive controls cover Jonah’s God, great city to God, and El in the mercy formula. Unrelated edition retains default behavior on the same lexical context.",
+    "Independently stripped existing wrappers in memory on both candidate_v4 source files and reran the real shared marker, using project inferred from publication header and an unrelated explicit project. See exact observations."
+  ],
+  "observed": [
+    [
+      "minchah_jonah",
+      "from header",
+      "וייראו המלחים ויזעקו איש אל־אלהיו ויטלו את־הכלים אשר באניה אל־הים להקל מעליהם ויונה ירד אל־ירכתי הספינה וישכב וירדם:",
+      []
+    ],
+    [
+      "minchah_jonah",
+      "from header",
+      "ויתפלל יונה אל־יהוה אלהיו ממעי הדגה:",
+      [
+        "יהוה",
+        "אלהיו"
+      ]
+    ],
+    [
+      "minchah_jonah",
+      "from header",
+      "ויקם יונה וילך אל־נינוה כדבר יהוה ונינוה היתה עיר־גדולה לאלהים מהלך שלשת ימים:",
+      [
+        "יהוה",
+        "אלהים"
+      ]
+    ],
+    [
+      "minchah_jonah",
+      "unrelated",
+      "וייראו המלחים ויזעקו איש אל־אלהיו ויטלו את־הכלים אשר באניה אל־הים להקל מעליהם ויונה ירד אל־ירכתי הספינה וישכב וירדם:",
+      [
+        "אלהיו"
+      ]
+    ],
+    [
+      "minchah_jonah",
+      "unrelated",
+      "ויתפלל יונה אל־יהוה אלהיו ממעי הדגה:",
+      [
+        "יהוה",
+        "אלהיו"
+      ]
+    ],
+    [
+      "minchah_jonah",
+      "unrelated",
+      "ויקם יונה וילך אל־נינוה כדבר יהוה ונינוה היתה עיר־גדולה לאלהים מהלך שלשת ימים:",
+      [
+        "יהוה",
+        "אלהים"
+      ]
+    ],
+    [
+      "minchah_leviticus_18",
+      "from header",
+      "ושמרתם אתם את־חקתי ואת־משפטי ולא תעשו מכל התועבת האלה האזרח והגר הגר בתוככם:",
+      []
+    ],
+    [
+      "minchah_leviticus_18",
+      "from header",
+      "כי את־כל־התועבת האל עשו אנשי־הארץ אשר לפניכם ותטמא הארץ:",
+      []
+    ],
+    [
+      "minchah_leviticus_18",
+      "from header",
+      "כי כל־אשר יעשה מכל התועבת האלה ונכרתו הנפשות העשת מקרב עמם:",
+      []
+    ],
+    [
+      "minchah_leviticus_18",
+      "unrelated",
+      "ושמרתם אתם את־חקתי ואת־משפטי ולא תעשו מכל התועבת האלה האזרח והגר הגר בתוככם:",
+      []
+    ],
+    [
+      "minchah_leviticus_18",
+      "unrelated",
+      "כי את־כל־התועבת האל עשו אנשי־הארץ אשר לפניכם ותטמא הארץ:",
+      [
+        "אל"
+      ]
+    ],
+    [
+      "minchah_leviticus_18",
+      "unrelated",
+      "כי כל־אשר יעשה מכל התועבת האלה ונכרתו הנפשות העשת מקרב עמם:",
+      []
+    ]
+  ],
+  "limitations": [
+    "A fresh unmarked-input build is necessary; mark_divine_names explicitly retains existing wrappers. V4 is a pre-fix input; no final regenerated batch approval is implied."
+  ]
+}
