@@ -1,0 +1,52 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of literal-source part selection, row repacking, instruction placement, and grouped recipe validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": "GPT-6",
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {
+      "finding": "V21_1",
+      "disposition": "Fixed for the reported case. Row-target lookup now uses the intersection of range and part witnesses. The regression checks Hebrew row 1 and English row 7."
+    },
+    {
+      "finding": "V21_2",
+      "disposition": "Fixed for the reported case. When both ranges declare both languages, the replacement part records source absence for its excluded language. The regression validates the derived recipe and checks one call per language."
+    }
+  ],
+  "remaining_concrete_findings": [
+    {
+      "id": "V22_1",
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 926,
+      "finding": "A shared row number still produces a false omission when the range itself excludes the other witness.",
+      "trigger": "Give Hebrew-only part H and English-only part E documentary row 1 in their respective witnesses. Select H in a Hebrew-only range and E in an English-only range. The original recipe passes omission validation because each target is absent from the other source.",
+      "consequence": "Both replacement ranges target row 1. The evidence loop visits only languages included in each range and writes evidence only on the replacement part. Grouped validation checks the range-level omission for the excluded language at continuation.py lines 854–864, finds row 1 there, and raises “Service range silently omits printed source words”.",
+      "recommendation": "Preserve source-absence evidence on the replacement range for excluded source languages when all original targets were absent there. Add the single-language-range variant to the shared-row regression."
+    },
+    {
+      "id": "V22_2",
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 961,
+      "finding": "A bilingual before_target instruction prevents otherwise valid language-specific row numbering.",
+      "trigger": "Use the different-row regression with part A selected in separate Hebrew and English ranges. Add one item-level instruction witnessed in both languages with before_target set to A. Each witness has exactly one included range for A, so the original placement is unambiguous.",
+      "consequence": "Instruction rewriting collects Hebrew row 1 and English row 7 into one set and raises “Ambiguous documentary instruction placement”. The service cannot render the instruction even though each witness has exactly one destination.",
+      "recommendation": "When destinations differ by witness, emit witness-specific copies of the instruction with their corresponding row targets. Check that each rendered service contains the direction once immediately before its row call."
+    }
+  ]
+}

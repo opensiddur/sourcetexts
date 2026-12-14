@@ -1,0 +1,90 @@
+{
+  "status": "changes_required",
+  "scope": "Focused static review of explicit documentary row selection, the duplicate opening page exception, note attachment, scope boundaries, and the six V4 findings. Whole-call expansion was treated as deliberately removed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "since_v4.diff",
+    "previous_review.json",
+    "resolutions.json",
+    "manifest.json",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py"
+  ],
+  "effort": "medium",
+  "actual_model_if_exposed": null,
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 129,
+      "trigger": "Keep the first row. Give it an unconditional opening pb outside the paragraph and an attribute-identical pb inside a conditional at the start of the paragraph. Close the condition before unconditional words. A condition expressed with attributes and an empty-text feature structure passes _page_precedes_words.",
+      "consequence": "The exception accepts the two markers as duplicates. The callable wrapper contains only the conditional marker. When the condition is false, the unconditional words lose the opening page supplied by the source. The same lexical check at line 256 accepts a conditional-only opening page on later retained rows.",
+      "recommendation": "Check whether the opening page applies on every rendering path that reaches the retained words. Reject an inner duplicate with narrower effective scope, or preserve the unconditional marker inside the call. Cover both condition values with the first row retained."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 230,
+      "trigger": "Open a declaration after the prayer-part start in retained row 2 and close it at the beginning of retained row 3, before that row's prayer-part start. Both endpoints resolve in order, but no selected start milestone lies strictly between them.",
+      "consequence": "The holder comparison is skipped. One independently callable row contains the opener and another contains the closer. Calling either row alone gives it an incomplete setting scope. The new regression places a selected milestone inside the pair and misses this boundary.",
+      "recommendation": "Resolve both endpoints to their eventual callable holders for every pair touching a retained row. Reject different holders even when the interval contains no selected start milestone. Use the actual documentary-row holder for mixed rows."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 87,
+      "trigger": "On the preserved-row path, put an unmarked paragraph directly in tei:body after the provider div, or in a second body div. Give it printed words, a page break, or an inline note.",
+      "consequence": "Mapped-container coverage enumerates only the first div. The subsequent body-wide walk treats every paragraph and its descendants as inside a row. The extra content survives in the derived file outside all callable wrappers, so the service silently skips it.",
+      "recommendation": "Check all body paragraphs and lines against the mapped containers, or enforce the single-provider-division shape before applying the existing check. Test the preserved-row entry point with a body-sibling paragraph."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 305,
+      "trigger": "Retain rows 1 and 3 and omit row 2. Give a standoff note a local target in row 1 and a local targetEnd in row 3. Both anchor IDs survive pruning.",
+      "consequence": "The fragment-reference check verifies each endpoint independently. The note-range helper skips the pair because neither endpoint is a part URN. The derived note therefore spans a shortened passage. The grouped validator checks target resolution and does not detect the lost interior.",
+      "recommendation": "Resolve local range endpoints in source order before pruning and apply the omitted-interior check to their interval. Add a regression with both endpoints retained and only the middle row omitted."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 329,
+      "trigger": "Target a retained prayer-part URN whose opening and closing milestones enclose two sibling tei:seg elements containing source words. The lookup at lines 478–489 records only the first segment.",
+      "consequence": "Both generated anchors for a single-part note land inside the first segment. The second segment remains callable, but its words lose their commentary attachment. Both pointers resolve, so the grouped validation accepts the shortened annotation.",
+      "recommendation": "Derive the note boundaries from the complete source part, or reject a part whose full extent cannot be established. Test that words in both sibling segments occur between the generated anchors."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": 1,
+      "disposition": "The whole-call expansion path was removed, and an unmarked paragraph inside the provider div is now rejected for explicit ranges. Body-sibling paragraphs still escape coverage."
+    },
+    {
+      "finding": 2,
+      "disposition": "The reported absent or late opening page is rejected. A page present only under a condition can still pass, including through the exact-duplicate exception."
+    },
+    {
+      "finding": 3,
+      "disposition": "The reported body-sibling declaration and conditional endpoints are rejected. A pair split across retained rows still passes when it encloses no selected start milestone."
+    },
+    {
+      "finding": 4,
+      "disposition": "For a retained part containing one content segment, the URN rewrite creates resolvable local anchors and preserves the tested range. A multi-segment part receives a shortened attachment."
+    },
+    {
+      "finding": 5,
+      "disposition": "Resolved by removal. Explicit selection rejects a range-less item before instruction placement can index its provider URN."
+    },
+    {
+      "finding": 6,
+      "disposition": "Resolved by removal. The whole-call ordering helper and its witness-specific missing-row path are gone."
+    }
+  ],
+  "limitations": [
+    "Read-only inspection of the supplied snapshots. Both changed files and the diff were read in full. Dependency and main-stage test reads were targeted. No code or tests were executed, no files were edited, and no network access was used.",
+    "The triggers describe reachable snapshot behavior. Their occurrence in this edition's recipes was not established.",
+    "The exact runtime model identifier was unexposed. GPT6.2Astra was the user-specified CLI selection."
+  ]
+}

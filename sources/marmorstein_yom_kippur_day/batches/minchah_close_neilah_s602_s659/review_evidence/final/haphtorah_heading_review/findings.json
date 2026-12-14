@@ -1,0 +1,145 @@
+{
+  "status": "PASS_SOURCE_AND_RECIPE_PLACEMENT",
+  "confidence": "high",
+  "reviewer": {
+    "role": "independent Codex agent",
+    "model": "inherited GPT-6 model; exact runtime version not exposed"
+  },
+  "scope": "Independent direct source-image reading and exact bounded recipe diff for s511. PDF and HTML review are separate.",
+  "source": {
+    "physical_scan": 511,
+    "printed_folio": "263",
+    "source_image_actually_viewed": {
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s511.jpg",
+      "sha256": "9acc42194bd81cb0c6276a3d8bfd96f82540be097386bbca3777b74f319e457b"
+    },
+    "source_crop_actually_viewed": {
+      "path": "/tmp/yk-day/next_s602/haphtorah_heading_review/s511_bl_heading_jonah.png",
+      "sha256": "f7ca0898df1d3180f13477f31a96112cb31385260b3dd946c9958f6c29dd9389"
+    },
+    "crop_box_xyxy": [
+      190,
+      523,
+      1300,
+      969
+    ]
+  },
+  "visible_text": [
+    "Haphtorah",
+    "The Book of Jonah."
+  ],
+  "visible_placement": "The blessing ends with “Israel and prophets of truth and righteousness.” The separate centered Haphtorah and The Book of Jonah. lines follow, then Jonah 1:1 begins “And the word of the Lord came to Jonah”.",
+  "candidate_uses_exact_heading": true,
+  "prior_recipe": {
+    "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_yom_kippur_day/batches/musaf_close_minchah_s486_s541/review_evidence/haphtorah_heading_s511/encoding_recipe.before.json",
+    "sha256": "a885c42817c14cfb3b1f8a57a56943886b159752241a53e21f5e45f0b673622f"
+  },
+  "current_recipe": {
+    "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_yom_kippur_day/batches/musaf_close_minchah_s486_s541/encoding_recipe.json",
+    "sha256": "e218bfc496069098df5c6d147970902e7190a37dbfdce567d61716519b6b398d"
+  },
+  "declared_amendment": {
+    "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_yom_kippur_day/batches/musaf_close_minchah_s486_s541/review_evidence/haphtorah_heading_s511/correction.json",
+    "sha256": "8fcfc3abab5cc7de03cf53e000dfa0f678433bcb4d351de35d935c9840e317b4"
+  },
+  "recipe_hashes_match_amendment": true,
+  "semantic_diff": [
+    {
+      "path": [
+        "order",
+        42,
+        "group"
+      ],
+      "before": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah",
+      "after": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah/reading"
+    },
+    {
+      "path": [
+        "order",
+        42,
+        "heading"
+      ],
+      "before": null,
+      "after": {
+        "en": "Haphtorah"
+      }
+    },
+    {
+      "path": [
+        "order",
+        42,
+        "source_heading_evidence"
+      ],
+      "before": null,
+      "after": {
+        "en": {
+          "scan": "s511",
+          "printed_page": "263"
+        }
+      }
+    },
+    {
+      "path": [
+        "order",
+        43,
+        "group"
+      ],
+      "before": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah",
+      "after": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah/reading"
+    },
+    {
+      "path": [
+        "order",
+        44,
+        "group"
+      ],
+      "before": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah",
+      "after": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah/reading"
+    },
+    {
+      "path": [
+        "units",
+        39,
+        "head"
+      ],
+      "before": {
+        "en": "Haphtorah"
+      },
+      "after": null
+    }
+  ],
+  "unexpected_diff_paths": [],
+  "shared_service_renderer_errors": [],
+  "rendered_heading_placement": {
+    "he": [],
+    "en": [
+      {
+        "heading": "Haphtorah",
+        "facs": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n510.jpg",
+        "printed_page": "263",
+        "heading_parent": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/sections/haftarah/reading",
+        "first_call_after_heading": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/rows/minchah_jonah/row_1@prayerbook_for_the_day_of_atonement-marmorstein-1965-en",
+        "last_call_before_heading": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/rows/minchah_haftarah_before/row_1@prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      }
+    ]
+  },
+  "rendered_citation_evidence": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_jonah.xml",
+      "type": "citation",
+      "attrs": {
+        "type": "citation",
+        "target": "#minchah_jonah_source_note_0"
+      }
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_jonah_service_rows.xml",
+      "type": "citation",
+      "attrs": {
+        "type": "citation",
+        "target": "#documentary_row_minchah_jonah_source_note_0"
+      }
+    }
+  ],
+  "rendered_batch_document_count": 290
+}

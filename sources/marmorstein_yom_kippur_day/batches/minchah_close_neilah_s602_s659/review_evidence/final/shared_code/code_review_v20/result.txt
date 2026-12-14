@@ -1,0 +1,42 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of the previous findings, literal-source part selection, row repacking, and grouped validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": "GPT-6",
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {"finding": "V19_1", "disposition": "Fixed on the grouped path. Before row construction, every witness named by an opening or closing part instruction must belong to both the part and its range. The new stage regression checks rejection and compares project XML before and after."},
+    {"finding": "V18_1", "disposition": "Remains fixed. Selection compares the milestone context of each retained text event before and after pruning."},
+    {"finding": "V17_1", "disposition": "Remains fixed. The endpoint check detects a discarded referenced milestone even when it has no words."},
+    {"finding": "V16_1", "disposition": "Remains fixed. The retained-range regression places verse words in milestone tails and checks both rewritten endpoints."},
+    {"finding": "V15_1", "disposition": "Remains fixed. Wholly omitted prayer-part ranges lose their notes, and partially retained ranges raise."},
+    {"finding": "V14_1", "disposition": "Remains fixed. Selection checks for discarded verse endpoints and lost words within a note range."},
+    {"finding": "V13_1", "disposition": "Remains fixed. Source-shape validation runs before repacking, including for implicit full selection."},
+    {"finding": "V13_2", "disposition": "Remains fixed. Repacking checks references against container IDs inside the rebuilt section."},
+    {"finding": "V13_3", "disposition": "Remains fixed. Both note endpoints are rewritten and checked within their witness."}
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 915,
+      "finding": "Replacing the original parts with one row target can add a service call in a witness that selected no part of that range.",
+      "trigger": "Use a shared row with two unaligned ranges. The first range declares Hebrew and English, but its sole part selects Hebrew and records an English omission. The second range calls the same row in English and records the Hebrew omission. An explicit selection lists the row once per language.",
+      "consequence": "Original selection counts one call per language. At line 915 the replacement part inherits every outer-range witness, so the first range acquires an English call. Grouped validation accepts that call because the English row exists for the second range. The rendered English service calls the row twice.",
+      "recommendation": "Preserve the witnesses that actually contributed a part to each range when constructing its replacement part, along with the applicable omission evidence. Add a grouped regression that asserts the exact sequence of row calls in each language."
+    }
+  ]
+}

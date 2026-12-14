@@ -1,0 +1,87 @@
+{
+  "status": "changes_required",
+  "scope": "Focused static review of the five V5 findings, explicit partial-row selection, documentary-view preflight, the single-part printing wrapper, and validation of each derived call against its source printing. Whole-call expansion was outside scope.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_documentary_printing_choices.py",
+    "manifest.json",
+    "since_previous.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 85,
+      "trigger": "Keep the first row with an unconditional opening pb outside it. Inside its prayer seg, place a hi containing a conditional opener, the identical pb, and its closer. Put the unconditional source words in hi.tail. The preorder walk visits hi before the inner pb, so line 92 skips its tail and never examines those words after the closer.",
+      "consequence": "The duplicate-page exception accepts the row. Calling the row with the condition false emits its words without the unconditional opening page. The same traversal also accepts this conditional-only page on a later retained row.",
+      "recommendation": "Evaluate text on element entry and tails on element exit, or reject an opening page whose coverage cannot be established. Add a regression with the unconditional words in the enclosing inline element's tail."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 386,
+      "trigger": "Give a retained prayer-part a note targeting its URN and put printed punctuation or a final word in the last seg's tail before the closing prayer-part milestone. The row accepts this mixed content and appends the note's end anchor inside the seg.",
+      "consequence": "The final text remains in the callable part but falls outside its commentary range. Both generated pointers resolve, so endpoint validation accepts the shortened attachment.",
+      "recommendation": "Establish the note extent from the bounded part, or reject non-whitespace source text outside the first and last seg boundaries before rewriting the note. Test the position of the final punctuation relative to the end anchor."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 550,
+      "trigger": "Use the two-sibling-seg part from the new V5 regression and assign the part a role or role_by_language. The code collects both segments in complete_contents but assigns ana only to content, the first segment.",
+      "consequence": "After the service call is rewritten to a single row target, the second physical fragment has no local speaker role. The speaker assignment stops partway through one semantic prayer-part.",
+      "recommendation": "Apply the resolved part role across its complete content extent. Add a two-fragment regression that checks the role on both sides of a page wrap while retaining one prayer-part identity."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 423,
+      "trigger": "In a derived recipe with two one-row printing providers A and B, swap the descriptors' documentary_printing_source values and swap their calls' printing declarations. Keep each call's actual row target unchanged and cover all flags. The validator reads flags from the claimed origin, then takes the expected row independently from the called descriptor at line 468.",
+      "consequence": "Both selection and target checks pass. Each transcluded row still contains its own provider's options, while the service declares the other provider's flags. The generator sets the correct origin on the normal path, but the preflight accepts this incorrect mapping even when all row targets exist.",
+      "recommendation": "Verify the descriptor-to-provider relationship independently of the claimed origin, using the generator's existing source stem and row identity convention or its row membership record. Add a two-provider negative test with disjoint flags."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+      "line": 197,
+      "trigger": "Pass the bounded printing fixture with a printed inline note in the canonical paragraph. The recipe's one-fragment metadata still passes. printed_occurrences checks the number of matching canonical divisions, then removes every child without checking the content it is about to replace.",
+      "consequence": "The function returns a printing provider with the note silently deleted. The fragment comparisons validate recipe data against other recipe data, so they cannot detect the loss from the supplied XML.",
+      "recommendation": "For the bounded wrapper, reject source content that the printing reconstruction cannot preserve before clearing the division. Cover an inline note and verify that rejection leaves the input root intact."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V5_1",
+      "disposition": "Partially fixed. The new regression covers unconditional words in a subsequent element. The enclosing-element tail case in the first finding still loses page provenance."
+    },
+    {
+      "finding": "V5_2",
+      "disposition": "Fixed for the reported split. Every setting pair now compares its actual row holders, including when no selected start milestone lies between its endpoints."
+    },
+    {
+      "finding": "V5_3",
+      "disposition": "Fixed. Explicit selection requires the provider division to be the body's sole child. The preserved-row path checks this in documentary_rows, and the repacking path checks it before rebuilding the division."
+    },
+    {
+      "finding": "V5_4",
+      "disposition": "Fixed for the reported local-anchor range. The code resolves both endpoints before pruning and rejects a discarded row in their interval."
+    },
+    {
+      "finding": "V5_5",
+      "disposition": "Fixed for the reported two sibling segments. The note spans both segments, and instructions_after follow the last segment. Accepted mixed content after that segment still exposes a shortened note range, as described above."
+    }
+  ],
+  "limitations": [
+    "Read-only inspection of the listed snapshots. documentary_rows.py and both requested test files were read in full. Dependency reads were targeted. No code or tests were executed, no files were edited, and no network access was used.",
+    "The triggers describe reachable behavior in the supplied interfaces. Their occurrence in production recipes was not established. This review does not certify source readings or exports.",
+    "The exact runtime model identifier was unexposed."
+  ]
+}

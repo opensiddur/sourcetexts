@@ -1,0 +1,45 @@
+{
+  "status": "changes_required",
+  "scope": "V22_1 and V22_2 in the supplied V22-to-V23 patch, their regression assertions, and the directly affected row derivation, grouped validation, and service rendering paths.",
+  "actual_model_if_exposed": "GPT-6",
+  "effort": "medium",
+  "finding_dispositions": {
+    "V22_1": {
+      "disposition": "fixed",
+      "evidence": "Before replacing the parts, documentary_rows.py:950–960 records range-level evidence when every original target is absent from the excluded language. It preserves existing evidence. The new narrow-range, distinct-part case validates the derived recipe and checks exactly one row_1 call per language."
+    },
+    "V22_2": {
+      "disposition": "fixed for the reported bilingual placement",
+      "evidence": "documentary_rows.py:971–983 groups witnesses by destination and copies the instruction to each corresponding row. The renderer filters each copy by witness. In the reported fixture this places one direction immediately before Hebrew row_1 and English row_7. The test checks the note count, call count, target, and document order."
+    }
+  },
+  "direct_regression_findings": [
+    {
+      "id": "V23_1",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 971,
+      "finding": "A targeted instruction with an empty witnesses list is now silently deleted.",
+      "trigger": "Use the bilingual regression fixture with witnesses set to [] on the item instruction and keep its before_target.",
+      "consequence": "V22 rejected the empty destination set. In V23, by_target stays empty, no copy is appended, and the rewritten list replaces the original. Derived validation then has no instruction to check. The same branch handles targeted junction instructions.",
+      "requested_change": "Reject an empty witness list for a targeted instruction before grouping destinations. Add a regression assertion that derivation raises for this input."
+    }
+  ],
+  "files_read": [
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py"
+  ],
+  "limitations": [
+    "Read-only static inspection. No code or tests were executed, and the reported pass count was not independently verified.",
+    "The V22_2 test asserts relative document order. Immediate sibling placement for this fixture was checked from the renderer."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "status": "approved_code_followup",
+  "scope": "V23_1 and direct regressions in the two V23-to-V24 diff hunks. V22_1 and V22_2 remain closed per the previous review.",
+  "effort": "medium",
+  "actual_model_if_exposed": "GPT-6",
+  "finding_dispositions": {
+    "V23_1": {
+      "disposition": "fixed",
+      "evidence": "At documentary_rows.py:971, a targeted instruction with empty or missing witnesses raises ValueError before destination grouping can silently drop it. The guard applies to both instructions.before_target and junction_instructions.source_target. Untargeted instructions bypass the guard, and nonempty witness lists proceed to the existing grouping logic.",
+      "regression_test": "At test_marmorstein_yom_kippur_day_partial_documentary_rows.py:440, each subtest targets the selected source part with witnesses set to [] and asserts that derivation raises ValueError containing 'requires witnesses'. The two subtests cover both target attributes."
+    }
+  },
+  "direct_regressions": [],
+  "files_read": [
+    "previous_review.json",
+    "resolutions.json",
+    "manifest.json",
+    "changes.diff",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py"
+  ],
+  "limitations": [
+    "Read-only static inspection. No code or tests were executed, and the reported pass counts were not independently verified.",
+    "The new subtests exercise an explicit empty list. Missing-key behavior was verified by inspecting the guard."
+  ]
+}
