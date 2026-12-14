@@ -1,0 +1,99 @@
+{
+  "decision": "approve_with_non_blocking_findings",
+  "decision_summary": "The three requested behaviours are implemented and nothing tested regresses. HTTP(S) reference targets no longer get an @project qualifier. URN and other internal targets still get one. The note keeps its resp in every branch. Language spans that sit wholly before or wholly after the replaced navigation phrase survive as tei:foreign, and spans that cross or sit inside the phrase raise an error. No words are lost: rubric_words partitions the text in order and emits every character. There are two small side effects on existing output (F1, F2), one gap in the ambiguity check (F3), and the resp requirement has no test (T1). None of these blocks a code-only approval. I could not verify the SHA-256 hashes (see hashbindings).",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "category": "prior_behavior / markup",
+      "location": "continuation.py:255-256 together with continuation.py:311-314",
+      "issue": "resp is now set on the <note> before any branch runs. In the plain branch with paragraph=true, rubric_words(content, instruction, ...) still sets resp on the inner <p> (units.py:236-237). So resp now appears on both <note> and <p>. Before this change it was only on <p>. Any existing paragraph instruction that has resp will produce a changed document.",
+      "recommendation": "Either confirm that a duplicate resp on note and p is intended, or pass rubric_words a copy of the instruction without resp in the paragraph case. Add a regression test for paragraph instructions that have resp."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "category": "prior_behavior / serialization",
+      "location": "continuation.py:255-258 and continuation.py:282-284",
+      "issue": "Attribute order on the note changes. In the navigation branch and the non-paragraph plain branch, resp used to be set after facs. It is now set before facs, and setting it again later keeps the earlier position. The XML means the same thing, but existing generated files will differ byte for byte if a note has both resp and facs. That matters if roundtrip/check mode compares bytes. The repeated resp set in the navigation loop at 282-284 is now redundant.",
+      "recommendation": "Run the stage check/roundtrip against the existing generated outputs. Or move the new resp set into the reference branch only, which is the only branch that was missing it, so attribute order stays as it was."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "category": "ambiguous_occurrence",
+      "location": "continuation.py:268-270",
+      "issue": "The uniqueness check counts a span only in before+after. It does not count it in the original instruction text. If a span's text occurs once crossing or inside the replaced phrase and once outside it, the check passes and the outside occurrence is silently tagged. The author may have meant the crossing occurrence, which should fail. The check also uses raw substring counts (str.count). A span text found inside a longer word makes the check fail even when it is genuine. That direction is safe, but it may reject valid data.",
+      "recommendation": "Also require instruction['text'].count(span['text']) == 1, so any ambiguity in the source is rejected before the phrase is replaced."
+    },
+    {
+      "id": "F4",
+      "severity": "info",
+      "category": "scope_edge",
+      "location": "continuation.py:307",
+      "issue": "The scheme check is case-sensitive, so 'HTTPS://' would still be qualified. page_navigation targets (line 300) are still always qualified. That is fine as long as navigation targets are always internal page URNs, but nothing enforces it. In the reference branch corresp is still dropped while resp is now kept. This asymmetry existed before and was not requested.",
+      "recommendation": "Optional: make the scheme check case-insensitive, or reject non-internal navigation targets explicitly."
+    },
+    {
+      "id": "F5",
+      "severity": "info",
+      "category": "prior_behavior (not a regression)",
+      "location": "continuation.py:272-280",
+      "issue": "surrounding_words passes rubric_words only text and language_spans. Any uncertain_characters, numbers or source_pages on a navigation instruction are silently ignored. Before this change words() ignored them too, so nothing regressed. Only abbreviations are rejected explicitly. Before, language_spans together with navigation raised an error. Now they are accepted, which is the intended change.",
+      "recommendation": "Consider rejecting numbers, uncertain_characters and source_pages together with page_navigation, matching how abbreviations are handled."
+    }
+  ],
+  "verified_correct": [
+    "HTTP(S) references: destination is computed from reference_occurrence or reference. It gets the @PROJECTS[lang] suffix only when it doesn't start with https:// or http://. URN targets are qualified exactly as before.",
+    "Language spans before/after the phrase: they are split by side with an `in` filter that preserves their order. rubric_words emits words(before), then foreign, then words(rest). The text joined together equals before + prefix + after, so no words are lost. The double space in the test ('on page  before') comes from the existing empty <ref> page placeholder plus the prefix's trailing space, as in the existing test at test file:1204.",
+    "Crossing spans: 'שלום on' appears 0 times in before+after and raises 'overlaps navigation'. A span wholly inside the phrase also counts 0 and raises.",
+    "Navigation without language_spans: rubric_words with an empty span list just calls words(parent, text, lang), which is the same as the old words() call (units.py:233-287). Empty before/after behave the same as before.",
+    "The navigation clause's resp (codex contributor), its xml:lang override and the qualified page ref are unchanged."
+  ],
+  "test_assessment": {
+    "reported_result": "tests.log: 49 passed, 42 subtests passed. The log has no command line, environment or file hashes, so it cannot be tied to the reviewed files. I did not re-run the tests (I had no execution tool).",
+    "new_tests": [
+      "test_source_scan_link_is_not_qualified_as_an_internal_publication: covers an https:// target and a URN target. Adequate as a minimum.",
+      "test_navigation_preserves_foreign_titles_on_each_side: covers one span on each side plus one crossing span. Adequate as a minimum."
+    ],
+    "gaps": [
+      "T1 (moderate): No test checks that resp is preserved, although it is one of the stated requirements. Nothing covers the reference branch with resp, the paragraph branch with resp (F1), or attribute order (F2).",
+      "T2: No http:// case and no reference_occurrence case.",
+      "T3: No test for an ambiguous span, i.e. a span occurring twice outside the phrase, or once outside and once crossing (F3). No test for a span wholly inside the phrase.",
+      "T4: The new tests don't run validate() or roundtrip on the resulting XML. Schema acceptance of an unqualified https target and of tei:foreign around navigation is not checked here. The earlier review notes the schema validator is stubbed in the stage fixtures.",
+      "T5: The crossing case only checks the error message, not that nothing was half-written. This is acceptable because the check runs before any child is appended, but the <note> element itself has already been attached to the parent by then (see note below)."
+    ],
+    "note_on_partial_write": "When an error is raised, the <note> (with xml:lang, resp, facs) has already been added to the parent, because element() is called before validation. The same was true of the old 'exactly once' error. Callers discard the document on errors, so this is not a regression."
+  },
+  "scope_and_exclusions": {
+    "reviewed": [
+      "source_instruction changes (diff.patch hunks @@ -252 and @@ -282, continuation.py:250-314)",
+      "Two new tests (test file:1220-1278) and the adjacent existing navigation tests",
+      "rubric_words/words in heidenheim_1965/units.py, read-only, to judge whether words are lost and how spans are ordered"
+    ],
+    "excluded": [
+      "The diff hunks @@ -1031 and @@ -1041 (literal_speaker_captions, append_service, load_documentary_recipe, validate_documentary_destinations, preserve_documentary_continuation, documentary_continuation_documents, main kwargs). earlier_shared_refactor_review.json covers these. It was bound to continuation.py sha256 f495e9a6…, which differs from the current file. I checked by eye that those hunks look like that refactor, but I could not diff them against the previously approved file.",
+      "Source or image adjudication, recipe data, export, PDF/HTML acceptance. This is code review only.",
+      "Whether real recipe data has paragraph+resp instructions or byte-compared outputs affected by F1/F2"
+    ],
+    "production_edits": "none"
+  },
+  "hashbindings": {
+    "claimed_in_bindings_json": {
+      "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "cf04fa439c70a97b89404b21c66f8b1c0f4ad96034c2be8659b1501096ba966d",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "e545bfbf698c8acf079eb5f6361105e9cd0a9d5f88b766a32a21f8400d82f596"
+    },
+    "independently_verified": false,
+    "reason": "Only a file-read tool was available, so I could not compute SHA-256. This approval applies to the file contents I read (continuation.py in the review directory and its test file, which match diff.patch), not to the claimed hashes. Before relying on this review, run `sha256sum` on both files and compare with the values above.",
+    "earlier_review_binding": "continuation.py f495e9a6… (superseded by the current file; the source_instruction changes are new since then)"
+  },
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/shared_navigation_code_review_v2/attempt_1/invocation.json",
+    "raw_sha256": "1715a4b66ba7b212ddd8b3a22e55624f44d578aad71353d0f9f2a8bde0d1e214"
+  }
+}

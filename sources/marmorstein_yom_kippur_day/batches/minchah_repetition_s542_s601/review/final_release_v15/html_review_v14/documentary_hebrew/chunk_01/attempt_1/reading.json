@@ -1,0 +1,65 @@
+{
+  "decision": "approve",
+  "HTML_sha256": "9941fc9f6ba80f5678c920fd6d2856f1ab5131b28f1639e9dd73b3dd77ee1aa4",
+  "images_actually_reviewed": [
+    "documentary_hebrew-1280-contents.png",
+    "documentary_hebrew-1280-repetition-heading-landing.png",
+    "documentary_hebrew-1280-s550.png",
+    "documentary_hebrew-1280-s570.png",
+    "documentary_hebrew-1280-s584.png",
+    "documentary_hebrew-390-contents.png",
+    "documentary_hebrew-390-repetition-heading-landing.png",
+    "documentary_hebrew-390-s554.png",
+    "documentary_hebrew-390-s574.png",
+    "documentary_hebrew-390-s588.png"
+  ],
+  "observed_issue_checks": [
+    {
+      "issue": "Space inserted before the colon at Hebrew footnote 157 (around s546)",
+      "image": "documentary_hebrew-1280-repetition-heading-landing.png",
+      "location": "Near the bottom of the page, line 'ח׳ דִּגּוּל מֵרְבָבָה ... וָפַחַד' at about y=858",
+      "visible_outcome": "The colon sits right after the superscript 157. The gap is only about 3 px, which is clearly narrower than the real word space after superscript 156 on the line 'וְתַחַן156 עַמּוֹ' about y=452 on the same page. It looks like normal superscript side-bearing, not an extra word space. Fixed."
+    },
+    {
+      "issue": "Space inserted before the colon at Hebrew footnote 158 (around s546)",
+      "image": "documentary_hebrew-1280-repetition-heading-landing.png (y≈913) and documentary_hebrew-1280-s550.png (y≈105)",
+      "location": "Line 'ח׳ זִקִּים וּבְרָקִים ... מִצְפּוּנָיו'",
+      "visible_outcome": "In both images the colon sits right after the superscript 158 with only side-bearing space. There is no visible full word space. Fixed."
+    },
+    {
+      "issue": "Space before the colon at parallel 192/193",
+      "image": "none",
+      "location": "n/a",
+      "visible_outcome": "The 192/193 parallel markers can't be seen in any assigned image. This is outside my scope; another chunk needs to check it."
+    },
+    {
+      "issue": "Missing ordinary word space before a short cue after a colon (around s584)",
+      "image": "documentary_hebrew-1280-s584.png",
+      "location": "Line 'בָּרוּךְ יְיָ. שֶׁלֹּא נְתָנָנוּ טֶרֶף לְשִׁנֵּיהֶם: לַייָ הַיְשׁוּעָה וכו׳.' at about y=145",
+      "visible_outcome": "There is a normal word space between the colon after לְשִׁנֵּיהֶם and the cue לַייָ הַיְשׁוּעָה וכו׳. Fixed. Other cues on this page also have normal spacing: 'אֵל מֶלֶךְ יוֹשֵׁב וכו׳. אל תבוא' at y≈606, 'לַייָ הַיְשׁוּעָה וכו׳. ע״ס א״ב...' at y≈851, and 'עקדה. ח׳ אֶת הַקּוֹל' at y≈877."
+    }
+  ],
+  "blockers": [],
+  "nonblocking_findings": [
+    "1280-s550: the first line is partly hidden under the sticky header bar. This is ordinary scroll position, not clipping of the content.",
+    "390-s554: footnote marker 160 comes at the end of a wrapped line and the text continues on the next line ('לְצַדֵּק דִּינֵנוּ...'). This is acceptable line breaking. Marker 159 has a normal word space after it.",
+    "Contents dialog at both widths: all 16 entries can be read, the indentation of the nested items 4–10 is correct, and the Close button and × are visible. Nothing is clipped.",
+    "390-width pages: the Hebrew text is right-aligned and wraps inside the viewport with no horizontal overflow. Source arrows (↗) sit in the left margin, and the instruction/rubric text (orange-brown) and speaker labels (ח׳/ק׳/קו״ח) are distinct. Paragraph and row spacing is consistent.",
+    "1280-s550: the separator rule and the instruction 'בפפד״מ אין אומרים כאן אדיר אדירנו' with its ↓ arrow display correctly."
+  ],
+  "limitations": [
+    "Judging spacing at the footnote markers depends on the screenshot resolution, roughly 1 px accuracy at the 1280 width. The conclusion that the spacing is side-bearing and not an extra word space comes from comparing against the real word space after marker 156 on the same page.",
+    "Footnotes 157 and 158 are visible only in the 1280 images. The matching 390 images (s554, s574, s588) show other parts of the text, so I couldn't check those footnotes at the 390 width.",
+    "Parallel 192/193 isn't in any of my assigned images.",
+    "I didn't independently recompute the HTML_sha256 or the image hashes. The hash above is copied from manifest.json and context.json, which agree."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/html_review_v14/documentary_hebrew/chunk_01/attempt_1/invocation.json",
+    "raw_sha256": "030a0e9fdde8ef3ee3256cd516337d32614d33212a0c017bc6332654844495e9"
+  }
+}

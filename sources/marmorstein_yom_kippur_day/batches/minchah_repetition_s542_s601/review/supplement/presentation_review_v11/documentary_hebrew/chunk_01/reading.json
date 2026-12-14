@@ -1,0 +1,117 @@
+{
+  "decision": "changes_required",
+  "requested_reader": "Claude Opus 5.5 (medium)",
+  "profile": "documentary_hebrew",
+  "chunk": "1 of 4",
+  "blockers": [
+    {
+      "image": "html_documentary_hebrew-1280-s584.png",
+      "location": "Upper part of the screenshot, 4th text line (about y≈145), the line that begins בָּרוּךְ יְיָ. שֶׁלֹּא נְתָנָנוּ טֶרֶף",
+      "finding": "The HTML has no word space between the colon and the red refrain. It renders as 'לְשִׁנֵּיהֶם:לַייָ הַיְשׁוּעָה וכו׳'. The same text in the PDF (pdf_page-0192.png, middle block, line 'בָּרוּךְ יְיָ. שֶׁלֹּא נְתָנָנוּ טֶרֶף לְשִׁנֵּיהֶם: לַייָ הַיְשׁוּעָה וכו׳.') has the space. This is a difference between the PDF and HTML outputs in new material. The likely cause is whitespace lost at an inline element or styling boundary in the HTML. It's minor, but it's a new visible text-rendering fault, not part of the supplied baseline warnings."
+    }
+  ],
+  "nonblocking_findings": [
+    {
+      "image": "pdf_page-0184.png",
+      "location": "Upper right, y≈290",
+      "finding": "A source arrow sits alone on an otherwise empty line between the first paragraph and the heading '(The Selichot are now said)'. It doesn't clip or overlap anything and stays in the right margin. It does look detached from the text it marks. Please check that it belongs to the heading or boundary that follows."
+    },
+    {
+      "image": "pdf_page-0184.png; html_documentary_hebrew-390-s596.png",
+      "location": "PDF 184: the heading '(The Selichot are now said)'. 390-s596: the brown note 'In Frankfurt a. M. and in most communities טהר רבי ישמעאל is now recited, but in some communities היום כמה follows here.'",
+      "finding": "These are English editorial notes inside the documentary Hebrew profile. Both render cleanly. The mixed-direction text in the 390px view reads in the correct order and isn't clipped. I'm only reporting that they're present. Whether they should be encoded is outside this review, because encoding was reviewed separately."
+    },
+    {
+      "image": "html_documentary_hebrew-1280-s550.png",
+      "location": "About y≈105, note marker 158 after מִצְפּוֹנָיו",
+      "finding": "There's a visible space between the superscript note marker and the colon ('…מִצְפּוֹנָיו¹⁵⁸ :'). The marker is readable and in the right place, but the spacing is uneven. In 390-s554, marker 160 falls at the start of a line ('¹⁶⁰ לְצַדֵּק'), which is acceptable."
+    },
+    {
+      "image": "html_documentary_hebrew-1280-s594.png",
+      "location": "Near the bottom, line 'אַל נָא תָשֵׁת עָלֵינוּ חַטָּאת אֲשֶׁר . נוֹאַלְנוּ…' (also in 390-s596, same line)",
+      "finding": "There's a space before a period. Both views are the same, so this probably comes from the source text rather than layout. I'm flagging it without judging it, because transcription is out of scope."
+    },
+    {
+      "image": "all 1280 and 390 HTML screenshots",
+      "location": "Top edge, just under the sticky Contents/Settings header",
+      "finding": "In each screenshot the first text line is partly hidden under the sticky header. This comes from where the page was scrolled when the screenshot was taken, not from a layout fault. The marked scan region is fully visible below it."
+    },
+    {
+      "image": "html_documentary_hebrew-390-contents.png",
+      "location": "Whole image",
+      "finding": "Despite the filename, this screenshot shows the top of the document: front-matter links, the Hebrew title page, the Open Siddur logo and the English title page. It doesn't show an open Contents panel. What it shows renders cleanly, with no horizontal overflow (scrollWidth 390 = viewport). However, it isn't visual evidence of the Contents navigation panel itself."
+    },
+    {
+      "image": "pdf_page-0208.png vs baseline_last_legal_page.png",
+      "location": "The two bullet points about sacred-text disposal, lower third of the page",
+      "finding": "The text, bullets, italic 'genizah', line breaks and position on the page match the accepted baseline. The two images were rendered at different resolutions (current about 1224 px wide, baseline about 816 px). At the same scale, nothing differs. No regression."
+    },
+    {
+      "image": "n/a (qa_summary.json)",
+      "location": "TeX_log_checks.overfull_vbox",
+      "finding": "There are 21 overfull \\vbox warnings, each 0.26999pt. Nothing on the PDF pages I reviewed shows a visible effect at this size."
+    },
+    {
+      "image": "n/a (qa_summary.json)",
+      "location": "warnings_requiring_review",
+      "finding": "The out-of-page annotation on PDF page 160 has the same rectangle and page box as the accepted baseline. The URN link warnings are all on PDF pages 12–182, before this chunk's pages. None is on pages 188–208, and no new rectangle appears. I found nothing in the evidence that contradicts these listings: blockers [], new_batch_outliers [], out_of_page_words [], replacement_characters [], missing_targets [], geometry_failures [], html_qa_errors [], interaction_errors []."
+    }
+  ],
+  "checks_passed_visually": {
+    "clipping": "None in PDF pages 180/184/188/192/196/208 (printed page numbers) or in any HTML screenshot, apart from the scroll-position clipping under the sticky header noted above.",
+    "overlap": "None found.",
+    "columns_and_row_flow": "Single-column Hebrew, as expected for a profile with no translation. Alternating ח׳/ק׳ responsive lines flow correctly in the PDF and in both HTML widths.",
+    "pointing_legibility": "Vowel points and cantillation marks are legible in the PDF and at 1280 and 390 px. I saw no collisions between lines.",
+    "headings": "On PDF 180, the heading 'חֲזָרַת הַתְּפִלָּה לִשְׁלִיחַ צִבּוּר.' is centered and bold. Running heads are present with the right page numbers (180, 184, 188, 192, 196).",
+    "speaker_captions": "Bold ח׳/ק׳/קו״ח/פותחים הארון/סוגרים הארון labels are consistent in the PDF. In HTML they're colored and readable.",
+    "citation_note_order": "Note markers 158, 159 and 160 appear in ascending order across 1280-s550 and 390-s554. qa_summary records that note-160 opens and contains 'נ״א היום'.",
+    "standalone_reprises": "Repeated refrains (אל מלך יושב וכו׳, לַייָ הַיְשׁוּעָה וכו׳, וְסָלַחְתָּ…) appear on their own lines in the PDF and in HTML. qa_summary records that all 4 reprise links resolve.",
+    "source_arrow_margins": "The PDF arrows sit consistently in the right margin (accepted left-edge positions 89.877/511.752, no outliers). HTML arrows are in the right gutter at 1280 and at 390.",
+    "desktop_mobile_layout": "1280: scrollWidth 1265, no overflow. 390: scrollWidth 390, no overflow. Text wraps cleanly at 390 px."
+  },
+  "images_actually_reviewed": [
+    "pdf_page-0188.png",
+    "pdf_page-0192.png",
+    "pdf_page-0196.png",
+    "pdf_page-0200.png",
+    "pdf_page-0204.png",
+    "pdf_page-0208.png",
+    "html_documentary_hebrew-1280-s550.png",
+    "html_documentary_hebrew-1280-s560.png",
+    "html_documentary_hebrew-1280-s570.png",
+    "html_documentary_hebrew-1280-s584.png",
+    "html_documentary_hebrew-1280-s594.png",
+    "html_documentary_hebrew-390-contents.png",
+    "html_documentary_hebrew-390-s554.png",
+    "html_documentary_hebrew-390-s562.png",
+    "html_documentary_hebrew-390-s574.png",
+    "html_documentary_hebrew-390-s588.png",
+    "html_documentary_hebrew-390-s596.png",
+    "baseline_last_legal_page.png"
+  ],
+  "image_read_failures": [],
+  "artifact_hashes": {
+    "note": "These hashes are copied from manifest.json. They match qa_summary.json.artifacts_sha256 and pdf_qa.artifacts exactly. I had no hashing tool in this session, so I did not recompute them, and I did not recompute the image hashes either.",
+    "book.pdf": "6558a7781604d8e3ec0e47e2ff63e5caa4312430b14fa48df4746d5d3d978439",
+    "book.html": "c2c8ff98b1f10d2552d632a837d6348cf0b0af39888b585668f7c1cc1d25be13",
+    "print.xml": "351ee9dd5a3d32843ca7a15d28a02c7fb0942e24f4b0a39c46751628344ff9f9",
+    "electronic.xml": "26de3a034454ca84d8615aced26e3da4f90bfb95ca634fd6bbbf1a672082216f",
+    "book.tex": "990186138399b9a3deced6a6d98db22edb1347b48d72ad23ebb2b36923440741"
+  },
+  "scope": "Chunk 1 of 4 only. Files 188, 192, 196, 200, 204 and 208 of the 208-page PDF; their printed page numbers are 180, 184, 188, 192 and 196, plus the unnumbered final legal page. Also the 5 HTML screenshots at 1280 px, the 6 at 390 px, and the baseline comparator for the final legal page. The other PDF pages listed in all_pdf_pages_reviewed_across_chunks (189–191, 193–195, 197–199, 201–203, 205–207) and the HTML screenshots not in this manifest belong to other chunks. This review does not cover them.",
+  "limitations": [
+    "I didn't check source transcription or canonical/conditional encoding. Those were reviewed separately.",
+    "For PDF link and HTML route behaviour I relied on the machine QA in qa_summary.json. I inspected that evidence and found no contradictions, but I didn't run the checks again.",
+    "I didn't recompute the artifact or image SHA-256 hashes.",
+    "The 'contents' screenshot doesn't show the Contents panel open, so I couldn't visually check the Contents navigation."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/presentation_review_v11/documentary_hebrew/chunk_01/attempt_1/invocation.json",
+    "raw_sha256": "3ff4c54e02f5af463e34a7cf55a762175a26d1f289b54ef514f4d9b5056ceb45"
+  }
+}

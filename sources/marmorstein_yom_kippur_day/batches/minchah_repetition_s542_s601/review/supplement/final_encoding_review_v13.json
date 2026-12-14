@@ -1,0 +1,94 @@
+{
+  "decision": "approved_final_encoding_and_source_word_preservation",
+  "scope": "Implementation of apparatus-separator cleanup before deriving documentary copies. Source-word binding to the prior adjudicated material, code regression and production consolidated replay.",
+  "code_review": "rendered_sources returns the same root objects in the document list and source dictionary. The existing targeted helper runs after corrections and before copies/projections. It requires an apparatus target matching one real anchor and a containing paragraph or line. It stops at substantive intervening content, an unsupported element or the container boundary. Existing source-stage uses are idempotent. Independent regression rerun exercises positive same-line punctuation and negative cross-paragraph, choice, lexical separator and unrelated punctuation cases.",
+  "source_recipe_sha256": "4e2ffdb7c9b28e40bc7a22b4b987365f72e53aadbfdfb88a560965ffcebe7ea0",
+  "actual_changes": {
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_erellei_hod_service_rows.xml": {
+      "before_sha256": "84be548f5aa325bf30f5ad3e6cd8f7e75e5f6c79b4a80c893e765b874a556cdd",
+      "after_sha256": "794466bcb2f0bb7f91dcdc8aadc3b8ac5d791ff80be739f29e0579ad7830ca8c",
+      "field_changes": [
+        {
+          "field": "tail",
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[3]/tei:l/tei:seg[3]/tei:seg/tei:anchor",
+          "before": " ",
+          "after": "",
+          "anchor": "documentary_row_minchah_repetition_erellei_hod_variant_2",
+          "punctuation": ":",
+          "source_container": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[3]/tei:l"
+        },
+        {
+          "field": "tail",
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[5]/tei:l/tei:seg[3]/tei:seg/tei:anchor",
+          "before": " ",
+          "after": "",
+          "anchor": "documentary_row_minchah_repetition_erellei_hod_variant_3",
+          "punctuation": ":",
+          "source_container": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[5]/tei:l"
+        }
+      ]
+    },
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_erellei_hod.xml": {
+      "before_sha256": "25598aa500228209823a5d6969546edfce67734f726c447a4626e03cce4b5835",
+      "after_sha256": "626f7a849ef2ba16f61007801b03a2a85c5c112a8ca062a72a4c909cd2ef7fd9",
+      "field_changes": [
+        {
+          "field": "tail",
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg/tei:l[7]/tei:seg[1]/tei:seg/tei:anchor",
+          "before": " ",
+          "after": "",
+          "anchor": "minchah_repetition_erellei_hod_variant_2",
+          "punctuation": ":",
+          "source_container": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg/tei:l[7]"
+        },
+        {
+          "field": "tail",
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg/tei:l[11]/tei:seg[1]/tei:seg/tei:anchor",
+          "before": " ",
+          "after": "",
+          "anchor": "minchah_repetition_erellei_hod_variant_3",
+          "punctuation": ":",
+          "source_container": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg/tei:l[11]"
+        }
+      ]
+    }
+  },
+  "complete_xml_manifest_sha": "c82f636012099967c7e0fcd1710b91b20876c14032746345b4d27165c4979092",
+  "unchanged_files": 2339,
+  "all_source_elements_attributes_links_notes_preserved": true,
+  "source_word_acceptance_binding": {
+    "source_review": "/tmp/yk-day/minchah_repetition_s542_next/final_source_closure_v9.json",
+    "hash": "ab7996972ca62a89c65158241cc1fe60f50d92b2877d6d52a6c3ff037d3145bc",
+    "v10_binding": "2b722826bc658d13cd5e50a54a208ba30ae440d245f10adebde9fef630d16423",
+    "nominal_and_predicate_names": "All elements, attributes, and non-whitespace codepoints compare exactly to C10."
+  },
+  "range_tests": {
+    "compiler_prayer_parts": 1312,
+    "stanzas": 386,
+    "first_scriptural_providers": 53,
+    "verse_language_cardinalities": 252,
+    "whole_works": 40,
+    "prior_range_word_and_facs_equivalence": true
+  },
+  "roundtrip": {
+    "exit": 0,
+    "equal": 2343,
+    "requests": 2385,
+    "unique": 2379
+  },
+  "independent_code_tests": "22 tests passed",
+  "hashes": {
+    "/tmp/yk-day/minchah_repetition_s542_next/candidate_v13/validation.json": "c82f636012099967c7e0fcd1710b91b20876c14032746345b4d27165c4979092",
+    "/tmp/yk-day/minchah_repetition_s542_next/candidate_v10/validation.json": "387d9c24fde053811f75dc6e445526ec744a7d72fa945b65781b671c58c4deed",
+    "/tmp/yk-day/minchah_repetition_s542_next/candidate_v13/sources/marmorstein_yom_kippur_day/batches/minchah_repetition_s542_s601/encoding_recipe.json": "4e2ffdb7c9b28e40bc7a22b4b987365f72e53aadbfdfb88a560965ffcebe7ea0",
+    "/tmp/yk-day/minchah_repetition_s542_next/all_parts13_literal.json": "dca21d6d833a45f0508033c0134fdcf185cf7ab2cc5125b434e9ee6b6ce0c191",
+    "/tmp/yk-day/minchah_repetition_s542_next/canonical_v13_sync.log": "385aae032d930751471e3c6b8d45a2c9df3f55041df7508fd008610e5d6c5a76",
+    "/tmp/yk-day/minchah_repetition_s542_next/encoding_roundtrip_v13/result.json": "1cbbc31fdb8b0ba7593a76481df7579b8cf24950a0066df2f3a8c18c7482b1b3",
+    "/tmp/yk-day/minchah_repetition_s542_next/encoding_roundtrip_v13/check.log": "762dea914c61b76edd9f9bb83a8df7f92711e0db438051a1996a48c64ef1a499",
+    "/tmp/yk-day/minchah_repetition_s542_next/encoding_roundtrip_v13/independent_tests.log": "fc19ebefa53eb9dc019bf5ca907bb53dd95882fd1bea28fd38c73ad84c9115b0",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "987c2c2b5641628eb0709c092d15b1f7fdc32adb8ea3b0f9c6425420b8b3e279",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/musaf_selichot.py": "07e286e5d35b370666c741297cca30a3c610ddd556bc23f67fd4be3de0c7007f",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py": "449e99974ed48835a44040552667b7359a977cfa932681d0787c3c60ec530fdd"
+  },
+  "actual_model": "unknown"
+}

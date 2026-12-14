@@ -1,0 +1,97 @@
+{
+  "decision": "changes_required",
+  "exact_scope": {
+    "reviewed": [
+      "diff.patch",
+      "opensiddur/exporter/html/html.xslt:604-723 (tei:note instruction/description template with new leading-space block at 608-615, existing trailing rule at 627-633, j:conditional rubric mode for context)",
+      "opensiddur/tests/exporter/test_html_book.py:2087-2134 (TestRunInRubricTextSpace, new test at 2088-2106)",
+      "baseline_regression.json",
+      "baseline_failure.log",
+      "tests_final.log"
+    ],
+    "out_of_scope": [
+      "source data",
+      "PDF exporter",
+      "other exporter reviews"
+    ],
+    "not_performed": [
+      "running tests",
+      "computing hashes",
+      "rendering real maḥzor output"
+    ]
+  },
+  "file_hashes": {
+    "opensiddur/exporter/html/html.xslt (baseline)": "054fef87c813d34c52d6b323e7b74addf008a223c0e921fa6589644569cdff4f (reported, unverified)",
+    "opensiddur/exporter/html/html.xslt (fixed)": "e915780e4628c71e9de4c4bf68cabbf46931108d1a15fa21343ccd1b8bb611cf (reported, unverified)",
+    "opensiddur/tests/exporter/test_html_book.py": "not provided; could not compute with available tools"
+  },
+  "blockers": [
+    {
+      "id": "B1",
+      "title": "Two inline rubrics side by side now get a double space (regression in copied text)",
+      "location": "html.xslt:610-615 together with 629-633",
+      "detail": "Take <tei:p>A<note type='instruction'>X</note><note type='description'>Y</note></tei:p>. The first note's existing trailing rule adds a space because the next non-empty sibling (note 2) starts with a letter. The new leading rule on note 2 also adds a space because the previous non-empty sibling (note 1, string 'X') ends with a letter. Output text: 'A X  Y'. The baseline gave a single space between X and Y. Browsers collapse it visually under normal white-space, but textContent/itertext, search and any pre-wrap context keep both spaces. Copied-text behavior was one of the things this review was asked to check, so this counts.",
+      "suggested_fix": "Skip the leading space when the nearest non-empty preceding sibling is itself an inline tei:note[@type=('instruction','description')], since that note's trailing rule already handles the boundary. Add a test case for an instruction next to a description (both orders) that expects exactly one space."
+    }
+  ],
+  "non_blocking_findings": [
+    {
+      "id": "N1",
+      "title": "Final quotation marks (\\p{Pf}) are not treated as closing punctuation",
+      "detail": "The class [\\p{L}\\p{M}\\p{N}\\p{Pe}\\p{Po}] covers ASCII \" and ' (Po), Hebrew geresh/gershayim/sof pasuq/paseq (Po) and ) ] } (Pe). It misses ” ’ » (Pf), so “quote”<note> still runs together. The reported bug was a source quote ending in a colon, which works. Consider adding \\p{Pf} and a test. Pi is correctly left out."
+    },
+    {
+      "id": "N2",
+      "title": "An inline j:conditional opener right before a rubric gets a space after its opening bracket",
+      "detail": "string(j:conditional) is its rubric text, so if it ends in a letter the rule fires. The output becomes '…If X[ Reader', with a space after the opening bracket glyph that cm-br renders. That goes against the 'no space after opening punctuation' intent. It's rare; consider skipping j:conditional[@p:cid] as the preceding sibling."
+    },
+    {
+      "id": "N3",
+      "title": "The rule only looks at siblings",
+      "detail": "A rubric that is the first child of a wrapper (seg, l, p:transclude) right after 'Word:' in the parent context still joins. Rubrics shown through mode='rubric' inside conditional scopes (707-723) get no leading rule at all. These are existing gaps, not regressions, but they could match the same maḥzor pattern. Worth confirming that the reported instance is a plain sibling."
+    },
+    {
+      "id": "N4",
+      "title": "Elements whose string value doesn't match what they render",
+      "detail": "Empty-string elements that still render text are skipped (e.g. milestone verse/chapter numbers use @n), and the space then goes after the number. A popover tei:note is judged on its hidden body text. When $notes-visible is false, 'Word <note>fn</note><rubric>' gives a double space. All of these are minor and collapse visually."
+    },
+    {
+      "id": "N5",
+      "title": "Invisible bidi marks block the space",
+      "detail": "Text ending in U+200E/U+200F/ZWNJ (Cf) gets no space. That's the conservative choice and fine, but untested."
+    },
+    {
+      "id": "N6",
+      "title": "Baseline red evidence doesn't cover every case",
+      "detail": "baseline_failure.log ran an earlier 6-case version of the test. The Hebrew 'מֶלֶךְ' and comment-boundary cases were added later and were never shown failing on the baseline stylesheet. They almost certainly would fail, but the evidence doesn't show it. The 4 baseline passes are the expected guard cases ('Word '/' word' and '(' / ')' for both kinds)."
+    },
+    {
+      "id": "N7",
+      "title": "How far the verification goes",
+      "detail": "tests_final.log shows 147 passed / 237 subtests, apparently for test_html_book.py only. There's no evidence of a full-suite run or a re-render of the affected maḥzor page."
+    },
+    {
+      "id": "N8",
+      "title": "Cosmetic",
+      "detail": "The comment at html.xslt:627 is mis-indented (existing issue)."
+    }
+  ],
+  "checks": {
+    "unicode_punctuation": "Pass for letters, Hebrew niqqud/cantillation (M), digits, Pe, Po. Ps, Pd (maqaf ־ stays joined), Pi and existing whitespace are correctly excluded. Pf is missing (N1).",
+    "xml_validity": "Pass. The change only emits a literal text node before the span. The regex sits in a non-AVT test attribute, so the \\p{..} braces are safe (the trailing rule already uses them), and the stylesheet compiles per the passing tests.",
+    "empty_markers_comments": "Pass. comment() is excluded by [self::text() or self::*], and pb/empty elements by [string(.) ne '']. Both are tested.",
+    "authored_whitespace": "Pass. A trailing-whitespace text sibling fails the regex, so no extra space is added. Tested.",
+    "backwards_compatibility": "Fails only for adjacent inline rubrics (B1). Block rubrics (<p>) are unaffected because of the f:in-text guard, and the trailing rule is unchanged.",
+    "copied_text": "Real text space, correct for the single-rubric cases. Adjacent rubrics produce a double space (B1).",
+    "test_quality": "Good table-driven coverage of the intended cases, using itertext (copied-text semantics) and checking both kinds. Missing: adjacent rubrics, Pf quotes, conditional opener, and red proof for 2 of the 8 cases."
+  },
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/rubric_space_fix/independent/attempt_1/invocation.json",
+    "raw_sha256": "d1a1fb0113080d21fec3daf2873f665019ee26add180282537c2990f3b2077f1"
+  }
+}

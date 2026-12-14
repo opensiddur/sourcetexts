@@ -1,0 +1,5 @@
+Records independently accepted transcription and digitization evidence for the Heidenheim–Marmorstein Yom Kippur daytime volume through physical scan 601 of 703. The latest batch is scans 542–601: Minḥah repetition and Selichot. All 60 physical pages, 22 human adjudications and 819 dedicated fine-reading cases are resolved; 102 scans remain, next 602.
+
+Preserves original primary/independent readings and failed or superseded review attempts alongside current adjudicated pages, source bindings, alignment/URN/conditional decisions, guideline review, reproducible recipe and exact final PDF/HTML acceptance. Scan images and generated exports stay outside Git; missing translations remain absent.
+
+Companions: [processor #366](https://github.com/opensiddur/opensiddur-processor/pull/366), [projects #122](https://github.com/opensiddur/opensiddur-projects/pull/122). Contributes to [processor #214](https://github.com/opensiddur/opensiddur-processor/issues/214). Merge exporter #444 and processor #366 before the companions.

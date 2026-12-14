@@ -1,0 +1,717 @@
+...................................................................................................................... [  1%]
+.............................................................. [  2%]
+........................................................ [  3%]
+................................................ [  4%]
+.............................................................................................................................................................................. [  6%]
+........................................................................ [  8%]
+.................................................................. [  9%]
+.................................................................. [ 10%]
+........................................................ [ 10%]
+.......................................................... [ 11%]
+.......F.................................................... [ 12%]
+................................................F...................................................FFFF... [ 14%]
+.................................................F.FF.F.. [ 15%]
+...............................
+=================================== FAILURES ===================================
+_ TestCrossLanguageRubricGeometry.test_wrapped_english_rubric_keeps_ltr_last_line_in_hebrew_stream _
+
+self = <opensiddur.tests.exporter.test_cross_language_rubric_geometry.TestCrossLanguageRubricGeometry testMethod=test_wrapped_english_rubric_keeps_ltr_last_line_in_hebrew_stream>
+
+    def test_wrapped_english_rubric_keeps_ltr_last_line_in_hebrew_stream(self):
+        tex = transform(
+            document("he"),
+            typography={"line_numbers": {"enabled": False}},
+            **{"distribution-notice": "", "back-notice": ""},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.tex").write_text(tex)
+            for _ in range(3):
+                result = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+>               self.assertEqual(0, result.returncode, result.stdout[-4000:])
+E               AssertionError: 0 != 1 : This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+E                restricted system commands enabled.
+E               (./t.tex
+E               LaTeX2e <2025-11-01>
+E               L3 programming layer <2026-01-19>
+E               
+E               
+E               luaotfload | load : FATAL ERROR
+E               luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+E               luaotfload | load :   × Error message:
+E               luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiting".
+E               
+E               stack traceback:
+E               	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:200: in local 'load_fontloader_module'
+E               	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'init_main'
+E               	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'luaotfload-init.lua'
+E               	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main'
+E               	[\directlua]:1: in main chunk
+E               
+E               ...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no wr
+E               iteable cache path, quiting
+E               stack traceback:
+E               	[C]: in function 'error'
+E               	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function '
+E               os.exit'
+E               	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'loa
+E               d_fontloader_module'
+E               	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'i
+E               nit_main'
+E               	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function '
+E               luaotfload-init.lua'
+E               	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'mai
+E               n'
+E               	[\directlua]:1: in main chunk.
+E               <everyjob> ...string \\encodingdefault{OT1}')end }
+E                                                                 \let \f@encoding \encoding...
+E               
+E               l.1 
+E                   \documentclass[11pt,letterpaper]{book}
+E                275 words of node memory still in use:
+E                  1 hlist, 1 dir, 39 glue_spec nodes
+E                  avail lists: 2:12,3:3,4:1
+E               !  ==> Fatal error occurred, no output PDF file produced!
+E               Transcript written on t.log.
+
+opensiddur/tests/exporter/test_cross_language_rubric_geometry.py:54: AssertionError
+____________ TestPrintedPages.test_the_notices_land_on_their_pages _____________
+
+self = <opensiddur.tests.exporter.test_distribution_notices.TestPrintedPages testMethod=test_the_notices_land_on_their_pages>
+
+    def test_the_notices_land_on_their_pages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "in.xml").write_text(_document(_TITLE_PAGE + _PREFACE))
+            transform_xml_to_tex(
+                work / "in.xml", output_file=str(work / "t.tex"), project_directory=work
+            )
+            done = subprocess.run(
+                ["lualatex", "-interaction=nonstopmode", "t.tex"],
+                cwd=work,
+                capture_output=True,
+                text=True,
+            )
+            if not (work / "t.pdf").exists():
+                self.fail(f"lualatex failed:\n{done.stdout[-3000:]}")
+            text = subprocess.run(
+                ["pdftotext", "-layout", "t.pdf", "-"],
+                cwd=work,
+                capture_output=True,
+                text=True,
+                check=True,
+            ).stdout
+        pages = text.split("\f")
+        if not pages[-1].strip():
+            pages = pages[:-1]
+>       self.assertIn("THE BOOK", pages[0])
+E       AssertionError: 'THE BOOK' not found in ''
+
+opensiddur/tests/exporter/test_distribution_notices.py:526: AssertionError
+----------------------------- Captured stderr call -----------------------------
+LuaLaTeX output written to: /tmp/tmp36cx5vru/t.tex
+_ TestExportBoundaryGeometry.test_conditional_closing_bracket_preserves_word_space_and_prefix_join _
+
+self = <opensiddur.tests.exporter.test_export_boundary_geometry.TestExportBoundaryGeometry testMethod=test_conditional_closing_bracket_preserves_word_space_and_prefix_join>
+
+    def test_conditional_closing_bracket_preserves_word_space_and_prefix_join(self):
+        xml = document(
+            '<tei:p>Before <j:conditional xml:id="a" type="marked"/>'
+            'inside <j:endConditional target="#a"/>after. '
+            '<j:conditional xml:id="b" type="marked"/>pre'
+            '<j:endConditional target="#b"/>fix.</tei:p>'
+        )
+>       text, _ = render(xml)
+                  ^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+xml = '<tei:TEI xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewis...j:conditional xml:id="b" type="marked"/>pre<j:endConditional target="#b"/>fix.</tei:p></tei:body></tei:text></tei:TEI>'
+
+    def render(xml):
+        tex = transform(
+            xml,
+            typography={"line_numbers": {"enabled": False}},
+            **{"distribution-notice": "", "back-notice": ""},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.tex").write_text(tex)
+            for _ in range(3):
+                r = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+                if r.returncode:
+>                   raise AssertionError(r.stdout[-4000:])
+E                   AssertionError: This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+E                    restricted system commands enabled.
+E                   (./t.tex
+E                   LaTeX2e <2025-11-01>
+E                   L3 programming layer <2026-01-19>
+E                   
+E                   
+E                   luaotfload | load : FATAL ERROR
+E                   luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+E                   luaotfload | load :   × Error message:
+E                   luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiting".
+E                   
+E                   stack traceback:
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:200: in local 'load_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'init_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main'
+E                   	[\directlua]:1: in main chunk
+E                   
+E                   ...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no wr
+E                   iteable cache path, quiting
+E                   stack traceback:
+E                   	[C]: in function 'error'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function '
+E                   os.exit'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'loa
+E                   d_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'i
+E                   nit_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function '
+E                   luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'mai
+E                   n'
+E                   	[\directlua]:1: in main chunk.
+E                   <everyjob> ...string \\encodingdefault{OT1}')end }
+E                                                                     \let \f@encoding \encoding...
+E                   
+E                   l.1 
+E                       \documentclass[11pt,letterpaper]{book}
+E                    275 words of node memory still in use:
+E                      1 hlist, 1 dir, 39 glue_spec nodes
+E                      avail lists: 2:12,3:3,4:1
+E                   !  ==> Fatal error occurred, no output PDF file produced!
+E                   Transcript written on t.log.
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:40: AssertionError
+_ TestExportBoundaryGeometry.test_conditional_rubric_separates_the_opening_bracket _
+
+self = <opensiddur.tests.exporter.test_export_boundary_geometry.TestExportBoundaryGeometry testMethod=test_conditional_rubric_separates_the_opening_bracket>
+
+    def test_conditional_rubric_separates_the_opening_bracket(self):
+        xml = document(
+            '<p:parallel column-order="primary_first">'
+            '<p:parallelItem role="primary" xml:lang="en"><tei:p>'
+            '<j:conditional xml:id="c" type="marked">'
+            '<tei:note type="instruction">Rubric</tei:note>'
+            "</j:conditional>inside"
+            '<j:endConditional target="#c"/></tei:p></p:parallelItem>'
+            '<p:parallelItem role="parallel" xml:lang="en">'
+            "<tei:p>Other column.</tei:p></p:parallelItem></p:parallel>"
+        )
+>       text, _ = render(xml)
+                  ^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+xml = '<tei:TEI xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewis...le="parallel" xml:lang="en"><tei:p>Other column.</tei:p></p:parallelItem></p:parallel></tei:body></tei:text></tei:TEI>'
+
+    def render(xml):
+        tex = transform(
+            xml,
+            typography={"line_numbers": {"enabled": False}},
+            **{"distribution-notice": "", "back-notice": ""},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.tex").write_text(tex)
+            for _ in range(3):
+                r = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+                if r.returncode:
+>                   raise AssertionError(r.stdout[-4000:])
+E                   AssertionError: This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+E                    restricted system commands enabled.
+E                   (./t.tex
+E                   LaTeX2e <2025-11-01>
+E                   L3 programming layer <2026-01-19>
+E                   
+E                   
+E                   luaotfload | load : FATAL ERROR
+E                   luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+E                   luaotfload | load :   × Error message:
+E                   luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiting".
+E                   
+E                   stack traceback:
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:200: in local 'load_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'init_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main'
+E                   	[\directlua]:1: in main chunk
+E                   
+E                   ...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no wr
+E                   iteable cache path, quiting
+E                   stack traceback:
+E                   	[C]: in function 'error'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function '
+E                   os.exit'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'loa
+E                   d_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'i
+E                   nit_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function '
+E                   luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'mai
+E                   n'
+E                   	[\directlua]:1: in main chunk.
+E                   <everyjob> ...string \\encodingdefault{OT1}')end }
+E                                                                     \let \f@encoding \encoding...
+E                   
+E                   l.1 
+E                       \documentclass[11pt,letterpaper]{book}
+E                    275 words of node memory still in use:
+E                      1 hlist, 1 dir, 39 glue_spec nodes
+E                      avail lists: 2:12,3:3,4:1
+E                   !  ==> Fatal error occurred, no output PDF file produced!
+E                   Transcript written on t.log.
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:40: AssertionError
+_ TestExportBoundaryGeometry.test_fullwidth_heading_clears_the_previous_cross_language_rubric _
+
+self = <opensiddur.tests.exporter.test_export_boundary_geometry.TestExportBoundaryGeometry testMethod=test_fullwidth_heading_clears_the_previous_cross_language_rubric>
+
+    def test_fullwidth_heading_clears_the_previous_cross_language_rubric(self):
+        xml = document(
+            '<tei:div><tei:note type="instruction" xml:lang="en">'
+            "RubricEnd</tei:note><tei:div><tei:head>HeadingMark</tei:head>"
+            "<tei:p>שָׁלוֹם עוֹלָם</tei:p></tei:div></tei:div>",
+            lang="he",
+        )
+>       _, bbox = render(xml)
+                  ^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+xml = '<tei:TEI xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewis...:div><tei:head>HeadingMark</tei:head><tei:p>שָׁלוֹם עוֹלָם</tei:p></tei:div></tei:div></tei:body></tei:text></tei:TEI>'
+
+    def render(xml):
+        tex = transform(
+            xml,
+            typography={"line_numbers": {"enabled": False}},
+            **{"distribution-notice": "", "back-notice": ""},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.tex").write_text(tex)
+            for _ in range(3):
+                r = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+                if r.returncode:
+>                   raise AssertionError(r.stdout[-4000:])
+E                   AssertionError: This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+E                    restricted system commands enabled.
+E                   (./t.tex
+E                   LaTeX2e <2025-11-01>
+E                   L3 programming layer <2026-01-19>
+E                   
+E                   
+E                   luaotfload | load : FATAL ERROR
+E                   luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+E                   luaotfload | load :   × Error message:
+E                   luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiting".
+E                   
+E                   stack traceback:
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:200: in local 'load_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'init_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main'
+E                   	[\directlua]:1: in main chunk
+E                   
+E                   ...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no wr
+E                   iteable cache path, quiting
+E                   stack traceback:
+E                   	[C]: in function 'error'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function '
+E                   os.exit'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'loa
+E                   d_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'i
+E                   nit_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function '
+E                   luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'mai
+E                   n'
+E                   	[\directlua]:1: in main chunk.
+E                   <everyjob> ...string \\encodingdefault{OT1}')end }
+E                                                                     \let \f@encoding \encoding...
+E                   
+E                   l.1 
+E                       \documentclass[11pt,letterpaper]{book}
+E                    275 words of node memory still in use:
+E                      1 hlist, 1 dir, 39 glue_spec nodes
+E                      avail lists: 2:12,3:3,4:1
+E                   !  ==> Fatal error occurred, no output PDF file produced!
+E                   Transcript written on t.log.
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:40: AssertionError
+_ TestExportBoundaryGeometry.test_wrapped_english_footnote_keeps_ltr_last_line_in_hebrew_book _
+
+self = <opensiddur.tests.exporter.test_export_boundary_geometry.TestExportBoundaryGeometry testMethod=test_wrapped_english_footnote_keeps_ltr_last_line_in_hebrew_book>
+
+    def test_wrapped_english_footnote_keeps_ltr_last_line_in_hebrew_book(self):
+        words = (
+            "The final abbreviation remains uncertain. א״ז״וו may represent "
+            "German und so weiter (and so on); this is an editorial interpretation, "
+            "not a confirmed source reading."
+        )
+        # This is a full-width passage inside a parallel book, like the
+        # untranslated Minchah appendix; reledpar is loaded even for this row.
+        xml = document(
+            '<p:parallel column-order="primary_first">'
+            '<p:parallelItem role="primary" xml:lang="he"><tei:div>'
+            '<tei:p>שָׁלוֹם<tei:note xml:lang="he">פירוש בעברית</tei:note>'
+            '<tei:note xml:lang="en">Footstart '
+            + words
+            + " Tailword</tei:note> עוֹלָם</tei:p></tei:div></p:parallelItem>"
+            '<p:parallelItem role="parallel" xml:lang="en"/>'
+            "</p:parallel>",
+            lang="he",
+        )
+>       _, bbox = render(xml)
+                  ^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:116: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+xml = '<tei:TEI xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewis.../tei:div></p:parallelItem><p:parallelItem role="parallel" xml:lang="en"/></p:parallel></tei:body></tei:text></tei:TEI>'
+
+    def render(xml):
+        tex = transform(
+            xml,
+            typography={"line_numbers": {"enabled": False}},
+            **{"distribution-notice": "", "back-notice": ""},
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "t.tex").write_text(tex)
+            for _ in range(3):
+                r = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "-halt-on-error", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+                if r.returncode:
+>                   raise AssertionError(r.stdout[-4000:])
+E                   AssertionError: This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+E                    restricted system commands enabled.
+E                   (./t.tex
+E                   LaTeX2e <2025-11-01>
+E                   L3 programming layer <2026-01-19>
+E                   
+E                   
+E                   luaotfload | load : FATAL ERROR
+E                   luaotfload | load :   × Failed to load "fontloader" module "basics-gen".
+E                   luaotfload | load :   × Error message:
+E                   luaotfload | load :     × "...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no writeable cache path, quiting".
+E                   
+E                   stack traceback:
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:200: in local 'load_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'init_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function 'luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'main'
+E                   	[\directlua]:1: in main chunk
+E                   
+E                   ...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: system : no wr
+E                   iteable cache path, quiting
+E                   stack traceback:
+E                   	[C]: in function 'error'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:301: in function '
+E                   os.exit'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:203: in local 'loa
+E                   d_fontloader_module'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:303: in upvalue 'i
+E                   nit_main'
+E                   	...ive/texmf-dist/tex/luatex/luaotfload/luaotfload-init.lua:590: in function '
+E                   luaotfload-init.lua'
+E                   	.../texlive/texmf-dist/tex/luatex/luaotfload/luaotfload.lua:322: in field 'mai
+E                   n'
+E                   	[\directlua]:1: in main chunk.
+E                   <everyjob> ...string \\encodingdefault{OT1}')end }
+E                                                                     \let \f@encoding \encoding...
+E                   
+E                   l.1 
+E                       \documentclass[11pt,letterpaper]{book}
+E                    275 words of node memory still in use:
+E                      1 hlist, 1 dir, 39 glue_spec nodes
+E                      avail lists: 2:12,3:3,4:1
+E                   !  ==> Fatal error occurred, no output PDF file produced!
+E                   Transcript written on t.log.
+
+opensiddur/tests/exporter/test_export_boundary_geometry.py:40: AssertionError
+_ TestFacingPagesGeometry.test_a_block_starts_level_on_both_pages_after_a_longer_one _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_a_block_starts_level_on_both_pages_after_a_longer_one>
+
+    def test_a_block_starts_level_on_both_pages_after_a_longer_one(self):
+        """Block 1's right text runs on for pages; the left side is padded through them,
+        so block 2 opens on the same spread and the same line on both sides."""
+        self.assertGreater(
+>           self._page_of("R1w899"),
+            ^^^^^^^^^^^^^^^^^^^^^^^
+            self._page_of("R1w0") + 2,
+            "block 1's right text did not run past its first spread",
+        )
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:141: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: R1w899 is not on any page
+---------------------------- Captured stderr setup -----------------------------
+LuaLaTeX output written to: /tmp/tmp1uq_s2ot/t.tex
+_ TestFacingPagesGeometry.test_a_heading_opens_its_text_on_both_pages (block=1, side='L') _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_a_heading_opens_its_text_on_both_pages>
+
+    def test_a_heading_opens_its_text_on_both_pages(self):
+        """No heading is stranded on a page of its own before the spread."""
+        for block, titles in (
+            (1, ("PRIMARYONE", "ParallelOne")),
+            (3, ("PRIMARYTWO", "ParallelTwo")),
+        ):
+            for side, title in zip("LR", titles):
+                with self.subTest(block=block, side=side):
+>                   page = self._page_of(f"{side}{block}w0")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L1w0 is not on any page
+_ TestFacingPagesGeometry.test_a_heading_opens_its_text_on_both_pages (block=1, side='R') _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_a_heading_opens_its_text_on_both_pages>
+
+    def test_a_heading_opens_its_text_on_both_pages(self):
+        """No heading is stranded on a page of its own before the spread."""
+        for block, titles in (
+            (1, ("PRIMARYONE", "ParallelOne")),
+            (3, ("PRIMARYTWO", "ParallelTwo")),
+        ):
+            for side, title in zip("LR", titles):
+                with self.subTest(block=block, side=side):
+>                   page = self._page_of(f"{side}{block}w0")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: R1w0 is not on any page
+_ TestFacingPagesGeometry.test_a_heading_opens_its_text_on_both_pages (block=3, side='L') _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_a_heading_opens_its_text_on_both_pages>
+
+    def test_a_heading_opens_its_text_on_both_pages(self):
+        """No heading is stranded on a page of its own before the spread."""
+        for block, titles in (
+            (1, ("PRIMARYONE", "ParallelOne")),
+            (3, ("PRIMARYTWO", "ParallelTwo")),
+        ):
+            for side, title in zip("LR", titles):
+                with self.subTest(block=block, side=side):
+>                   page = self._page_of(f"{side}{block}w0")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L3w0 is not on any page
+_ TestFacingPagesGeometry.test_a_heading_opens_its_text_on_both_pages (block=3, side='R') _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_a_heading_opens_its_text_on_both_pages>
+
+    def test_a_heading_opens_its_text_on_both_pages(self):
+        """No heading is stranded on a page of its own before the spread."""
+        for block, titles in (
+            (1, ("PRIMARYONE", "ParallelOne")),
+            (3, ("PRIMARYTWO", "ParallelTwo")),
+        ):
+            for side, title in zip("LR", titles):
+                with self.subTest(block=block, side=side):
+>                   page = self._page_of(f"{side}{block}w0")
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:155: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: R3w0 is not on any page
+____ TestFacingPagesGeometry.test_each_page_of_a_spread_heads_its_own_text _____
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_each_page_of_a_spread_heads_its_own_text>
+
+    def test_each_page_of_a_spread_heads_its_own_text(self):
+        """{section-title} on the verso, {section-title-alt} on the recto."""
+>       verso = self._page_of("L3w0")
+                ^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L3w0 is not on any page
+_ TestFacingPagesGeometry.test_the_blank_page_before_a_spread_is_wholly_blank __
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_the_blank_page_before_a_spread_is_wholly_blank>
+
+    def test_the_blank_page_before_a_spread_is_wholly_blank(self):
+        """The opening ends on a verso, so \\Pages inserts a recto before the spread. It
+        carries no running head."""
+>       last_opening = self._page_of("Open599")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:168: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: Open599 is not on any page
+_ TestFacingPagesGeometry.test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto (block=1) _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto>
+
+    def test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto(self):
+        for block in (1, 2, 3):
+            with self.subTest(block=block):
+>               verso = self._page_of(f"L{block}w0")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L1w0 is not on any page
+_ TestFacingPagesGeometry.test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto (block=2) _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto>
+
+    def test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto(self):
+        for block in (1, 2, 3):
+            with self.subTest(block=block):
+>               verso = self._page_of(f"L{block}w0")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L2w0 is not on any page
+_ TestFacingPagesGeometry.test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto (block=3) _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesGeometry testMethod=test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto>
+
+    def test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto(self):
+        for block in (1, 2, 3):
+            with self.subTest(block=block):
+>               verso = self._page_of(f"L{block}w0")
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/tests/exporter/test_facing_pages_geometry.py:122: in _page_of
+    self.fail(f"{word} is not on any page")
+E   AssertionError: L3w0 is not on any page
+_ TestFacingPagesHebrewLineNumbers.test_a_hebrew_versos_line_numbers_are_in_its_outer_margin _
+
+self = <opensiddur.tests.exporter.test_facing_pages_geometry.TestFacingPagesHebrewLineNumbers testMethod=test_a_hebrew_versos_line_numbers_are_in_its_outer_margin>
+
+    def test_a_hebrew_versos_line_numbers_are_in_its_outer_margin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work = Path(tmp)
+            (work / "in.xml").write_text(_HEBREW_DOCUMENT)
+            transform_xml_to_tex(
+                work / "in.xml",
+                output_file=str(work / "t.tex"),
+                typography=TypographyConfig.model_validate(
+                    {"parallel": {"layout": "pages"}, "page_header": {}}
+                ),
+                project_directory=work,
+                distribution=NO_NOTICES,
+            )
+            for _ in range(3):
+                done = subprocess.run(
+                    ["lualatex", "-interaction=nonstopmode", "t.tex"],
+                    cwd=work,
+                    capture_output=True,
+                    text=True,
+                )
+            self.assertTrue(
+                (work / "t.pdf").exists(),
+                f"lualatex produced no PDF:\n{done.stdout[-2000:]}",
+            )
+            boxes = subprocess.run(
+                ["pdftotext", "-bbox", "-f", "2", "-l", "2", "t.pdf", "-"],
+                cwd=work,
+                capture_output=True,
+                text=True,
+            ).stdout
+        words = [
+            (float(x0), float(x1), w)
+            for x0, x1, w in re.findall(
+                r'<word xMin="([\d.]+)" yMin="[\d.]+" xMax="([\d.]+)"[^>]*>([^<]*)</word>',
+                boxes,
+            )
+        ]
+        numbers = [x1 for _, x1, w in words if w.isdigit()]
+>       text_left = min(x0 for x0, _, w in words if not w.isdigit())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: min() iterable argument is empty
+
+opensiddur/tests/exporter/test_facing_pages_geometry.py:249: ValueError
+----------------------------- Captured stderr call -----------------------------
+LuaLaTeX output written to: /tmp/tmpr5ngw9wj/t.tex
+=============================== warnings summary ===============================
+opensiddur/tests/exporter/test_reledmac_xslt.py:3154
+  /home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/exporter/test_reledmac_xslt.py:3154: SyntaxWarning: invalid escape sequence '\p'
+    reledmac cannot typeset an empty \pstart: it fails with "You can't use \lastbox in
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED opensiddur/tests/exporter/test_cross_language_rubric_geometry.py::TestCrossLanguageRubricGeometry::test_wrapped_english_rubric_keeps_ltr_last_line_in_hebrew_stream
+FAILED opensiddur/tests/exporter/test_distribution_notices.py::TestPrintedPages::test_the_notices_land_on_their_pages
+FAILED opensiddur/tests/exporter/test_export_boundary_geometry.py::TestExportBoundaryGeometry::test_conditional_closing_bracket_preserves_word_space_and_prefix_join
+FAILED opensiddur/tests/exporter/test_export_boundary_geometry.py::TestExportBoundaryGeometry::test_conditional_rubric_separates_the_opening_bracket
+FAILED opensiddur/tests/exporter/test_export_boundary_geometry.py::TestExportBoundaryGeometry::test_fullwidth_heading_clears_the_previous_cross_language_rubric
+FAILED opensiddur/tests/exporter/test_export_boundary_geometry.py::TestExportBoundaryGeometry::test_wrapped_english_footnote_keeps_ltr_last_line_in_hebrew_book
+FAILED opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_a_block_starts_level_on_both_pages_after_a_longer_one
+SUBFAILED(block=1, side='L') opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_a_heading_opens_its_text_on_both_pages
+SUBFAILED(block=1, side='R') opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_a_heading_opens_its_text_on_both_pages
+SUBFAILED(block=3, side='L') opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_a_heading_opens_its_text_on_both_pages
+SUBFAILED(block=3, side='R') opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_a_heading_opens_its_text_on_both_pages
+FAILED opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_each_page_of_a_spread_heads_its_own_text
+FAILED opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_the_blank_page_before_a_spread_is_wholly_blank
+SUBFAILED(block=1) opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto
+SUBFAILED(block=2) opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto
+SUBFAILED(block=3) opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesGeometry::test_the_left_text_is_on_a_verso_and_the_right_on_the_facing_recto
+FAILED opensiddur/tests/exporter/test_facing_pages_geometry.py::TestFacingPagesHebrewLineNumbers::test_a_hebrew_versos_line_numbers_are_in_its_outer_margin
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! KeyboardInterrupt !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+/home/efeins/.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/selectors.py:415: KeyboardInterrupt
+(to show a full traceback on KeyboardInterrupt use --full-trace)
+17 failed, 1021 passed, 1 warning, 1560 subtests passed in 93.12s (0:01:33)
