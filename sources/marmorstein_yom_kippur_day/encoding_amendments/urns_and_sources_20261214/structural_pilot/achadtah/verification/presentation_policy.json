@@ -1,0 +1,148 @@
+{
+  "status": "M1_ADJUDICATED_NOT_A_NEW_OWNERSHIP_OR_ATTACHMENT_DEFECT; bounded pilot only",
+  "reviewer": "Independent agent ci_regression_review, native inspection of both actual PNGs and XML before/after; no additional external model",
+  "read_only": true,
+  "finding_reviewed": "Claude v5 M1: PDF Hebrew physically left/English right, right-aligned full-width Hebrew-only captions visually above English column; HTML Hebrew physically right.",
+  "visual_observations": [
+    "parallel-3.png indeed has Hebrew left, English right; opening two Hebrew captions right-aligned at full page right edge above first paired row; ח׳ likewise between rows6 and7 at full right edge. The reviewer’s observed geometry is accurate.",
+    "All three captions are visibly separated as rubrics; none is inserted inside the English lexical paragraph. ח׳ precedes the last bilingual couplet, with a baseline gap above both columns; it is not appended to previous English words.",
+    "HTML screenshot places primary Hebrew on right, English on left; Hebrew captions likewise at right. Difference between formats is real, but physical sameness is not an established PDF setting contract."
+  ],
+  "policy_evidence": [
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/README.md",
+      "lines": [
+        466,
+        479
+      ],
+      "fact": "README explicitly says primary_first places primary on physically LEFT page/column, primary_last swaps it; right-bound facing books may select primary_last. It explicitly sets one-sided blocks full-width between paired blocks."
+    },
+    {
+      "file": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/documentary_parallel.yaml",
+      "fact": "Primary preview project ends-he, parallel project is currentday EN; no explicit column_order override. Actual PDF uses documented primary_first default; it is not ignoring a primary_last request."
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "lines": [
+        2186,
+        2202
+      ],
+      "fact": "Ark-closing is a directive wherever its place is reached. Reader and passage-describing labels belong to following passage scope; rule concerns source attachment/conditions, not compulsory physical column alignment."
+    },
+    {
+      "file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "lines": [
+        2028,
+        2039
+      ],
+      "fact": "Ordinary service directions stay in service spine; witness-specific internal performance labels may be gated at their actual place. No instruction requires a Hebrew rubric to become English prayer words or mandates duplicate translated captions."
+    }
+  ],
+  "source_semantics": [
+    "סוגרים הארון. is common service action (close the ark), not translation of next English prayer line. It precedes both paired recitations.",
+    "ע״ס א״ת ב״ש. describes the Hebrew poem’s acrostic. It has no invented EN counterpart; source-language label applies before the bilingual presentation, not only to an English lexical run beneath its x coordinate.",
+    "ח׳/חזן identifies the reader for the following Hebrew text and its displayed English rendering. This is not a claim the English should be recited separately or that caption is lexical English. Its semantic attachment is next paired passage, not physical x column.",
+    "HE before/after caller components have exactly identical note XML, identical note order and parent/index positions; EN has no notes before or after. Only targets change in this identity-factorization task. Actual print note blocks stay before first and seventh paired calls."
+  ],
+  "recommendation": "Do not reverse global PDF columns, shift all singleton rows, fabricate English captions, or modify source ownership as an Achadtah identity fix. Record M1 as an existing documented rendering-policy concern outside this amendment, not blocker for bounded canonical factoring. Retain source note placement and actual caption language. A future user-requested design change could select primary_last deliberately and receive independent full-volume review, or redesign singleton-rubric alignment generically; neither is authorized or required here.",
+  "qualification": "Visual layout can invite a superficial column association; documentation alone cannot excuse actual wrong content. Here inspection of these exact three captions and their before/after scopes establishes no new attachment or lexical ownership error. This ruling does not cover arbitrary language-specific instructions or a note with a different scope/condition.",
+  "baseline_limit": "Parent reports old-unwrapped and final preserved-row parallel pixels identical and is generating actual pre-amendment baseline. This review does NOT present that external report as independently computed proof. Before declaring an absence of visual regression against accepted production baseline, bind actual baseline/current pixel comparison separately. Policy adjudication itself does not require asserting uncomputed pixel equality.",
+  "not_closed": [
+    "Other v5 L1–L4 code/test findings",
+    "Speaker-caption repeated role URI collision audit",
+    "Full-volume layout/links/source acceptance",
+    "Actual pre-amendment baseline pixel comparison"
+  ],
+  "note_before_after_equality": {
+    "he_before": [
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"instruction\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n109.jpg\">סוגרים הארון.</tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 0
+      },
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n109.jpg\">ע״ס א״ת ב״ש.</tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 1
+      },
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n111.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader\"><tei:choice><tei:abbr>ח׳</tei:abbr><tei:expan>חזן</tei:expan></tei:choice></tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 2
+      }
+    ],
+    "he_after": [
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"instruction\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n109.jpg\">סוגרים הארון.</tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 0
+      },
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n109.jpg\">ע״ס א״ת ב״ש.</tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 1
+      },
+      {
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n111.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader\"><tei:choice><tei:abbr>ח׳</tei:abbr><tei:expan>חזן</tei:expan></tei:choice></tei:note>",
+        "parent_tag": "l",
+        "index_in_parent": 2
+      }
+    ],
+    "en_before": [],
+    "en_after": []
+  },
+  "inputs": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/README.md",
+      "sha256": "fb2e16676f7aed4c9d7df55f0304864135a588bb06336405a94817a998c73dd1"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "sha256": "2f7f560a1d63c50f90844a80266443ad0b191fd000a67d5448a6f5ae5564e759"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/documentary_parallel.yaml",
+      "sha256": "8ddac76735bb56b8345c53940dc9067d644bc8c16fe38d05975bec5ad723e2d3"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/documentary_parallel_print.xml",
+      "sha256": "891be3682933cd5d9a345adc836ad69847393f31d558e9cc88d3102f54272093"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/documentary_parallel.pdf",
+      "sha256": "ea3e379b2ec71a362e3ce2e771ddf67242b913b2bff8c330d3393d0d6411ecd9"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/documentary_parallel.html",
+      "sha256": "e120fc9efd2da08bd576565146f27654de55e9b82cce96544cb0d585365643c3"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/png/parallel-3.png",
+      "sha256": "8d466ddd72ab29d1eb04212eeef2401c1c687311a9af3fcd89651d8e21371c07"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/achadtah_preview_v3/png/documentary_parallel_html.png",
+      "sha256": "71d4ab59b2729a8a4323c8a27cce03c67028c7774b5760085ee48de24095498b"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/claude_achadtah_review_v5/review.stream.jsonl",
+      "sha256": "8874f1abc93c6d1d145d626fce7af8ce56285c0b4a334bb3d1bec7537b9dd549"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/claude_achadtah_review_v5/he_callers_before.xml",
+      "sha256": "dd2b70a52c507e1c6570167b1f614d2746ac10cd389da9d949760b71d573fa3e"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/claude_achadtah_review_v5/he_callers_after.xml",
+      "sha256": "c0b1030a2aa49d13174421801a12558bacf188418fac753acf17aceba3860d8f"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/claude_achadtah_review_v5/en_callers_before.xml",
+      "sha256": "1dd8492516d0a3a9fc8bfca3fff97ffcdcfdf5237555ed93eb8d4581520e96ec"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/claude_achadtah_review_v5/en_callers_after.xml",
+      "sha256": "4799228509e60ba1a179b2a0e354d3cef9a6825816a6d40b34c964df18c3fe97"
+    }
+  ]
+}
