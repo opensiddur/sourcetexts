@@ -1,0 +1,1 @@
+The 58 shared targets and 116 language-specific bindings are semantically reviewed. They are not yet registered, emitted or accepted as a structural amendment. Implement the shared rendered factoring pass, verify fresh/repeated replay and cross-project compiler alignment, then complete PDF/HTML review. No document-anchor alignment scheme is authorized.

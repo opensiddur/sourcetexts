@@ -1,0 +1,115 @@
+{
+  "status": "APPROVED_BOUNDED_MANAGED_LEDGER_ACTIVATION_AFTER_SUCCESSFUL_REPLAY",
+  "reviewer": "Independent Codex ci_regression_review agent",
+  "ledger_sha256": "ec802c90cea59e33d3d3987416e892e00c60c0c216ae8a1530f77de15e1e3ec1",
+  "fixture_ledger_byte_identical": true,
+  "files": {
+    "actual": 3031,
+    "expected": 3031,
+    "missing": [],
+    "extra": [],
+    "managed": 3024,
+    "unmanaged": 7
+  },
+  "all3031_actual_current_accepted_C14Ns_exact": true,
+  "all3024_managed_preimage_hashes_match_current_accepted": true,
+  "protected_files": [
+    {
+      "path": "machzor_expanded-opensiddur-he/eve_of_atonement_minchah.xml",
+      "fixture_sha256": "155b43ab4f82d69839ce06c0e59823f6aabc7069b69685355646d899af1b2649",
+      "current_baseline_sha256": "155b43ab4f82d69839ce06c0e59823f6aabc7069b69685355646d899af1b2649",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/index.xml",
+      "fixture_sha256": "992896f63f7ee54a1ad1123d8b1675579eca6f09bbe5aa76d25088cf583a41c3",
+      "current_baseline_sha256": "5b9954486bc3e2f49a71bf71af8d7c520ccd936fcec7592b7a485658a5341ec6",
+      "same_bytes": false,
+      "same_C14N": true,
+      "disposition": "One preexisting extra finalLF in older fixture; semanticC14N exact. Successful reviewed verify_managed_stage protects its own captured rawinputbytes, so this cross-baseline serialization difference is not a replay edit."
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/kaddish_titqabbal.xml",
+      "fixture_sha256": "3a2ba130c31a965a14a68df16dd115e0fd27b6d3047edb5100400bedecc85a54",
+      "current_baseline_sha256": "3a2ba130c31a965a14a68df16dd115e0fd27b6d3047edb5100400bedecc85a54",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/second_day_afternoon.xml",
+      "fixture_sha256": "c6ac925221c3287ccc2658822456cff070847ab482a14d841aa8259b7bc45b4e",
+      "current_baseline_sha256": "c6ac925221c3287ccc2658822456cff070847ab482a14d841aa8259b7bc45b4e",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/second_day_morning.xml",
+      "fixture_sha256": "725355e6106b50a451d1b2d6a4beb7022db91713a154bdc2056b560d94283239",
+      "current_baseline_sha256": "725355e6106b50a451d1b2d6a4beb7022db91713a154bdc2056b560d94283239",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/second_night.xml",
+      "fixture_sha256": "fd8b57deffdd529e19420f5fb3a98595583e09276e6aec4315a0b64d3541fcac",
+      "current_baseline_sha256": "fd8b57deffdd529e19420f5fb3a98595583e09276e6aec4315a0b64d3541fcac",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    },
+    {
+      "path": "machzor_expanded-opensiddur-he/shabbat_shuvah.xml",
+      "fixture_sha256": "6bfa0db6ca4852d56ae0d8773d83a46e4e481c8bc3318454b42034ea6ac442f2",
+      "current_baseline_sha256": "6bfa0db6ca4852d56ae0d8773d83a46e4e481c8bc3318454b42034ea6ac442f2",
+      "same_bytes": true,
+      "same_C14N": true,
+      "disposition": "Exact bytes match"
+    }
+  ],
+  "successful_runtime_owned_checks": "Fixture3productionfilehashes exactly approved v2; build requires validating-writer surviving receipts ==ledger AND actualXML inventory ==managed+protected; successful result0 proves these guards ran. Protectedfiles verified rawbytehashes from their own fixture input.",
+  "validation_cache_review": "Reconstructed actual in-process driver inspected: defaultschema+exactC14Nstates only reuse; custom schemas and allmisses call original sharedvalidator; full main() invokes all generator stages.2960rawstates exact earlier fullyvalidatedstates+64rawstates newlyRNG+Schematronvalidated seed;3024hits+52freshvalidations0failures. This is complete generator replay with exactvalidated-state reuse, not an assertion everyhit was freshly validated a secondtime.",
+  "driver_provenance": "verify_managed_replay_v1.py saved after run as byteexact deterministic reconstruction of recorded in-process invocation; do not claim pre-execution file snapshot. Actual execution log and receipts preserved/bound separately.",
+  "recorded_replay": {
+    "status": "PASS",
+    "result": 0,
+    "counts": {
+      "exact_validated_hits": 3024,
+      "fresh_validations": 52,
+      "failures": 0
+    },
+    "expected_own_files": 3031,
+    "postimage_differences": [],
+    "fixture_root": "/home/efeins/.cache/opensiddur/urn-review-20261214/ownership_fixture_v1",
+    "schema_seed": "managed_v1_schema_seed.json",
+    "source_bindings": "ownership_rebound_v1/identity_sources.json"
+  },
+  "schema_seed": {
+    "status": "PASS",
+    "unchanged_prevalidated_states": 2960,
+    "new_raw_states_validated": 64,
+    "errors": {},
+    "rng_sha256": "7a7ff87591ab54ca7813da0a4403010b038df587c9600c55a89c08337d9f5dc3",
+    "schematron_sha256": "68d5646e57b60508285ad63db9d6e0710a40e5dbb03b25ca4fc4287882062bea"
+  },
+  "evidence_sha256": {
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/managed_stage_review/review_v2.json": "0be31ab31accb0ff23682e258d91d36fb9d6beb1c8163013ca33145e92941800",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/managed_stage_review/replay_actual_images.json": "ace3531c66782433a4cb442846e59b22316c77d2241c40fe8c4f06b1e37f69c9",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/managed_v1_replay.json": "b3d093aa5890ae623d7d55b1f3313db3499cb470c7150441ed9dc77354bfa7df",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/managed_v1_replay.log": "4a9beeb2e44906dc6d855f4d96370d3301ffd070a1d47c1c9af27ed89d27a7af",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/managed_v1_schema_seed.json": "13fbc0a06509aefa5fa35fa939d3986d18b2f741cff6a43022d07759fe203204",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/verify_managed_replay_v1.py": "bc363c190de093981cf9ebfd39e91d423971b8834f7d35f3dc06e9431683c8ef",
+    "/tmp/yk-urn-audit-20261214/validation_cache_seed.json": "934f28da4fc9f0dd144a38b9b7c2c8703115d36fdd158d3e583cc98ee5dc6de9",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/ownership_fixture_v1/sources/sources/marmorstein_yom_kippur_day/encoding_amendments/urns_and_sources_20261214/managed_outputs.json": "ec802c90cea59e33d3d3987416e892e00c60c0c216ae8a1530f77de15e1e3ec1"
+  },
+  "findings": [],
+  "activation_scope": "May install exact explicit reviewed-generated XML ledger into source metadata with permanent review/replay evidence. No ownership path expansion or acceptedhash changes authorized by this receipt.",
+  "limits": [
+    "No additional sourcewords/bodyrewrites/canonical factoring/identity cases approved by this gate.",
+    "No reviewer live code/data writes or DB/compiler operations."
+  ]
+}

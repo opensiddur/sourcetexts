@@ -7,3 +7,5 @@ These encoding amendments apply to the accepted 703-scan transcription. Original
 - `ownership/ownership_namespace_amendment.json` records the shared Amidah parts Uvekhen and Beein and the independent prose formula Or Olam. Rosh ha-Shanah Ki/Od extents are corrected with explicit original-position calls; each volume keeps its own order. Historical caller bytes remain authenticated before shared, explicit URI normalization.
 
 Both metadata components pass full daytime replay. The ownership component additionally passes 22 actual compiler ranges and the changed Rosh ha-Shanah output schemas. Their evidence does not accept the remaining literal structural-URN factoring, source associations or final PDF/HTML presentation. Shared cross-project alignment URNs remain required; local anchors cannot replace them.
+
+`managed_outputs.json` now binds 3,024 generated XML files to accepted canonical preimages. Full private fresh replay and independent activation review pass; seven unrelated expanded files remain protected. See `managed_replay/activation.json`. This enables structural corrections without restoring old final bodies.
