@@ -1,0 +1,230 @@
+{
+  "decision": "changes_required",
+  "scope": "Independent F15 frozen HTML presentation phase only; no PDF/code/wholebatch approval. All source target fixes pass; generic rendered caller-line attachment class held.",
+  "artifacts": {
+    "documentary_hebrew": {
+      "book.html": "52cc73f2b50f9c14d12ebd3d390e0164c9f1526dd0c9fd9e1535f9f1ef305df6"
+    },
+    "documentary_parallel": {
+      "book.html": "b3b2343607e6701c14de1c96ef9d6dd7bff6c2016035743d920c20d0c7a55e83"
+    },
+    "yom_kippur_conclusion_maariv": {
+      "book.html": "5dd7dcc49f0c8426eabfbadef44fe9d607c8b416c5577bbfa336a5eac3b278df"
+    }
+  },
+  "original_assets_no_overrides": true,
+  "independent_review": {
+    "actual_model": "claude-opus-5-5",
+    "effort": "medium explicitly requested",
+    "slices": [
+      {
+        "slice": "claude_slice_01",
+        "decision": "changes_required",
+        "native_images": 24,
+        "receipt_sha256": "ebd1e13066c417d91db1dbb127b7ff1cd9624deb0c9f790e55d6864ad1f59e0e",
+        "findings_sha256": "92a5f1ac40abd4f9e7f79670f4103603c665856f8084dff23dc5b436eca13fcc",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s320.png",
+            "issue": "On mobile, the Psalm 145 citation marker 89 in the Hebrew profile has wrapped onto a line of its own. It is no longer next to the first verse it belongs to, so it reads as a bare marker row. The F13 orphan class was meant to remove exactly this. The DOM audit can still pass, because the caller is in the right paragraph; the problem is only visible in the rendered layout.",
+            "evidence": "The Ashrei opening (y≈655–668) ends with 'אַשְׁרֵי הָעָם שֶׁיְיָ אֱלֹהָיו:'. The next line, 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד:', fills the whole column width at y≈688. Below it, a small orange '89' sits alone at x≈66, y≈716, with no Hebrew words on that line. The next verse, 'בְּכָל־יוֹם אֲבָרְכֶךָּ…', starts at y≈741. That is about 53px below the verse line, against the usual ~27px between verse lines, so an extra line has been added. The same caller is inline at 1280px ('וָעֶד:⁸⁹' at y≈553 in documentary_hebrew-1280-s320 and at y≈716 in s318). In 390-s322 the shorter first lines keep 90 ('כָּבוֹד וָעֹז:⁹⁰') and 91 ('וְיֹשְׁבֵי בָהּ:⁹¹') inline. So the problem shows only when the anchor line fills the width, and only at mobile width. I did not inspect the DOM or CSS, so I cannot say what causes the line break."
+          }
+        ]
+      },
+      {
+        "slice": "claude_slice_02",
+        "decision": "approved_html_visual_slice",
+        "native_images": 24,
+        "receipt_sha256": "f59fedf0a865fe774747e5c339e8b5fc5ca1681c824977486bd92609b84338b3",
+        "findings_sha256": "1e7640a3d7079a5ab88b3059b642135e4275b15bcf05737790a306af23168af5",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_03",
+        "decision": "approved_html_visual_slice",
+        "native_images": 24,
+        "receipt_sha256": "c36865fd3b0c043b740155cf36b2411a271f6cefd7d23f1c19afc81b6de79c6c",
+        "findings_sha256": "e2771b88da2070f6d0e970cc9251ff170c93c295298b39cfcedbba9297d073ac",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_04",
+        "decision": "approved_html_visual_slice",
+        "native_images": 24,
+        "receipt_sha256": "07fb727f1897f5749fb24dbd3599ab45b4d7423566d74c75dd9fa71382a42113",
+        "findings_sha256": "779e9efa84db0f3e58f8c2f903cab2341c8170f9d5434942befe8b0eeeb9f7ce",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_05",
+        "decision": "changes_required",
+        "native_images": 24,
+        "receipt_sha256": "5d5878a7d4a66c664498fbd252663fd25a773feb3cc3564105016035e28e80a0",
+        "findings_sha256": "d478056ca6e776ac1c49a334ac5faa95a4d59a135534eed84e471e460c817921",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-psalm145.png",
+            "issue": "In the mobile documentary Hebrew view, the Psalm 145 citation caller ⁸⁹ wraps onto a line by itself and is separated from the word it belongs to. The caller does sit in the right poetry line: in the 1280 view it is inline after the colon. But at 390px it looks like a bare marker row, which the F15 caller requirement forbids. The likely cause is a line-break opportunity between the verse-final colon or word and the caller. This must be checked in the DOM, without guessing.",
+            "evidence": "The first verse line 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד:' fills the 390px line at y≈562. The orange superscript '89' sits alone at the left edge on the next line (x≈46, y≈580), with nothing else on that line. Below it is a normal gap, then 'בְּכָל־יוֹם אֲבָרְכֶךָּ' at y≈605. The same orphaned wrap shows in documentary_hebrew-390-repaired-note-89.png: '89' is alone at x≈46, y≈522, below 'וָעֶד:' at y≈510, and the open popup reads '89 / קמה'. For comparison, documentary_hebrew-1280-psalm145.png and documentary_hebrew-1280-repaired-note-89.png show 'וָעֶד:⁸⁹' attached on one line. The other mobile callers in this slice stay attached to their verse ends: ⁸⁶ after 'עַמִּי:', ⁹⁰ after 'וָעֹז:', ⁹¹ after 'בָהּ:' and ⁷⁸ after 'וַעֲרִירִי'."
+          }
+        ]
+      },
+      {
+        "slice": "claude_slice_06",
+        "decision": "changes_required",
+        "native_images": 24,
+        "receipt_sha256": "e97c669e54f8268583645ffb7b12dd67014b276fbe0c110a9931f7087d15e24d",
+        "findings_sha256": "c75fbe6b0fccf14a131ddee9ff9ad5702bcaf2e393d747a5b2677decfa5c1926",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-psalm24.png",
+            "issue": "On mobile (390px), the Hebrew Psalm 24 citation marker ¹¹⁹ wraps onto a line of its own, so it no longer sits beside the first-verse word it belongs to. It is still inside the right paragraph, with no separate row and no divider, so this is not the F13 orphan class. But the marker still looks detached from its word. The guide's 'Citation marker attachment' rule requires every marker to sit beside its intended anchor.",
+            "evidence": "Under the two 'On weekdays: ↓' labels, the first verse 'לְדָוִד מִזְמוֹר. לַיהוָה הָאָרֶץ וּמְלוֹאָהּ תֵּבֵל וְיֹשְׁבֵי בָהּ:' fills one full line (y≈467, x≈68–322), ending at the left edge. A small orange '119' sits alone on the next line at the right edge (x≈318, y≈485), with no Hebrew words on that line. The same verse at 1280px shows 'בָהּ:¹¹⁹' inline (1280-psalm24, 1280-repaired-note-119/120). The other repaired markers at 390px stay inline: 'לְעוֹלָם וָעֶד:¹¹⁵' (390-psalm145, 390-repaired-note-115), 'וָעֹז:¹¹⁷' (390-psalm29), 'עַמִּי:¹¹¹' (390-haftarah-first-verse). So the line can break between the colon and the marker. I can't see the DOM, so I can't tell whether a space, an inline-block or a missing no-break join allows that break. Checking that would decide whether this is a narrow one-off fix or a wider wrapping issue for markers. This 'bare marker line' is the same visual pattern the review is meant to catch. Downgrade this finding if the coordinator rules that a wrap inside the same paragraph is acceptable."
+          }
+        ]
+      },
+      {
+        "slice": "claude_slice_07",
+        "decision": "changes_required",
+        "native_images": 6,
+        "receipt_sha256": "f92acae71013960499fa0391e84cd57f1fd33c63fd087f6c09de3ef71fe48e1f",
+        "findings_sha256": "7e60ab07e82ad48a7c758493ee6a5fa4cb007ea7caac481f744ead3409d2272b",
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-120.png",
+            "issue": "At 390px, the Hebrew Psalm 24 citation marker 119 is now inside the first-verse paragraph, but it has wrapped onto a line by itself. It is cut off from its anchor word, so it looks like a marker-only line. The other repaired markers stay on the same line as their last word.",
+            "evidence": "The first-verse Hebrew line 'לְדָוִד מִזְמוֹר. לַיהוָה הָאָרֶץ וּמְלוֹאָהּ תֵּבֵל וְיֹשְׁבֵי בָהּ:' fills the full column width at y≈437. The orange '119' sits alone on the next line at x≈315, y≈450, with no Hebrew text on that line. The English row 'By David, a psalm…' follows at y≈490. There is no divider between the Hebrew line and the 119, so it is a line wrap inside the paragraph, not a separate DOM row. This means the line can break between the final 'בָהּ:' and the marker. Compare: in note-116, ¹¹⁵ stays on the same line as 'לְעוֹלָם וָעֶד:'. In note-117/118, ¹¹⁷ stays on the same line as 'וָעֹז:'. In torah-first-verse, ¹⁰⁹ stays on the same line as 'deaths.'. From pixels alone I can't tell whether the cause is whitespace or a missing no-break join in the DOM."
+          },
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-119.png",
+            "issue": "A second, independent capture shows the same marker wrapped away from its word: Hebrew caller 119 again appears alone below the Psalm 24 first-verse line.",
+            "evidence": "The Hebrew line 'לְדָוִד מִזְמוֹר. לַיהוָה … תֵּבֵל וְיֹשְׁבֵי בָהּ:' is at y≈509; part of its middle is covered by the open 119 popup. Below it, '119' sits alone at the right edge, x≈315, y≈523. The English 'By David, a psalm… dwell in it.¹²⁰' starts at y≈562. The popup itself correctly reads '119 / כ״ד.'."
+          }
+        ]
+      }
+    ],
+    "fresh_native_images": 150,
+    "exact_RGB_pixel_reuse_from_F13": 236,
+    "all_screenshots": 386,
+    "missing_Read_paths": []
+  },
+  "machine_qa": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/browser.json",
+      "sha256": "63d945f094554cb96d09986202c12ad14f1641086a0c104d4ac8bc76bf2ae563",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-navigation-supplement/browser.json",
+      "sha256": "c5ba823c647c68fb3adf78f78bcb25a86164c5a00804c7b5253a049748be606d",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-targeted/browser.json",
+      "sha256": "c201f5be71dea2079e16e7b8fc882b3e022aa04a23848960825d3c4ff5a77958",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-contents/browser.json",
+      "sha256": "5c536d6dd52567335a756b09c890f0abf09443ad9c0518b12adf7a902ccbef5f",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-expanded/runtime.json",
+      "sha256": "8fc337ea1a458a3d92515869e81db9c0d2d1f6a19de6f470417de95bec24f9a2",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-expanded-contents/supplemental_contents.json",
+      "sha256": "571d19acd543e040cdac951abc62e72e0f04760e7c1b78eecce990aed1367bad",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/browser.json",
+      "sha256": "c8230beb831241a616cbdd0828526c17b8718f8a2e7c1128ec8308128f9b2c95",
+      "status": "PASS"
+    }
+  ],
+  "verified_counts": {
+    "main_screenshots": 238,
+    "actual_reference_clicks": 48,
+    "actual_Contents_clicks": 88,
+    "ordinary_open_popup_images": 12,
+    "repaired_open_popup_images": 30,
+    "repair_context_images": 24,
+    "expanded_runtime_routes": 8,
+    "expanded_Contents_routes": 8
+  },
+  "source_annotation_class_closed": {
+    "global_logical_audit": "PASS_ZERO_ORPHANS",
+    "all_callers": 396,
+    "profiles": {
+      "documentary_hebrew": 180,
+      "documentary_parallel": 215,
+      "yom_kippur_conclusion_maariv": 1
+    },
+    "all396note_IDs_popup_markup_text_and_DOMorder_exact_F13_F15": true,
+    "all9fixedcitations_actualproperfirstverse_paragraph": true,
+    "local_Psalm145_printing": "Torahservice own localverse provider, not earliercanonicalAshrei",
+    "source_independent_review": {
+      "path": "/tmp/yk-day/next_s660/final_independent_encoding_review/review_f15_written.json",
+      "sha256": "98c1b6b7bded7ed459b6621c7e115408388fa4c57f9cab4c476cdf80f34a6d19"
+    }
+  },
+  "blocking_findings": [
+    {
+      "id": "physical_line_wrap_before_note_caller",
+      "status": "confirmed_generic_HTML_typography_class",
+      "evidence": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f15/physical_caller_line_adjudication.json",
+      "confirmed_mobile_instances": {
+        "documentary_hebrew": [
+          "note-89",
+          "note-169"
+        ],
+        "documentary_parallel": [
+          "note-19",
+          "note-40",
+          "note-42",
+          "note-49",
+          "note-51",
+          "note-119"
+        ]
+      },
+      "diagnostic_instances": 792,
+      "description": "Caller inside correct logicalverseparagraph may still wrap onto a physical line alone. All8confirmed natively. Desktop and expanded no confirmed cases. Generic shared presentation glue required; no source retargeting.",
+      "falsepositive_exclusions": "HE note2 bothwidths no enclosingbrowserp; native image proves callerbesideBiblefirstword. Preserve rawgeometry and separateadjudication."
+    }
+  ],
+  "prior_interpretation_correction": "Initial own nativepass treated within-paragraph softwrap asordinary; independentClaude correctly applies citationattachmentguideline tophysicalwrap. Initial record preserved, ownrecord corrected toheld.",
+  "prior_F13_findings": "All7logicalorphan callers109/115–120 repaired; priorHaftarah111/112+note78colon remain fixed. Allnotecontent/order unchanged.",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f15/manifest.json",
+    "sha256": "9e61106989e0bd7a5892edc1df468f528bab9a0884fcc64aff87c1209497ccaa"
+  },
+  "successor_requirements": [
+    "Use sharedHTMLtypography fix and independent code/regression review.",
+    "NewactualHTMLfreeze/QA, exhaustive logicalzeroaudit plus physicalallcaller lineinventory andnativeadjudication.",
+    "FreshnativeRead changed/forcedscreens; exactRGBproof only forreuse. No source/wholebatchacceptanceinferred."
+  ]
+}

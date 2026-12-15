@@ -1,0 +1,70 @@
+                      select="preceding-sibling::node()[self::text() or self::*]
+                              [string(.) ne ''][1]"/>
+        <xsl:if test="f:in-text(.) and matches(
+                      string($previous), '[\p{L}\p{M}\p{N}\p{Pe}\p{Po}]$')
+                      and not($previous[self::tei:note[@type = ('instruction', 'description')]]
+                              and matches(string(.), '^[\p{L}\p{N}\p{Ps}]'))">
+            <xsl:text> </xsl:text>
+        </xsl:if>
+        <xsl:element name="{if (f:in-text(.)) then 'span' else 'p'}">
+            <xsl:call-template name="attributes">
+                <xsl:with-param name="class" select="f:rubric-classes(.)"/>
+            </xsl:call-template>
+            <xsl:apply-templates/>
+            <xsl:if test="f:skips($announced)">
+                <xsl:call-template name="skip-link">
+                    <xsl:with-param name="cid" select="string($announced/@p:cid)"/>
+                </xsl:call-template>
+            </xsl:if>
+        </xsl:element>
+            <!-- This must be a real text space, not a CSS margin: copying or
+             reading a run-in rubric must not join it to the following word. -->
+        <xsl:if test="f:in-text(.) and matches(
+                      string(following-sibling::node()[self::text() or self::*]
+                             [string(.) ne ''][1]),
+                      '^[\p{L}\p{N}\p{Ps}]')">
+            <xsl:text> </xsl:text>
+        </xsl:if>
+    </xsl:template>
+
+    <!-- Every other note opens as a popover from its numbered mark. -->
+    <xsl:template match="tei:note">
+        <xsl:if test="$notes-visible">
+        <xsl:variable name="number" select="accumulator-before('note-number')"/>
+        <xsl:variable name="id" select="concat('note-', $number)"/>
+        <!-- Keep the caller with its preceding word across a soft line break. -->
+        <xsl:text>&#x2060;</xsl:text>
+        <span>
+            <xsl:call-template name="attributes">
+                <xsl:with-param name="class" select="'note-anchor'"/>
+            </xsl:call-template>
+            <span class="note-mark" aria-hidden="true"><xsl:value-of select="f:note-mark($number)"/></span>
+            <button type="button" class="note-ref" popovertarget="{$id}"
+                    aria-label="Note {$number}"/>
+            <span popover="" id="{$id}" role="note"
+                  class="note{@type ! concat(' note-', .)}">
+                <span class="note-number"><xsl:value-of select="f:note-mark($number)"/></span>
+                <xsl:apply-templates/>
+            </span>
+        </span>
+        <xsl:text>&#x2060;</xsl:text>
+        </xsl:if>
+    </xsl:template>
+
+    <!-- ── Conditional scopes ─────────────────────────────────────────────── -->
+
+    <!-- A scope's markers: the rubric that says when to read it, and a bracket (in running
+         text) or a rule (around blocks) to show how far it runs. Which of them show depends
+         on how the scope resolves; see reader.js. -->
+    <xsl:template match="j:conditional[@p:cid] | j:endConditional[@p:cid]">
+        <xsl:variable name="in-text" select="f:in-text(.)"/>
+        <xsl:variable name="opens" select="exists(self::j:conditional)"/>
+        <!-- The book's own marks are on the opener; the closer shares its scope number. -->
+        <xsl:variable name="opener" select="if ($opens) then . else key('opener', @p:cid)"/>
+        <xsl:element name="{if ($in-text) then 'span' else 'div'}">
+            <xsl:call-template name="attributes">
+                <xsl:with-param name="class"
+                                select="('cm', if ($opens) then 'cm-open' else 'cm-close',
+                                         concat('m', @p:cid),
+                                         if ($in-text) then 'cm-inline' else 'cm-block',
+                                         if ($opens and not(tei:note[@type = ('instruction', 'description')])

@@ -1,0 +1,107 @@
+{
+  "status": "APPROVED_FOCUSED_ENGLISH_CONTEXT_EXTENSION_WITH_COLLATERAL_HEBREW_HOLD",
+  "manifest_sha256": "232e313a09eff4f800a2e508657730d885baba1a0ee07af62c90161b7df0279f",
+  "manifest_path": "/tmp/yk-day/next_s660/neilah_name_context_review/manifest.json",
+  "scope": "Only the two frozen edition-restricted Englishcontextrows and originalsynthetictests +actual6Englishinvocations acrosspure/rowcopies. Doesnotapprove allnewbookNamecoverage.",
+  "actual_models": [
+    "claude-opus-5-5"
+  ],
+  "effort": "medium",
+  "review_phases": [
+    {
+      "report": "/tmp/yk-day/next_s660/neilah_name_context_review/independent_review_phase1.json",
+      "sha256": "bf7504cf5339c5de4e3508dd6a6533da828cfa7e58e71400bf66d76c45f65a7e",
+      "receipt": "/tmp/yk-day/next_s660/neilah_name_context_review/receipt.json",
+      "events_sha256": "1267cf6930d8509382320dcbeee6e2b76936f33d85f3ba412e128e9699830f9b"
+    },
+    {
+      "report": "/tmp/yk-day/next_s660/neilah_name_context_review/corpus_followup/findings.json",
+      "sha256": "990b8d607a609ad0a6f0218012a16a179b66f8bcdfc5b033bd4dcf950d505502",
+      "receipt": "/tmp/yk-day/next_s660/neilah_name_context_review/corpus_followup/receipt.json",
+      "events_sha256": "f674d89172be81509feedc198bb0df0bdcb0edd2f2e75211de60f539a2c2776d"
+    }
+  ],
+  "semantic_result": "SixnewEnglishvocatives aredirectdivineaddresses; completecompoundOurFather,ourKing endsatKing, excludescomma andpetition. Blockinitial/petitionprefixbounds andcurrentENproject isolation correct; noalgorithmchange.",
+  "actual_corpus": {
+    "compared_owned_xml": 3031,
+    "byte_identical": 3029,
+    "files_changed": 2,
+    "Name_counts_each": "33→39",
+    "new_marks": 12,
+    "existing_names_removed": false,
+    "entire_XML_C14N_identical_after_Name_stripping": true,
+    "root_audit": {
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/actual_whole_corpus_delta.json",
+      "sha256": "8dabc87a645b58535b1365e9da568fe0a569119f85dfa3918701079d6aa72b42"
+    },
+    "independent_recomputation": {
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/independent_corpus_recomputation.json",
+      "sha256": "7b686d30df23889c929b98d4166ecc176953a76638a425c3a41e4207305c8651"
+    },
+    "all_English_petitions": "38compoundinvocations eachmarkedonce;39totalNames includes standaloneking inpetition2.",
+    "inventory": "/tmp/yk-day/next_s660/neilah_name_context_review/all_invocation_inventory.json"
+  },
+  "test_evidence": {
+    "original_explicit_command": ".venv/bin/python -m pytest -v opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+    "log": "/tmp/yk-day/next_s660/neilah_name_context_review/independent_explicit_tests.log",
+    "sha256": "ffc3fba925973572772c30f615769fd398b0ada3ecf17bf84ee3ec97a1c9b7cd",
+    "result": "4explicitlycollectedtestsPASS",
+    "independent_block_initial_probes": "/tmp/yk-day/next_s660/neilah_name_context_review/independent_block_initial_probes.json",
+    "boundary_probe_result": "Bothnoninitialrestore/seal0marks, textunchanged"
+  },
+  "recommendations": [
+    "F1 (open, not implemented): change the provenance comment to cite scan 677 (printed p. 359) only, or cite s679 explicitly as a neighbouring page with no new contexts.",
+    "F2 (open, not implemented): add negative tests for non-block-initial text, e.g. 'He said: Our Father, our King, seal us …' and the restore equivalent, each expecting 0.",
+    "F3 (open, not implemented): in the seal test, assert the exact Name string ['Our Father, our King'] and that a second call returns 0. Consider parametrizing over the five s677 seal endings.",
+    "F4 (open, not implemented): add a comment to the isolation test saying it checks row scoping, not that the petition is semantically non-divine.",
+    "Manifest hygiene (open, not implemented): manifest.json still has status FROZEN_PENDING_INDEPENDENT_SEMANTIC_CODE_REVIEW, and its tests_log points to the old summary-only log. Record independent_explicit_tests.log and its sha256 there, along with the exact command line, which the log itself does not show.",
+    "Reporting nit: the delta and inventory 'text' fields show 'repentencerepentance' because they concatenate itertext of sic and corr. The XML is correct; a sic-only or corr-only view would be easier to read.",
+    "Hebrew seal coverage (carried over from phase 1, unverified): no Hebrew חָתְמֵנוּ row was seen. Check this in the Hebrew-edition review."
+  ],
+  "current_worktree_hash_check": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py",
+      "manifest_sha256": "a60570817fd7c191fe5d395cd660556e85ed2f618e6688feb57d7fd270e9d396",
+      "current_sha256": "a60570817fd7c191fe5d395cd660556e85ed2f618e6688feb57d7fd270e9d396",
+      "matches_frozen": true
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+      "manifest_sha256": "53f00d31de0301a029f31bc93c64e35683d136cbbdea37ee50cb4364238477f0",
+      "current_sha256": "2d11fd67404a55f59777f9b7963ec8c3f70eb37341f3b1c6d405ba89ae99371a",
+      "matches_frozen": false
+    }
+  ],
+  "updated_test_limit": "Currenttestfilechangedaftertheoriginalfrozenreview; thisapprovalbindsoriginal53f00d…snapshotonly. Updatedtestfollowupneededifrootwantsapprovalofnewtesthash. Contextdatahashremainedunchanged.",
+  "collateral_blocking_hold": {
+    "scope": "CurrentnewHEAvinuunit, separatefromoriginalEnglishpatch",
+    "fully_spelled_unmarked_invocations_per_copy": 13,
+    "parts": [
+      6,
+      8,
+      14,
+      15,
+      16,
+      19,
+      20,
+      21,
+      22,
+      23,
+      25,
+      26,
+      38
+    ],
+    "copies": [
+      "pure",
+      "derivedrows"
+    ],
+    "evidence": "/tmp/yk-day/next_s660/neilah_name_context_review/hebrew_invocation_coverage_hold.json",
+    "sha256": "439f7aaa313b747a50897714b36c1b1a1af6b636cc7721a84c2bd14385b85619",
+    "abbreviations_excluded": "Sourceparagraphs9/32 areliteralabbreviations andexcludedfromthe13fullyspelledhold; nosemanticclassificationofthemclaimed."
+  },
+  "limits": [
+    "Thisissemantic/code/datareview, notnewPDF/HTMLvisualapproval.",
+    "Otherfallbackprojects arenotpartof3031ownedXMLdelta; theirisolation isbyexistingprojectscopingmatcherandtests.",
+    "No code orsource dataeditedbyreviewer."
+  ]
+}

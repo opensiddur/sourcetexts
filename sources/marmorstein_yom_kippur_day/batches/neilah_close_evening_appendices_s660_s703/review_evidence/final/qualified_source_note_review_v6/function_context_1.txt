@@ -1,0 +1,136 @@
+
+#FULL opensiddur/importer/marmorstein_yom_kippur_day/continuation.py:1091–1224 validate_documentary_recipe
+def validate_documentary_recipe(recipe, sources):
+    """Check language pairings and actual emitted identities before any write."""
+    validate_printing_selections(recipe)
+    owners = {}
+    known = {}
+    for (lang, stem), root in sources.items():
+        identities = []
+        for node in root.iter():
+            identities.extend(
+                identity
+                for identity in node.get("corresp", "").split()
+                if identity.startswith("urn:x-opensiddur:text:")
+            )
+        known[(lang, stem)] = set(identities)
+        for identity in identities:
+            key = (lang, identity)
+            if key in owners:
+                raise ValueError("Duplicate source identity: " + identity)
+            owners[key] = stem
+    for (lang, stem), root in sources.items():
+        for note in root.findall(T + "standOff/" + T + "note"):
+            for target in (
+                note.get("target", "") + " " + note.get("targetEnd", "")
+            ).split():
+                local = target.startswith("#") and bool(
+                    root.xpath("//*[@xml:id=$identity]", identity=target[1:])
+                )
+                identity, project = split_project(target)
+                same_source = project is None or project == PROJECTS[lang]
+                if not local and not (same_source and identity in known[(lang, stem)]):
+                    raise ValueError(
+                        "A source note targets an absent source identity: " + target
+                    )
+    for unit in recipe["units"]:
+        validate_page_resumptions(unit)
+        if unit.get("responsive"):
+            hebrew = {
+                segment["corresp"]: segment["response_corresp"]
+                for segment in unit["languages"]["he"]
+            }
+            for segments in unit["languages"].values():
+                for segment in segments:
+                    if hebrew.get(segment["corresp"]) != segment["response_corresp"]:
+                        raise ValueError(
+                            "Responsive translation does not match its Hebrew identity"
+                        )
+    units = {unit["stem"]: unit for unit in recipe["units"]}
+    for item in recipe["order"]:
+        unit = units[item["key"]]
+        for lang in PROJECTS:
+            available = known.get((lang, item["key"]), set())
+            _target_ranges(item, unit, lang)
+            ranges = (
+                [span for span in item["ranges"] if lang in span["witnesses"]]
+                if "ranges" in item
+                else _target_ranges(item, unit, lang)
+            )
+            for span in ranges:
+                parts = span.get("parts", [{"target": span["target"]}])
+                for part in parts:
+                    included = lang in part.get(
+                        "witnesses", span.get("witnesses", PROJECTS)
+                    )
+                    exists = part["target"] in available
+                    if included and not exists:
+                        raise ValueError(
+                            "Service target is absent from its source witness: "
+                            + part["target"]
+                        )
+                    if (
+                        not included
+                        and exists
+                        and not part.get("omission_by_language", {}).get(lang)
+                    ):
+                        raise ValueError(
+                            "Service part silently omits printed source words"
+                        )
+            for span in item.get("ranges", []):
+                if lang in unit["languages"] and lang not in span["witnesses"]:
+                    targets = [
+                        part["target"]
+                        for part in span.get("parts", [{"target": span["target"]}])
+                    ]
+                    if any(target in available for target in targets) and not span.get(
+                        "omission_by_language", {}
+                    ).get(lang):
+                        raise ValueError(
+                            "Service range silently omits printed source words"
+                        )
+
+    for unit in recipe["units"]:
+        if not unit.get("responsive"):
+            continue
+        for lang in unit["languages"]:
+            root = sources[(lang, unit["stem"])]
+            expected = [
+                node.get("corresp")
+                for node in root.iter(T + "milestone")
+                if node.get("corresp")
+            ]
+            called, omitted = [], set()
+            for item in recipe["order"]:
+                if item["key"] != unit["stem"]:
+                    continue
+                spans = item.get(
+                    "ranges",
+                    [
+                        {
+                            "target": item.get(
+                                "documentary_target", unit.get("start", unit_urn(unit))
+                            ),
+                            "witnesses": list(unit["languages"]),
+                        }
+                    ],
+                )
+                for span in spans:
+                    for part in span.get("parts", [{"target": span["target"]}]):
+                        included = lang in span.get(
+                            "witnesses", PROJECTS
+                        ) and lang in part.get(
+                            "witnesses", span.get("witnesses", PROJECTS)
+                        )
+                        if included:
+                            called.append(part["target"])
+                        elif part.get("omission_by_language", {}).get(lang) or span.get(
+                            "omission_by_language", {}
+                        ).get(lang):
+                            omitted.add(part["target"])
+            if called != [unit["urn"]] and called != [
+                identity for identity in expected if identity not in omitted
+            ]:
+                raise ValueError(
+                    "Responsive service ranges omit or reorder printed words"
+                )

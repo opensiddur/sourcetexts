@@ -1,0 +1,12 @@
+Independent code and semantic review of four frozen PRIVATE candidate files versus current production baseline. Do not edit files. Use Read on manifest, patch, all four candidate files and relevant baseline portions. Current production R has NOT applied this patch. Review correctness, narrowness and meaningful tests. Two changes: normalized_xml removes physical newline+indent immediately after Hebrew maqaf ONLY when normalize_unicode=True, after divineName marking; authored ordinary spaces, normalize_unicode=False, explicit layout nodes must remain. Verse projections group quote pieces by same original p/ab/l (poetry stays separate source lines), suppress inserted separator when preceding piece ends maqaf, mark ONLY leading pb break=no. Review paragraph preservation, inline notes/conditions/aliases/ranges, sources immutable, ordinary 2piece behavior, second_half_starts scopes, actual private resolver tests. Find real concrete bugs, no speculative requests unrelated scope. Pay special attention to tree text/tail ordering, pagebreak-leading detection, distinct paragraph boundaries and final field/tail handling. Do not claim test execution: only supplied logs may establish tests. Return JSON {status:"approved"|"changes_required", findings:[{id,severity,path,line,issue,reproduction_or_evidence,proposed_minimal_fix}], tests_assessment,limits:[]}.
+Frozenfiles:
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/manifest.json
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/changes.patch
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/after/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/after/opensiddur/tests/importer/scan/test_authoring.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/after/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/after/opensiddur/importer/scan/authoring.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/before/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/before/opensiddur/tests/importer/scan/test_authoring.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/before/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
+/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/before/opensiddur/importer/scan/authoring.py

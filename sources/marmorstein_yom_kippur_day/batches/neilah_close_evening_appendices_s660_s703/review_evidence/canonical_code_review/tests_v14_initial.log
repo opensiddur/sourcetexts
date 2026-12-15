@@ -1,0 +1,289 @@
+..F.......................F.........F...F...........                                          [100%]
+=================================== FAILURES ===================================
+_ TestNeilahConclusion.test_minchah_opening_rebuild_rejects_partial_new_index_tail_before_writing _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_neilah_close.TestNeilahConclusion testMethod=test_minchah_opening_rebuild_rejects_partial_new_index_tail_before_writing>
+
+    def test_minchah_opening_rebuild_rejects_partial_new_index_tail_before_writing(
+        self,
+    ):
+        from opensiddur.importer.marmorstein_yom_kippur_day import musaf_close_minchah
+    
+        with tempfile.TemporaryDirectory() as temporary:
+            _, projects, args = self.build_chain(Path(temporary))
+            path = projects / PROJECTS["he"] / "index.xml"
+            index = etree.parse(str(path))
+            last = index.xpath("//j:transclude", namespaces=NS)[-1]
+            last.getparent().remove(last)
+            path.write_bytes(etree.tostring(index))
+            first = {p: p.read_bytes() for p in projects.rglob("*.xml")}
+            with (
+                patch.object(musaf_close_minchah, "validate", return_value=(True, [])),
+>               self.assertRaisesRegex(ValueError, "exactly once at the end"),
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            ):
+E           AssertionError: ValueError not raised
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_neilah_close.py:219: AssertionError
+----------------------------- Captured stdout call -----------------------------
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repeated_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/repeated_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repeated_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/repeated_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repeated_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/repeated_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repeated_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/repeated_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/later_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/later_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/later_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/later_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/later_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/later_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/later_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/later_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_0.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_0.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_1.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_1.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_2.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_2.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_3.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_3.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_4.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_4.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_0_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_0_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_1_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_1_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_2_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_2_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_3_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_3_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/conclusion_synthetic_4_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/conclusion_synthetic_4_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/maariv_after_yom_kippur_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/maariv_after_yom_kippur_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/moon_blessing_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/moon_blessing_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/kaddish_appendix_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/kaddish_appendix_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/memorial_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/memorial_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_closing.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_afternoon.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_closing_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/earlier_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/earlier_afternoon_service_rows.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_selichot_service.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp9foy6h_o/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+_ TestMinchahCloseNeilah.test_documentary_hierarchy_roles_gap_and_idempotent_calls _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_minchah_close_neilah.TestMinchahCloseNeilah testMethod=test_documentary_hierarchy_roles_gap_and_idempotent_calls>
+
+    def test_documentary_hierarchy_roles_gap_and_idempotent_calls(self):
+        source, projects, _ = fixture(self.directory)
+        self.enterContext(patch.object(stage, "validate", lambda xml: (True, [])))
+        args = ["--source-root", str(source), "--project-directory", str(projects)]
+        self.assertEqual(stage.main(args), 0)
+        before = {p: p.read_bytes() for p in projects.rglob("*.xml")}
+        self.assertEqual(stage.main(args), 0)
+        self.assertEqual(before, {p: p.read_bytes() for p in projects.rglob("*.xml")})
+        self.assertFalse((projects / PROJECTS["en"] / "closing.xml").exists())
+        for lang, project in PROJECTS.items():
+            for phase, (urn, stem) in stage.SERVICES.items():
+>               tree = etree.parse(str(projects / project / (stem + ".xml")))
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py:208: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/lxml/etree.pyx:3716: in lxml.etree.parse
+    ???
+src/lxml/parser.pxi:2044: in lxml.etree._parseDocument
+    ???
+src/lxml/parser.pxi:2070: in lxml.etree._parseDocumentFromURL
+    ???
+src/lxml/parser.pxi:1961: in lxml.etree._parseDocFromFile
+    ???
+src/lxml/parser.pxi:1230: in lxml.etree._BaseParser._parseDocFromFile
+    ???
+src/lxml/parser.pxi:647: in lxml.etree._ParserContext._handleParseResultDoc
+    ???
+src/lxml/parser.pxi:765: in lxml.etree._handleParseResult
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   OSError: Error reading file '/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_conclusion_service.xml': failed to load "/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_conclusion_service.xml": No such file or directory
+
+src/lxml/parser.pxi:687: OSError
+----------------------------- Captured stdout call -----------------------------
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_conclusion_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon_service_rows.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_conclusion_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmp447tpi4q/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+_ TestMinchahCloseNeilah.test_projection_is_emitted_once_and_never_added_to_either_service _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_minchah_close_neilah.TestMinchahCloseNeilah testMethod=test_projection_is_emitted_once_and_never_added_to_either_service>
+
+    def test_projection_is_emitted_once_and_never_added_to_either_service(self):
+        source, projects, spec, verse = projection_fixture(self.directory)
+        self.enterContext(patch.object(stage, "validate", lambda xml: (True, [])))
+        args = ["--source-root", str(source), "--project-directory", str(projects)]
+        self.assertEqual(stage.main(args), 0)
+        self.assertEqual(len(list(projects.rglob("synthetic_projection.xml"))), 1)
+        projected = etree.parse(
+            str(projects / PROJECTS["he"] / "synthetic_projection.xml")
+        )
+        self.assertEqual(
+            projected.xpath("//tei:milestone[@unit='verse']/@corresp", namespaces=NS),
+            [verse],
+        )
+        for project in PROJECTS.values():
+            for _, stem in stage.SERVICES.values():
+>               service = etree.parse(str(projects / project / (stem + ".xml")))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py:508: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/lxml/etree.pyx:3716: in lxml.etree.parse
+    ???
+src/lxml/parser.pxi:2044: in lxml.etree._parseDocument
+    ???
+src/lxml/parser.pxi:2070: in lxml.etree._parseDocumentFromURL
+    ???
+src/lxml/parser.pxi:1961: in lxml.etree._parseDocFromFile
+    ???
+src/lxml/parser.pxi:1230: in lxml.etree._BaseParser._parseDocFromFile
+    ???
+src/lxml/parser.pxi:647: in lxml.etree._ParserContext._handleParseResultDoc
+    ???
+src/lxml/parser.pxi:765: in lxml.etree._handleParseResult
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   OSError: Error reading file '/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_conclusion_service.xml': failed to load "/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_conclusion_service.xml": No such file or directory
+
+src/lxml/parser.pxi:687: OSError
+----------------------------- Captured stdout call -----------------------------
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/synthetic_projection.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing_service_rows.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon_service_rows.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon_service_rows.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_conclusion_service.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmpvq467rdu/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+_ TestMinchahCloseNeilah.test_standalone_predecessor_rebuild_preserves_its_conclusion _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_minchah_close_neilah.TestMinchahCloseNeilah testMethod=test_standalone_predecessor_rebuild_preserves_its_conclusion>
+
+    def test_standalone_predecessor_rebuild_preserves_its_conclusion(self):
+        source, projects, _ = fixture(self.directory)
+        self.enterContext(patch.object(stage, "validate", lambda xml: (True, [])))
+        stage.main(["--source-root", str(source), "--project-directory", str(projects)])
+        for lang, project in PROJECTS.items():
+            for phase, preserve in (("minchah_close", stage.preserve_conclusion),):
+                previous_urn, _ = stage.PREDECESSORS[phase]
+                root = preserve(provider(lang, previous_urn), lang, source, projects)
+                calls = list(root.iter(J + "transclude"))
+>               self.assertEqual(
+                    calls[-1].get("target"), stage.SERVICES[phase][0] + "@" + project
+                )
+E               AssertionError: 'urn:[13 chars]text:prayer:synthetic' != 'urn:[13 chars]text:siddur:yom_kippur/daytime/minchah/repetit[66 chars]5-en'
+E               - urn:x-opensiddur:text:prayer:synthetic
+E               + urn:x-opensiddur:text:siddur:yom_kippur/daytime/minchah/repetition/conclusion@prayerbook_for_the_day_of_atonement-marmorstein-1965-en
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py:252: AssertionError
+----------------------------- Captured stdout call -----------------------------
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/closing_service_rows.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/afternoon_service_rows.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/afternoon_service_rows.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_conclusion_service.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_service.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_service.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_service.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_service.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/index.xml
+/tmp/tmpa0xz4v_r/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/index.xml
+=========================== short test summary info ============================
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_neilah_close.py::TestNeilahConclusion::test_minchah_opening_rebuild_rejects_partial_new_index_tail_before_writing
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py::TestMinchahCloseNeilah::test_documentary_hierarchy_roles_gap_and_idempotent_calls
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py::TestMinchahCloseNeilah::test_projection_is_emitted_once_and_never_added_to_either_service
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py::TestMinchahCloseNeilah::test_standalone_predecessor_rebuild_preserves_its_conclusion
+4 failed, 48 passed, 51 subtests passed in 9.86s

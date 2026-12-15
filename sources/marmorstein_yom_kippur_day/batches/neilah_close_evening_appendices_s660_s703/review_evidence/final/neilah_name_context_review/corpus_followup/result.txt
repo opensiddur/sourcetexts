@@ -1,0 +1,55 @@
+```json
+{
+  "status": "approved_semantic_code_and_actual_corpus",
+  "manifest_sha256": null,
+  "findings": [],
+  "closed_findings": [
+    {
+      "id": "CORPUS-EFFECT-PENDING",
+      "resolution": "Closed. Both the root delta (actual_whole_corpus_delta.json) and the independent recomputation (independent_corpus_recomputation.json) report 3031 XML files compared, 3029 byte-identical and exactly 2 changed. Both changed files are in prayerbook_for_the_day_of_atonement-marmorstein-1965-en: the pure neilah_conclusion_avinu.xml and the row copy neilah_conclusion_avinu_service_rows.xml. Their before and after sha256 values agree between the two reports. I read all four snapshots. In each file the Name count goes from 33 to 39, and the only differences are six new <j:divineName>Our Father, our King</j:divineName> wrappers. In the pure file they are at part_12 (restore) and part_19 to part_23 (the five seal petitions); in the row copy they are at row_12 and row_19 to row_23. Each wrapper ends at 'King', with the comma and the petition left outside. None of the 33 existing Names was removed or changed, including the standalone 'king' in petition 2. All other words, tei:pb/milestone/note/seg structure, line breaks and the <tei:choice><tei:sic>repentence</tei:sic><tei:corr>repentance</tei:corr></tei:choice> are unchanged, and there is no conditional markup in these files. The two Hebrew owned projects did not change, so edition scope is respected."
+    },
+    {
+      "id": "F5",
+      "resolution": "Closed. In the actual XML the line-end hyphenations are already joined, with no '-' and no <lb>: 'captivity' (part/row 9, s677-b14), 'Thine inheritance.' (part/row 10, s677-b15), 'from before Thee.' (part/row 29, s679-b9) and 'Thy great compassion.' (part/row 36, s679-b16). Each block has exactly one 'Our Father, our King' Name in both the before and after snapshots, so the existing shared rows match and this patch neither causes nor depends on them."
+    },
+    {
+      "id": "F6",
+      "resolution": "Closed. Part/row 19 (s677-b24) is encoded as 'Our Father, our King, seal us in the book of good life.' with no speck character. It was unmarked before and is marked once after, in both files."
+    },
+    {
+      "id": "F7",
+      "resolution": "Closed as evidence. independent_explicit_tests.log is a pytest -v run that collected 4 items from opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py, all of which passed: test_bare_human_offices_are_not_enough, test_later_choice_does_not_hide_nominal_invocation, test_petition_register_can_change_without_losing_the_name and test_positive_context_does_not_escape_its_edition."
+    }
+  ],
+  "recommendations": [
+    "F1 (open, not implemented): change the provenance comment to cite scan 677 (printed p. 359) only, or cite s679 explicitly as a neighbouring page with no new contexts.",
+    "F2 (open, not implemented): add negative tests for non-block-initial text, e.g. 'He said: Our Father, our King, seal us …' and the restore equivalent, each expecting 0.",
+    "F3 (open, not implemented): in the seal test, assert the exact Name string ['Our Father, our King'] and that a second call returns 0. Consider parametrizing over the five s677 seal endings.",
+    "F4 (open, not implemented): add a comment to the isolation test saying it checks row scoping, not that the petition is semantically non-divine.",
+    "Manifest hygiene (open, not implemented): manifest.json still has status FROZEN_PENDING_INDEPENDENT_SEMANTIC_CODE_REVIEW, and its tests_log points to the old summary-only log. Record independent_explicit_tests.log and its sha256 there, along with the exact command line, which the log itself does not show.",
+    "Reporting nit: the delta and inventory 'text' fields show 'repentencerepentance' because they concatenate itertext of sic and corr. The XML is correct; a sic-only or corr-only view would be easier to read.",
+    "Hebrew seal coverage (carried over from phase 1, unverified): no Hebrew חָתְמֵנוּ row was seen. Check this in the Hebrew-edition review."
+  ],
+  "actual_cases_checked": [
+    "pure part_12 / rowcopy row_12 (s677-b17 restore): 0 Names before, 1 'Our Father, our King' after; sic/corr choice unchanged",
+    "pure part_19 / rowcopy row_19 (s677-b24 seal, good life; F6): 0 before, 1 after",
+    "pure part_20 / rowcopy row_20 (s677-b25 seal, merits): 0 before, 1 after",
+    "pure part_21 / rowcopy row_21 (s677-b26 seal, livelihood/sustenance, line break after the bound prefix): 0 before, 1 after",
+    "pure part_22 / rowcopy row_22 (s677-b27 seal, redemption/salvation): 0 before, 1 after",
+    "pure part_23 / rowcopy row_23 (s677-b28 seal, pardon/forgiveness): 0 before, 1 after",
+    "F5 neighbours: parts/rows 9, 10, 29, 36 have 1 compound Name before and after, unchanged",
+    "pure part_2 / rowcopy row_2: compound plus standalone 'king', unchanged; this explains 39 Name nodes over 38 compound invocations",
+    "the 31 other parts/rows: 1 compound Name each, unchanged before and after",
+    "rowcopy row_1 ('The Holy Ark is opened.' note before the seg) and row_38 ('The Holy Ark is closed.' note plus trailing milestone): unchanged",
+    "all_invocation_inventory.json: 38 petitions, each with exactly one compound invocation, 39 Name nodes in total; consistent with my reading of the after pure file"
+  ],
+  "limits": [
+    "manifest_sha256 is null because I worked with the Read tool only and could not hash anything. None of the before/after sha256 values in the reports were recomputed by me. I only checked that the reports agree with each other and that the inventory's sha256 matches the pure file's after_sha256.",
+    "I compared the four snapshots by reading them line by line, not with a byte or C14N diff. The claim that the whole XML is equal once Name tags are stripped relies on the recomputation report plus that reading.",
+    "The 3031-file audit covers the three owned projects only. The recomputation says it excludes 'unrelated fallback dependency projects'. That other editions are unaffected rests on the edition-scoped rows plus the phase-1 code reading, not on a delta of those projects.",
+    "all_invocation_inventory.json's source_xml is under final_presentation_v7/project/… rather than the corpus_followup/after snapshot. I linked them by matching sha256 only.",
+    "The verbose test log shows rootdir as the live worktree, not the frozen copies. I did not check that the tested files match the manifest sha256 values.",
+    "As instructed, I did not reread the 15k-line catalog. The matcher and row semantics rest on the phase-1 approval."
+  ]
+}
+```

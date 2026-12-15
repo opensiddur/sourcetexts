@@ -1,0 +1,56 @@
+diff --git a/opensiddur/importer/util/divine_name_context_data.py b/opensiddur/importer/util/divine_name_context_data.py
+index d73921b..a486c09 100644
+--- a/opensiddur/importer/util/divine_name_context_data.py
++++ b/opensiddur/importer/util/divine_name_context_data.py
+@@ -10,6 +10,18 @@ New contexts require semantic review; bare offices never imply God automatically
+ # not become decisions for other translations or Scripture witnesses.
+ EDITION_CONTEXT_NAMES = {
+     "prayerbook_for_the_day_of_atonement-heidenheim-1965-he": (
++        # Reviewed Neilah direct invocations, including whole epithet acronyms.
++        # Exact points and petition context keep bare offices out of this rule.
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "בַּטֵּל מַחְשְׁבוֹת", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "כַּלֵּה כָּל־צַר", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "מְחֵה וְהַעֲבֵר", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "קְרַע", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "מְחוֹק בְּרַחֲמֶֽיךָ", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "חָתְמֵֽנוּ בְּסֵֽפֶר", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "הָרֵם קֶרֶן", None, True, False, False, False),
++        ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "חָנֵּנוּ וַעֲנֵֽנוּ", None, True, False, False, False),
++        ("he", "", "אָ״מַ", "כַּלֵּה דֶּֽבֶר", None, True, False, False, False),
++        ("he", "", "אָ׳מַ", "עֲשֵׂה לְמַֽעַן בָּאֵי", None, True, False, False, False),
+         (
+             "he",
+             "ָּה וּבְתַחֲנוּנִים. לְחַלּוֹת וּלְחַנֵּן פְּנֵי",
+@@ -832,6 +844,32 @@ EDITION_CONTEXT_NAMES = {
+         ("he", "אל", "מלך", "יושב וכו׳.", None, False, False, False, False),
+     ),
+     "prayerbook_for_the_day_of_atonement-marmorstein-1965-en": (
++        # Direct divine address in the daytime Neilah witness (scans677/679).
++        # Bound to the petition prefix, so a later sic/corr or the seal formula
++        # does not hide the already nominal compound Name. Other editions do not
++        # inherit these positive readings.
++        (
++            "en",
++            "",
++            "Our Father, our King",
++            ", restore us in complete ",
++            None,
++            True,
++            False,
++            False,
++            False,
++        ),
++        (
++            "en",
++            "",
++            "Our Father, our King",
++            ", seal us in the book of ",
++            None,
++            True,
++            False,
++            False,
++            False,
++        ),
+         (
+             "en",
+             "book of life for Thy sake, O living God. O King,",

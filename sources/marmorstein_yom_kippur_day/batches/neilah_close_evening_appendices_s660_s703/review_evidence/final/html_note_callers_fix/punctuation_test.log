@@ -1,0 +1,110 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_ TestNoteCallerLayout.test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose _
+
+self = <opensiddur.tests.exporter.test_html_note_layout.TestNoteCallerLayout testMethod=test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose>
+
+    def test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose(self):
+        body = "".join(
+            f'<tei:div xml:lang="{lang}"><tei:p xml:id="{lang}">{prefix} '
+            f'<tei:seg xml:id="{lang}-word">{word}</tei:seg>'
+            '<tei:note type="commentary">A popover explanation.</tei:note>'
+            f" {suffix}</tei:p></tei:div>"
+            for lang, prefix, word, suffix in (
+                (
+                    "en",
+                    "These words introduce the final",
+                    "petition",
+                    "and continue afterward.",
+                ),
+                ("he", "אלה הדברים שלפני המלה", "תפילה", "ואלה הדברים שלאחריה."),
+            )
+        )
+        rendered = etree.tostring(_render(body), encoding="unicode", method="html")
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            page = base / "fixture.html"
+            page.write_text(
+                '<!doctype html><meta charset="utf-8"><style>'
+                + CSS.read_text()
+                + "body{font:20px serif;} .os-book{margin:0;padding:0;} "
+                + "p{font-size:20px;line-height:32px;} [lang=he]{direction:rtl;}"
+                + '</style><main class="os-book">'
+                + rendered
+                + """</main><script>
+                const result={failures:[],wrapped:0,checked:0};
+                for (const lang of ['en','he']) {
+                  const p=document.querySelector('section[lang='+lang+'] p'), word=p.querySelector('.seg');
+                  const button=p.querySelector('.note-ref'), mark=p.querySelector('.note-mark')||button;
+                  for (let width=120;width<=390;width++) {
+                    p.style.width=width+'px';
+                    const w=word.getBoundingClientRect(), b=button.getBoundingClientRect();
+                    result.checked++;
+                    const m=mark.getBoundingClientRect();
+                    const tail=p.querySelector('.note-anchor').nextSibling;
+                    const range=document.createRange();range.setStart(tail,0);range.setEnd(tail,1);
+                    const colon=range.getBoundingClientRect();
+                    if (lang==='he' ? colon.right>m.left+1 : colon.left<m.right-1)
+                      result.failures.push({lang,width,punctuation:'wrong visual order'});
+                    const hit=document.elementFromPoint(m.left+m.width/2,m.top+m.height/2);
+                    if (hit!==button) result.failures.push({lang,width,hit:'misses native button'});
+                    if (b.left>m.left+1||b.right<m.right-1||b.bottom<m.top||b.top>m.bottom)
+                      result.failures.push({lang,width,hitArea:'misses marker'});
+                    if (p.scrollWidth>width+1) result.failures.push({lang,width,overflow:p.scrollWidth});
+                    if (!(b.top <= w.bottom && b.bottom >= w.top))
+                      result.failures.push({lang,width,word:w.toJSON(),caller:b.toJSON()});
+                    if (p.getBoundingClientRect().height>48) result.wrapped++;
+                  }
+                  button.focus();
+                  if (document.activeElement!==button) result.failures.push({lang,focus:'lost'});
+                  button.click();
+                  if (!p.querySelector('[popover]').matches(':popover-open'))
+                    result.failures.push({lang,popover:'did not open'});
+                  p.querySelector('[popover]').hidePopover();
+                }
+                const pre=document.createElement('pre');pre.id='metrics';
+                pre.textContent=JSON.stringify(result);document.body.append(pre);
+                </script>""",
+                encoding="utf-8",
+            )
+            run = subprocess.run(
+                [
+                    CHROME,
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-dev-shm-usage",
+                    "--disable-background-networking",
+                    "--no-proxy-server",
+                    "--disable-extensions",
+                    "--disable-component-update",
+                    "--no-first-run",
+                    "--timeout=10000",
+                    "--virtual-time-budget=1000",
+                    "--user-data-dir=" + str(base / "chrome"),
+                    "--dump-dom",
+                    page.as_uri(),
+                ],
+                check=True,
+                text=True,
+                capture_output=True,
+                timeout=90,
+            )
+            metrics = json.loads(
+                html.fromstring(run.stdout).get_element_by_id("metrics").text
+            )
+            self.assertEqual(metrics["checked"], 542)
+            self.assertGreater(metrics["wrapped"], 400)
+>           self.assertEqual(metrics["failures"], [])
+E           AssertionError: Lists differ: [{'lang': 'en', 'width': 120, 'punctuation[7591 chars]er'}] != []
+E           
+E           First list contains 114 additional elements.
+E           First extra element 0:
+E           {'lang': 'en', 'width': 120, 'punctuation': 'wrong visual order'}
+E           
+E           Diff is 7985 characters long. Set self.maxDiff to None to see it.
+
+opensiddur/tests/exporter/test_html_note_layout.py:111: AssertionError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/exporter/test_html_note_layout.py::TestNoteCallerLayout::test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose
+1 failed in 0.77s

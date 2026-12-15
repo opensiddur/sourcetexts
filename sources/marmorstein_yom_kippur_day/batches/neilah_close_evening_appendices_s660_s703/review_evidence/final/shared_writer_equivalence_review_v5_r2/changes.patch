@@ -1,0 +1,207 @@
+--- V4/opensiddur/importer/scan/authoring.py
++++ V5r2/opensiddur/importer/scan/authoring.py
+@@ -713,13 +713,70 @@
+ 
+ 
+ def _canonical(text):
+-    """XML in canonical form, ignoring the declaration, attribute order and whitespace-only
+-    text between elements; None if `text` is not XML."""
++    """Canonical XML, ignoring only known structural-container indentation.
++
++    Whitespace between inline children can separate words or punctuation. Keep
++    it in mixed or unknown content, including explicit xml:space preservation.
++    Return None if `text` is not XML.
++    """
+     try:
+-        parser = etree.XMLParser(remove_blank_text=True)
++        parser = etree.XMLParser(remove_blank_text=False)
+         root = etree.fromstring(text.encode("utf-8"), parser)
+     except etree.XMLSyntaxError:
+         return None
++    t = "{" + TEI + "}"
++    # These TEI header/metadata containers have discrete element-only fields.
++    metadata = {
++        t + name
++        for name in (
++            "TEI",
++            "teiHeader",
++            "fileDesc",
++            "titleStmt",
++            "editionStmt",
++            "publicationStmt",
++            "sourceDesc",
++            "encodingDesc",
++            "profileDesc",
++            "respStmt",
++            "availability",
++            "standOff",
++        )
++    }
++    containers = {
++        t + name
++        for name in ("text", "front", "body", "back", "div", "lg", "list", "listBibl")
++    }
++    blocks = containers | {
++        t + name
++        for name in ("head", "p", "ab", "l", "item", "bibl", "note", "milestone", "pb")
++    }
++    for node in root.iter():
++        if node.tag not in metadata | containers:
++            continue
++        space = next(
++            (
++                ancestor.get(XML + "space")
++                for ancestor in (node, *node.iterancestors())
++                if ancestor.get(XML + "space") is not None
++            ),
++            None,
++        )
++        if space == "preserve":
++            continue
++        if re.search(r"[^ \t\r\n]", node.text or "") or any(
++            re.search(r"[^ \t\r\n]", child.tail or "") for child in node
++        ):
++            continue
++        if node.tag in containers and any(
++            isinstance(child.tag, str) and child.tag not in blocks for child in node
++        ):
++            continue
++        if node.text:
++            node.text = None
++        for child in node:
++            if child.tail:
++                child.tail = None
+     return etree.tostring(root, method="c14n2")
+ 
+ 
+@@ -737,7 +794,9 @@
+ 
+     For importers whose committed output holds more than they can regenerate, so that a run
+     reproduces what it owns and cannot silently discard the rest. An existing XML file that
+-    differs only in serialization (declaration, attribute order, indentation) is equivalent.
++    differs only in declaration, attribute order or indentation inside known TEI
++    element-only containers is equivalent. Mixed or unknown content and explicit
++    xml:space preservation retain whitespace significance.
+     Comparing with what is on disk now, not with a recorded hash, means a legitimate later
+     edit never makes the importer refuse to run; it only keeps the edit from being
+     overwritten unawares.
+@@ -767,8 +826,9 @@
+ 
+     With ``overwrite=False``, refuse (writing nothing) when the set would change or remove
+     an existing file: see :func:`refuse_changes`. Either way, a file that is already
+-    equivalent (differing only in serialization) is left as it is, so that an overwrite
+-    changes only the files whose content changes.
++    equivalent (differing only in declaration, attribute order or indentation in
++    known TEI element-only containers) is left as it is. Meaningful mixed-content
++    whitespace is a content change, including when overwrite is enabled.
+     """
+     prepared = []
+     for path, root in documents:
+--- V4/opensiddur/tests/importer/scan/test_authoring.py
++++ V5r2/opensiddur/tests/importer/scan/test_authoring.py
+@@ -781,17 +781,102 @@
+         with TemporaryDirectory() as tmp:
+             path = Path(tmp) / "same.xml"
+             committed = (
+-                '<?xml version="1.0" encoding="UTF-8"?>\n<root b="2"   a="1">\n'
+-                "  <child>text</child>\n</root>\n"
++                f'<?xml version="1.0" encoding="UTF-8"?>\n<div xmlns="{a.TEI}" b="2"   a="1">\n'
++                "  <p>text</p>\n</div>\n"
+             )
+             path.write_text(committed, encoding="utf-8")
+-            parent = etree.fromstring('<root a="1" b="2"><child>text</child></root>')
++            parent = etree.fromstring(
++                f'<div xmlns="{a.TEI}" a="1" b="2"><p>text</p></div>'
++            )
+             a.write_documents(
+                 [(path, parent)],
+                 validator=Mock(return_value=(True, [])),
+                 overwrite=False,
+             )
+             self.assertEqual(path.read_text(encoding="utf-8"), committed)
++
++    def test_equivalence_preserves_mixed_inline_word_and_punctuation_spaces(self):
++        for tag in ("p", "seg", "l", "note", "head", "title", "bibl"):
++            for inline in ("seg", "j:divineName"):
++                with self.subTest(tag=tag, inline=inline):
++                    spaced = (
++                        f'<{tag} xmlns="{a.TEI}" xmlns:j="{a.J}">'
++                        f"<{inline}>word</{inline}> <seg>:</seg></{tag}>"
++                    )
++                    joined = spaced.replace(f"</{inline}> <seg>", f"</{inline}><seg>")
++                    self.assertFalse(a._same(spaced, joined))
++                    self.assertFalse(a._same(joined, spaced))
++
++    def test_equivalence_preserves_unknown_context_and_explicit_space(self):
++        for opening in (
++            "<root>",
++            f'<div xmlns="{a.TEI}" xml:space="preserve">',
++        ):
++            closing = "</root>" if opening == "<root>" else "</div>"
++            spaced = opening + "<p>A</p> <p>B</p>" + closing
++            joined = spaced.replace("</p> <p>", "</p><p>")
++            self.assertFalse(a._same(spaced, joined))
++        for space in ("\u00a0", "\u2009"):
++            spaced = f'<div xmlns="{a.TEI}"><p>A</p>{space}<p>B</p></div>'
++            joined = spaced.replace(space, "")
++            self.assertFalse(a._same(spaced, joined))
++
++    def test_writer_applies_inline_space_changes_in_both_directions(self):
++        for tag in ("p", "seg", "l", "note", "head", "title", "bibl"):
++            for inline in ("seg", "j:divineName"):
++                for leading in (None, "Prefix "):
++                    for old_space, new_space in ((" ", None), (None, " ")):
++                        with self.subTest(
++                            tag=tag, inline=inline, leading=leading, new_space=new_space
++                        ):
++                            root = etree.fromstring(
++                                f'<{tag} xmlns="{a.TEI}" xmlns:j="{a.J}">'
++                                f"<{inline}>word</{inline}><seg>:</seg></{tag}>"
++                            )
++                            root.text = leading
++                            # A later text tail prevents formatter indentation while
++                            # keeping the first child inline: the old blank-stripping
++                            # parser wrongly discarded this earlier word separator.
++                            root[-1].tail = " suffix"
++                            root[0].tail = old_space
++                            with TemporaryDirectory() as tmp:
++                                path = Path(tmp) / "mixed.xml"
++                                path.write_text(
++                                    a.normalized_xml(root), encoding="utf-8"
++                                )
++                                root[0].tail = new_space
++                                expected = a.normalized_xml(root)
++                                a.write_documents(
++                                    [(path, root)],
++                                    validator=Mock(return_value=(True, [])),
++                                )
++                                self.assertEqual(
++                                    path.read_text(encoding="utf-8"), expected
++                                )
++                                written = etree.parse(str(path)).getroot()
++                                self.assertEqual(
++                                    written[0].tail,
++                                    new_space,
++                                )
++
++    def test_equivalence_limits_indentation_to_safe_known_containers(self):
++        compact = (
++            f'<teiHeader xmlns="{a.TEI}"><fileDesc><titleStmt>'
++            "<title>T</title><respStmt><resp>R</resp><name>N</name>"
++            "</respStmt></titleStmt></fileDesc></teiHeader>"
++        )
++        indented = etree.tostring(
++            etree.fromstring(compact), encoding="unicode", pretty_print=True
++        )
++        self.assertTrue(a._same(compact, indented))
++        mixed = f'<div xmlns="{a.TEI}"><p>A</p> <seg>B</seg></div>'
++        self.assertFalse(a._same(mixed, mixed.replace("</p> <seg>", "</p><seg>")))
++        preserved = (
++            f'<div xmlns="{a.TEI}" xml:space="preserve">'
++            '<div xml:space="default">\n <p>A</p>\n</div></div>'
++        )
++        compact_inner = preserved.replace(">\n <p>", "><p>").replace("</p>\n<", "</p><")
++        self.assertTrue(a._same(preserved, compact_inner))
+ 
+     def test_without_overwrite_a_text_change_is_not_equivalent(self):
+         with TemporaryDirectory() as tmp:

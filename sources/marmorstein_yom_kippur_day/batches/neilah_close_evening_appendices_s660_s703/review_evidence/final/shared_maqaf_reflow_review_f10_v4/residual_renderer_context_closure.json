@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "scope": "Resolve residual reviewer uncertainty about provenance-pb placement and downstream word spacing",
+  "marker_context": "Read _marker_at full function: _source_page_at copied only for corresp-bearing reusable start marker, inserted immediatelyafter same marker; originalphysicalpb stays. Sourcepagecopy root has no text/tail and exclusionofbreak affects metadata only. NewactualprivateDBtest resolvesfullverse/a/b/adonai_adonai exactwords+pagecontext, originalsource byteunchanged.",
+  "renderers": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/html/html.xslt",
+      "sha256": "fca7d406c962005d31b753e83b2c6a735666f1335e85e3f66f2f5b85a32845c0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/tex/reledmac.xslt",
+      "sha256": "ff99efb3a17bee1dfea37a985274dd0e5be15144d798343d18a778a156a68e0f"
+    }
+  ],
+  "inspection": "Recursive rg across entireopensiddur/exporter foundno @break or get(break) handling. HTMLpb templates440\u2013462 emitemptyspan/anchor, no textspace; TeXpb leaves3335 and emit3916 onlydropmarker or emitmargincommand, no break-dependentwordseparator. Thus missing@break onresumedprovenancemarker cannottriggerhypothesizednewwordgap in currentexporters. No unsupportedgeneralclaimaboutotherexternalrenderers."
+}

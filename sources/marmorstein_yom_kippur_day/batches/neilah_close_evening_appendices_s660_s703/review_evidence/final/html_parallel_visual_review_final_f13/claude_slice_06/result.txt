@@ -1,0 +1,29 @@
+```json
+{
+  "decision": "approved_html_visual_slice",
+  "blockers": [],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-repairs/documentary_parallel-390-note78-colon.png",
+      "observed_content": "Mobile (390px) documentary parallel view of the Al Chet ('ועל חטאים ש״ח עליהם…') supplementary list. The 'Contents'/'Settings' toolbar is at the top. Directly under it is the end of a brown English rubric, '…communities the order below the line is followed).'; its first line is partly behind the toolbar because of the scroll position. Below that are stacked, ruled Hebrew-then-English pairs: 'ועל חטאים ש״ח עליהם אשם ודאי ותלוי:' / 'And for the sins for which we owe a guilt-offering for certain or doubtful offences'; 'מכת מרדות:' / 'incurred blows of chastisement'; 'מלקות ארבעים:' / 'incurred forty blows'; 'מיתה בידי שמים:' / 'incurred death at the hands of Heaven'; then the repaired row 'ועל חטאים ש״ח עליהם כרת וערירי¹⁰¹:' / 'And for the sins for which we have incurred extermination and childlessness'. In that row, the orange superscript note caller 101 (the parallel-book number for this occurrence; the filename refers to it as note78) sits after וערירי, and the colon follows the caller directly, with no detached word-space gap and no wrap onto a separate line. Next come the brown Yiddish rubric 'אין פפד״מ אונד מעהרערן געמיינדען ווירד נאך דיעזער אָרדנונג געבעטעט. ↓' and the brown English rubric '(In Frankfurt a. M. and several congregations the following order is said:) ↓', each a right-to-left or left-to-right block in its own correct direction. Then the alternate-order pairs: 'שאנו חייבים עליהם אשם:' / 'guilt-offering'; 'אשם תלוי:' / 'guilt-offering for doubtful offences'; 'כרת:' / 'incurred extermination'. The last Hebrew line, 'מיתה בידי שמים:', is cut off by the bottom of the viewport, which is ordinary scroll clipping.",
+      "assessment": "Pass at native legibility. The caller-and-colon sequence now looks attached, matching the colons that end the neighbouring rows, so the F10 detached-colon gap is not visible. Every Hebrew clause is paired with the English translation that matches it (ודאי ותלוי = certain or doubtful; מרדות = chastisement; מלקות ארבעים = forty blows; כרת וערירי = extermination and childlessness; אשם תלוי = doubtful offences). Each Hebrew row is followed by its English row, as the mobile order requires. There is no horizontal overflow and no text collision. The two Frankfurt rubrics keep their separate printed wordings and the ↓ pointers. The small space between וערירי and the superscript caller fits normal caller placement, but at native size I cannot measure whether it is a real word space or just glyph sidebearing. I am not treating it as a blocker."
+    }
+  ],
+  "checks": [
+    "Read all four required paths. The frozen scan guide was read in full (lines 1–1185, in two reads), including 'After extracting an inline alternative into apparatus … colon-only continuation … use the existing explicit join boundary'.",
+    "The F10 review.json shows two held findings: inherited_note78_colon_join and haftarah_citation_only_row. Only the colon repair image is assigned to this slice.",
+    "Colon adjacency: the colon appears directly after caller 101 on the same line, with no visible word-space gap, which is consistent with the join_next repair.",
+    "Bilingual clause alignment: 9 visible Hebrew/English pairs, all complete clauses, with no half-sentence split across a row gap.",
+    "Mobile layout: Hebrew comes before its matching English, divider rules sit only between real pairs, there are no empty marker-only rows, and nothing overflows past 390px.",
+    "Rubric direction: the Yiddish rubric is right-to-left, the English rubric is left-to-right, and their parentheses and colon are in the right places.",
+    "Documentary text: the abbreviation ש״ח is kept unchanged in each Hebrew row, and no correction popup is visible or expected.",
+    "The toolbar clipping at the top and the last line cut off at the bottom are viewport scroll edges. I have not guessed at the missing text."
+  ],
+  "limits": [
+    "This slice contains one image: the 390px parallel repair shot. I did not see the 1280px or Hebrew-only colon images, the Haftarah 111/112 citation-attachment repair images, the Contents landings, navigation shots, popup-note shots or expanded-route shots, so I make no finding about them.",
+    "I had no DOM or copied-text access for this slice. I can see that the colon looks adjacent, but I have not verified in the DOM that there is no whitespace text node between the caller and the colon.",
+    "The image could not be enlarged beyond native size, so I could not measure the exact gap between וערירי and its caller at the subpixel level.",
+    "Not reviewed: PDF, full-batch acceptance, all 703 native HTML views, or Hebrew pointing checked against the scan."
+  ]
+}
+```

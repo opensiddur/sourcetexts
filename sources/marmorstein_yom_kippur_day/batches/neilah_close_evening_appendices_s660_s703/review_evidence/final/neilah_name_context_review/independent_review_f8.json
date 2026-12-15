@@ -1,0 +1,194 @@
+{
+  "status": "APPROVED_COMBINED_EN_HE_NAME_SEMANTICS_CODE_AND_ACTUAL_F8_CORPUS",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/neilah_name_context_review/manifest_v3.json",
+    "sha256": "21547350783d553f366d7e117889b0f574d72ed686690baf2455efc6c3363562"
+  },
+  "frozen_code_and_tests": [
+    {
+      "path": "opensiddur/importer/util/divine_name_context_data.py",
+      "sha256": "d222b8f0b23b2821952c9febd6cf6dcfb9a10729b9acf084d6dfaa972992f679",
+      "frozen_and_live_match": true
+    },
+    {
+      "path": "opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+      "sha256": "ac7e69f85d0b116177fb91cefb3e48db87922efc03bebf638b21f76557000883",
+      "frozen_and_live_match": true
+    }
+  ],
+  "F8_frozen_inputs": {
+    "status": "PASS",
+    "manifest": "/tmp/yk-day/next_s660/final_presentation_v8/input_manifest.json",
+    "manifest_sha256": "fdf00d5462c9f1d0b442651656e17877e085b335f8fd5031952746ade37b06be",
+    "all_inputs_verified": 4919,
+    "mismatch": []
+  },
+  "actual_models": [
+    "claude-opus-5-5"
+  ],
+  "effort": "medium",
+  "scope": "2English +8fullywrittenHebrewpetitionprefixcontexts +2literalwholeepithetacronymcontexts inexisting sharededition-scopedcatalog; sharedmatcher algorithmunchanged.",
+  "semantic_decisions": [
+    "EverycoveredAvinuMalkenu invocation isdirectdivineaddress, andthecompoundNameendsatKing/מלכנו, beforepetitiontext.",
+    "Hebrewsourceabbreviations אָ״מַ and אָ׳מַ abbreviateONLYthewholedivineepithet inactualrecitedpetitions; markwholeliteralacronym, no@type, noexpansion orpunctuation/pointnormalization. Theseare notsingleNameletters withinmixedprayeracronyms suchasבא״י.",
+    "Edition+block-initial bounds and specificpetitionprefixes avoidbarehuman-office inference and later-tail/spelling/choice dependence."
+  ],
+  "review_phases": [
+    {
+      "kind": "v3code_and_actualHEsource676_678",
+      "report": "/tmp/yk-day/next_s660/neilah_name_context_review/hebrew_followup_v3/findings.json",
+      "sha256": "4e35db2fb5f04156d4d4c679d419834b2b0cac453379ebbe70865a0538c1019e",
+      "receipt": "/tmp/yk-day/next_s660/neilah_name_context_review/hebrew_followup_v3/receipt.json",
+      "receipt_sha256": "ead22f95dfb6b29128cf4945a43cf5e6f351fee4480b0b4480a94d43f759b0c1",
+      "events_sha256": "4a263846f02c65d554367b1b136a613d2e2ab5eb005d92676e80b633c4ac42ce"
+    },
+    {
+      "kind": "actualF8corpus_and_priorclosedsourcecheck",
+      "report": "/tmp/yk-day/next_s660/neilah_name_context_review/f8_corpus_closure/findings.json",
+      "sha256": "7cc8e40919eb084b0839fa21e78b42554a9d5d8f5b0c7f421579ac301ee7c6dd",
+      "receipt": "/tmp/yk-day/next_s660/neilah_name_context_review/f8_corpus_closure/receipt.json",
+      "receipt_sha256": "40a585ec9bcd81775eaa3d531a02b1d43ef9a95acbc811fbe7f827082e9cbf0f",
+      "events_sha256": "6960bd0fc7ea5224de138cfdc2688df35bc8354556adc09d7c3eb2a0105941e1"
+    }
+  ],
+  "Read_coverage": "Allassignedv3andF8closurefiles/images successfullyRead; nofallback, no missingRead. Priorfullsharedmatcher review retained via exact byteequivalence.",
+  "whole_owned_corpus": {
+    "files": 3031,
+    "byte_identical": 3027,
+    "changed_files": [
+      {
+        "file": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_conclusion_avinu.xml",
+        "before_sha256": "f12796aa5d69696d5bd08e247b12e7b25165378ddc4ec1e32bc53a117095e057",
+        "after_sha256": "8fe5c5057ac92fa8c78985bff46e9e8f95743d47fc04ff83aeaae241c79701a4",
+        "Name_count_before": 24,
+        "Name_count_after": 39,
+        "added": [
+          {
+            "text": "אָבִֽינוּ מַלְכֵּֽנוּ",
+            "attrs": [],
+            "count": 13
+          },
+          {
+            "text": "אָ״מַ",
+            "attrs": [],
+            "count": 1
+          },
+          {
+            "text": "אָ׳מַ",
+            "attrs": [],
+            "count": 1
+          }
+        ],
+        "no_existing_Name_removed": true,
+        "entire_XML_C14N_equal_after_Name_stripping": true
+      },
+      {
+        "file": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_conclusion_avinu_service_rows.xml",
+        "before_sha256": "0423f5090462090d9c07cecb6b632a1a62921adebc7f5e87b8120b1b1cadd5fa",
+        "after_sha256": "72e24bd3bc26a4cef8e462bc2749445e9d29d065f23c50a521a9c71d39adc03b",
+        "Name_count_before": 24,
+        "Name_count_after": 39,
+        "added": [
+          {
+            "text": "אָבִֽינוּ מַלְכֵּֽנוּ",
+            "attrs": [],
+            "count": 13
+          },
+          {
+            "text": "אָ״מַ",
+            "attrs": [],
+            "count": 1
+          },
+          {
+            "text": "אָ׳מַ",
+            "attrs": [],
+            "count": 1
+          }
+        ],
+        "no_existing_Name_removed": true,
+        "entire_XML_C14N_equal_after_Name_stripping": true
+      },
+      {
+        "file": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_conclusion_avinu.xml",
+        "before_sha256": "4b0406a85fd17a381cd980c857417ea57aec8cc3fbb9a557a9a0ebdc992dcbf1",
+        "after_sha256": "ff9af762f56422b1adb5fbcfe3bb2efbba2891b8b1b9a044ae0739f971340238",
+        "Name_count_before": 33,
+        "Name_count_after": 39,
+        "added": [
+          {
+            "text": "Our Father, our King",
+            "attrs": [],
+            "count": 6
+          }
+        ],
+        "no_existing_Name_removed": true,
+        "entire_XML_C14N_equal_after_Name_stripping": true
+      },
+      {
+        "file": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/neilah_conclusion_avinu_service_rows.xml",
+        "before_sha256": "23f82ac19ea57d8d6798d89e0bfee58bd03a7ef0df09364a938d247f6701a15e",
+        "after_sha256": "286e5510f4ce4cbd50c296d079cd4038aab6c66642227276de76f3426aa3f89d",
+        "Name_count_before": 33,
+        "Name_count_after": 39,
+        "added": [
+          {
+            "text": "Our Father, our King",
+            "attrs": [],
+            "count": 6
+          }
+        ],
+        "no_existing_Name_removed": true,
+        "entire_XML_C14N_equal_after_Name_stripping": true
+      }
+    ],
+    "expected_delta": "2HEpure/rowfiles24→39each(+13fullName+2acronyms);2ENpure/rowfiles33→39each(+6).",
+    "existing_Name_removals": 0,
+    "other_XML_changes": 0,
+    "preservation_method": "Independentlyrecomputed CounterexactName/text/attr delta plus ENTIREXMLC14N equality afterName-tag stripping; allwords,points,choices,notes,milestones,conditionaltrees preserved.",
+    "all_four_files": "38invocations eachmarkedexactlyonce;39totalNames inclstandaloneking/מלך inpetition2.",
+    "independent_evidence": {
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/independent_corpus_recomputation_f8.json",
+      "sha256": "11c0f683d2dcbaa99d96aae4096ae1c019758561693b8639fd7ad16a605de632"
+    },
+    "root_evidence": {
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/actual_whole_corpus_delta_f8.json",
+      "sha256": "68cfeefa8fe449249eed33ab9acf57c4e98f169a14524000571b2c07178238d8"
+    },
+    "earlier_accepted_or_other_owned_files_changed": false
+  },
+  "source_punctuation_hold_closed": {
+    "question": "s678_q03",
+    "decision": "Originalindividuallydedicatedimage-adjudication alreadyclosedasone raisedtick/אָ׳מַ; same original/currentJPEG SHA, exact preflighted enlargedcrop rechecked natively andbyClaudeF8closure.",
+    "source_sha256": "b70366feb2e1bc4a113172ba38f239cb8ecd6810bdc56cba0be3aa97c82c8506",
+    "evidence": "/tmp/yk-day/next_s660/neilah_name_context_review/f8_corpus_closure/s678_q03_prior_closed_adjudication.json",
+    "crop": "/tmp/yk-day/next_s660/neilah_name_context_review/f8_corpus_closure/s678_target.png",
+    "new_source_transcription_changes": false
+  },
+  "tests": {
+    "shared_parent_run": "164Name/contexttestsPASS perneilah_name_context_tests_v3.log",
+    "independent_command": ".venv/bin/python -m pytest -v opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+    "independent_result": "8methods+16subtestsPASS",
+    "log": "/tmp/yk-day/next_s660/neilah_name_context_review/hebrew_followup_v3/independent_tests.log",
+    "sha256": "90c19ef3d104af9f34cd07a5672612e89dcba459a6087ce34813bb23e3888fd9",
+    "live_and_frozen_test_code_sha_verified": true
+  },
+  "closed_holds": [
+    "13fullywrittenHEinvocationspercopy",
+    "2wholeepithetacronymspercopy",
+    "all6Englishinvocationspercopy",
+    "sourcegeresh/gershayimuncertaintyfromlow-resolutioncode-reviewview",
+    "wholecorpuspositive-onlyeffects",
+    "updatedtestfilevsoriginalreviewhash"
+  ],
+  "blocking_findings": [],
+  "remaining_nonblocking_recommendations": [
+    "Provenance/commentwording andpending-manifest-status fields arehygiene, notsemantic/code defects; source/code/datahashesareexplicitlyboundhere.",
+    "Additionalexhaustivenegativepattern-fixtures forindividualacronyms orotherHEpetitions could supplementalreadytestedsharedbounds, butactualwhole-corpusdelta showsnoout-of-scopepositive."
+  ],
+  "limits": [
+    "Semantic/code/dataapprovalONLY, notfinalPDF/HTMLpresentationapproval.",
+    "3031ownedXMLauditisindependent;otherfallbackprovidersarenotmodifiedbyimporterandareseparatelyincludedinall4919inputSHAverification.",
+    "Alloldrawreadings/reviewfindings/HEholdreportsremainimmutablehistory; thisF8report supersedespriorNameholdforcurrentfrozenv3/F8 inputs.",
+    "No sourceorproductioncodeeditedbyreviewer."
+  ]
+}

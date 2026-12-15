@@ -1,0 +1,138 @@
+
+# FULL function test_resumed_half_verse_pages_do_not_inherit_physical_word_break, original opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py:962–1035
+    def test_resumed_half_verse_pages_do_not_inherit_physical_word_break(self):
+        verse = "urn:x-opensiddur:text:bible:exodus/34/6"
+        context = ROOT_URN + "/synthetic_half_projection"
+        project = PROJECTS["he"]
+        root = etree.fromstring(
+            f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
+            "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
+            "<text><body><div><p>Excluded. "
+            f'<seg type="quotation" source="{verse}">ראש־</seg>'
+            f'<seg type="quotation" source="{verse}">'
+            '<pb facs="https://example.org/2" break="no"/>שם rest</seg>'
+            " Excluded.</p></div></body></text></TEI>"
+        )
+        before = etree.tostring(root)
+        spec = {
+            "stem": "projection",
+            "source_key": "source",
+            "verse": verse,
+            "context": context,
+            "languages": ["he"],
+            "second_half_starts": {"he": "rest"},
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            documents = append_verse_projections(
+                [(directory / project / "source.xml", root)],
+                {"canonical_verse_projections": [spec]},
+                directory,
+            )
+            path, projected = documents[-1]
+            pages = list(projected.iter(T + "pb"))
+            self.assertEqual([page.get("break") for page in pages], ["no", None, None])
+            self.assertEqual(
+                [page.get("facs") for page in pages], ["https://example.org/2"] * 3
+            )
+            with ReferenceDatabase(directory / "private.sqlite") as database:
+                path.parent.mkdir(parents=True)
+                path.write_bytes(etree.tostring(projected))
+                database.index_file(path, project, path.name)
+                for identity, expected in [
+                    (verse, "ראש־שם rest"),
+                    (verse + "/a", "ראש־שם"),
+                    (verse + "/b", "rest"),
+                    (verse + "/adonai_adonai", "שם"),
+                ]:
+                    with self.subTest(identity=identity):
+                        [mapping] = UrnResolver(database).resolve(
+                            identity + "@" + project
+                        )
+                        state = LinearData(
+                            xml_cache=XMLCache(directory),
+                            project_priority=[project],
+                            annotation_projects=[],
+                        )
+                        nodes = ExternalCompilerProcessor(
+                            project,
+                            mapping.file_name,
+                            mapping.element_path,
+                            mapping.end_element_path or mapping.element_path,
+                            include_tail_after_end=mapping.end_includes_tail,
+                            linear_data=state,
+                            reference_database=database,
+                        ).process()
+                        text = "".join(
+                            "".join(n.itertext()) + (n.tail or "") for n in nodes
+                        )
+                        self.assertEqual(text.strip(), expected)
+                        self.assertNotIn("Excluded", text)
+                        self.assertTrue(
+                            any(
+                                node.tag == T + "pb" for n in nodes for node in n.iter()
+                            )
+                        )
+        self.assertEqual(etree.tostring(root), before)
+
+# FULL function test_same_paragraph_quote_continuation_joins_across_a_page_marker, original opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py:1037–1096
+    def test_same_paragraph_quote_continuation_joins_across_a_page_marker(self):
+        verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
+        context = ROOT_URN + "/synthetic_joined_projection"
+        root = etree.fromstring(
+            f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
+            "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
+            "<text><body><div><p>Excluded. "
+            f'<seg type="quotation" source="{verse}">עַל־</seg>'
+            f'<seg type="quotation" source="{verse}"><pb facs="https://example.org/2"/>'
+            "פְּנֵי הָאָרֶץ</seg> Excluded.</p></div></body></text></TEI>"
+        )
+        before = etree.tostring(root)
+        project = PROJECTS["he"]
+        spec = {
+            "stem": "projection",
+            "source_key": "source",
+            "verse": verse,
+            "context": context,
+            "languages": ["he"],
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            directory = Path(temporary)
+            documents = append_verse_projections(
+                [(directory / project / "source.xml", root)],
+                {"canonical_verse_projections": [spec]},
+                directory,
+            )
+            projected = documents[-1][1]
+            self.assertEqual(
+                len(projected.findall(".//" + T + "body/" + T + "div/" + T + "p")), 1
+            )
+            self.assertEqual(
+                "".join(projected.find(T + "text").itertext()).strip(), "עַל־פְּנֵי הָאָרֶץ"
+            )
+            self.assertEqual(
+                projected.xpath("//tei:pb/@break", namespaces={"tei": T[1:-1]}), ["no"]
+            )
+            with ReferenceDatabase(directory / "private.sqlite") as database:
+                path, tree = documents[-1]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(etree.tostring(tree))
+                database.index_file(path, project, path.name)
+                [mapping] = UrnResolver(database).resolve(verse + "@" + project)
+                state = LinearData(
+                    xml_cache=XMLCache(directory),
+                    project_priority=[project],
+                    annotation_projects=[],
+                )
+                nodes = ExternalCompilerProcessor(
+                    project,
+                    mapping.file_name,
+                    mapping.element_path,
+                    mapping.end_element_path or mapping.element_path,
+                    include_tail_after_end=mapping.end_includes_tail,
+                    linear_data=state,
+                    reference_database=database,
+                ).process()
+                text = "".join("".join(n.itertext()) + (n.tail or "") for n in nodes)
+                self.assertEqual(text.strip(), "עַל־פְּנֵי הָאָרֶץ")
+        self.assertEqual(etree.tostring(root), before)

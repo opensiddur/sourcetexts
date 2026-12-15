@@ -1,20 +1,16 @@
 # Heidenheim–Marmorstein Yom Kippur daytime maḥzor
 
-Accepted documentary coverage: physical scans 1–601 of 703. 102 remain; continue at scan 602.
+All 703 physical scans are accepted, including front matter, services and appendices.
+The authoritative final batch is `batches/neilah_close_evening_appendices_s660_s703/acceptance.json`;
+`progress.json` records complete documentary coverage. Missing English remains absent.
+Independent source, encoding/alignment/order and final PDF/HTML review evidence is
+preserved per batch. Historical uncertainties and explicitly reconstructed readings
+remain in their original evidence; they are not new unresolved disputes.
 
-The latest batch receipt is `batches/minchah_repetition_s542_s601/acceptance.json`;
-`progress.json` records the accepted prefix. Earlier batch evidence is historical.
-Missing English remains absent. One samekh vowel in תְּיַסֵּד remains explicitly
-low-certainty tsere, with patah recorded as possible. No complete daytime or
-expanded service is claimed.
-
-The 9 December 2026 [Divine Name convention amendment](conventions/divine_names_2026_12_09/amendment.json)
-applies the current guidelines retrospectively to all encoded scans 1–485.
-Historical batch receipts remain intact. The amendment records explicit numeric
-captions, independently reviewed Hebrew/English Name decisions, source and
-acrostic preservation, and refreshed PDF/HTML presentation review. Future batches
-follow the current processor scan-digitization instructions.
-
-The batch covering physical scans 486–541 also records independently reviewed updates to all 2,010
-generated XML files under the current Divine Name conventions, with 8,137 Name
-spans. Its source freeze and final PDF/HTML acceptance have separate exact hashes.
+The expanded project adds a bounded after-fast closing module. It does not claim a
+complete expanded Yom Kippur daytime service. The current Divine Name, role, citation,
+source-link and conditional conventions apply to the full documentary encoding.
+The shared logical maqaf-reflow amendment is recorded in
+`conventions/maqaf_line_reflow_2026_12_14/amendment.json`.
+See `conventions/divine_names_2026_12_09/amendment.json` for the earlier retrospective
+amendment and later batch receipts for its independently reviewed continuation.

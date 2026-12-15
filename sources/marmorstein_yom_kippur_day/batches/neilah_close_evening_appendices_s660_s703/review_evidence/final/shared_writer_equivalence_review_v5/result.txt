@@ -1,0 +1,42 @@
+```json
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "id": "T1",
+      "severity": "medium",
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "line": 833,
+      "issue": "The end-to-end write_documents test can't tell V4 and V5 apart, so it doesn't guard against the real bug. It sets root.text = \"Prefix \", which makes the container's first child a text node. libxml2's remove_blank_text check (areBlanks) keeps a blank text node when the parent's first child is text. So V4's _canonical keeps the U+0020 tail in both directions, V4's _same returns False, and V4 rewrites the file. The test passes on V4. The bug only shows up when no text comes before the first inline child, as in <p><seg>word</seg> <seg>:</seg></p>. The direct _same test does cover that shape, so the bug is caught at the _same level but not at the writer level.",
+      "reproduction_or_evidence": "libxml2 areBlanks has this check: `else if ((ctxt->node->children != NULL) && xmlNodeIsText(ctxt->node->children)) return(0);`. With 'Prefix ' as children[0], the blank between </seg> and <seg> is kept. So V4's _same('<p>Prefix <seg>word</seg> <seg>:</seg></p>', '<p>Prefix <seg>word</seg><seg>:</seg></p>') returns False, and write_documents writes. All 28 subtests would pass against V4. I worked this out from libxml2's logic and did not run it (per instructions).",
+      "proposed_minimal_fix": "Add a loop over root.text in (None, \"Prefix \") to test_writer_applies_inline_space_changes_in_both_directions, or drop the root.text assignment. The root.text=None case is the one that reproduces the V4 silent skip. If you can, confirm that case fails against the V4 authoring.py (sha 896b91…)."
+    },
+    {
+      "id": "D1",
+      "severity": "low",
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 797,
+      "issue": "Two docstrings are now out of date. refuse_changes still says a file differing only in '(declaration, attribute order, indentation)' is equivalent, and write_documents says something similar. Under V5, indentation counts as equivalent only inside the known TEI element-only containers, and not under xml:space=\"preserve\". Callers whose output is non-TEI or uses j:/other namespaces (for example j:streamText, linkGrp) may now get a WouldChangeExisting refusal, or a rewrite, for files that differ only in indentation.",
+      "reproduction_or_evidence": "_canonical returns early (`continue`) for any tag not in metadata|containers. The new test with '<root><p>A</p> <p>B</p></root>' expects this to count as not equivalent.",
+      "proposed_minimal_fix": "Change the wording to: 'indentation inside known TEI element-only containers'. No code change needed. This errs toward writing or refusing, never toward silent loss."
+    },
+    {
+      "id": "T2",
+      "severity": "low",
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "line": 780,
+      "issue": "Some edge cases are untested: (a) indentation in metadata containers (teiHeader/titleStmt/respStmt) counting as equivalent; (b) a known container (div/lg) holding a non-block child (seg, j:divineName, lb, anchor) keeping its whitespace; (c) xml:space=\"default\" on a descendant overriding an ancestor's \"preserve\". The code looks correct for all three. The only thing guarding them is review.",
+      "reproduction_or_evidence": "Each of the three has a separate branch in _canonical (the metadata set, the `child.tag not in blocks` check, and the nearest-ancestor `next(...)`). No test exercises (a), (b) or (c) by name.",
+      "proposed_minimal_fix": "Optional: three small _same assertions. teiHeader indented vs. compact → True. '<div><p/> <seg/></div>' vs. the joined form → False. '<div xml:space=\"preserve\"><div xml:space=\"default\">\\n <p/>\\n</div></div>' vs. compact inner → True."
+    }
+  ],
+  "code_assessment": "The production logic in _canonical looks correct for the stated intent. I found no false equivalence where meaningful whitespace is lost. (1) The parser keeps all blanks. (2) Stripping happens only on nodes in the TEI metadata/structural sets, and only when node.text and every child tail match ^[ \\t\\r\\n]*$. NBSP, U+2009 and any other non-XML whitespace stop the stripping, because the class is the explicit ASCII set, not \\s. (3) Structural containers also need every element child to be in `blocks`, so a div or lg with seg, divineName, lb, anchor or other unknown children keeps its whitespace. (4) The nearest-ancestor xml:space is respected, and 'default' correctly stops the search. (5) Every element in the metadata set is element-only in TEI, so whitespace between their children carries no meaning. Mixed-content elements (p, head, l, note, title, bibl, seg, ab, item) never have their own text or child tails stripped; they appear in `blocks` only as children of containers. Comments and PIs are skipped by the isinstance check, and dropping their tails inside an element-only container is harmless. Changing text/tail during root.iter() doesn't change the tree structure, so it's safe. Every mismatch the stricter rules cause errs toward writing or refusing, never toward skipping.",
+  "tests_assessment": "73 passed (per log). Three of the new tests fail against V4 and so do protect against the bug: the direct _same test (p/seg/l/note/head/title/bibl × seg/j:divineName, both directions), the '<root>' case in the unknown-context test, and the converted div/p indentation test, which still checks no-op, attribute order and declaration. These pass on V4 as well and so only guard against future regressions: the xml:space=\"preserve\" case (libxml2 already honored it in V4) and the NBSP/U+2009 cases (libxml2 doesn't treat them as blanks). The write_documents test checks the full file and the exact written[0].tail in both directions, which is good. But because of the 'Prefix ' text it doesn't reproduce the V4 silent skip (T1), so the writer-level regression claim is weaker than stated.",
+  "limits": [
+    "Only Read was used. Nothing was executed. The finding that V4 passes T1's test comes from libxml2's areBlanks logic, not from a test run.",
+    "I reviewed only the diff and the function excerpts. I did not see normalized_xml, the definitions of the TEI/J/XML constants, or other callers of write_documents/refuse_changes. The passing xml:space test suggests XML is the correct '{http://www.w3.org/XML/1998/namespace}' prefix.",
+    "I didn't check whether existing committed corpus files have non-TEI or j: container indentation that V5 would now report as changed (D1).",
+    "This approval covers code logic only. It doesn't accept any source, PDF or HTML content."
+  ]
+}
+```

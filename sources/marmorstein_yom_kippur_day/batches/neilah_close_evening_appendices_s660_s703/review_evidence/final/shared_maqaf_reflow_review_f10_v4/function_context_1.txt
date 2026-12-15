@@ -1,0 +1,153 @@
+
+# FULL function source_inline_events, original opensiddur/importer/scan/authoring.py:59–78
+def source_inline_events(root):
+    """Main-text events of an inline source, excluding annotations and settings.
+
+    Selectable readings are boundaries: the caller cannot assume which branch
+    supplies neighbouring words. Notes retain their place but not their content
+    in this main-text view; their tails still belong to the surrounding text.
+    """
+    t, j = "{" + TEI + "}", "{" + J + "}"
+    if root.tag in {t + "note", t + "fs", t + "standOff"}:
+        return
+    if root.tag in {t + "choice", j + "option"}:
+        yield "boundary", root, None
+        return
+    yield "start", root, None
+    if isinstance(root.tag, str) and root.text:
+        yield "text", root, "text"
+    for child in root:
+        yield from source_inline_events(child)
+        if child.tail:
+            yield "text", child, "tail"
+
+# FULL function join_maqaf_linebreaks, original opensiddur/importer/scan/authoring.py:81–177
+def join_maqaf_linebreaks(root):
+    """Join physical wraps through inline markup without crossing text blocks.
+
+    An annotation is its own text stream; its words never enter the enclosing
+    prayer. Empty page/verse markers remain in place while the surrounding text
+    fields supply the logical joining context. Selectable readings stay separate.
+    """
+    t, j = "{" + TEI + "}", "{" + J + "}"
+    blocks = {
+        t + name
+        for name in (
+            "text",
+            "front",
+            "body",
+            "back",
+            "div",
+            "p",
+            "ab",
+            "lg",
+            "l",
+            "head",
+            "note",
+            "rdg",
+            "lem",
+            "choice",
+            "sic",
+            "corr",
+            "abbr",
+            "expan",
+            "orig",
+            "reg",
+        )
+    } | {j + name for name in ("option", "read", "written")}
+
+    def flush(fields):
+        text = "".join(getattr(node, field) for node, field in fields)
+        field_starts = []
+        cursor = 0
+        for node, field in fields:
+            field_starts.append(cursor)
+            cursor += len(getattr(node, field))
+        removed = set()
+        for match in re.finditer(r"(?<=־)[ \t]*(?:\r\n|\r|\n)[ \t\r\n]*", text):
+            newline = match.start() + re.search(r"[\r\n]", match.group()).start()
+            newline_field_start = max(
+                start for start in field_starts if start <= newline
+            )
+            # A preceding field's trailing spaces are authored, even when
+            # pretty formatting adds a newline in the next field. Within the
+            # newline's own field, indentation is part of the physical wrap.
+            start = max(match.start(), newline_field_start)
+            removed.update(range(start, match.end()))
+        offset = 0
+        for node, field in fields:
+            value = getattr(node, field)
+            if removed:
+                setattr(
+                    node,
+                    field,
+                    "".join(c for i, c in enumerate(value, offset) if i not in removed),
+                )
+            offset += len(value)
+        fields.clear()
+
+    def visit(node, fields):
+        if isinstance(node.tag, str) and node.text:
+            fields.append((node, "text"))
+        for child in node:
+            if child.tag == t + "fs":
+                # Setting values are metadata, never neighbouring prayer words.
+                pass
+            elif child.tag == t + "note":
+                own = []
+                visit(child, own)
+                flush(own)
+            elif child.tag in blocks:
+                flush(fields)
+                own = []
+                visit(child, own)
+                flush(own)
+            else:
+                visit(child, fields)
+            if child.tail:
+                fields.append((child, "tail"))
+
+    scopes = [
+        node
+        for node in root.iter(t + "text", t + "standOff")
+        if not any(
+            parent.tag in {t + "text", t + "standOff"}
+            for parent in node.iterancestors()
+        )
+    ] or [root]
+    for scope in scopes:
+        fields = []
+        visit(scope, fields)
+        flush(fields)
+
+# FULL function normalized_xml, original opensiddur/importer/scan/authoring.py:180–209
+def normalized_xml(root, *, normalize_unicode=True):
+    """Normalize source glyphs while preserving binding spaces before phrase dots.
+
+    Physical line-wrap whitespace immediately after a maqaf is removed from
+    logical text; all other line breaks and explicit layout markers remain.
+    A unit that is a whole paragraph or stanza has its milestones put outside the block
+    (see `hoist_block_milestones`), so a transclusion of it keeps the block. `root` itself
+    is not changed. With ``normalize_unicode=False`` the text keeps the code points it
+    was built from. Every name of God is marked with the shared marker
+    (`opensiddur.importer.util.divine_names`).
+    """
+    root = deepcopy(root)
+    hoist_block_milestones(root)
+    mark_divine_names(root)
+    xml = etree.tostring(root, encoding="unicode", pretty_print=True)
+    if normalize_unicode:
+        # Formatting can itself add whitespace between inline-only children.
+        # Reflow the formatted tree and do not pretty-print it a second time.
+        tail = root.tail
+        root.tail = None
+        formatted = etree.fromstring(
+            etree.tostring(root, encoding="utf-8", pretty_print=True)
+        )
+        join_maqaf_linebreaks(formatted)
+        formatted.tail = tail
+        xml = etree.tostring(formatted, encoding="unicode", pretty_print=False) + "\n"
+        xml = "\u00a0".join(
+            unicodedata.normalize("NFKD", part) for part in xml.split("\u00a0")
+        )
+    return xml.replace(" ·", "\u00a0·")

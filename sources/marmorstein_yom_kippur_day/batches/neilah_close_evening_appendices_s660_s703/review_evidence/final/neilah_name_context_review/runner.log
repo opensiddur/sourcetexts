@@ -1,0 +1,103 @@
+**Approved for the bounded code and the six contexts. Corpus-effect closure stays pending until the all-3031-XML before/after delta arrives.** All six petitions (restore plus five seal) are on scan 677 (printed p. 359). Scan 679 (p. 360) contains none of them.
+
+```json
+{
+  "status": "approved_focused_semantic_code_review",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "low",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/changes.patch",
+      "line": 9,
+      "issue": "The provenance comment cites 'scans677/679', but all six positive contexts come from scan 677 only.",
+      "evidence": "s677.jpg / source_s677.json: restore = s677-b17; seal = s677-b24..b28. s679.jpg / source_s679.json (b4..b18) has no restore or seal petition. Every s679 petition already matches an existing shared CONTEXT_NAMES row (divine_name_context_data.py:2033-2461).",
+      "fix": "Change the comment to 'scan 677 (printed p. 359): restore + five seal petitions'. If s679 is meant to be cited, cite it as the neighbouring page with no new contexts."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+      "line": 62,
+      "issue": "The new tests never check the block-initial bound (left=True, before=''), which is the main safeguard against false positives. Nothing shows that a non-initial 'Our Father, our King, seal us in the book of …' stays unmarked.",
+      "evidence": "Test 4 (lines 62-64) varies only the petition continuation ('returned from the city'). No test puts text before the compound in the same block, for example an inline Hebrew cue as on s677-b5, or 'He said: Our Father, our King, seal us …'. The bound is correct on inspection: divine_name_contexts.py:142-145 needs prefix.strip() == '' when left=True.",
+      "fix": "Add two negative tests: '<p>He said: Our Father, our King, seal us in the book of merits.</p>' and the restore equivalent. Each should return 0."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+      "line": 47,
+      "issue": "The seal test asserts the mark count and that the text is unchanged, but not the marked string or its bounds. It covers one of the five seal petitions and does not include a later spelling/choice element, so it does not test the stated independence principle for seal.",
+      "evidence": "Lines 50-53: only assertEqual(1, …) and an itertext equality. The restore test (lines 39-42) does assert ['Our Father, our King'].",
+      "fix": "Assert [''.join(n.itertext()) for n in names] == ['Our Father, our King'] and the second-call idempotence (0). Consider parametrizing over the five literal s677 seal endings and one case with a later <choice> or <lb/>."
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+      "line": 55,
+      "issue": "The isolation test asserts that another English edition does not mark this petition, which is semantically a direct address to God. It is a valid scoping check, but it fixes a known false negative in place as expected behaviour. It would fail if a reviewed shared 'seal' row were added later.",
+      "evidence": "Shared rows already mark every other block-initial 'Our Father, our King, …' petition in all editions (e.g. ', inscribe us in the book of pardon and forgiven', divine_name_context_data.py:2286-2296).",
+      "fix": "Add a comment that this checks row scoping, not semantics. Alternatively, probe isolation with a project-specific marker and assert that the edition row's interval is missing from context_matches for the other project."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/importer/util/divine_name_context_data.py",
+      "line": 2154,
+      "issue": "Outside this patch, but on the same two pages: several shared exact-tail rows for the same compound could be hidden by later line-end hyphenation. That breaks the same principle (a later source spelling must not decide whether the initial compound names God). The corpus delta has to confirm these are marked.",
+      "evidence": "Source has 'cap-\\ntivity' (s677-b14), 'inher-\\nitance.' (s677-b15), 'be-\\nfore Thee.' (s679-b9) and 'com-\\npassion.' (s679-b16). The matching shared rows (lines 2154-2164, 2242-2252, 2198-2208, 2066-2076) expect 'captivity', 'inheritance.', 'before Thee.' and 'compassion.', and three of them set right=True. They match only if the encoder joins the hyphenated word (e.g. <lb break=\"no\"/> with no '-' character in the text).",
+      "fix": "No change to this patch. In the corpus delta, check that s677-b14/b15 and s679-b9/b16 each carry exactly one 'Our Father, our King' mark. If any are missing, add petition-prefix rows bounded before the hyphen, in the same style as this patch."
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_review/source_s677.json",
+      "line": 286,
+      "issue": "On the image, s677-b24 shows a speck between 'Father,' and 'our' ('Father,.our'). The adjudicated text reads 'Our Father, our King', which I agree with: it is a print speck, not punctuation. If any encoding keeps the speck, the seal row would not match b24.",
+      "evidence": "s677.jpg, line 'Our Father,.our King, seal us in the book of good life.'; source_s677.json b24 text and 'uncertainties': [].",
+      "fix": "None required. Confirm in the corpus delta that b24 is marked."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "path": "/tmp/yk-day/next_s660/neilah_name_context_tests.log",
+      "line": 4,
+      "issue": "The test log has only a summary line: no command, module list or test IDs. It cannot show that test_divine_name_neilah_contexts.py was collected or that its four tests passed.",
+      "evidence": "'160 passed, 42 subtests passed in 0.50s' and nothing else.",
+      "fix": "Re-run with -v, or with the explicit module path plus -rA, and attach that log."
+    }
+  ],
+  "actual_source_cases_reviewed": [
+    "s677-b17 'Our Father, our King, restore us in complete repentence\\nbefore Thee.': a direct vocative petition to God. The compound Name is exactly 'Our Father, our King' (it ends at 'King'; the comma and the imperative clause are outside). Literal 'repentence' is preserved as sic (corr 'repentance'). Shared row line 2385 (exact tail with 'repentance', right=True) cannot match the literal or the sic+corr view; the new row (prefix ', restore us in complete ', ending before the misspelt word) matches either.",
+    "s677-b24 'Our Father, our King, seal us in the book of good life.': direct divine invocation; the Name ends at 'King'; matched by the new seal row; no shared 'seal' row exists.",
+    "s677-b25 '… seal us in the book of merits.': same.",
+    "s677-b26 '… seal us in the book of livelihood and\\nsustenance.': same; the line break comes after the bounded prefix.",
+    "s677-b27 '… seal us in the book of redemption\\nand salvation.': same.",
+    "s677-b28 '… seal us in the book of pardon and\\nforgiveness.': same.",
+    "Negative/neighbour check: s677-b6..b16, b18..b23 and s679-b4..b18 are other Avinu Malkenu petitions. None begins with the restore or seal prefixes, so the new rows cannot fire on them; existing shared rows cover them (see F5 for the hyphenation risk). s679-b21/b23/b24 ('And now…', Kaddish) do not start with the compound and are unaffected."
+  ],
+  "files_reviewed": [
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s677.jpg",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s679.jpg",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/guidelines.md",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/manifest.json",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/changes.patch",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/importer/util/divine_name_context_data.py (all 15328 lines, in chunks)",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/tests/importer/util/test_divine_name_neilah_contexts.py",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/importer/util/divine_name_contexts.py",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/frozen/opensiddur/importer/util/divine_names.py (all 2139 lines)",
+    "/tmp/yk-day/next_s660/neilah_name_context_tests.log",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/source_s677.json",
+    "/tmp/yk-day/next_s660/neilah_name_context_review/source_s679.json"
+  ],
+  "limits": [
+    "CORPUS-EFFECT CLOSURE PENDING: this approval covers only the two bounded rows, the six actual s677 contexts, the matcher semantics and the synthetic tests. The exhaustive all-3031-XML before/after delta has not been seen. It must show: exactly six new marks, all 'Our Father, our King' at the start of the restore/seal blocks in the Marmorstein-1965-en edition; zero new marks in any other project or in non-English text; no crossings or ValueErrors; source text and sic/corr unchanged. It should also settle F5 and F6.",
+    "Semantic verification: 'Our Father, our King' as a compound epithet directly addressing God follows established precedent in this repository (about 40 shared English block-initial rows and the Hebrew אָבִֽינוּ מַלְכֵּֽנוּ rows). The guidelines list epithets that stand for God as in scope, and pronouns ('Thee', 'Thy') as out of scope. The new rows add no pronoun or petition text to the mark.",
+    "Bounds checked by reading divine_name_contexts.py only, without running it: left=True with before='' requires the compound to start the block (after strip) and to be the block's own text (nested blocks are excluded by block_view). joined_left/right=False plus the ',' after 'King' stop partial-word matches. The 'en' row requires every touched field to have xml:lang starting with 'en'. Edition rows require project_for_field to equal the edition for every touched field, and an unknown project never matches. wrap_interval keeps all characters and inline elements, and a choice after the interval is not touched. An identical interval from the shared exact restore row would be de-duplicated without a type conflict (both None).",
+    "The Read tool only: no tests run, no sha256 values checked against the manifest, and the worktree files named in the manifest were not compared with the frozen copies.",
+    "I did not see the facing Hebrew pages. I did notice that no Hebrew row in the data file covers a חָתְמֵנוּ (seal) petition (only כָּתְבֵֽנוּ). Whether a Hebrew Neilah witness elsewhere in the corpus needs one is unverified and outside these two rows; the corpus delta or the Hebrew-edition review should check it.",
+    "The test log has no test IDs (F7), so I could not confirm that the four new tests ran."
+  ]
+}
+```

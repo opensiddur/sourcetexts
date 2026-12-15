@@ -1,0 +1,557 @@
+--- original_baseline/opensiddur/importer/scan/authoring.py
++++ V4/opensiddur/importer/scan/authoring.py
+@@ -56,9 +56,132 @@
+         hi.tail = original[position + len(phrase) : end]
+ 
+ 
++def source_inline_events(root):
++    """Main-text events of an inline source, excluding annotations and settings.
++
++    Selectable readings are boundaries: the caller cannot assume which branch
++    supplies neighbouring words. Notes retain their place but not their content
++    in this main-text view; their tails still belong to the surrounding text.
++    """
++    t, j = "{" + TEI + "}", "{" + J + "}"
++    if root.tag in {t + "note", t + "fs", t + "standOff"}:
++        return
++    if root.tag in {t + "choice", j + "option"}:
++        yield "boundary", root, None
++        return
++    yield "start", root, None
++    if isinstance(root.tag, str) and root.text:
++        yield "text", root, "text"
++    for child in root:
++        yield from source_inline_events(child)
++        if child.tail:
++            yield "text", child, "tail"
++
++
++def join_maqaf_linebreaks(root):
++    """Join physical wraps through inline markup without crossing text blocks.
++
++    An annotation is its own text stream; its words never enter the enclosing
++    prayer. Empty page/verse markers remain in place while the surrounding text
++    fields supply the logical joining context. Selectable readings stay separate.
++    """
++    t, j = "{" + TEI + "}", "{" + J + "}"
++    blocks = {
++        t + name
++        for name in (
++            "text",
++            "front",
++            "body",
++            "back",
++            "div",
++            "p",
++            "ab",
++            "lg",
++            "l",
++            "head",
++            "note",
++            "rdg",
++            "lem",
++            "choice",
++            "sic",
++            "corr",
++            "abbr",
++            "expan",
++            "orig",
++            "reg",
++        )
++    } | {j + name for name in ("option", "read", "written")}
++
++    def flush(fields):
++        text = "".join(getattr(node, field) for node, field in fields)
++        field_starts = []
++        cursor = 0
++        for node, field in fields:
++            field_starts.append(cursor)
++            cursor += len(getattr(node, field))
++        removed = set()
++        for match in re.finditer(r"(?<=־)[ \t]*(?:\r\n|\r|\n)[ \t\r\n]*", text):
++            newline = match.start() + re.search(r"[\r\n]", match.group()).start()
++            newline_field_start = max(
++                start for start in field_starts if start <= newline
++            )
++            # A preceding field's trailing spaces are authored, even when
++            # pretty formatting adds a newline in the next field. Within the
++            # newline's own field, indentation is part of the physical wrap.
++            start = max(match.start(), newline_field_start)
++            removed.update(range(start, match.end()))
++        offset = 0
++        for node, field in fields:
++            value = getattr(node, field)
++            if removed:
++                setattr(
++                    node,
++                    field,
++                    "".join(c for i, c in enumerate(value, offset) if i not in removed),
++                )
++            offset += len(value)
++        fields.clear()
++
++    def visit(node, fields):
++        if isinstance(node.tag, str) and node.text:
++            fields.append((node, "text"))
++        for child in node:
++            if child.tag == t + "fs":
++                # Setting values are metadata, never neighbouring prayer words.
++                pass
++            elif child.tag == t + "note":
++                own = []
++                visit(child, own)
++                flush(own)
++            elif child.tag in blocks:
++                flush(fields)
++                own = []
++                visit(child, own)
++                flush(own)
++            else:
++                visit(child, fields)
++            if child.tail:
++                fields.append((child, "tail"))
++
++    scopes = [
++        node
++        for node in root.iter(t + "text", t + "standOff")
++        if not any(
++            parent.tag in {t + "text", t + "standOff"}
++            for parent in node.iterancestors()
++        )
++    ] or [root]
++    for scope in scopes:
++        fields = []
++        visit(scope, fields)
++        flush(fields)
++
++
+ def normalized_xml(root, *, normalize_unicode=True):
+     """Normalize source glyphs while preserving binding spaces before phrase dots.
+ 
++    Physical line-wrap whitespace immediately after a maqaf is removed from
++    logical text; all other line breaks and explicit layout markers remain.
+     A unit that is a whole paragraph or stanza has its milestones put outside the block
+     (see `hoist_block_milestones`), so a transclusion of it keeps the block. `root` itself
+     is not changed. With ``normalize_unicode=False`` the text keeps the code points it
+@@ -70,6 +193,16 @@
+     mark_divine_names(root)
+     xml = etree.tostring(root, encoding="unicode", pretty_print=True)
+     if normalize_unicode:
++        # Formatting can itself add whitespace between inline-only children.
++        # Reflow the formatted tree and do not pretty-print it a second time.
++        tail = root.tail
++        root.tail = None
++        formatted = etree.fromstring(
++            etree.tostring(root, encoding="utf-8", pretty_print=True)
++        )
++        join_maqaf_linebreaks(formatted)
++        formatted.tail = tail
++        xml = etree.tostring(formatted, encoding="unicode", pretty_print=False) + "\n"
+         xml = "\u00a0".join(
+             unicodedata.normalize("NFKD", part) for part in xml.split("\u00a0")
+         )
+--- original_baseline/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
++++ V4/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
+@@ -240,7 +240,9 @@
+         attrib={
+             key: value
+             for key, value in pages[-1].attrib.items()
+-            if key != "{http://www.w3.org/XML/1998/namespace}id"
++            # This resumes page provenance at a reusable range; it is not
++            # another physical word break from the original scanned page.
++            if key not in {"{http://www.w3.org/XML/1998/namespace}id", "break"}
+         },
+     )
+ 
+@@ -275,6 +277,11 @@
+ 
+ def append_verse_projections(documents, recipe, project_directory):
+     """Expose a full verse crossing performance turns without reciting it twice."""
++    from opensiddur.importer.scan.authoring import (
++        join_maqaf_linebreaks,
++        source_inline_events,
++    )
++
+     t = "{http://www.tei-c.org/ns/1.0}"
+     result = list(documents)
+     roots = {path: root for path, root in result}
+@@ -370,15 +377,51 @@
+                         )
+             container = etree.SubElement(division, t + "lg") if poetry else division
+             quotes, paragraphs = [], []
++            previous_block = None
+             for piece in pieces:
++                source_block = next(
++                    (
++                        node
++                        for node in piece.iterancestors()
++                        if node.tag in {t + "p", t + "l", t + "ab"}
++                    ),
++                    None,
++                )
+                 quote = deepcopy(piece)
+                 quote.tail = " "
+                 for marker in list(quote.iter(t + "milestone")):
+                     _remove_preserving_tail(marker)
+-                paragraph = etree.SubElement(container, t + ("l" if poetry else "p"))
++                if (
++                    not poetry
++                    and paragraphs
++                    and source_block is previous_block
++                    and source_block is not None
++                ):
++                    paragraph = paragraphs[-1]
++                    previous_words = []
++                    for kind, node, field in source_inline_events(quotes[-1]):
++                        if kind == "boundary":
++                            previous_words.clear()
++                        elif kind == "text":
++                            previous_words.append(getattr(node, field))
++                    if "".join(previous_words).rstrip().endswith("־"):
++                        quotes[-1].tail = ""
++                        for kind, node, field in source_inline_events(quote):
++                            if kind == "boundary":
++                                break
++                            if kind == "start" and node.tag == t + "pb":
++                                node.set("break", "no")
++                                break
++                            if kind == "text" and getattr(node, field).strip():
++                                break
++                else:
++                    paragraph = etree.SubElement(
++                        container, t + ("l" if poetry else "p")
++                    )
++                    paragraphs.append(paragraph)
+                 paragraph.append(quote)
+                 quotes.append(quote)
+-                paragraphs.append(paragraph)
++                previous_block = source_block
+             chapter = etree.Element(
+                 t + "milestone", unit="chapter", corresp=spec["context"] + "/chapter"
+             )
+@@ -416,6 +459,7 @@
+             )
+             for unit in endings:
+                 etree.SubElement(paragraphs[-1], t + "milestone", unit=unit)
++            join_maqaf_linebreaks(root)
+             result.append((path, root))
+             roots[path] = root
+     # The already printed opening of verse7 is a registered pair of subverses,
+--- original_baseline/opensiddur/tests/importer/scan/test_authoring.py
++++ V4/opensiddur/tests/importer/scan/test_authoring.py
+@@ -223,6 +223,96 @@
+         self.assertEqual(result.text, unicodedata.normalize("NFKD", "וֵ"))
+         self.assertEqual(result[0].tag, "{" + a.J + "}divineName")
+         self.assertEqual(len(p), 0)
++
++    def test_physical_maqaf_wraps_join_without_changing_scopes_or_source(self):
++        root = etree.fromstring(
++            f'<div xmlns="{a.TEI}" xmlns:j="{a.J}"><p>'
++            '<milestone unit="verse" corresp="urn:test:one"/>'
++            'עַל־\nפְּנֵי <seg source="urn:test:quotation">כָּל־ \n  '
++            'אָרֶץ</seg><pb facs="https://example.org/page" break="no"/>'
++            "<j:divineName>יְיָ</j:divineName>"
++            '<milestone unit="verse"/></p></div>'
++        )
++        before = etree.tostring(root)
++        out = etree.fromstring(a.normalized_xml(root).encode())
++        self.assertEqual(
++            "".join(out.find("{" + a.TEI + "}p").itertext()),
++            unicodedata.normalize("NFKD", "עַל־פְּנֵי כָּל־אָרֶץיְיָ"),
++        )
++        self.assertEqual(out.xpath("//@corresp"), ["urn:test:one"])
++        self.assertEqual(out.xpath("//@source"), ["urn:test:quotation"])
++        self.assertEqual(out.xpath("//@facs"), ["https://example.org/page"])
++        self.assertEqual(out.xpath("//@break"), ["no"])
++        self.assertEqual(etree.tostring(root), before)
++        self.assertEqual(len(out.findall(".//{" + a.J + "}divineName")), 1)
++
++    def test_maqaf_context_crosses_inline_fields_but_not_notes_or_paragraphs(self):
++        root = etree.fromstring(
++            f'<div xmlns="{a.TEI}"><p><seg>כָּל־</seg><note xml:id="n">'
++            "בתוך־\nהערה</note>\n  <seg>אָרֶץ</seg></p>"
++            "<p>שורה־</p><p>\n חדשה</p></div>"
++        )
++        before = etree.tostring(root)
++        out = etree.fromstring(a.normalized_xml(root).encode())
++        paragraphs = out.findall("{" + a.TEI + "}p")
++        note = paragraphs[0].find("{" + a.TEI + "}note")
++        self.assertEqual(note.text, "בתוך־הערה")
++        self.assertEqual(note.tail or "", "")
++        self.assertEqual(note.get(a.XML + "id"), "n")
++        self.assertEqual(paragraphs[0][0].text, "כָּל־")
++        self.assertEqual(paragraphs[0][-1].text, "אָרֶץ")
++        self.assertEqual(paragraphs[2].text, "\n חדשה")
++        self.assertEqual(etree.tostring(root), before)
++
++    def test_inline_page_marker_retains_words_without_an_inserted_gap(self):
++        root = etree.fromstring(
++            f'<div xmlns="{a.TEI}"><p><seg>עַל־</seg>'
++            '<seg><pb facs="https://example.org/2"/>\nפְּנֵי</seg></p></div>'
++        )
++        out = etree.fromstring(a.normalized_xml(root).encode())
++        paragraph = out.find("{" + a.TEI + "}p")
++        self.assertEqual("".join(paragraph.itertext()).strip(), "עַל־פְּנֵי")
++        self.assertEqual(out.xpath("//@facs"), ["https://example.org/2"])
++
++    def test_authored_inline_spaces_survive_formatter_linebreaks(self):
++        for authored_space in ("", " ", "\t"):
++            with self.subTest(authored_space=repr(authored_space)):
++                root = etree.fromstring(
++                    f'<div xmlns="{a.TEI}"><p><seg>כָּל־{authored_space}</seg>'
++                    "<seg>אָרֶץ</seg></p></div>"
++                )
++                before = etree.tostring(root)
++                out = etree.fromstring(a.normalized_xml(root).encode())
++                paragraph = out.find("{" + a.TEI + "}p")
++                self.assertEqual(
++                    "".join(paragraph.itertext()).strip(),
++                    unicodedata.normalize("NFKD", "כָּל־" + authored_space + "אָרֶץ"),
++                )
++                self.assertEqual(etree.tostring(root), before)
++
++    def test_root_tail_retains_serialized_escaping_and_terminal_newline(self):
++        root = self.parent()
++        root.text = "Alpha־\nBeta"
++        root.tail = "suffix & tail<"
++        before = etree.tostring(root, encoding="unicode", pretty_print=True)
++        self.assertEqual(
++            a.normalized_xml(root), before.replace("Alpha־\nBeta", "Alpha־Beta")
++        )
++        self.assertEqual(
++            etree.tostring(root, encoding="unicode", pretty_print=True), before
++        )
++
++    def test_reflow_keeps_authored_spaces_other_wraps_and_preservation_mode(self):
++        root = self.parent()
++        root.text = "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־\nלָנוּ"
++        normal = etree.fromstring(a.normalized_xml(root).encode())
++        self.assertEqual(
++            normal.text, unicodedata.normalize("NFKD", "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־לָנוּ")
++        )
++        preserved = etree.fromstring(
++            a.normalized_xml(root, normalize_unicode=False).encode()
++        )
++        self.assertEqual(preserved.text, root.text)
+ 
+     def test_mixed_languages_preserve_punctuation_and_words(self):
+         p = self.parent()
+--- original_baseline/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
++++ V4/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
+@@ -959,6 +959,206 @@
+ 
+ 
+ class TestCanonicalVerseProjection(unittest.TestCase):
++    def test_resumed_half_verse_pages_do_not_inherit_physical_word_break(self):
++        verse = "urn:x-opensiddur:text:bible:exodus/34/6"
++        context = ROOT_URN + "/synthetic_half_projection"
++        project = PROJECTS["he"]
++        root = etree.fromstring(
++            f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
++            "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
++            "<text><body><div><p>Excluded. "
++            f'<seg type="quotation" source="{verse}">ראש־</seg>'
++            f'<seg type="quotation" source="{verse}">'
++            '<pb facs="https://example.org/2" break="no"/>שם rest</seg>'
++            " Excluded.</p></div></body></text></TEI>"
++        )
++        before = etree.tostring(root)
++        spec = {
++            "stem": "projection",
++            "source_key": "source",
++            "verse": verse,
++            "context": context,
++            "languages": ["he"],
++            "second_half_starts": {"he": "rest"},
++        }
++        with tempfile.TemporaryDirectory() as temporary:
++            directory = Path(temporary)
++            documents = append_verse_projections(
++                [(directory / project / "source.xml", root)],
++                {"canonical_verse_projections": [spec]},
++                directory,
++            )
++            path, projected = documents[-1]
++            pages = list(projected.iter(T + "pb"))
++            self.assertEqual([page.get("break") for page in pages], ["no", None, None])
++            self.assertEqual(
++                [page.get("facs") for page in pages], ["https://example.org/2"] * 3
++            )
++            with ReferenceDatabase(directory / "private.sqlite") as database:
++                path.parent.mkdir(parents=True)
++                path.write_bytes(etree.tostring(projected))
++                database.index_file(path, project, path.name)
++                for identity, expected in [
++                    (verse, "ראש־שם rest"),
++                    (verse + "/a", "ראש־שם"),
++                    (verse + "/b", "rest"),
++                    (verse + "/adonai_adonai", "שם"),
++                ]:
++                    with self.subTest(identity=identity):
++                        [mapping] = UrnResolver(database).resolve(
++                            identity + "@" + project
++                        )
++                        state = LinearData(
++                            xml_cache=XMLCache(directory),
++                            project_priority=[project],
++                            annotation_projects=[],
++                        )
++                        nodes = ExternalCompilerProcessor(
++                            project,
++                            mapping.file_name,
++                            mapping.element_path,
++                            mapping.end_element_path or mapping.element_path,
++                            include_tail_after_end=mapping.end_includes_tail,
++                            linear_data=state,
++                            reference_database=database,
++                        ).process()
++                        text = "".join(
++                            "".join(n.itertext()) + (n.tail or "") for n in nodes
++                        )
++                        self.assertEqual(text.strip(), expected)
++                        self.assertNotIn("Excluded", text)
++                        self.assertTrue(
++                            any(
++                                node.tag == T + "pb" for n in nodes for node in n.iter()
++                            )
++                        )
++        self.assertEqual(etree.tostring(root), before)
++
++    def test_same_paragraph_quote_continuation_joins_across_a_page_marker(self):
++        verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
++        context = ROOT_URN + "/synthetic_joined_projection"
++        root = etree.fromstring(
++            f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
++            "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
++            "<text><body><div><p>Excluded. "
++            f'<seg type="quotation" source="{verse}">עַל־</seg>'
++            f'<seg type="quotation" source="{verse}"><pb facs="https://example.org/2"/>'
++            "פְּנֵי הָאָרֶץ</seg> Excluded.</p></div></body></text></TEI>"
++        )
++        before = etree.tostring(root)
++        project = PROJECTS["he"]
++        spec = {
++            "stem": "projection",
++            "source_key": "source",
++            "verse": verse,
++            "context": context,
++            "languages": ["he"],
++        }
++        with tempfile.TemporaryDirectory() as temporary:
++            directory = Path(temporary)
++            documents = append_verse_projections(
++                [(directory / project / "source.xml", root)],
++                {"canonical_verse_projections": [spec]},
++                directory,
++            )
++            projected = documents[-1][1]
++            self.assertEqual(
++                len(projected.findall(".//" + T + "body/" + T + "div/" + T + "p")), 1
++            )
++            self.assertEqual(
++                "".join(projected.find(T + "text").itertext()).strip(), "עַל־פְּנֵי הָאָרֶץ"
++            )
++            self.assertEqual(
++                projected.xpath("//tei:pb/@break", namespaces={"tei": T[1:-1]}), ["no"]
++            )
++            with ReferenceDatabase(directory / "private.sqlite") as database:
++                path, tree = documents[-1]
++                path.parent.mkdir(parents=True, exist_ok=True)
++                path.write_bytes(etree.tostring(tree))
++                database.index_file(path, project, path.name)
++                [mapping] = UrnResolver(database).resolve(verse + "@" + project)
++                state = LinearData(
++                    xml_cache=XMLCache(directory),
++                    project_priority=[project],
++                    annotation_projects=[],
++                )
++                nodes = ExternalCompilerProcessor(
++                    project,
++                    mapping.file_name,
++                    mapping.element_path,
++                    mapping.end_element_path or mapping.element_path,
++                    include_tail_after_end=mapping.end_includes_tail,
++                    linear_data=state,
++                    reference_database=database,
++                ).process()
++                text = "".join("".join(n.itertext()) + (n.tail or "") for n in nodes)
++                self.assertEqual(text.strip(), "עַל־פְּנֵי הָאָרֶץ")
++        self.assertEqual(etree.tostring(root), before)
++
++    def test_annotation_words_and_pages_do_not_control_maintext_joining(self):
++        verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
++        context = ROOT_URN + "/synthetic_note_projection"
++        project = PROJECTS["he"]
++        cases = (
++            (
++                "ראשון<note>הערה־</note>",
++                '<pb facs="https://example.org/prayer"/>שני',
++                "ראשון שני",
++                False,
++            ),
++            (
++                "עַל־<note>הערה</note>",
++                '<pb facs="https://example.org/prayer"/>\nפני',
++                "עַל־פני",
++                True,
++            ),
++            (
++                "עַל־",
++                '<note><pb facs="https://example.org/note"/>הערה</note><pb facs="https://example.org/prayer"/>\nפני',
++                "עַל־פני",
++                True,
++            ),
++        )
++        for first, second, expected, joined in cases:
++            with self.subTest(expected=expected, first=first):
++                root = etree.fromstring(
++                    f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
++                    "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
++                    f'<text><body><div><p><seg type="quotation" source="{verse}">{first}</seg>'
++                    f'<seg type="quotation" source="{verse}">{second}</seg></p></div></body></text></TEI>'
++                )
++                before = etree.tostring(root)
++                spec = {
++                    "stem": "projection",
++                    "source_key": "source",
++                    "verse": verse,
++                    "context": context,
++                    "languages": ["he"],
++                }
++                with tempfile.TemporaryDirectory() as temporary:
++                    directory = Path(temporary)
++                    out = append_verse_projections(
++                        [(directory / project / "source.xml", root)],
++                        {"canonical_verse_projections": [spec]},
++                        directory,
++                    )[-1][1]
++                    [page] = out.xpath(
++                        '//tei:pb[@facs="https://example.org/prayer"]',
++                        namespaces={"tei": T[1:-1]},
++                    )
++                    self.assertEqual(page.get("break"), "no" if joined else None)
++                    note_pages = out.xpath(
++                        '//tei:pb[@facs="https://example.org/note"]',
++                        namespaces={"tei": T[1:-1]},
++                    )
++                    self.assertTrue(
++                        all(page.get("break") is None for page in note_pages)
++                    )
++                    main = deepcopy(out.find(T + "text"))
++                    etree.strip_elements(main, T + "note", with_tail=False)
++                    self.assertEqual("".join(main.itertext()).strip(), expected)
++                    self.assertEqual(etree.tostring(root), before)
++
+     def test_three_source_turns_form_one_complete_verse_without_adjacent_words(self):
+         verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
+         context = ROOT_URN + "/synthetic_three_piece_projection"
+@@ -995,6 +1195,9 @@
+             self.assertEqual(etree.tostring(root), before)
+             self.assertEqual(len(documents), 2)
+             projected = documents[-1][1]
++            self.assertEqual(
++                len(projected.findall(".//" + T + "body/" + T + "div/" + T + "p")), 3
++            )
+             self.assertEqual(
+                 projected.xpath("//tei:pb/@facs", namespaces={"tei": T[1:-1]}), pages
+             )

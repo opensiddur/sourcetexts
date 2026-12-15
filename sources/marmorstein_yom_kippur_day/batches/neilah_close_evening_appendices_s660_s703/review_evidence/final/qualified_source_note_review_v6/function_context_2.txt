@@ -1,0 +1,132 @@
+
+#FULL opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:658–695 fixture
+    def fixture(self):
+        urn = "urn:x-opensiddur:text:poem:synthetic_pair"
+        unit = {
+            "stem": "synthetic_pair",
+            "urn": urn,
+            "title": {"he": "Example", "en": "Example"},
+            "responsive": True,
+            "response_source": "urn:x-opensiddur:text:prayer:synthetic_response",
+            "languages": {},
+        }
+        for lang in ("he", "en"):
+            unit["languages"][lang] = [
+                {
+                    "corresp": urn + "/1",
+                    "response_corresp": urn + "/response_1",
+                    "responsive_parts": {"reader": "Call", "congregation": "Response"},
+                    "fragments": [{"scan": "s1", "text": "Call Response"}],
+                }
+            ]
+        recipe = {
+            "units": [unit],
+            "order": [
+                {
+                    "key": unit["stem"],
+                    "ranges": [
+                        {
+                            "target": urn + "/1",
+                            "witnesses": ["he", "en"],
+                            "parts": [
+                                {"target": urn + "/1"},
+                                {"target": urn + "/response_1"},
+                            ],
+                        }
+                    ],
+                }
+            ],
+        }
+        return recipe
+
+#FULL opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:697–702 sources
+    def sources(self, recipe):
+        return {
+            (lang, unit["stem"]): source_witness(unit, lang)
+            for unit in recipe["units"]
+            for lang in unit["languages"]
+        }
+
+#FULL opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:812–826 test_variant_notes_keep_inner_parentheses_and_require_real_targets
+    def test_variant_notes_keep_inner_parentheses_and_require_real_targets(self):
+        recipe = self.fixture()
+        unit = recipe["units"][0]
+        unit["citations"] = {
+            "en": [{"target": unit["urn"] + "/1", "text": "(variant (nested))"}]
+        }
+        self.validate(recipe)
+        root = self.sources(recipe)[("en", unit["stem"])]
+        self.assertEqual(
+            ["variant (nested)"],
+            root.xpath("//tei:standOff//tei:seg/text()", namespaces=N),
+        )
+        unit["citations"]["en"][0]["target"] += "_missing"
+        with self.assertRaisesRegex(ValueError, "note targets an absent"):
+            self.validate(recipe)
+
+#FULL opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:828–867 test_source_note_project_suffix_is_bound_to_its_witness
+    def test_source_note_project_suffix_is_bound_to_its_witness(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            validate_documentary_recipe,
+        )
+
+        for lang in ("he", "en"):
+            recipe = self.fixture()
+            unit = recipe["units"][0]
+            identity = unit["urn"] + "/1"
+            unit["citations"] = {lang: [{"target": identity, "text": "Variant"}]}
+            sources = self.sources(recipe)
+            note = sources[(lang, unit["stem"])].find(T + "standOff/" + T + "note")
+            note.set("targetEnd", identity)
+            validate_documentary_recipe(recipe, sources)
+            note.set("target", identity + "@" + PROJECTS[lang])
+            note.set("targetEnd", identity + "@" + PROJECTS[lang])
+            validate_documentary_recipe(recipe, sources)
+            for attribute in ("target", "targetEnd"):
+                for suffix in (
+                    PROJECTS["en" if lang == "he" else "he"],
+                    "another_project",
+                    "",
+                ):
+                    with self.subTest(lang=lang, attribute=attribute, suffix=suffix):
+                        broken = deepcopy(sources)
+                        broken_note = broken[(lang, unit["stem"])].find(
+                            T + "standOff/" + T + "note"
+                        )
+                        broken_note.set(attribute, identity + "@" + suffix)
+                        with self.assertRaisesRegex(
+                            ValueError, "absent source identity"
+                        ):
+                            validate_documentary_recipe(recipe, broken)
+                broken = deepcopy(sources)
+                broken_note = broken[(lang, unit["stem"])].find(
+                    T + "standOff/" + T + "note"
+                )
+                broken_note.set(attribute, identity + "_missing@" + PROJECTS[lang])
+                with self.assertRaisesRegex(ValueError, "absent source identity"):
+                    validate_documentary_recipe(recipe, broken)
+
+#FULL opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:869–891 test_qualified_note_cannot_target_an_identity_in_another_source_file
+    def test_qualified_note_cannot_target_an_identity_in_another_source_file(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            validate_documentary_recipe,
+        )
+
+        for lang in ("he", "en"):
+            recipe = self.fixture()
+            unit = recipe["units"][0]
+            other_identity = unit["urn"] + "/other_file"
+            unit["citations"] = {
+                lang: [
+                    {"target": other_identity + "@" + PROJECTS[lang], "text": "Variant"}
+                ]
+            }
+            sources = self.sources(recipe)
+            other = etree.fromstring(
+                f'<TEI xmlns="{T[1:-1]}"><text><body>'
+                f'<div corresp="{other_identity}"><p>Other words</p></div>'
+                "</body></text></TEI>"
+            )
+            sources[(lang, "other_file")] = other
+            with self.assertRaisesRegex(ValueError, "absent source identity"):
+                validate_documentary_recipe(recipe, sources)

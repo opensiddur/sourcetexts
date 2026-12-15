@@ -1,0 +1,162 @@
+diff --git a/opensiddur/exporter/html/assets/reader.css b/opensiddur/exporter/html/assets/reader.css
+index 1cbb156..e725404 100644
+--- a/opensiddur/exporter/html/assets/reader.css
++++ b/opensiddur/exporter/html/assets/reader.css
+@@ -126,14 +126,23 @@ p .tr > span.div:has(> span.np:only-child, > span.np:first-child + span.np:empty
+ .rubric > .foreign { display: inline-block; unicode-bidi: isolate; }
+ .rubric > .foreign + .foreign { margin-inline: 0.3em; }
+ 
+-.note-ref {
+-  font: inherit;
++/* Inline text supplies line-breaking behavior; the native button is its hit area. */
++.note-caller {
++  position: relative;
+   vertical-align: super;
+   line-height: 1;
+   color: var(--accent);
++  padding: 0 0.15em;
++}
++.note-ref {
++  position: absolute;
++  inset: 0;
++  font: inherit;
++  line-height: 1;
++  color: transparent;
+   background: none;
+   border: 0;
+-  padding: 0 0.15em;
++  padding: 0;
+   cursor: pointer;
+ }
+ .note[popover] {
+@@ -407,7 +416,7 @@ body.os-viewing-horizontal { padding-bottom: calc(50vh + 1rem); }
+ 
+ @media print {
+   body { padding: 0; background: none; color: #000; }
+-  .os-toolbar, .os-dialog, .note-ref, .os-viewer { display: none !important; }
++  .os-toolbar, .os-dialog, .note-anchor, .os-viewer { display: none !important; }
+   body.os-viewing-vertical { margin-right: 0; }
+   body.os-viewing-horizontal { padding-bottom: 0; }
+   .os-viewing-vertical .par { grid-template-columns: 1fr 1fr; }
+diff --git a/opensiddur/exporter/html/css.py b/opensiddur/exporter/html/css.py
+index 1d76bb9..72a435a 100644
+--- a/opensiddur/exporter/html/css.py
++++ b/opensiddur/exporter/html/css.py
+@@ -79,7 +79,7 @@ STYLE_SELECTORS = {
+     "chapter_number": ".ch",
+     "instruction": ".rubric",
+     "note": ".note",
+-    "note_mark": ".note-ref, .note-number",
++    "note_mark": ".note-caller, .note-number",
+     "scan_link": ".scan-link",
+     "section_separator": ".section-separator",
+     "list_label": ".list > .label",
+@@ -208,9 +208,9 @@ def typography_css(typography: TypographyConfig) -> str:
+     if typography.notes.placement.value == "none":
+         rules.append(".note-anchor { display: none; }")
+     if typography.notes.anchor.value == "inline":
+-        rules.append(".note-ref { vertical-align: baseline; }")
++        rules.append(".note-caller { vertical-align: baseline; }")
+     elif typography.notes.anchor.value == "interlinear":
+-        rules.append(".note-ref { position: absolute; transform: translateY(-0.6em); }")
++        rules.append(".note-caller { position: absolute; transform: translateY(-0.6em); }")
+     if typography.parallel.layout.value == "interleaved":
+         rules += [
+             ".par { grid-template-columns: 1fr; "
+diff --git a/opensiddur/exporter/html/html.xslt b/opensiddur/exporter/html/html.xslt
+index 64286cd..66b4b9f 100644
+--- a/opensiddur/exporter/html/html.xslt
++++ b/opensiddur/exporter/html/html.xslt
+@@ -642,19 +642,21 @@
+         <xsl:if test="$notes-visible">
+         <xsl:variable name="number" select="accumulator-before('note-number')"/>
+         <xsl:variable name="id" select="concat('note-', $number)"/>
++        <!-- Keep the caller with its preceding word across a soft line break. -->
+         <span>
+             <xsl:call-template name="attributes">
+                 <xsl:with-param name="class" select="'note-anchor'"/>
+             </xsl:call-template>
++            <xsl:text>&#x2060;</xsl:text>
++            <span class="note-caller"><span class="note-mark" aria-hidden="true"><xsl:value-of select="f:note-mark($number)"/></span>
+             <button type="button" class="note-ref" popovertarget="{$id}"
+-                    aria-label="Note {$number}">
+-                <xsl:value-of select="f:note-mark($number)"/>
+-            </button>
++                    aria-label="Note {$number}"/></span>
+             <span popover="" id="{$id}" role="note"
+                   class="note{@type ! concat(' note-', .)}">
+                 <span class="note-number"><xsl:value-of select="f:note-mark($number)"/></span>
+                 <xsl:apply-templates/>
+             </span>
++            <xsl:text>&#x2060;</xsl:text>
+         </span>
+         </xsl:if>
+     </xsl:template>
+diff --git a/opensiddur/tests/exporter/test_html_book.py b/opensiddur/tests/exporter/test_html_book.py
+index 8105665..6f5c7b5 100644
+--- a/opensiddur/tests/exporter/test_html_book.py
++++ b/opensiddur/tests/exporter/test_html_book.py
+@@ -389,7 +389,8 @@ class TestStructure(unittest.TestCase):
+             "<tei:note>second</tei:note></tei:p>"
+         )
+         buttons = main.xpath("//h:button", namespaces=NS)
+-        self.assertEqual([b.text for b in buttons], ["1", "2"])
++        self.assertEqual([b.get("aria-label") for b in buttons], ["Note 1", "Note 2"])
++        self.assertEqual(main.xpath("//*[@class='note-mark']/text()"), ["1", "2"])
+         for button in buttons:
+             target = main.xpath(f"//*[@id='{button.get('popovertarget')}']")[0]
+             self.assertIn("popover", target.attrib)
+@@ -1921,7 +1922,7 @@ class TestNotesAndDirection(unittest.TestCase):
+             "</tei:anchor> more</tei:p>"
+         )
+         self.assertIn("a remark", "".join(main.itertext()))
+-        self.assertEqual(main.xpath("string((//*[@class='note-ref'])[1])"), "1")
++        self.assertEqual(main.xpath("string((//*[@class='note-mark'])[1])"), "1")
+ 
+     def test_a_note_inside_a_verse_milestone_is_shown(self):
+         main = _render(
+@@ -1947,7 +1948,7 @@ class TestNotesAndDirection(unittest.TestCase):
+                 xslt_params=xslt_parameters(TypographyConfig()),
+             )
+         )
+-        self.assertEqual(main.xpath("string((//*[@class='note-ref'])[1])"), "1")
++        self.assertEqual(main.xpath("string((//*[@class='note-mark'])[1])"), "1")
+ 
+     def test_a_transliteration_is_left_to_right(self):
+         main = _render(
+@@ -1967,7 +1968,7 @@ class TestNotesAndDirection(unittest.TestCase):
+         )
+         text = "".join(main.itertext())
+         self.assertIn("n-two", text)
+-        self.assertEqual(main.xpath("//*[@class='note-ref']/text()"), ["1", "2", "3"])
++        self.assertEqual(main.xpath("//*[@class='note-mark']/text()"), ["1", "2", "3"])
+ 
+     def test_hebrew_is_right_to_left(self):
+         main = _render('<tei:p><tei:foreign xml:lang="he">שמע</tei:foreign></tei:p>')
+diff --git a/opensiddur/tests/exporter/test_html_typography.py b/opensiddur/tests/exporter/test_html_typography.py
+index ac97e0f..e409e2a 100644
+--- a/opensiddur/tests/exporter/test_html_typography.py
++++ b/opensiddur/tests/exporter/test_html_typography.py
+@@ -170,11 +170,11 @@ class TestHtmlTypography(unittest.TestCase):
+             "row-gap: 19pt",
+             "margin-inline: 17pt",
+             "--os-absolute-size: 8pt",
+-            ".note-ref { vertical-align: baseline; }",
++            ".note-caller { vertical-align: baseline; }",
+         ):
+             self.assertIn(value, css)
+         css = typography_css(self.config({"notes": {"anchor": "interlinear"}}))
+-        self.assertIn(".note-ref { position: absolute;", css)
++        self.assertIn(".note-caller { position: absolute;", css)
+ 
+     def test_note_marks_and_suppression_reach_xslt(self):
+         for kind, expected in (
+@@ -188,7 +188,7 @@ class TestHtmlTypography(unittest.TestCase):
+                     "<tei:p>Text<tei:note>A note</tei:note></tei:p>",
+                     **xslt_parameters(self.config({"notes": {"mark": kind}})),
+                 )
+-                mark = main.xpath("//*[local-name()='button' and @class='note-ref']")[0]
++                mark = main.xpath("//*[local-name()='span' and @class='note-mark']")[0]
+                 self.assertEqual(mark.text, expected)
+         main = _render(
+             "<tei:p>Text<tei:note>A note</tei:note></tei:p>",

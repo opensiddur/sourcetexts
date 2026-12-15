@@ -1,0 +1,113 @@
+{
+  "decision": "APPROVED",
+  "scope": "Supplement to final F3 parallel HTML presentation approval: real closing/navigation clicks and three open citation notes, both viewports",
+  "original_review": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/review.json",
+    "sha256": "58a1e31b5fa91ee4dfc7c42a9beb76bac6f0ca2910d410953954bf5bfee0059e",
+    "unchanged": true
+  },
+  "html": {
+    "path": "/tmp/yk-day/next_s660/final_presentation_v3/exports/documentary_parallel/book.html",
+    "sha256": "5722139326616a501481901225189a111b90ede3af00e05f2c999b18c01f0368"
+  },
+  "browser_qa": {
+    "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/browser.json",
+    "sha256": "bde4696461f3a6e35c69b2ebed17bed288c2108718816f6fa678b07b09e07163"
+  },
+  "native_views": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-1280-note-213.png",
+      "sha256": "e1d71b06e43c0901168fc233916f3170624ec55eb9baab5bf49c0f9cba3dd203",
+      "dimensions": [
+        1280,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-1280-note-214.png",
+      "sha256": "be1d76bea934d0fc2ccfb7ce1935ec275fc183c18223c432d332c1c2b8268b3d",
+      "dimensions": [
+        1280,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-1280-note-215.png",
+      "sha256": "2fb7b33b1a3f5dd3d1cc25fd1a1791a6f08bdf72ebbaa9c1f4cf6aa8d7efd6bd",
+      "dimensions": [
+        1280,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-390-note-213.png",
+      "sha256": "f910be0759910714fedbc72a439f1613795f8273f52ecd581bc62e6dd1d205b9",
+      "dimensions": [
+        390,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-390-note-214.png",
+      "sha256": "06bea634d310a9e2664fc49b5e010c8a629ea42578d4918a8ef05cc11dee6064",
+      "dimensions": [
+        390,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/html-navigation-supplement/documentary_parallel-390-note-215.png",
+      "sha256": "5aee3a44e885a642954041dfcb18ee68873046ab7ed6f2d5db78779f11d7f8f8",
+      "dimensions": [
+        390,
+        1000
+      ],
+      "view": "Original PNG viewed natively via tools.view_image in supplemental independent review"
+    }
+  ],
+  "target_adjacency": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/target_adjacency.json",
+    "sha256": "c56500409abee9ca4a9b9aa7ce2d9a3137c564679c804553fecdc0870fb5e20e"
+  },
+  "blockers": [],
+  "findings": [
+    "Six native popup screenshots are readable and wholly within their viewport at1280 and390. Notes213,214,215 show source Psalm captions קכח,קכא,קנ respectively, with exactly their own superscripts beside the proper Psalm128,121,150 bodies. Their order is documentary source order, not ascending Psalm number. No clipping or mixed-popup content.",
+    "At each width all ten real-click records land on internal hash destinations at or immediately below the50px toolbar. Closing FullKaddish points to Yitgaddal followed in the same surrounding sequence by YeheShemeh, Yitbarakh, Titqabbal, YeheShelama and OsehShalom; Aleinu points to complete Aleinu/AlKen; MournerKaddish points to its displayed Yitgaddal opening. These are meaningful prayer destinations, not arbitrary page labels.",
+    "The inline Saturday-night Aleinu reference reaches the same actual Aleinu occurrence. The printed YeheShelama reprise reaches its surviving displayed YeheShelama/OsehShalom paragraph, not an unresolved external URI.",
+    "The Frankfurt AnaTavo reference lands on Eloheinu/ AnaTavo actual paragraph. The Duchan navigation reaches the German priests direction and Vetearev prayer. The remaining German page arrows land at the expected TovHashem, Bemotzaei and ZekhorBerit occurrences.",
+    "The Bemotzaei arrow anchor is carried by an empty marker-only parallel row, so its closest-section QA text is empty. Independent HTML adjacency inspection proves the immediately following row contains the full Bemotzaei stanza and English translation; there is no intervening unrelated content. Final F3 s660 screenshots reviewed previously independently show both correctly. This is recorded as an evidence-shape limitation, not confused with missing destination text.",
+    "Independent actual click repeated at1280 and390 on the literal arrow href to os-page-3e1fe9684abf07fb8372. Both screenshots show the complete beginning of Bemotzaei Menuchah and its translation immediately below the toolbar: desktop Hebrew stanza/English counterpart at top; mobile Hebrew first followed by English. No unrelated passage intervenes and no opening words are hidden. The zero-height marker is therefore a valid structural landing, not a blocker. The supplemental browser sibling probe returned null because its direct DOM sibling walk did not find a readable element; native actual-click images, together with separately recorded parsed-HTML adjacency, resolve the evidence gap without modifying the artifact."
+  ],
+  "limitations": [
+    "Root real-click event/context evidence covers the other nine references per viewport. This reviewer independently repeated the disputed Bemotzaei click at both widths and natively inspected its two landing images, plus all six open-note images. This is not a claim to independently repeat every other click or PDF review."
+  ],
+  "independent_actual_click": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/bemotzaei_real_click.json",
+    "sha256": "44390b589d1d199dc528d98cb3f1f026192e1920fbaaf7355a7f6b9b424d1369",
+    "screenshots": [
+      {
+        "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/bemotzaei-real-click-1280.png",
+        "sha256": "092f8948724e361f8211eb45a8cff8e81ef94eb709198d715787f43f2fc83e3a",
+        "dimensions": [
+          1280,
+          1000
+        ],
+        "view": "Original PNG viewed natively after this reviewer independently clicked actual href to os-page-3e1fe9684abf07fb8372 in local Chrome"
+      },
+      {
+        "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/bemotzaei-real-click-390.png",
+        "sha256": "2921ab90d6b1b6517d226c818c07f93c3d916039b560f4e1e771a9e0a701c50b",
+        "dimensions": [
+          390,
+          1000
+        ],
+        "view": "Original PNG viewed natively after this reviewer independently clicked actual href to os-page-3e1fe9684abf07fb8372 in local Chrome"
+      }
+    ]
+  }
+}

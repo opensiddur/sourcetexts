@@ -1,0 +1,34 @@
+{
+  "status": "approved_code_review",
+  "findings": [],
+  "reviewer": "independent Codex reviewer, continuing v5",
+  "requested_model": "gpt-6.2-astra",
+  "requested_reasoning_effort": "medium",
+  "actual_model_setting": "Runtime does not independently expose model or effort to the reviewer.",
+  "files_read_and_verified": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py": "ed1dc39fdd18688ab3db9f2523c359a416e8140d8d4fd7e0d3bce7617dea7207",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py": "14e47f3de008950a2349ff1917f9912ec32cc1a6c65bcb628f1a7ff0e153c4ac",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v6.log": "7bf8fd494a4dbc7eb6b0a3875379563cc6340b3251b9b5e3d9064acd80675844",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v6.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v6.patch": "ed13380a1e6f673c7f40f379a64c47016a4c4b9f280ab22ef0d2636d2cfe9f67",
+    "/tmp/yk-day/next_s660/canonical_code_review/smoke_v6.log": "f050b69259a1e50fff8a4536be1f6e6e5c38096b3365072ddbccfe3ad9082e56",
+    "/tmp/yk-day/next_s660/canonical_code_review/prior_wrappers_compatibility.json": "78192dbb5156fe82d7bc46a1d2a76ff2a14e68d20d29ad7c9a021ec550fee9bc",
+    "/tmp/yk-day/next_s660/authoring/neilah_conclusion_recipe.canonical.json": "f70dd4b506a63cb2b5d622f924fcb08c2287b63218c8a6f934c83d9840395259",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v6/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py": "ed1dc39fdd18688ab3db9f2523c359a416e8140d8d4fd7e0d3bce7617dea7207",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v6/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py": "14e47f3de008950a2349ff1917f9912ec32cc1a6c65bcb628f1a7ff0e153c4ac",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v6.json": "878a075dac364d1139c77bccd1f5ee9b064353fb9581d4ac395246a10df04556",
+    "/tmp/yk-day/next_s660/canonical_code_review/independent_astra_v5.json": "e099903e95011a44dda18627fcb11c776364d908c863a31374ed94730c4641c4",
+    "opensiddur/common/urn_registry.py": "86cf1ce35952d63763458bc50d5649b179df91c7e25015b5d8ab3a62cb251ce3",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "64a359ade5f8ab34aae67c6b396565678164d67ae876e33c0617ca46ca76f7d2",
+    "opensiddur/exporter/refdb.py": "7954732bbb8d45a43e1620b9003b2127a2883738b06d7d32d70119528c05fb37"
+  },
+  "scope": [
+    "Checked live source and regression tests against hashed v6 snapshots. Replayed both v5 failures in memory using the public source_witness and canonical_documents functions: the real speaker note URN and slash-only poem identity are now rejected. Verified a valid repeat under a multi-component prayer identity.",
+    "Repeat target membership now checks a single full unqualified text correspondence in a body outside notes, and wrapper identities must pass shared COMPONENT_RE for each nonempty path component. The unspecified order is preserved by deep copying and inserting at uniquely matched original placements.",
+    "Whole-verse projection copies every matching quoted piece in source document order, excludes the original adjacent tails and closes the verse after the last piece. Plain projections support two or more pieces. Half-verse splits require exactly two pieces. The regression checks the actual compiled words and page sequence and original serialized source bytes.",
+    "Reviewed recorded test, lint, smoke and six byte-identical compatibility comparisons. Hashes match manifest."
+  ],
+  "limits": [
+    "No compiler, exporter or reference database was run by this review. The private synthetic compile results are from the supplied test run. This review approves the specified code changes only. No source transcription, encoding, PDF or HTML approval."
+  ]
+}

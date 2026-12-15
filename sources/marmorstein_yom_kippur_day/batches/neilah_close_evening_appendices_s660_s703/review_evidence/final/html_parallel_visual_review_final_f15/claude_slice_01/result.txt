@@ -1,0 +1,155 @@
+```json
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s320.png",
+      "issue": "On mobile, the Psalm 145 citation marker 89 in the Hebrew profile has wrapped onto a line of its own. It is no longer next to the first verse it belongs to, so it reads as a bare marker row. The F13 orphan class was meant to remove exactly this. The DOM audit can still pass, because the caller is in the right paragraph; the problem is only visible in the rendered layout.",
+      "evidence": "The Ashrei opening (y≈655–668) ends with 'אַשְׁרֵי הָעָם שֶׁיְיָ אֱלֹהָיו:'. The next line, 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד:', fills the whole column width at y≈688. Below it, a small orange '89' sits alone at x≈66, y≈716, with no Hebrew words on that line. The next verse, 'בְּכָל־יוֹם אֲבָרְכֶךָּ…', starts at y≈741. That is about 53px below the verse line, against the usual ~27px between verse lines, so an extra line has been added. The same caller is inline at 1280px ('וָעֶד:⁸⁹' at y≈553 in documentary_hebrew-1280-s320 and at y≈716 in s318). In 390-s322 the shorter first lines keep 90 ('כָּבוֹד וָעֹז:⁹⁰') and 91 ('וְיֹשְׁבֵי בָהּ:⁹¹') inline. So the problem shows only when the anchor line fills the width, and only at mobile width. I did not inspect the DOM or CSS, so I cannot say what causes the line break."
+    }
+  ],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-1280-s316.png",
+      "observed_content": "Hebrew-only documentary page. It shows the end of the Haftarah (Isaiah 58), where caller 88 sits inline after 'עַל־בָּמֳתֵי' and before 'אֶרֶץ'. Then come the Haftarah blessings with the brown rubric 'המפטיר יברך ברכות אחרונות.' and the bracketed Shabbat variants '[הַשַּׁבָּת הַזֶּה וְ]'. Next is the LTR English rubric 'On the Sabbath the following paragraphs are inserted before אשרי page →. ↓', with the inline Hebrew in RTL. After it come Yequm Purqan ×2, Mi sheberakh, Hanoten teshuah, a centered rule, the Ashrei opening, and 'תְּהִלָּה לְדָוִד… וָעֶד:' with caller 89 inline. ↗ gutter arrows appear only at a few page changes. Maqaf joins such as 'עַל־בָּמֳתֵי' and 'כָּל־הַדּוֹרוֹת' have no added spaces. Toolbar: Contents/Settings.",
+      "assessment": "Acceptable. Callers 88 and 89 are inline in their lexical lines, the English rubric reads LTR, and nothing overflows or collides."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-1280-s318.png",
+      "observed_content": "Same passage scrolled further. It runs from the Isaiah 58 verses ('אָז יִבָּקַע כַּשַּׁחַר…'), with 88 inline, through the blessings, the Sabbath rubric, Yequm Purqan and Mi sheberakh, to Ashrei/Psalm 145 down to 'כְּבוֹד מַלְכוּתְךָ יֹאמֵרוּ'. Caller 89 is inline after 'וָעֶד:' at y≈716. Each Psalm 145 verse is on its own line, in acrostic order.",
+      "assessment": "Acceptable. The Psalm 145 caller is attached to its first verse and the verse order is continuous."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-1280-s320.png",
+      "observed_content": "Starts at 'אָז תִּתְעַנַּג… עַל־בָּמֳתֵי ⁸⁸ אֶרֶץ'. Continues through the blessings, the Sabbath insert and the prayers for the community, then Psalm 145 from 'תְּהִלָּה לְדָוִד…וָעֶד:⁸⁹' down to 'צַדִּיק יְיָ בְּכָל־דְּרָכָיו'. The verse lines are evenly spaced.",
+      "assessment": "Acceptable at desktop width. Caller 89 is inline."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-1280-s322.png",
+      "observed_content": "The end of Psalm 145 ('…הַלְלוּיָהּ:'). Then the English labels 'Reader:' with 'יְהַלְלוּ אֶת־שֵׁם יְהוָה…' and 'Congregation:' with 'הוֹדוֹ עַל־אֶרֶץ וְשָׁמָיִם…'. Then 'On the Sabbath: ↓' with Psalm 29 'מִזְמוֹר לְדָוִד… כָּבוֹד וָעֹז:', caller 90 inline. All eleven verses of Psalm 29 follow, then a rule, then 'On weekdays: ↓' with Psalm 24 'לְדָוִד מִזְמוֹר… וְיֹשְׁבֵי בָהּ:', caller 91 inline. A ↗ arrow appears at the Yehalelu page change.",
+      "assessment": "Acceptable. The conditional routing labels for Sabbath and weekdays are in order, callers 90 and 91 are attached to their first verses, and there are no empty rows."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s316.png",
+      "observed_content": "Mobile view of the Isaiah 58 ending. Caller 88 is inline after 'עַל־בָּמֳתֵי' ('…עַל־בָּמֳתֵי ⁸⁸ אֶרֶץ וְהַאֲכַלְתִּיךָ'). It continues through the blessings with the brown rubric, the Sabbath brackets '[הַשַּׁבָּת הַזֶּה וְ]', the English Sabbath rubric (wrapped over two LTR lines with inline 'אשרי'), and Yequm Purqan. The text wraps inside the 390px column, and Contents/Settings do not overlap the text.",
+      "assessment": "Acceptable. Nothing overflows and the caller is inline."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s318.png",
+      "observed_content": "Mobile view continuing through the end of Al haTorah, the English Sabbath rubric, both Yequm Purqan paragraphs, Mi sheberakh and Hanoten teshuah, ending with the start of the Ashrei line at the bottom edge (y≈990). ↗ gutter arrows sit at the left edge.",
+      "assessment": "Acceptable. I did not draw conclusions from the cut-off bottom line."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s320.png",
+      "observed_content": "Mobile view: the end of Yequm Purqan, Mi sheberakh, Hanoten teshuah, a rule, and Ashrei wrapped over two lines. The verse 'תְּהִלָּה לְדָוִד… וָעֶד:' fills the whole width at y≈688, and caller '89' sits alone on the next line (x≈66, y≈716). Psalm 145 continues from 'בְּכָל־יוֹם' at y≈741 down to 'פּוֹתֵחַ' at the bottom edge.",
+      "assessment": "Blocker: the caller has wrapped onto a bare marker line (see blockers). Everything else on the page is acceptable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_hebrew-390-s322.png",
+      "observed_content": "Mobile view: the end of Psalm 145, then 'Reader:' above 'יְהַלְלוּ…' with ↗, 'Congregation:' above 'הוֹדוֹ…' wrapped over two lines, and 'On the Sabbath: ↓' with Psalm 29 (caller 90 inline after 'וָעֹז:') through 'יְבָרֵךְ אֶת־עַמּוֹ בַשָּׁלוֹם:'. Then a rule, 'On weekdays: ↓', and Psalm 24 with caller 91 inline after 'בָהּ:'.",
+      "assessment": "Acceptable. Each label stays with its words, callers 90 and 91 are inline, and nothing overflows."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s280.png",
+      "observed_content": "Parallel page with Hebrew on the right and English on the left. It runs from Kakatuv/Bedivre qodshekha through 'קו״ח בעבור כבוד שמך'. The responsive 'חזן ¹⁰⁸ אֲהַלֶּלְךָ בְקוֹל רָם. מָגֵן אַבְרָהָם.' row is paired with 'I praise Thee with a loud voice, O shield of Abraham,', and the alternating 'קהל מִי אֵל כָּמוֹךָ:' rows are paired with 'Who is God like Thee.' There is a Hebrew-script German Shabbat rubric 'אִם שַׁבָּת ווירד…' with no English. The conditional brackets '[ חזן ↓ ]' and '[ קהל ↓ ]' are paired with the 'Thou demandest words of knowledge…' row. ↗ arrows appear on both sides at y≈525.",
+      "assessment": "Acceptable. The clauses are aligned, untranslated Hebrew-only rubrics stay one-sided, and no English was invented."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s288.png",
+      "observed_content": "The word-by-word Priestly Blessing interpolations: יְיָ/the Lord, פָּנָיו/His countenance, אֵלֶיךָ/Towards you, וִיחֻנֶּךָּ/And be gracious to you, each paired with its verse. The blue named link 'רבש״ע' has no English counterpart. The phrases from יִשָּׂא through שָׁלוֹם are paired with their verses. The English rubric 'After the priests have finished the benediction the congregation says:' sits opposite the Hebrew rubric 'בשערי ציון כתוב…', followed by the Hebrew-only Yehi ratzon.",
+      "assessment": "Acceptable. Alignment is correct and the repeat cue appears as a named link."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s304.png",
+      "observed_content": "The Torah service: Av harachamim, paired rubrics for laying out the scroll, the congregation's response, the blessings, and the italic heading 'Reading from the first Torah Scroll.' Opposite it is the Hebrew rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…'. The first English verse ends '…and met their deaths.¹⁰⁹', with the caller inline on the same line, opposite 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה אַחֲרֵי מוֹת…'. The F13 bare '109' row at y≈902 is gone.",
+      "assessment": "Fixed and acceptable. Caller 109 is inside its first lexical verse and there is no empty divider row."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s310.png",
+      "observed_content": "Leviticus 16:25–34 with the Hebrew aliyah markers '[ חמישי. ↓ ] [ (בשבת ה׳) ↓ ]' and '[ ששי. ↓ ] [ (בשבת ז׳) ↓ ]'. The English side is blank opposite these markers, which is correct because they have no English counterpart. Each verse is paired with its translation. There is a long bold English rubric about the second scroll and Pinhas opposite the Hebrew rubric 'מניחים ס״ת שני…'. Numbers 29:7–11 are paired, including the split 'Their meal-offering…' / 'one tenth for each sheep…'.",
+      "assessment": "Acceptable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s311.png",
+      "observed_content": "Nearly the same view as s310, shifted about 20px. The cut-off bottom line begins 'After the reading, the Torah scroll is lifted up…', with the Hebrew counterpart rubric beginning.",
+      "assessment": "Acceptable. I did not read the cut-off bottom line."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s312.png",
+      "observed_content": "The rubric for lifting the scroll, 'מי שברך. ומגביהין וגוללין…', vezot haTorah, the blessing before the Haftarah, the English italic heading 'Haphtarah.' and the Hebrew heading 'הפטרה לשחרית של יום כפור.' Caller 111 is inline at the end of 'וְאָמַר סֹלּוּ־סֹלּוּ פַּנּוּ־דָרֶךְ…עַמִּי:'. Caller 112 is inline after 'My people.' Caller 113 is mid-line in 'בּוֹרֵא נִיב (נוּב) ¹¹³ שְׂפָתָיִם'. The Isaiah verses are paired one by one.",
+      "assessment": "Acceptable. The F13 Haftarah repair still holds."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s316.png",
+      "observed_content": "Caller 114 is inline at 'עַל־בָּמֳתֵי' on the Hebrew side only. The Haftarah blessings are paired paragraph by paragraph, including the bracketed '[Sabbath day and this]'. The English 'On Sabbath the following prayer is recited before אשרי ↓' is opposite the Hebrew-witness English rubric '…inserted before אשרי page →. ↓'. The two Yequm Purqan paragraphs are paired.",
+      "assessment": "Acceptable. Each witness keeps its own rubric wording."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s318.png",
+      "observed_content": "The end of Al haTorah, the paired Sabbath rubrics, Yequm Purqan I and II, Mi sheberakh, and Hanoten teshuah ('…our lord . . .'), each paired with its translation. Both columns are justified and neither overflows.",
+      "assessment": "Acceptable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s320.png",
+      "observed_content": "Mi sheberakh and Hanoten teshuah, then a rule in each column. Ashrei 'Fortunate are they…' is opposite 'אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ…' with ↗ on both sides. Psalm 145:1: the Hebrew 'תְּהִלָּה לְדָוִד…וָעֶד:' has caller 115 inline, and the English 'Hymn by David… and ever.' has caller 116 inline. The following Psalm 145 verses are paired through 'They speak of the glory…'.",
+      "assessment": "Fixed and acceptable. Callers 115 and 116 are inside the first verse in each language."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s322.png",
+      "observed_content": "The end of Psalm 145 paired line by line. The 'Reader:' and 'Congregation:' labels are duplicated in both columns, each above its own words. 'On the Sabbath: ↓' appears in both columns. Psalm 29:1 has Hebrew caller 117 inline after 'וָעֹז:' and English caller 118 inline after 'honour and might.' The Hebrew verse 'קוֹל־יְהוָה חֹצֵב לַהֲבוֹת אֵשׁ:' (v.7) has a blank English cell. The 'wilderness tremble' verse is paired with v.8.",
+      "assessment": "Callers 117 and 118 are fixed and acceptable. The one-sided v.7 is consistent with leaving a missing translation absent; I did not compare it with the source."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s328.png",
+      "observed_content": "The end of half-Kaddish, then Musaf Amidah: Adonai sefatai, Avot, Zokhrenu, Melekh ozer, Gevurot, Mi khamokha, Ve'ne'eman, Atah qadosh, and Uvekhen ×3, each paragraph paired with its translation. There are ↗ arrows on both sides at y≈525. Maqaf words such as 'כָּל־מַה־שֶּׁבָּרָאתָ' and 'תִּקְפָּץ־פִּיהָ' have no added spaces.",
+      "assessment": "Acceptable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s344.png",
+      "observed_content": "Al chet lines paired one by one. Caller 125 sits between 'וַעֲרִירִי' and the final colon. The paired Frankfurt rubrics are in English and in Hebrew-script German. The alternate-order lines are paired. The blue named cue 'וְעַל כֻּלָּם וכו׳' has a rule, followed by 'And for all these…', the four death penalties paragraph and Elohai ad shelo notzarti, all paired.",
+      "assessment": "Acceptable. Caller 125 is placed as a variant on the last word, and at native resolution I could not distinguish any spacing problem."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s430.png",
+      "observed_content": "Responsive lines marked 'ח׳'/'ק׳' paired with English paragraphs. The paired rubric '(Here follow the סליחות)' has its inline Hebrew in RTL in both columns. The Hebrew-script German rubric has no English. El melekh and the Thirteen Attributes are paired, including the split rows 'וַיַּעֲבֹר…וַיִּקְרָא' and 'יְהוָה יְהוָה'. The bracketed '[מִדּוֹת]' and '[וְשָׁם נֶאֱמַר]' are kept.",
+      "assessment": "Acceptable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s476.png",
+      "observed_content": "The English paragraphs with hanging indents end at 'remember the land.'. The Hebrew continues alone ('וּזְכֹר־לָנוּ בְּרִית רִאשׁוֹנִים…', Kemo shekatuv) with the left column blank, and ↗ arrows appear at the page changes. The Hebrew-witness English rubric 'In Frankfurt a. M. and some other communities, the following is said: ↓' sits in the Hebrew column.",
+      "assessment": "Acceptable. The untranslated Hebrew stretch has no invented English."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s484.png",
+      "observed_content": "A Hebrew-only Al chet repetition with caller 181 before the final colon of 'וַעֲרִירִי'. There are Frankfurt rubrics, the 'וְעַל כֻּלָּם וכו׳' link, the four death penalties, Ve'atah rachum, Vedavid, Naqqenu, Elohenu, and Ume'ahavatkha with the brackets '[יוֹם הַשַּׁבָּת הַזֶּה וְאֶת]' and '[צוֹם]'. Pairing resumes at 'ח׳ ע״ס א״ב. יוֹם אָתָא לְכַפֵּר פִּשְׁעֵי יְשֵׁנָה.' opposite 'The day has arrived…'.",
+      "assessment": "Acceptable. The paired row resumes correctly after the untranslated stretch."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html/documentary_parallel-1280-s670.png",
+      "observed_content": "A Hebrew-only Neilah passage with 'Kemo shekatuv' verses. There is a run-in Hebrew-script German rubric 'אין פפד״ם אונד איין פיעלען געמיינדען בעטעט מאן:'. Caller 208 is inline within 'וְתִסְלַח ²⁰⁸ לַעֲוֹנֵינוּ'. The English rubric 'In Frankfurt a. M. and some other communities, the following is said:' is followed by Shenu azei panim, and 'חזן כִּי אָנוּ עַמֶּךָ' / 'קהל אָנוּ בָנֶיךָ…' follow.",
+      "assessment": "Acceptable."
+    }
+  ],
+  "checks": [
+    "Read all 4 required JSON/MD files, including the whole scan guide (lines 1–1191), and all 24 PNGs at native size.",
+    "Parallel callers 109 (s304), 115/116 (s320) and 117/118 (s322) are inline in their first verses at 1280px. The F13 bare-row defect is fixed in these views.",
+    "The F13 Haftarah repair (111, 112, 113 in s312) still holds.",
+    "Hebrew-profile callers 88–91 are inline at 1280px and 90/91 are inline at 390px, but 89 at 390px is on a bare marker line (blocker).",
+    "Conditional routing labels (On the Sabbath ↓, On weekdays ↓, aliyah brackets, Frankfurt rubrics) are in source order. English rubrics in the Hebrew witness read LTR, with inline Hebrew in RTL.",
+    "Main parallel layout is Hebrew on the right and English on the left. Untranslated Hebrew stretches (s476, s484, s670, Psalm 29:7) have blank English cells and no invented English.",
+    "Named repeat-cue links ('רבש״ע', 'וְעַל כֻּלָּם וכו׳') render as labelled links.",
+    "No artificial spaces inside maqaf joins were visible in the sampled lines.",
+    "↗ gutter arrows appear only at sparse page transitions.",
+    "No overflow or toolbar collision is visible in the four 390px Hebrew captures."
+  ],
+  "limits": [
+    "No Contents-dialog or landing captures were in my 24 images, so I could not visually check the bilingual Contents headings below the toolbar, Haftarah Contents landings, or live dialog clicks.",
+    "No parallel 390px captures were assigned, so I could not check mobile interleaving or whether parallel Psalm 145 callers 115/116 wrap the same way as Hebrew 89.",
+    "Psalm 24 callers 119/120 in the parallel profile are not visible in any assigned image.",
+    "No open popup captures were assigned, so I could not verify popup caption text, order (Ps128/121/150) or bounds.",
+    "The documentary sic choices (repentence, has, Israel’s, source 689 joining strokes), the Full Kaddish/Titqabbal, the 666 repeat cue, and the expanded routes are not in this slice.",
+    "I reviewed at native resolution only. Fine pointing and the colon spacing next to callers 125 and 181 could not be checked closely. I made no PDF, source or batch-wide judgement.",
+    "I did not inspect the DOM or CSS, so the cause of the 89 line break is not established."
+  ]
+}
+```

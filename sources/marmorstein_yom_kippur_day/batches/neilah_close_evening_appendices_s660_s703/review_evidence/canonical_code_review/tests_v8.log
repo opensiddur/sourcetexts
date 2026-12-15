@@ -1,0 +1,374 @@
+F.F.............................. [ 47%]
+....................................                                                                [100%]
+=================================== FAILURES ===================================
+_ TestExpandedClosing.test_actual_compilation_has_once_aleinu_and_local_calendar_and_quorum _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_actual_compilation_has_once_aleinu_and_local_calendar_and_quorum>
+
+    def test_actual_compilation_has_once_aleinu_and_local_calendar_and_quorum(self):
+        spec = specification()
+        original = deepcopy(spec)
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            directory = base / "project"
+>           docs, profiles = plan({"expanded_closing": spec}, directory)
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:96: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+order = [{'reference': {'target': 'urn:x-opensiddur:text:prayer:kaddish/yitgaddal'}}, {'reference': {'target': 'urn:x-opensidd...yer:kaddish/yatom/yehe_shelama'}}, {'reference': {'target': 'urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom'}}]
+registry = (Registry(records={'urn:x-opensiddur:text:haggadah:barekh/29': Record(urn='urn:x-opensiddur:text:haggadah:barekh/29', ... amar rabbi yohanan', references=[], note=None, context_urn=None, source_file='talmud.jsonl', line=12, extra={})}), [])
+sections = {'full_kaddish', 'synthetic_expanded_closing_post_fast'}
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+_ TestExpandedClosing.test_invalid_specs_fail_and_absent_feature_produces_nothing (spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...clusion/aleinu@edition'}}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_invalid_specs_fail_and_absent_feature_produces_nothing>
+
+    def test_invalid_specs_fail_and_absent_feature_produces_nothing(self):
+        self.assertEqual(plan({}, Path("/synthetic/project")), ([], []))
+        for mutate in (
+            lambda s: s.update(stem="../index"),
+            lambda s: s.update(urn="urn:x-opensiddur:text:siddur:other"),
+            lambda s: s["order"].append(reference(ALEINU + "@edition")),
+            lambda s: s["order"].append(
+                reference("urn:x-opensiddur:text:prayer:unregistered_synthetic")
+            ),
+            lambda s: s["order"].append({"unit": "source"}),
+            lambda s: s["order"][0].update(role="reader"),
+            lambda s: s["order"][0].update(
+                declarations=[
+                    {"type": "opensiddur:quorum", "features": {"unknown": True}}
+                ]
+            ),
+        ):
+            spec = specification()
+            mutate(spec)
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+>               plan({"expanded_closing": spec}, Path("/synthetic/project"))
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+_ TestExpandedClosing.test_invalid_specs_fail_and_absent_feature_produces_nothing (spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...unregistered_synthetic'}}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_invalid_specs_fail_and_absent_feature_produces_nothing>
+
+    def test_invalid_specs_fail_and_absent_feature_produces_nothing(self):
+        self.assertEqual(plan({}, Path("/synthetic/project")), ([], []))
+        for mutate in (
+            lambda s: s.update(stem="../index"),
+            lambda s: s.update(urn="urn:x-opensiddur:text:siddur:other"),
+            lambda s: s["order"].append(reference(ALEINU + "@edition")),
+            lambda s: s["order"].append(
+                reference("urn:x-opensiddur:text:prayer:unregistered_synthetic")
+            ),
+            lambda s: s["order"].append({"unit": "source"}),
+            lambda s: s["order"][0].update(role="reader"),
+            lambda s: s["order"][0].update(
+                declarations=[
+                    {"type": "opensiddur:quorum", "features": {"unknown": True}}
+                ]
+            ),
+        ):
+            spec = specification()
+            mutate(spec)
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+>               plan({"expanded_closing": spec}, Path("/synthetic/project"))
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+_ TestExpandedClosing.test_invalid_specs_fail_and_absent_feature_produces_nothing (spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...ish'}, {'unit': 'source'}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_invalid_specs_fail_and_absent_feature_produces_nothing>
+
+    def test_invalid_specs_fail_and_absent_feature_produces_nothing(self):
+        self.assertEqual(plan({}, Path("/synthetic/project")), ([], []))
+        for mutate in (
+            lambda s: s.update(stem="../index"),
+            lambda s: s.update(urn="urn:x-opensiddur:text:siddur:other"),
+            lambda s: s["order"].append(reference(ALEINU + "@edition")),
+            lambda s: s["order"].append(
+                reference("urn:x-opensiddur:text:prayer:unregistered_synthetic")
+            ),
+            lambda s: s["order"].append({"unit": "source"}),
+            lambda s: s["order"][0].update(role="reader"),
+            lambda s: s["order"][0].update(
+                declarations=[
+                    {"type": "opensiddur:quorum", "features": {"unknown": True}}
+                ]
+            ),
+        ):
+            spec = specification()
+            mutate(spec)
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+>               plan({"expanded_closing": spec}, Path("/synthetic/project"))
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+_ TestExpandedClosing.test_invalid_specs_fail_and_absent_feature_produces_nothing (spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...ion': 'mourners_kaddish'}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_invalid_specs_fail_and_absent_feature_produces_nothing>
+
+    def test_invalid_specs_fail_and_absent_feature_produces_nothing(self):
+        self.assertEqual(plan({}, Path("/synthetic/project")), ([], []))
+        for mutate in (
+            lambda s: s.update(stem="../index"),
+            lambda s: s.update(urn="urn:x-opensiddur:text:siddur:other"),
+            lambda s: s["order"].append(reference(ALEINU + "@edition")),
+            lambda s: s["order"].append(
+                reference("urn:x-opensiddur:text:prayer:unregistered_synthetic")
+            ),
+            lambda s: s["order"].append({"unit": "source"}),
+            lambda s: s["order"][0].update(role="reader"),
+            lambda s: s["order"][0].update(
+                declarations=[
+                    {"type": "opensiddur:quorum", "features": {"unknown": True}}
+                ]
+            ),
+        ):
+            spec = specification()
+            mutate(spec)
+            with self.subTest(spec=spec), self.assertRaises(ValueError):
+>               plan({"expanded_closing": spec}, Path("/synthetic/project"))
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+_ TestExpandedClosing.test_stage_owns_module_and_profile_and_rebuilds_without_changing_index _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_expanded_closing.TestExpandedClosing testMethod=test_stage_owns_module_and_profile_and_rebuilds_without_changing_index>
+
+    def test_stage_owns_module_and_profile_and_rebuilds_without_changing_index(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source, projects, batch = fixture(Path(temporary))
+            recipe = json.loads((batch / "encoding_recipe.json").read_text())
+            recipe["expanded_closing"] = specification()
+            (batch / "encoding_recipe.json").write_text(json.dumps(recipe))
+            index = projects / EXPANDED / "index.xml"
+            index.parent.mkdir()
+            index.write_bytes(b"existing expanded index")
+            owned, profiles = set(), set()
+            doc_token, settings_token = (
+                roundtrip._owned.set(owned),
+                roundtrip._owned_settings.set(profiles),
+            )
+            try:
+                args = [
+                    "--source-root",
+                    str(source),
+                    "--project-directory",
+                    str(projects),
+                ]
+                with patch.object(neilah_close, "validate", lambda xml: (True, [])):
+>                   self.assertEqual(neilah_close.main(args), 0)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py:265: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py:122: in main
+    return function(argv, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py:85: in main
+    expanded_documents, expanded_settings = expanded_closing_plan(
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:143: in plan
+    _order(spec["order"], load_registry(), {stem + "_post_fast"})
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:106: in _order
+    _order(item["order"], registry, sections)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+order = [{'reference': {'target': 'urn:x-opensiddur:text:prayer:kaddish/yitgaddal'}}, {'reference': {'target': 'urn:x-opensidd...yer:kaddish/yatom/yehe_shelama'}}, {'reference': {'target': 'urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom'}}]
+registry = (Registry(records={'urn:x-opensiddur:text:haggadah:barekh/29': Record(urn='urn:x-opensiddur:text:haggadah:barekh/29', ... amar rabbi yohanan', references=[], note=None, context_urn=None, source_file='talmud.jsonl', line=12, extra={})}), [])
+sections = {'full_kaddish', 'synthetic_expanded_closing_post_fast'}
+
+    def _order(order, registry, sections):
+        if not isinstance(order, list) or not order:
+            raise ValueError("Expanded closing requires a nonempty order")
+        for item in order:
+            if not isinstance(item, dict):
+                raise ValueError("Expanded order must contain reviewed objects")
+            if set(item) == {"reference"}:
+                reference = item["reference"]
+                if not isinstance(reference, dict) or set(reference) != {"target"}:
+                    raise ValueError("Expanded references accept one canonical target")
+                target = reference["target"]
+                if (
+                    not isinstance(target, str)
+                    or "@" in target
+                    or any(c.isspace() for c in target)
+                ):
+                    raise ValueError("Expanded references must be edition-independent")
+                biblical = re.fullmatch(
+                    r"urn:x-opensiddur:text:bible:[a-z0-9_]+/[1-9][0-9]*(?:/[1-9][0-9]*)?",
+                    target,
+                )
+>               record = registry.records.get(target)
+                         ^^^^^^^^^^^^^^^^
+E               AttributeError: 'tuple' object has no attribute 'records'
+
+opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py:70: AttributeError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_actual_compilation_has_once_aleinu_and_local_calendar_and_quorum
+SUBFAILED(spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...clusion/aleinu@edition'}}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_invalid_specs_fail_and_absent_feature_produces_nothing
+SUBFAILED(spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...unregistered_synthetic'}}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_invalid_specs_fail_and_absent_feature_produces_nothing
+SUBFAILED(spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...ish'}, {'unit': 'source'}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_invalid_specs_fail_and_absent_feature_produces_nothing
+SUBFAILED(spec={'dependencies': [{'project': 'hasiddur_hashalem-birnbaum-1949-he', 'reason': 'Calendar-responsive Kaddish parts missi...ion': 'mourners_kaddish'}], 'stem': 'synthetic_expanded_closing', 'title': {'en': 'Closing module', 'he': 'סיום'}, ...}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_invalid_specs_fail_and_absent_feature_produces_nothing
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py::TestExpandedClosing::test_stage_owns_module_and_profile_and_rebuilds_without_changing_index
+6 failed, 67 passed, 80 subtests passed in 18.81s

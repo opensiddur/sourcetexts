@@ -1,0 +1,154 @@
+```json
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-psalm24.png",
+      "issue": "On mobile (390px), the Hebrew Psalm 24 citation marker ¹¹⁹ wraps onto a line of its own, so it no longer sits beside the first-verse word it belongs to. It is still inside the right paragraph, with no separate row and no divider, so this is not the F13 orphan class. But the marker still looks detached from its word. The guide's 'Citation marker attachment' rule requires every marker to sit beside its intended anchor.",
+      "evidence": "Under the two 'On weekdays: ↓' labels, the first verse 'לְדָוִד מִזְמוֹר. לַיהוָה הָאָרֶץ וּמְלוֹאָהּ תֵּבֵל וְיֹשְׁבֵי בָהּ:' fills one full line (y≈467, x≈68–322), ending at the left edge. A small orange '119' sits alone on the next line at the right edge (x≈318, y≈485), with no Hebrew words on that line. The same verse at 1280px shows 'בָהּ:¹¹⁹' inline (1280-psalm24, 1280-repaired-note-119/120). The other repaired markers at 390px stay inline: 'לְעוֹלָם וָעֶד:¹¹⁵' (390-psalm145, 390-repaired-note-115), 'וָעֹז:¹¹⁷' (390-psalm29), 'עַמִּי:¹¹¹' (390-haftarah-first-verse). So the line can break between the colon and the marker. I can't see the DOM, so I can't tell whether a space, an inline-block or a missing no-break join allows that break. Checking that would decide whether this is a narrow one-off fix or a wider wrapping issue for markers. This 'bare marker line' is the same visual pattern the review is meant to catch. Downgrade this finding if the coordinator rules that a wrap inside the same paragraph is acceptable."
+    }
+  ],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-psalm145.png",
+      "observed_content": "End of the Mi Sheberakh / Hanoten Teshuah prayers, a short divider, then Ashrei: 'אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ…' beside 'Fortunate are they that dwell in Thine House…'. Source-page arrows ↗ appear in both gutters at this new page. Next: 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ…לְעוֹלָם וָעֶד:¹¹⁵' beside 'Hymn by David I exalt Thee… for ever and ever.¹¹⁶', then one verse per row: בְּכָל־יוֹם / Every day…, גָּדוֹל / Great is the Lord…, through מַלְכוּתְךָ / Thy kingdom….",
+      "assessment": "Both markers 115 and 116 sit inline at the end of the actual first verse (Tehillah le-David), not on the Ashrei lines before it and not on their own row. The Hebrew–English verse rows match one for one. Maqaf joins (בְּכָל־יוֹם, רַב־טוּב, כָּל־מַעֲשָׂיו) show no added spaces. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-psalm24.png",
+      "observed_content": "Psalm 29 in full, from 'מִזְמוֹר לְדָוִד. הָבוּ לַיהוָה…וָעֹז:¹¹⁷' / 'Psalm of David: Ascribe to the Lord…honour and might.¹¹⁸' to 'The Lord gives strength…peace.' Then a divider and 'On weekdays: ↓' in both columns. Then Psalm 24 'לְדָוִד מִזְמוֹר…בָהּ:¹¹⁹' / 'By David, a psalm…dwell in it.¹²⁰' through 'מִי הוּא זֶה מֶלֶךְ הַכָּבוֹד…סֶלָה' / 'Who is this King of Glory? The Lord of Hosts…Selah.' Then the heading 'When the scroll of the Torah is returned to the Holy Ark:' in both columns.",
+      "assessment": "Markers 117–120 are inline at the end of each psalm's first verse. Verse rows are paired. The English conditional label in the Hebrew column runs left to right, as the facts require. One documentary gap: the Hebrew Psalm 29 line 'קוֹל־יְהוָה חֹצֵב לַהֲבוֹת אֵשׁ:' has an empty English cell. This is treated as a real missing translation (not checked against the scan). Pass at desktop width."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-psalm29.png",
+      "observed_content": "End of Psalm 145 ('סוֹמֵךְ יְיָ…' through 'וַאֲנַחְנוּ נְבָרֵךְ יָהּ…הַלְלוּיָהּ:'). Then 'Reader:' above 'יְהַלְלוּ אֶת־שֵׁם יְהוָה…' / 'Let them praise the Name…', with source arrows in both gutters. Then 'Congregation:' above 'הוֹדוֹ עַל־אֶרֶץ וְשָׁמָיִם…' / 'His majesty is above earth…'. Then 'On the Sabbath: ↓' in both columns, and Psalm 29 opening '…וָעֹז:¹¹⁷' / '…honour and might.¹¹⁸' through the end of the psalm. 'On weekdays: ↓' begins Psalm 24 with ¹¹⁹ / ¹²⁰.",
+      "assessment": "Role labels are attached to their own words in both columns. The Sabbath/weekday conditional labels are matched across columns. Markers 117/118 sit on the first verse line, below the Sabbath label, with no bare marker row. Same documentary English gap at Psalm 29 v.7. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-101.png",
+      "observed_content": "Al Chet confession rows ('For the sin we have committed… feet hastened to evil' / 'ע״ח שֶׁחָטָאנוּ…לְהָרַע:') with source arrows. Then 'And for all these, O God of faithfulness…', the offering lines and the brown Yiddish/English rubric '(In Frankfurt a. M. and several communities the order below the line is followed).' Then the ש״ח lines, ending 'וְעַל חֲטָאִים ש״ח עֲלֵיהֶם כָּרֵת וַעֲרִירִי ¹⁰¹:' with the open note box '101 נ״א וַעֲרִירוּת'. Then the alternate Frankfurt order ending with 'blows of chastisement.¹⁰²' and the blue cue link 'וְעַל כֻּלָּם וכו׳', then 'And for all these, O God of forgiveness…' and the four death penalties.",
+      "assessment": "The variant marker 101 sits beside its final word וַעֲרִירִי, before the colon, with no stray space before the colon. The note box is small, readable and shows the source variant. The repeat-cue link shows its printed name. The bilingual Frankfurt rubrics are matched. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-109.png",
+      "observed_content": "Torah blessings ('Bless the Lord who is called blessed' / 'בָּרְכוּ אֶת־יְיָ הַמְבֹרָךְ:', 'Cong.' / 'The congregation responds:', and so on). Then the italic heading 'Reading from the first Torah Scroll.' opposite the Hebrew rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…' (partly covered by the note box). Note box: '109 Lev. Chp. 16.'. The English first verse 'And the Lord spoke to Moses after the death of the two sons of Aaron when they had brought offerings before the Lord and met their deaths.¹⁰⁹' sits beside 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה אַחֲרֵי מוֹת…וַיָּמֻתוּ:'. Then Lev 16:2–8 with the bracketed Hebrew aliyah cues '[(בשבת ב.) ↓]' and '[לוי. ↓] [(בשבת ג.) ↓]'.",
+      "assessment": "The F13 blocker is fixed: 109 now sits inline at the end of the first English verse, not alone in its own row. The note box is small and readable. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-111.png",
+      "observed_content": "End of the Torah reading (Num 29), 'After the reading, the Torah scroll is lifted up…' / 'מי שברך. ומגביהין וגוללין…', 'וְזֹאת הַתּוֹרָה' / 'This is the Torah…', 'Blessing before the Haphtorah:'. Then the Hebrew heading 'הפטרה לשחרית של יום כפור.' and the English 'Haphtarah.'. The first verse 'וְאָמַר סֹלּוּ־סֹלּוּ פַּנּוּ־דָרֶךְ הָרִימוּ מִכְשׁוֹל מִדֶּרֶךְ עַמִּי:¹¹¹' sits beside 'He said: Make level…My people.¹¹²'. Note box: '111 בישעיה סמן נ״ז פסוק י״ד.'. Further down, 'בּוֹרֵא נִיב (נִוב)¹¹³ שְׂפָתַיִם…'.",
+      "assessment": "Marker 111 is inline after the first-verse colon. The note box is small and matches the printed Hebrew caption. The bilingual headings are matched. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-112.png",
+      "observed_content": "The same Haftarah opening, scrolled 20px further. The note box '112 Jes. 57, v. 14—21; 58 v. 1—14.' is open over the English first verse, which ends 'My people.¹¹²'. Hebrew ¹¹¹ is inline. The Haftarah verses continue in matched rows down to 'They seek Me every day…'.",
+      "assessment": "112 is inline at the end of the English first verse. The note box shows the printed English citation in a small, readable box. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-115.png",
+      "observed_content": "The same Ashrei / Psalm 145 context as 1280-psalm145, scrolled up 18px. The note box '115 קמ״ה' is open over the English Ashrei/Hymn lines. The marker is visible at 'לְעוֹלָם וָעֶד:¹¹⁵' and English 116 at 'and ever.¹¹⁶'.",
+      "assessment": "The note box shows the printed numeric Psalm citation קמ״ה. The marker is on the Tehillah le-David line (the local first verse), not on Ashrei or an earlier Psalm 145 printing. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-116.png",
+      "observed_content": "The same Psalm 145 context. The note box '116 Psalm 145.' is open beside 'Hymn by David I exalt Thee… and ever.¹¹⁶'. The Hebrew ¹¹⁵ line is unchanged.",
+      "assessment": "The English citation is correct, the marker is inline, and the note box is small. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-117.png",
+      "observed_content": "End of Psalm 145, Reader/Congregation Yehalelu/Hodo, 'On the Sabbath: ↓' and the Psalm 29 opening. The note box '117 כ״ט.' is open, partly covering the Hebrew 'On the Sabbath' label. The marker is at 'וָעֹז:¹¹⁷'. Psalm 29 continues to 'peace.', then 'On weekdays: ↓' and the Psalm 24 opening ¹¹⁹ / ¹²⁰.",
+      "assessment": "The marker is on the first verse of the Sabbath Psalm 29. The note box shows the printed caption. Covering the label is normal for an open note box. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-118.png",
+      "observed_content": "The same context. The note box '118 Psalm 29' is open beside 'Psalm of David: Ascribe to the Lord…honour and might.¹¹⁸'.",
+      "assessment": "The marker is inline and the note box is correct and small. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-119.png",
+      "observed_content": "'On the Sabbath: ↓' and Psalm 29 at the top, then 'On weekdays: ↓' (Hebrew-column label partly covered). The note box '119 כ״ד.' is open. The Hebrew first verse 'לְדָוִד מִזְמוֹר…וְיֹשְׁבֵי בָהּ:¹¹⁹' is inline at desktop width. Psalm 24 continues to 'Selah', then the heading 'When the scroll of the Torah is returned…'.",
+      "assessment": "At desktop width the marker sits beside the first-verse word and the note box is correct. Pass. (The mobile wrap of the same marker is the blocker above.)"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-repaired-note-120.png",
+      "observed_content": "Psalm 29 through to the weekday Psalm 24. The note box '120 Psalm 24' is open beside 'By David, a psalm…dwell in it.¹²⁰'.",
+      "assessment": "The marker is inline and the citation is correct. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-torah-first-verse.png",
+      "observed_content": "The Torah blessings and reading start with no note box open. The full Hebrew rubric reads 'וקוראים בס״ת א׳ בפ׳ אחרי מות, ומתחלק לו׳ גברי ובשבת מתחלק לז׳. ובתוך מי שברך אומרים ויכתבהו ויחתמהו בספר מחילה וסליחה.'. The English italic heading 'Reading from the first Torah Scroll.' is above it. Then the first verse with ¹⁰⁹ inline, and Lev 16:2–8 with the aliyah bracket cues and source arrows.",
+      "assessment": "With nothing covering the page, no stray marker row appears between the heading or rubric and the first verse. 109 is attached to the verse. The bilingual rows (Lev 16:1–8) match. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-haftarah-first-verse.png",
+      "observed_content": "Mobile: Hebrew Haftarah blessing above its English translation. Then the heading 'הפטרה לשחרית של יום כפור.', then 'Haphtarah.', then 'וְאָמַר סֹלּוּ־סֹלּוּ…עַמִּי:¹¹¹', then 'He said: Make level…My people.¹¹²'. Then verse 15 Hebrew with ↗ and its English with ↗, verse 16, and the start of verse 17.",
+      "assessment": "Both headings come before the verse pair. Each Hebrew row is followed by its translation. Markers 111 and 112 are inline on their verse lines with no empty divider rows. No horizontal overflow. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-note78-colon.png",
+      "observed_content": "Mobile Al Chet ש״ח section: the rubric '(In Frankfurt a. M. … order below the line is followed).', then Hebrew/English pairs ending 'וְעַל חֲטָאִים ש״ח עֲלֵיהֶם כָּרֵת וַעֲרִירִי ¹⁰¹:' / '…extermination and childlessness'. Then the Yiddish rubric 'אין פפד״מ אונד מעהרערן געמיינדען ווירד נאָך דיעזער אָרדנונג געבעטעט. ↓', its English counterpart, and the alternate order rows.",
+      "assessment": "Marker 101 sits beside its word with the colon right after it and no stray space before the colon, so the colon repair holds at mobile width. The Hebrew–English order is correct and nothing overflows. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-psalm145.png",
+      "observed_content": "Mobile: the end of the Hanoten Teshuah English, a divider, Ashrei Hebrew (↗) then English (↗). Then 'תְּהִלָּה לְדָוִד…וַאֲבָרְכָה שִׁמְךָ / לְעוֹלָם וָעֶד:¹¹⁵' on two lines, 'Hymn by David…ever.¹¹⁶', and the verse pairs בְּכָל־יוֹם, גָּדוֹל, דּוֹר לְדוֹר, הֲדַר.",
+      "assessment": "115 wraps together with its last word onto the second line, so it stays attached. 116 is inline. Each Hebrew verse is followed by its translation, with no empty dividers. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-psalm24.png",
+      "observed_content": "Mobile: the end of Psalm 29 (vv. 9–11 with English). Then 'On weekdays: ↓' twice (once per witness), then 'לְדָוִד מִזְמוֹר. לַיהוָה הָאָרֶץ וּמְלוֹאָהּ תֵּבֵל וְיֹשְׁבֵי בָהּ:' filling one line, with '119' alone on the next line. Then 'By David, a psalm…dwell in it.¹²⁰' and verses 2–5 in pairs.",
+      "assessment": "BLOCKER: marker 119 has wrapped away from its word onto a line by itself (see blockers). The rest is fine: 120 is inline, both conditional labels come before the psalm, nothing overflows. The top line is cut by the toolbar only because of the scroll position; I am not judging its text."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-psalm29.png",
+      "observed_content": "Mobile: 'Reader:' with 'יְהַלְלוּ…לְבַדּוֹ.' (↗), then 'Reader:' with 'Let them praise…' (↗). Then 'Congregation:' twice with Hodo, 'On the Sabbath: ↓' twice, 'מִזְמוֹר לְדָוִד…/ וָעֹז:¹¹⁷', 'Psalm of David…honour and might.¹¹⁸', and vv. 2–5 in pairs.",
+      "assessment": "Role labels sit right above their own words. 117 wraps together with its word וָעֹז, and 118 is inline. No bare marker line, no overflow. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-101.png",
+      "observed_content": "Mobile Al Chet with the '101 נ״א וַעֲרִירוּת' note box open over the 'death at the hands of Heaven' row and the next Hebrew line. The marker is visible at the left end of 'וְעַל חֲטָאִים ש״ח…' just before the colon.",
+      "assessment": "The note box is small, fits inside the 390px viewport, and shows the source variant. No correction note box has been invented. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-109.png",
+      "observed_content": "Mobile: the end of the Torah blessings, then 'Reading from the first Torah Scroll.', then the Hebrew rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…וסליחה.', then 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה אַחֲרֵי מוֹת שְׁנֵי בְּנֵי אַהֲרֹן / בְּקָרְבָתָם לִפְנֵי־יְהוָה וַיָּמֻתוּ:'. The note box '109 Lev. Chp. 16.' covers the English first verse. Then Lev 16:2–3 pairs and '[(בשבת ב.) ↓]'.",
+      "assessment": "No empty marker row or divider between the rubric and the first verse. The note box fits the viewport and shows the correct citation. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-111.png",
+      "observed_content": "Mobile: 'Blessing before the Haphtorah:', the Hebrew and English blessing, the heading 'הפטרה לשחרית של יום כפור.', and the note box '111 בישעיה סמן נ״ז פסוק י״ד.' open just above 'וְאָמַר סֹלּ…עַמִּי:¹¹¹'. Then the English with ¹¹² and the following verses.",
+      "assessment": "The marker is inline on the first verse. The note box fits the viewport and is readable. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-112.png",
+      "observed_content": "Mobile Haftarah: the headings, '…עַמִּי:¹¹¹', and the note box '112 Jes. 57, v. 14—21; 58 v. 1—14.' covering the English first verse ('He…/My peo…' partly visible). Then vv. 15–17.",
+      "assessment": "The note box is small, fits the viewport and shows the printed citation. Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-115.png",
+      "observed_content": "Mobile Ashrei / Psalm 145 with the note box '115 קמ״ה' open over the Tehillah le-David line. 'לְעוֹלָם וָעֶד:¹¹⁵' is visible below it. Then 'Hymn by David…ever.¹¹⁶' and the verse pairs.",
+      "assessment": "The marker is on the local first verse. The note box fits the viewport and matches the printed caption. Pass."
+    }
+  ],
+  "checks": [
+    "Opened all 4 required context files (input_facts.json; scan_guide_frozen.md, all 1191 lines across two parts; all_footnote_callers_audit_summary.json; the F13 review.json) and all 24 assigned PNGs at native size.",
+    "F13 blocker markers 109 and 115–120: each is now inline on the local first verse (Lev 16:1, Tehillah le-David, Mizmor le-David Ps 29, Le-David Mizmor Ps 24) at 1280px. No bare marker rows or empty mobile dividers seen, except the 390px wrap of 119 inside its paragraph.",
+    "Note-box captions match the printed sources and are small and readable: 101 נ״א וַעֲרִירוּת, 109 Lev. Chp. 16., 111 בישעיה סמן נ״ז פסוק י״ד., 112 Jes. 57, v. 14—21; 58 v. 1—14., 115 קמ״ה, 116 Psalm 145., 117 כ״ט., 118 Psalm 29, 119 כ״ד., 120 Psalm 24. Note numbers rise in reading order.",
+    "Repaired markers 111/112 and the note-78 colon (shown here as parallel note 101) hold at both widths. 101 sits beside its final word with the colon right after it and no stray space.",
+    "Hebrew is on the right and English on the left at 1280px. At 390px each Hebrew row is followed by its translation. Role labels Reader:/Congregation:/Cong. are attached to their own words. English conditional labels ('On the Sabbath: ↓', 'On weekdays: ↓') in the Hebrew column run left to right, as do the Yiddish/English Frankfurt rubrics.",
+    "Source-page arrows ↗ appear only at page changes (Ashrei, Yehalelu, Al Chet, Torah blessings, Haftarah v.15).",
+    "Maqaf joins (בְּכָל־יוֹם, אֶל־מֹשֶׁה, פַּנּוּ־דָרֶךְ, כָּל־מַעֲשָׂיו) show no added spaces.",
+    "The repeat cue 'וְעַל כֻּלָּם וכו׳' shows as a named link, not a bare number.",
+    "No horizontal overflow or overlaps at 390px, apart from note boxes I opened and the toolbar covering the top of the scrolled page.",
+    "No invented correction note box seen in these captures."
+  ],
+  "limits": [
+    "Visual review only, of the 24 assigned PNGs. No DOM, copied-text, PDF or whole-batch check was done, and none is implied.",
+    "The cause of the 390px marker-119 wrap (a whitespace or break opportunity in the DOM, or CSS) can't be found from pixels. A DOM check is needed.",
+    "The empty English cell opposite Psalm 29 'קוֹל־יְהוָה חֹצֵב לַהֲבוֹת אֵשׁ:' was not checked against the scan. I treated it as a documentary translation gap, not a defect.",
+    "Text cut off at the top of the viewport by the toolbar (e.g., the 390px Psalm 24 top line, the Haftarah blessing label) was not read or judged.",
+    "Contents dialog landings, the expanded-route conditions, the closing Kaddish/Aleinu, and the documentary sic forms (repentence/has/Israel’s, HE source 689) do not appear in these 24 images, so I did not check them visually here.",
+    "This slice's assigned images do not include 390px captures of notes 116–120. The marker-119 wrap was seen in 390-psalm24 only."
+  ]
+}
+```

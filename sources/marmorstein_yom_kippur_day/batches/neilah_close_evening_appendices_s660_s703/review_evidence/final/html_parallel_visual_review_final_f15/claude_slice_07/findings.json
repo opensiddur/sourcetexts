@@ -1,0 +1,66 @@
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-120.png",
+      "issue": "At 390px, the Hebrew Psalm 24 citation marker 119 is now inside the first-verse paragraph, but it has wrapped onto a line by itself. It is cut off from its anchor word, so it looks like a marker-only line. The other repaired markers stay on the same line as their last word.",
+      "evidence": "The first-verse Hebrew line 'לְדָוִד מִזְמוֹר. לַיהוָה הָאָרֶץ וּמְלוֹאָהּ תֵּבֵל וְיֹשְׁבֵי בָהּ:' fills the full column width at y≈437. The orange '119' sits alone on the next line at x≈315, y≈450, with no Hebrew text on that line. The English row 'By David, a psalm…' follows at y≈490. There is no divider between the Hebrew line and the 119, so it is a line wrap inside the paragraph, not a separate DOM row. This means the line can break between the final 'בָהּ:' and the marker. Compare: in note-116, ¹¹⁵ stays on the same line as 'לְעוֹלָם וָעֶד:'. In note-117/118, ¹¹⁷ stays on the same line as 'וָעֹז:'. In torah-first-verse, ¹⁰⁹ stays on the same line as 'deaths.'. From pixels alone I can't tell whether the cause is whitespace or a missing no-break join in the DOM."
+    },
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-119.png",
+      "issue": "A second, independent capture shows the same marker wrapped away from its word: Hebrew caller 119 again appears alone below the Psalm 24 first-verse line.",
+      "evidence": "The Hebrew line 'לְדָוִד מִזְמוֹר. לַיהוָה … תֵּבֵל וְיֹשְׁבֵי בָהּ:' is at y≈509; part of its middle is covered by the open 119 popup. Below it, '119' sits alone at the right edge, x≈315, y≈523. The English 'By David, a psalm… dwell in it.¹²⁰' starts at y≈562. The popup itself correctly reads '119 / כ״ד.'."
+    }
+  ],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-116.png",
+      "observed_content": "Mobile parallel view. At the top is the end of the English 'May the King of kings… let us say: Amen.' Then a double rule, followed by the Ashrei verses in Hebrew 'אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ… שֶׁיְיָ אֱלֹהָיו:' and English 'Fortunate are they that dwell in Thine House…'. Each has a page-change arrow ↗ in the gutter. Next is the Psalm 145 opening: Hebrew 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד:¹¹⁵', with the marker on the same line as its word, then English 'Hymn by David… for ever and ever.¹¹⁶'. The open popup reads '116 / Psalm 145.' and is a small bounded box over the English. Below that, the verse pairs continue in order: בְּכָל־יוֹם/Every day; גָּדוֹל/Great is the Lord; דּוֹר לְדוֹר/Generation; הֲדַר/The beauty; וֶעֱזוּז (partly visible at the bottom).",
+      "assessment": "Pass. Both markers sit in the actual first-verse paragraphs in the correct language columns. There is no empty marker row and no stray divider. The caption is readable, Hebrew is followed by its English, and maqaf joins (בְּכָל־יוֹם, לְכָל־) have no added spaces. The target is the local Ashrei/Psalm 145 printing, not an earlier one."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-117.png",
+      "observed_content": "The view shows labelled responses in brown: Reader 'יְהַלְלוּ אֶת־שֵׁם יְהוָה…' / 'Let them praise the Name…'; Congregation 'הוֹדוֹ עַל־אֶרֶץ וְשָׁמָיִם…הַלְלוּיָהּ:' / 'His majesty is above earth…Halleluyah.' Below these are the conditional labels 'On the Sabbath: ↓', one per column. Then the Psalm 29 opening: Hebrew 'מִזְמוֹר לְדָוִד. הָבוּ לַ[popup]…הָבוּ לַיהוָה כָּבוֹד וָעֹז:¹¹⁷', with the marker inline on the second line, and English 'Psalm of David: Ascribe to the Lord… honour and might.¹¹⁸'. The open popup reads '117 / כ״ט.'. The verse pairs that follow are in order: הָבוּ לַיהוָה כְּבוֹד שְׁמוֹ / Ascribe…; קוֹל יְהוָה עַל־הַמָּיִם / The voice of the Lord is above the waters; קוֹל־יְהוָה בַּכֹּחַ / power…; קוֹל יְהוָה שֹׁבֵר (bottom).",
+      "assessment": "Pass for marker 117. The Hebrew caption כ״ט. is a printed-style Psalm identifier (29), is readable and bounded, and the marker is attached to the first verse. The Reader/Congregation labels stay with their words, and maqaf line wraps (לְכָל־ / חֲסִידָיו, עַל־מַיִם) have no added space."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-118.png",
+      "observed_content": "The same region, scrolled slightly lower. Reader/Congregation pairs are at the top, then two 'On the Sabbath: ↓' labels. Hebrew Psalm 29:1 is shown in full: 'מִזְמוֹר לְדָוִד. הָבוּ לַיהוָה בְּנֵי אֵלִים הָבוּ לַיהוָה כָּבוֹד וָעֹז:¹¹⁷'. The English 'Psalm of Dav[popup]e Lord, sons of the pow… honour and m…' has its open popup reading '118 / Psalm 29'. Verse pairs continue to Lebanon/וַיַּרְקִידֵם at the bottom.",
+      "assessment": "Pass for marker 118. The English caption 'Psalm 29' is attached to the first English verse, sits in the correct column, and is bounded and readable. The Hebrew ¹¹⁷ is on the same line as וָעֹז:. Source order is HE ¹¹⁷ then EN ¹¹⁸."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-119.png",
+      "observed_content": "The end of Psalm 29 (יְהוָה לַמַּבּוּל יָשָׁב… / The Lord was enthroned…; יְהוָה עֹז לְעַמּוֹ… / The Lord gives strength…), then a double rule and two 'On weekdays: ↓' labels. Psalm 24:1 in Hebrew is 'לְדָוִד מִזְמוֹר. לַיהוָה [popup]אָה תֵּבֵל וְיֹשְׁבֵי בָהּ:', with '119' wrapped alone onto the next line. The popup reads '119 / כ״ד.'. The English is 'By David, a psalm. The earth belongs to the Lord together with the fullness of it, the world and those who dwell in it.¹²⁰'. Verses 2–5 follow in order: כִּי הוּא עַל־יַמִּים, מִי־יַעֲלֶה, נְקִי כַפַּיִם, יִשָּׂא בְרָכָה.",
+      "assessment": "Fails: see the blocker above (the Hebrew caller is wrapped away from its word). The caption כ״ד. is correct for Psalm 24 and readable. The English ¹²⁰ is inline. The maqaf words (עַל־יַמִּים, מִי־יַעֲלֶה, לֹא־נָשָׂא) have no added spaces."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-repaired-note-120.png",
+      "observed_content": "The end of Psalm 29, then the 'On weekdays: ↓' labels. Psalm 24:1 in Hebrew fills one full line ending 'וְיֹשְׁבֵי בָהּ:', with '119' alone on the next line at the right. The English 'By David, a[popup]h belongs to the Lord tog… the world an… in it.¹²⁰' has its popup open, reading '120 / Psalm 24'. Verse pairs 2–6 follow, ending with 'זֶה דּוֹר דֹּרְשָׁו… סֶלָה:'.",
+      "assessment": "The English caption 120 passes: it is correct, inline, readable and bounded. The Hebrew 119 wraps alone onto its own line (blocker)."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-390-torah-first-verse.png",
+      "observed_content": "The Torah blessing 'בָּרוּךְ אַתָּה יְיָ… נוֹתֵן הַתּוֹרָה:' / 'Blessed art Thou… giver of the Torah.' is followed by the bold italic heading 'Reading from the first Torah Scroll.' and the Hebrew-only brown rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות, ומתחלק לו׳ גברי ובשבת מתחלק לז׳. ובתוך מי שברך אומרים ויכתבהו ויחתמהו בספר מחילה וסליחה.'. Then Leviticus 16:1 in Hebrew, 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה אַחֲרֵי מוֹת שְׁנֵי בְּנֵי אַהֲרֹן בְּקָרְבָתָם לִפְנֵי־יְהוָה וַיָּמֻתוּ:', and in English, 'And the Lord spoke… met their deaths.¹⁰⁹'. Verses 16:2–3 follow in both languages. At the bottom is the conditional '[ ↓ (בשבת ב.) ]'.",
+      "assessment": "Pass. The F13 blocker (a bare '109' row above the verse) is fixed: ¹⁰⁹ is inline at the end of the first English verse, with no empty row or divider. The Hebrew-only rubric has no invented English. The maqaf line wrap 'עַל־' / 'הַכַּפֹּרֶת' and the real hyphen 'sin-/offering' are wrapped correctly."
+    }
+  ],
+  "checks": [
+    "Read all required JSON/MD inputs, including the full 1191-line scan guide (read in two parts), the F15 input facts, the all-callers audit summary (PASS_ZERO_ORPHANS, parallel 215) and the F13 review.",
+    "Read all 6 assigned PNGs at native size.",
+    "F13 orphans 109, 116, 117, 118, 119 and 120 are now in the first-verse lexical paragraphs of the correct column. There are no separate empty marker rows or mobile dividers.",
+    "Popup captions are readable and bounded: 116 'Psalm 145.', 117 'כ״ט.', 118 'Psalm 29', 119 'כ״ד.', 120 'Psalm 24'. The Hebrew captions use printed Psalm-letter identifiers.",
+    "Note order follows source order: HE 115 → EN 116, HE 117 → EN 118, HE 119 → EN 120.",
+    "Mobile order is Hebrew then its matching English. No horizontal overflow and no text collisions apart from the intended popup overlays.",
+    "Maqaf joins and line-end maqaf wraps show no added spaces in any image.",
+    "Page-change ↗ gutter arrows appear only at the Ashrei verses and the Reader rows.",
+    "The Hebrew-only Torah rubric and the (בשבת ב.) condition have no invented English.",
+    "Remaining defect: at 390px the Hebrew caller 119 can wrap onto a line by itself, separated from 'בָהּ:'. Other callers stay on the same line as their word."
+  ],
+  "limits": [
+    "Only the 6 assigned 390px parallel repair images were reviewed. No 1280px, documentary Hebrew, expanded, Contents-landing or PDF images were in this slice. No full-batch or whole-presentation acceptance is implied.",
+    "Note 115 (Hebrew, Psalm 145) was not seen open in a popup, so its caption text is unverified here.",
+    "Source printings were not available, so caption punctuation ('Psalm 145.' with a period versus 'Psalm 29' and 'Psalm 24' without) could not be checked against the printed captions. I saw nothing that rules it out.",
+    "The paired 'On the Sabbath: ↓' and 'On weekdays: ↓' labels appear twice on mobile, presumably once per column. They were not adjudicated here because the source/design records for these labels were not in this slice.",
+    "It can't be determined from pixels whether the 119 wrap comes from whitespace or from a missing no-break join in the DOM. A DOM check is recommended."
+  ]
+}

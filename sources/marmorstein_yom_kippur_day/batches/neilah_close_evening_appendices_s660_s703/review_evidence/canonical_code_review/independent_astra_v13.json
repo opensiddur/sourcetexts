@@ -1,0 +1,32 @@
+{
+  "status": "approved_code_review",
+  "findings": [],
+  "reviewer": "Independent continuing Codex reviewer; Astra medium requested, runtime model and effort not independently exposed.",
+  "supersedes": "V12 code review did not verify schema acceptance. Its missing semantic half-verse @n failed actual schema validation. V13 corrects this defect.",
+  "scope": [
+    "Inspected ODD subverse constraints requiring each mapped half-verse to have n=a or b agreeing with its correspondence suffix. V13 restores only the exact half marker n. Chapter and verse stay unnumbered with local correspondences and canonical @source attribution. Documentary row production remains byte-identical to V12.",
+    "Inspected HTML and TeX milestone handling. In HTML the generic corresp milestone emits a reference anchor with no visible n. TeX skips the half-verse milestone. The semantic a/b discriminator therefore adds no printed chapter/verse label.",
+    "Verified test code calls real validate on the complete pure source, derived row and service; checks no unprinted chapter or verse n and expected half n values; private resolver/compiler checks keep canonical whole verse absent and preserve exact word ranges. Supplied test log records 22 tests and 28 subtests passed, Ruff passes. All frozen file hashes match."
+  ],
+  "files_read_and_verified": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "b54982fbcbc59672954cef42a5856f4be52b554003fcc814a944241eb9f80d4b",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_shacharit_close.py": "2506347a2043d48c02e6726c185306c0eff14f4fe254f2726e81a91188a48fca",
+    "opensiddur/tests/importer/test_marmorstein_documentary_rows.py": "3bed042ce87f82b2d757d4610a7965a6539a4fdcca3bc80272752981950e7e14",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v13.log": "051d43cc1508cf0e2b976ceace07a59b1c9e77b377dd8123502f82db68b0330b",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v13.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v13_specific.patch": "2d76811e5ef06b64b9c3942cccf577412fe2e02a18ff8b14f5911fb40c3d20c6",
+    "schema/jlptei.odd.xml": "63f0242d11f158a0c00d9a3c6539207bdebd1ac1d048a07d93b9748b71a05cea",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v13/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "b54982fbcbc59672954cef42a5856f4be52b554003fcc814a944241eb9f80d4b",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v13/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_shacharit_close.py": "2506347a2043d48c02e6726c185306c0eff14f4fe254f2726e81a91188a48fca",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v13/opensiddur/tests/importer/test_marmorstein_documentary_rows.py": "3bed042ce87f82b2d757d4610a7965a6539a4fdcca3bc80272752981950e7e14",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v13.json": "0179fc7c3f6f34d2549b6318277f93cfca23ba21a0e85c11fc74e67656df2f46",
+    "/tmp/yk-day/next_s660/canonical_code_review/independent_astra_v12.json": "50e74c4eea0fb1a0f14003fb180794f37377dccb94d6b70f945397f9ce555bcf",
+    "opensiddur/exporter/tex/reledmac.xslt": "ff99efb3a17bee1dfea37a985274dd0e5be15144d798343d18a778a156a68e0f",
+    "opensiddur/exporter/html/html.xslt": "fca7d406c962005d31b753e83b2c6a735666f1335e85e3f66f2f5b85a32845c0",
+    "opensiddur/importer/util/validation.py": "970f56a8097783fa662ca80b4226d99218640c1c5dfef0958a0d07726f13e9d1",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "096a0f7f84f243fdb3ca7d45fc04190b3a263809801abf1711ce85a070e4ef69"
+  },
+  "limits": [
+    "Code-only review. Full-volume results are handled separately by the parent; no source XML editorial, PDF or HTML output approval. Did not rerun compiler or full schema build."
+  ]
+}

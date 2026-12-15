@@ -1,0 +1,93 @@
+
+# opensiddur/tests/importer/scan/test_authoring.py:731–747 FULL FUNCTION test_failed_validation_leaves_existing_files_and_obsolete_paths_untouched
+    def test_failed_validation_leaves_existing_files_and_obsolete_paths_untouched(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            existing = root / "existing.xml"
+            existing.write_text("old")
+            obsolete = root / "obsolete.xml"
+            obsolete.write_text("keep")
+            validator = Mock(side_effect=[(True, []), (False, ["invalid shape"])])
+            with self.assertRaisesRegex(ValueError, "invalid shape"):
+                a.write_documents(
+                    [(existing, self.parent()), (root / "new.xml", self.parent())],
+                    validator=validator,
+                    obsolete_paths=[obsolete],
+                )
+            self.assertEqual(existing.read_text(), "old")
+            self.assertFalse((root / "new.xml").exists())
+            self.assertTrue(obsolete.exists())
+
+# opensiddur/tests/importer/scan/test_authoring.py:780–796 FULL FUNCTION test_without_overwrite_an_equivalent_file_is_left_as_it_is
+    def test_without_overwrite_an_equivalent_file_is_left_as_it_is(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "same.xml"
+            committed = (
+                f'<?xml version="1.0" encoding="UTF-8"?>\n<div xmlns="{a.TEI}" b="2"   a="1">\n'
+                "  <p>text</p>\n</div>\n"
+            )
+            path.write_text(committed, encoding="utf-8")
+            parent = etree.fromstring(
+                f'<div xmlns="{a.TEI}" a="1" b="2"><p>text</p></div>'
+            )
+            a.write_documents(
+                [(path, parent)],
+                validator=Mock(return_value=(True, [])),
+                overwrite=False,
+            )
+            self.assertEqual(path.read_text(encoding="utf-8"), committed)
+
+# opensiddur/tests/importer/scan/test_authoring.py:798–808 FULL FUNCTION test_equivalence_preserves_mixed_inline_word_and_punctuation_spaces
+    def test_equivalence_preserves_mixed_inline_word_and_punctuation_spaces(self):
+        for tag in ("p", "seg", "l", "note", "head", "title", "bibl"):
+            for inline in ("seg", "j:divineName"):
+                with self.subTest(tag=tag, inline=inline):
+                    spaced = (
+                        f'<{tag} xmlns="{a.TEI}" xmlns:j="{a.J}">'
+                        f"<{inline}>word</{inline}> <seg>:</seg></{tag}>"
+                    )
+                    joined = spaced.replace(f"</{inline}> <seg>", f"</{inline}><seg>")
+                    self.assertFalse(a._same(spaced, joined))
+                    self.assertFalse(a._same(joined, spaced))
+
+# opensiddur/tests/importer/scan/test_authoring.py:810–822 FULL FUNCTION test_equivalence_preserves_unknown_context_and_explicit_space
+    def test_equivalence_preserves_unknown_context_and_explicit_space(self):
+        for opening in (
+            "<root>",
+            f'<div xmlns="{a.TEI}" xml:space="preserve">',
+        ):
+            closing = "</root>" if opening == "<root>" else "</div>"
+            spaced = opening + "<p>A</p> <p>B</p>" + closing
+            joined = spaced.replace("</p> <p>", "</p><p>")
+            self.assertFalse(a._same(spaced, joined))
+        for space in ("\u00a0", "\u2009"):
+            spaced = f'<div xmlns="{a.TEI}"><p>A</p>{space}<p>B</p></div>'
+            joined = spaced.replace(space, "")
+            self.assertFalse(a._same(spaced, joined))
+
+# opensiddur/tests/importer/scan/test_authoring.py:824–848 FULL FUNCTION test_writer_applies_inline_space_changes_in_both_directions
+    def test_writer_applies_inline_space_changes_in_both_directions(self):
+        for tag in ("p", "seg", "l", "note", "head", "title", "bibl"):
+            for inline in ("seg", "j:divineName"):
+                for old_space, new_space in ((" ", None), (None, " ")):
+                    with self.subTest(tag=tag, inline=inline, new_space=new_space):
+                        root = etree.fromstring(
+                            f'<{tag} xmlns="{a.TEI}" xmlns:j="{a.J}">'
+                            f"<{inline}>word</{inline}><seg>:</seg></{tag}>"
+                        )
+                        root.text = "Prefix "
+                        root[0].tail = old_space
+                        with TemporaryDirectory() as tmp:
+                            path = Path(tmp) / "mixed.xml"
+                            path.write_text(a.normalized_xml(root), encoding="utf-8")
+                            root[0].tail = new_space
+                            expected = a.normalized_xml(root)
+                            a.write_documents(
+                                [(path, root)], validator=Mock(return_value=(True, []))
+                            )
+                            self.assertEqual(path.read_text(encoding="utf-8"), expected)
+                            written = etree.parse(str(path)).getroot()
+                            self.assertEqual(
+                                written[0].tail,
+                                new_space,
+                            )

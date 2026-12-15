@@ -1,0 +1,38 @@
+{
+  "status": "approved",
+  "model": "GPT-6.2 Astra",
+  "reasoning_effort": "medium",
+  "manifest_sha256": "a5beac59a8f93043603e7f7f71e3467ea5c7e4578bf23ea446a9854167f52602",
+  "files": [
+    {
+      "path": "opensiddur/importer/scan/authoring.py",
+      "baseline_sha256": "1b89a23d8456ff91d96d19e6e4fab08f391c5189a726f99a3bc5a8319371f566",
+      "candidate_sha256": "25f2b4ae5020574151a5793fce8a55b6549357eb8a93b37568728b324ae46682"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "baseline_sha256": "ed1dc39fdd18688ab3db9f2523c359a416e8140d8d4fd7e0d3bce7617dea7207",
+      "candidate_sha256": "6f2797f97c68abc8670c3e4d18fa4832f54fb83f7e757641487bc4e3645a2032"
+    },
+    {
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "baseline_sha256": "51f6d4b1bc8a744e864a2019542997557271ae07679358d6ba1a55c5d7ad051e",
+      "candidate_sha256": "3536016e5c4b2818b4161b4fabbbf87fb84a8fe7f58bb3fab9f439287715e27c"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "baseline_sha256": "14e47f3de008950a2349ff1917f9912ec32cc1a6c65bcb628f1a7ff0e153c4ac",
+      "candidate_sha256": "b65ae136686d36d8dc4313e46724eebfef5d601f4297d6f482b1d733ea8cd14e"
+    }
+  ],
+  "hash_verification": "All four before, after, and runtime files matched their frozen hashes before and after synthetic execution.",
+  "scope": "V3 shared scan serialization and canonical projection changes and tests only.",
+  "method": "Read complete changed functions and test diff, with the unchanged distinct-paragraph, half-verse resolver and poetic line controls examined during V2. Inspected same-block identity, source immutability, note and setting exclusions, reading boundaries, preserved ordinary authored spaces, and serialized root tails.",
+  "findings": [],
+  "independent_checks": [
+    "Executed all three R1 reproductions both on projected trees and after normalized serialization. Correct outer text, main and note pb flags, and immutable source bytes in each.",
+    "Executed R2 serializer comparison with None, empty, ordinary space, XML-sensitive text, and newline tails, all identical to baseline lxml pretty serialization.",
+    "Executed F1 projection with newline after initial pb and F2 inline segment-tail newline. Exact Hebrew and page flags pass."
+  ],
+  "test_limitations": "Supplied f10_shared_reflow_tests_v8.log reports 68 passed. I did not independently rerun that full suite or resolver/DB tests. No production source or whole-book export reviewed."
+}

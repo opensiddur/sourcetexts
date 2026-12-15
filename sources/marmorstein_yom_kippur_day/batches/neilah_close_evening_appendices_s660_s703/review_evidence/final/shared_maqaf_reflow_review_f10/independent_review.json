@@ -1,0 +1,59 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "scope": "PRIVATE shared maqaf whitespace reflow and canonical verse projection; production R not changed",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/manifest.json",
+    "sha256": "1465fdef353f5581e378bcfe9a40b8445b79de775e757f2bcef785b402421bc0"
+  },
+  "reviewer": {
+    "actual_model": "claude-opus-5-5",
+    "effort": "medium",
+    "receipt": "/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/receipt.json",
+    "sha256": "8ab5e7e38d66ac5d45fba7ae92bbacad0296d3f5d22f5966b5f2177bad24b35a"
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "line": 394,
+      "issue": "The maqaf join only removes the separator the code inserts (quotes[-1].tail = \"\"). If the next piece starts with whitespace, that whitespace is left in place. This happens when quote.text is whitespace before a leading <pb>, when the leading pb's tail starts with a newline or indent, or when a removed leading milestone's whitespace tail gets merged into quote.text. The words then stay apart (e.g. \"עַל־\\nפְּנֵי\"). normalized_xml cannot repair this later: its regex only works inside one text field, and here the maqaf is in quotes[-1]'s last field while the newline is in a field of the next quote. The patch's own comment says raw scan readings keep their physical lines, so a newline after a page marker is a plausible input, not a made-up one.",
+      "reproduction_or_evidence": "Take the new test fixture and change the second piece to <seg type=\"quotation\" source=\"{verse}\"><pb facs=\"https://example.org/2\"/>\\nפְּנֵי הָאָרֶץ</seg>. Reading the code: the leading-pb walk still sets break=\"no\" and quotes[-1].tail becomes \"\", but pb.tail still starts with \"\\n\". So the projected itertext is \"עַל־\\nפְּנֵי הָאָרֶץ\", not \"עַל־פְּנֵי הָאָרֶץ\". The same happens through normalized_xml serialization, because the maqaf and the newline are in different fields.",
+      "proposed_minimal_fix": "In the maqaf branch, also remove leading whitespace from the deep-copied quote's first content field. Reuse the same iterwalk: before a leading pb, strip quote.text; at the leading pb, lstrip its tail (or the first non-empty text/tail reached). Only do this when the stripped text is whitespace that starts with or contains a line break. That way an authored ordinary space after a maqaf still survives. Add a test with a newline after the leading pb."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 76,
+      "issue": "The reflow only joins a maqaf and a line wrap when both are in the same text or tail field. A wrap that crosses an element boundary is kept, for example: a maqaf at the end of a seg's text with the newline in the seg's tail; a maqaf before an inline element whose text starts with a newline; or a maqaf just before a <pb/>/<lb/> with the newline in that element's tail. The explicit layout element should stay, but only the physical whitespace after the maqaf would need removing. As written, the feature only works when the source happens to keep the wrap inside one field.",
+      "reproduction_or_evidence": "Run normalized_xml on <p xmlns=TEI><seg>כָּל־</seg>\\n  אָרֶץ</p>. Neither field matches (?<=־)…\\n, because the seg's text ends with the maqaf and the newline is in the seg's tail. The output keeps \"כָּל־\\n  אָרֶץ\".",
+      "proposed_minimal_fix": "Track the last non-empty visible field in document order (text, then children, then tail, as _inline_text_fields does). When it ends with ־, strip a leading [ \\t]*(\\r\\n|\\r|\\n)[ \\t]* from the next non-empty field. Never remove or alter elements. Do this only when normalize_unicode=True, after mark_divine_names, as now. Add a test for a wrap after a seg or pb."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "line": 962,
+      "issue": "The patch changes behaviour that no test covers. Before, every piece became its own projected <p>. Now pieces from the same source block are merged even without a maqaf, and the merged layout is not tested in the second_half_starts path. Missing cases: (a) two same-<p> pieces without a maqaf give one <p> with the ' ' separator kept and no break=\"no\"; (b) a maqaf-ending piece followed by a piece in a different <p> stays in a separate <p>, keeps its separator, and gets no break=\"no\"; (c) preserve_poetry with two pieces in the same <l> stays in separate <l> elements; (d) a pb that is not leading (after words in the continuation) is not marked; (e) second_half_starts with both pieces in one source <p>, checking the /a, /b and /adonai_adonai resolver outputs. Every existing projection test puts each piece in a different <p>, so none of them exercise the new grouping.",
+      "reproduction_or_evidence": "test_three_source_turns_… and test_complete_verse_and_existing_parts_… both put each quotation in a separate <p>. The only new projection test covers the maqaf + leading-pb case.",
+      "proposed_minimal_fix": "Add short synthetic assertions for (a)–(e), checking the paragraph count, separator text, @break values, that the source is unchanged, and resolver output for (e)."
+    }
+  ],
+  "independently_executed_reproductions": {
+    "path": "/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/independent_reproductions.json",
+    "sha256": "60c080c9e0b2efb146438904a9051045e898c4c4a5c677631fb59db588778600",
+    "F1_projection_newline_gap": "REPRODUCED before and after normalized_xml",
+    "F2_cross_inline_text_tail_gap": "REPRODUCED"
+  },
+  "final_NFKD_test_adjustment_review": {
+    "path": "/tmp/yk-day/next_s660/shared_maqaf_reflow_review_f10/final_test_followup/findings.json",
+    "sha256": "b0dcb50a0d63cd2ef84710b90e44b6924955cee82a3c97fe67718fffb5ec62ec",
+    "status": "approved test-only fixture corrections"
+  },
+  "limits": [
+    "No production code edited.",
+    "64testPASS log reviewed; independent reproduction ran isolated private modules without SQLite.",
+    "Newest distinct-source-paragraph assertion is not included initial frozen tests; does not close F1/F2 production defects."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "status": "changes_required",
+  "pdf_sha256": "197a1806992e9b0b36fe1ee6b92813a759eccfcd6ca5acb39facfb936bd459bd",
+  "images_reviewed": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-21.png",
+      "pages": "401-420",
+      "observation": "Read at contact-sheet scale. On every page the Hebrew column is on the left and the English column is on the right, with running heads and folios. Rows look paired. Small source arrows show in the outer margins and stay inside the page. Full-width bold small-print blocks appear on 410 and 411. Page 415 has the centered 'Haphtarah' heading. Pages 411, 415 and 416 have a footnote rule and notes at the bottom. Small red link-border boxes show on 405 and 410. Page 416 has a short Hebrew column above a large blank area, which appears to be where a section ends. I saw no gross overlap or clipping, but the glyphs and words are too small to read."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-22.png",
+      "pages": "421-440",
+      "observation": "Read at contact-sheet scale. The two-column layout is the same as before. Pages 430-433 hold repeated short litany rows (the al-chet pattern) and stay paired line by line. Page 434 has a red link box at the top of the Hebrew column and a full-width Hebrew block. Pages 435 and 437 have centered Hebrew section headings. Page 421 has a cyan link box at the bottom. Page 433 ends with a short Hebrew column and a footnote, followed by white space. I saw no clipping or overlap at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-23.png",
+      "pages": "441-460",
+      "observation": "Read at contact-sheet scale. The layout stays in two columns. Pages 444 and 445 have full-width bold Hebrew instruction lines. Page 443 ends early with a short rule and a small block below it, which looks like the end of a section. Margin arrows show on most pages. Line pairing between the columns looks consistent, and I saw no gross defects."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-24.png",
+      "pages": "461-480",
+      "observation": "Read at contact-sheet scale. Regular parallel pages with Hebrew on the left and English on the right. Page 478 has bold English small-print instructions ('In Frankfurt a. M. ...'). Short paragraphs in 464, 468 and 474 leave some uneven white space, which matches how rows are paired. Margin arrows are present. I saw no overlap or clipping."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-25.png",
+      "pages": "481-500",
+      "observation": "Read at contact-sheet scale. Page 481 has a cyan link box mid-column and bold English small print. Pages 485-488 and 491 are dense full-width Hebrew-only blocks: an untranslated stretch with no invented English, which is correct. Footnote rules and notes appear on 485-488 and 493. Page 492 has a bold centered Hebrew heading and a cyan link at the bottom. Page 494 has a red link box and the bold English heading 'The Reader and Half Kaddish'. I saw no gross clipping."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-unchanged-26.png",
+      "pages": "501-517",
+      "observation": "Read at contact-sheet scale. Two-column layout. Page 504 has a centered bold Hebrew heading. Page 511 has a full-width Hebrew block. Page 512 has bilingual bold small-print headings above both columns. Pages 504, 509 and 515 have short footnote rules with notes. Page 517 (the last unchanged page) is filled to the bottom with paired columns and runs into 518."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-changed_new-01.png",
+      "pages": "518-537",
+      "observation": "Read at contact-sheet scale. These are new pages. Page 518 begins the new installment with paired text and bold bilingual small print ('In several communities such as ...'), and its layout looks continuous with 517. Pages 518, 521, 524 and 533 have red link boxes on linked Hebrew titles or rubrics. Pages 523-525 and 531-535 are dense full-width Hebrew-only blocks, with English small-print instructions in bold on 524, 530 and 534. That is acceptable where no translation exists. Pages 526-528 have paired litany rows ('Our Father, our King'). Page 529 has a centered Yizkor-area heading and bilingual rubrics. Page 530 has bilingual congregation/reader rubrics at the top of both columns. Pages 531 and 534 have cyan link boxes at the bottom. Pages 535 and 536 have centered headings and footnotes. Page 537 has paired memorial texts. I saw no gross overlap. I could not read the words, so I could not verify recitation continuity at the installment boundary."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v3/qa/pdf/documentary_parallel/contact-changed_new-02.png",
+      "pages": "538-541",
+      "observation": "Read at contact-sheet scale. Page 538 has paired memorial texts with bilingual headings ('In memory of those who met a martyr's death') and margin arrows. Page 539 ends the text about halfway down, with both columns finishing together, and then a full-width horizontal rule with nothing beneath it. Page 540 is the concluding metadata/colophon page (Metadata, Legal, Contributor credits, Sources), with cyan URL link boxes and no clipping. Page 541 has no running head or folio. It is blank except for two small note lines at the very bottom."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "major",
+      "pdf_pages": [
+        539,
+        540,
+        541
+      ],
+      "issue": "Notes at the end of the book seem to be cut off from their page. They print on a separate, otherwise blank page (541) after the colophon/metadata page (540).",
+      "evidence": "Page 539 ends with a full-width rule and nothing under it. Page 540 is the metadata colophon. Page 541 has no header or folio, only two small note-style lines at the bottom margin, set like the footnotes elsewhere (e.g. 504, 515). This looks like footnotes or endnotes for the closing text being pushed past the colophon. Pages 538-541 are changed_new and no before image was supplied, so I can't say whether this is a new regression. The note text can't be read at contact scale, so a readable full-page render of 539-541 is needed to confirm where these notes belong."
+    },
+    {
+      "id": "F2",
+      "severity": "minor",
+      "pdf_pages": [
+        405,
+        410,
+        434,
+        494,
+        518,
+        521,
+        524,
+        533
+      ],
+      "issue": "Link-annotation border boxes (red for internal links, cyan for URLs) show in the rendered pages.",
+      "evidence": "Small red rectangles appear around linked Hebrew titles and rubrics, and cyan rectangles around URLs and links (e.g. 421, 481, 492, 531, 534, 540). They appear the same way on unchanged pages (405, 410, 434, 494) and new pages (518, 521, 524, 533), so this is not a regression in the new installment. Whether print output should hide link borders is a style decision. The boxes don't appear to cover text, but I can't confirm that at this scale."
+    }
+  ],
+  "limits": [
+    "Only contact sheets (20 thumbnails per image) were assigned. The scope has no full-page renders at readable scale, so I could not check individual glyphs for corruption, verify that each Hebrew phrase is paired with its English, read the text of the bilingual small-print directions or linked Hebrew titles, check that arrows clear the text, or confirm wording continuity at the installment boundary (517→518).",
+    "No before images were supplied for any page. I can't classify any observation as a new regression or as unchanged prior layout from images; the unchanged/changed_new labels come from scope.json only.",
+    "Column direction: Hebrew is on the left and English on the right on every page in all 8 sheets, which is consistent. Whether that orientation is the intended design was not part of my check.",
+    "I took pdf_sha256 from scope.json and did not compute it myself. I did not open the PDF.",
+    "This review does not approve any other PDF or HTML artifact, and it did not rely on the machine-QA results."
+  ]
+}

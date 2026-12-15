@@ -1,0 +1,27 @@
+```json
+{
+  "status": "approved",
+  "findings": [
+    {
+      "severity": "minor (non-blocking)",
+      "location": "test_authoring_final.py:256-259 (test_reflow_keeps_authored_spaces_other_wraps_and_preservation_mode)",
+      "issue": "The preserve-mode check compares `preserved.text == root.text`, and that runs after `normalized_xml(root)` has already been called. If normalization ever changed `root` in place, both sides would change together and this check would still pass. The no-mutation check in the maqaf/scopes test (line 246) catches this today, so the risk is low.",
+      "suggestion": "Compare against the literal input string (\"עַל־ פְּנֵי\\nהָאָרֶץ; מֵעַל־\\nלָנוּ\"), or also assert root.text is unchanged after both calls."
+    },
+    {
+      "severity": "minor (non-blocking)",
+      "location": "test_authoring_final.py:227-247",
+      "issue": "Every maqaf+newline case has the maqaf and the newline in the same text node (p.text, seg.text). No test covers a maqaf at the end of one node with the newline at the start of the next node's text or tail, such as `כָּל־</seg>\\n…`. Whether that case should be joined depends on the production design.",
+      "suggestion": "Add a cross-node case if production is meant to handle it. If it isn't, consider a test that pins the current behavior so it is clearly intentional."
+    }
+  ],
+  "tests_assessment": "Both changes are sound and keep the tests meaningful. (1) Replacing whole-document itertext with `out.find(TEI p).itertext()` only stops the comparison from seeing pretty-print whitespace between <div> and <p>. Inside <p> the full text is still checked exactly, so the test still proves: `עַל־\\nפְּנֵי` → `עַל־פְּנֵי`; `כָּל־ \\n  אָרֶץ` (whitespace that includes a newline, across a <seg> with `source`) → `כָּל־אָרֶץ`; the space between words stays; no extra text comes from <pb>/<milestone>; and the existing divineName text is kept. (2) Wrapping expected strings in `unicodedata.normalize(\"NFKD\", …)` matches the established normalization: the binding-space test at line 211 and the divine-name test at line 223 already expect NFKD from `normalized_xml`. NFKD leaves U+05BE (maqaf), spaces, and newlines alone and only reorders/decomposes points, so it cannot hide a reflow bug. The reflow is still visible in the literal. Coverage of the requested properties: narrow newline-after-maqaf join: yes (lines 238-241, and 254 for `מֵעַל־\\nלָנוּ`). Ordinary space after maqaf kept: yes (`עַל־ פְּנֵי`, line 254). Newline not after a maqaf kept: yes (`פְּנֵי\\nהָאָרֶץ`). normalize_unicode=False keeps text unchanged: yes (line 259, with the weakness in finding 1). Root not mutated: yes (byte-for-byte `etree.tostring` before/after, line 246). Name/attrs unchanged: yes (corresp, source, facs, break values are each asserted exactly, and there is exactly one j:divineName, so the existing one is not double-wrapped).",
+  "limits": [
+    "I did not run the tests. The '64 passed in 0.86s' result is from the provided tests.log (rootdir /tmp/yk-day/next_s660/isolated_runtime_f10), which I read but did not reproduce.",
+    "I did not read production code (authoring.py, selichot_opening.py) or test_marmorstein_yom_kippur_day_selichot.py. My review rests on the four supplied artifacts.",
+    "manifest_final.json gives baseline-vs-candidate hashes for all four files, and all four differ from baseline. It does not include initial-review hashes, so I could not confirm from it that production code and the verse-projection test are unchanged since the initial review. I am taking that from your statement.",
+    "I assumed NFKD is the production normalizer's contract, based on the other tests in the same file, not on reading the implementation.",
+    "I reviewed only the diff hunks and the surrounding normalization tests (lines 1-40 and 180-299 of test_authoring_final.py), not the whole file."
+  ]
+}
+```

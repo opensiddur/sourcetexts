@@ -1,0 +1,52 @@
+```json
+{
+  "status": "approved_visual_review",
+  "pdf_sha256": "160cf056187107e47a92700b8d7453ef60212d778926de6308f18915370720be",
+  "images_reviewed": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/full/page-5.png",
+      "pages": [5],
+      "observation": "Back-matter page with printed folio 3. The Hebrew running head 'קדיש יתום' is at the outer right and displays in the correct RTL order; folio '3' is at the left. The English headings are readable and in a consistent order: Metadata, Legal, Contributor credits (Markup editor / From opensiddur.org / Codex; Transcriptionists / From opensiddur.org / Codex, Efraim Feinstein), Sources. Both licence URLs are shown in monospace link boxes, wrap at the box edge and are not clipped. Source [1] (Birnbaum 1949) shows its archive.org identifier and URL, wrapped inside the text block. The entry ends with the visit date and the statement that the scan is the source. I saw no overlap, clipping, word gaps or corrupt glyphs. As expected for colophon matter, this page has no body text and no margin source arrows."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/before/page-5.png",
+      "pages": [5],
+      "observation": "The scope gives this image the same SHA-256 as full/page-5.png (167d6a17…), and visually it is identical to the new page 5. Page 5 was therefore not changed by the maqaf-wrap correction, and I found no regression."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/full/page-6.png",
+      "pages": [6],
+      "observation": "Verso with printed folio 4. The Hebrew running head 'קדיש יתום' is at the left (outer) margin and displays correctly; folio '4' is at the right. Sources [2] and [3] continue the numbering from [1] on page 5, so the list flows across the page break. The two Heidenheim/Marmorstein 1965 entries show their internet_archive identifiers and URLs, wrapped at hyphen or character boundaries inside link boxes, with no clipping into the margin. Entry [3] ends with the independent-reader and no-translation statements, and that text is complete. The lower part of the page is blank because the bibliography ends there, which is normal. I saw no overlap or glyph corruption."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/before/page-6.png",
+      "pages": [6],
+      "observation": "The scope gives this image the same SHA-256 as full/page-6.png (f03e8a00…), and visually it is identical. Page 6 is unchanged and has no regression."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/full/page-7.png",
+      "pages": [7],
+      "observation": "Final page, with no running head or folio. It holds only the bottom-set disposal notice: two bulleted English paragraphs about avoiding unnecessary printed copies and about disposal through a genizah. 'genizah' is in italics. Both bullets are fully rendered with correct justification and line breaks, and nothing is truncated or clipped. The upper part of the page is intentionally blank because the notice is set at the bottom, so this is the expected complete closing disposal notice."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/before/page-7.png",
+      "pages": [7],
+      "observation": "The scope gives this image the same SHA-256 as full/page-7.png (da0b821e…), and visually it is identical. Page 7 is unchanged and has no regression."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/pdf/yom_kippur_conclusion_maariv/contact-all.png",
+      "pages": [1, 2, 3, 4, 5, 6, 7],
+      "observation": "Used only as an overview, not to check wording. The PDF has 7 pages. Page 1 is the title/logo page with the Open Siddur distribution links. Page 2 is a blank verso and appears intentional. Pages 3–4 hold the Hebrew body, and at thumbnail size the expected bounded sequence is visible: a heading for the post-fast closing, Full Kaddish, an 'On Saturday night' conditional rubric, then Veyitten Lekha and Psalm 128 (page 3); then the continuation, one Aleinu block, Mourner's Kaddish, and a footnote rule and note at the bottom (page 4). Margin arrow marks are visible beside the body text on pages 3–4. Pages 5–7 match the full-resolution pages reviewed above. Page order is continuous, and I saw no misplaced or missing pages at this scale."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "My assigned scope was full-resolution pages 5–7 plus the contact sheet. I saw pages 1–4 only as contact-sheet thumbnails. I did not proofread the Hebrew body text, maqaf wrapping, bidi within the body, or how source arrows are placed in the margins on pages 3–4. Those pages are assigned separately.",
+    "The before and after images for pages 5, 6 and 7 have identical SHA-256 values in the scope and look identical. That only shows these pages were not affected by the maqaf-wrap correction; it does not show the correction itself, which falls on pages outside my scope.",
+    "This was a read-only image review. I did not follow or test any hyperlink, URL, archive identifier link, named destination, PDF bookmark or Contents entry. I did not check whether link rectangles match their targets or whether the 'archive.org:' and 'internet_archive:' identifier actions need an external handler.",
+    "Whether bibliography entries [1]–[3] (Birnbaum 1949; Heidenheim/Marmorstein Yom Kippur 1965; Heidenheim/Marmorstein Rosh Hashanah day one 1965) are witnesses the selected route actually uses, or entries inherited from the shared index, is a separate provenance gate. I did not assess it.",
+    "Acceptance of the source and Bible wording and the truth routes for the settings conditions (for example, true, false and undecided for Motzaei Shabbat) are separate gates and are outside this visual review.",
+    "I did not check the PDF hash myself. pdf_sha256 is taken from scope.json, and I did not open the PDF file directly."
+  ]
+}
+```

@@ -1,0 +1,84 @@
+{
+  "status": "PENDING_FROZEN_F8_ARTIFACTS_NOT_APPROVAL",
+  "reviewer_agent": "/root/f3_parallel_html",
+  "scope": "Independent documentary_parallel final HTML follow-up,1280px desktop and390px mobile",
+  "prior_reviews": [
+    {
+      "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/review.json",
+      "sha256": "58a1e31b5fa91ee4dfc7c42a9beb76bac6f0ca2910d410953954bf5bfee0059e"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/manifest.json",
+      "sha256": "275edfe3f942fe07bc647357d18fd8f7eae03e80742aaed16c9813b827f781f4"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f3/supplementary_review.json",
+      "sha256": "2875eb59deddffb6c798ae40ea26e3654b955c06bd627eeaa4cd7cd290fe67c5"
+    }
+  ],
+  "required_inputs": [
+    "Actual frozen F8 book.html, electronic.xml and input manifest",
+    "Actual final source/encoding approval and precise F3→F8 XML/row change manifest",
+    "F8 browser captures and QA, including stable source660/661,664/665,666 and678/679 clause boundaries; corrected-choice/Avinu contexts at677/679/681",
+    "Final reader.js asset SHA from merged PR452; no temporary asset override",
+    "Actual-click closing/reprise/navigation QA and open-note captures at both widths",
+    "Contents clicks demonstrating all visible counterpart headings land below toolbar at both widths"
+  ],
+  "checks": [
+    {
+      "id": "artifact_binding",
+      "requirements": [
+        "Hash actual F8 HTML, XML, inputs, runtime assets and all captures. Recompute screenshot pixel equivalence against F3. Reuse prior reviewed pixels only when genuinely identical, with explicit counts/provenance.",
+        "Reject stale or prepaint screenshots. Inspect every changed screenshot natively, including semantic-only changes whose output remains identical."
+      ]
+    },
+    {
+      "id": "clause_alignment",
+      "requirements": [
+        "Inspect full ThirteenAttributes row: complete HE Ex34:6–7 counterpart beside complete EN sentence; no great in/kindness or split sentence against unrelated words. Inspect separate closing forgiveness clause and its pairing.",
+        "Inspect ZekharAvot: coherent covenant/patriarchs phrase and full matched verse, no covenant of/the patriarchs gap.",
+        "Inspect preKaddish verses: meaningful matched Num14:17 and Ps25:6 units; no ap-/pear split across full row gap. Preserve pure-source paragraph continuity distinct from display rows."
+      ]
+    },
+    {
+      "id": "named_repeat_s666",
+      "requirements": [
+        "Visible cue must read named זְכוֹר בְּרִית וכו׳., not isolated page numeral or anonymous arrow. Actual click must land on displayed full ZekhorBerit refrain. Retain printed position after whole preceding phrase and regular instruction styling."
+      ]
+    },
+    {
+      "id": "sic_corr",
+      "requirements": [
+        "Inspect all three EN choices: repentence→repentance,has→hast,Israel’s→Israel. Main display/correction popups must be clear, anchored at correct occurrence, with original/corrected branch available and surrounding sentence unchanged.",
+        "Open all changed apparatus notes at both widths; numbers advance in source order and popups fit viewport. Do not treat legitimate lexical alternatives as errors."
+      ]
+    },
+    {
+      "id": "divine_name",
+      "requirements": [
+        "Inspect affected HE+EN Avinu rows, especially ENpart12. Father/King names should retain actual latest instructions and match independently approved source markup; no markup or spacing loss around choice.",
+        "Verify rendering does not alter prayer words/pointing, create double spaces or break inline titles. Preserve explicit semantic-only proof for preface provenance changes without inventing visible changes."
+      ]
+    },
+    {
+      "id": "navigation",
+      "requirements": [
+        "Actual clicks for FullKaddish/Aleinu/MournerKaddish closing3 pointers, inline Saturday Aleinu, YeheShelama reprise, AnaTavo and Duchan optional navigation, all at both widths. Inspect destination words, not existence or zeroheight anchor alone.",
+        "If marker-only landing context is empty, inspect following actual rendered row and repeat actual click with screenshot, as done for F3 Bemotzaei.",
+        "Contents clicks must show every visible same-level counterpart heading below toolbar; check Moon, Unity,Memorial and actual affected headings, with nested heading/word-anchor behavior preserved."
+      ]
+    },
+    {
+      "id": "whole_tail",
+      "requirements": [
+        "Reinspect all changed final closing/appendix and memorial screenshots, Hebrew-only translation omissions and resumption at genuine six memorial translations, source arrows in gutters only at page transitions, citations, colophon.",
+        "Confirm desktop width and mobile no overflow/clipping/collisions, Hebrew pointing and bilingual foreign spans, names, source labels remain readable."
+      ]
+    }
+  ],
+  "decision_rules": [
+    "No source or code edits by reviewer. Report actionable blockers to coordinator.",
+    "Never carry F3 approval over a changed HTML merely by main body word equality; final hash-bound visual/native and actual navigation evidence required.",
+    "Final HTML approval does not assert PDF approval or whole-batch acceptance."
+  ]
+}

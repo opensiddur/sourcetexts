@@ -1,0 +1,44 @@
+{
+  "decision": "REPAIR_REQUIRED",
+  "scope": "Final installment scans 660–703, both viewports",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final/manifest.json",
+    "sha256": "c11a40c9ad9882f01ff23145fe791ed0e94b98c620e159004cf6d3096ab766a3"
+  },
+  "html_sha256": "49210e32338fae324213f0d29d33d94d2aab320a154542a9100e517aed0ff5dd",
+  "browser_qa_sha256": "4acf57145e3aa50f51d103d44208533dda455dce4edae1a16c5877ca537c6ef6",
+  "images_independently_viewed": 94,
+  "blockers": [
+    {
+      "scan": 681,
+      "screenshot": "documentary_parallel-1280-s682.png",
+      "evidence": "English Frankfurt instruction is split across seven successive block lines alternating between English at the left edge and Hebrew at the right. s681-b20–b26 give the segments of one three-line printed footnote. Frozen EN neilah_conclusion_service.xml gives seven sibling tei:notes. Keep the star and English wording, with all three Hebrew labels inline in one note and existing divine-name markup."
+    },
+    {
+      "scan": 691,
+      "screenshots": [
+        "documentary_parallel-1280-s691.png",
+        "documentary_parallel-390-s691.png"
+      ],
+      "evidence": "The direction ending “before” sits on one line with a conditional arrow, then the linked עלינו: sits on another line against the opposite edge. Source s691-b4 and b5 occupy adjacent boxes on the same baseline. Frozen HE maariv_after_yom_kippur_service.xml splits the continuous sentence into two instruction notes. Keep the linked Hebrew label inline in the English note, in the existing conditional."
+    }
+  ],
+  "capture_issue": {
+    "scan": 660,
+    "widths": [
+      390,
+      1280
+    ],
+    "evidence": "Both Chrome geometries report a hit near y=525, yet original PNGs have zero dark pixels around that point. The desktop first capture shows the n655/n656 page-345 note, mobile an earlier piyyut. Both require stable-paint replacements showing the page-347 anchor. s661 captures independently show the nearby opening."
+  },
+  "verified": [
+    "Reviewed 44 source-named and three navigation PNGs at each width. Desktop uses Hebrew at right and aligned English at left. Mobile stacks Hebrew then the corresponding translation, preserves Hebrew stanza lines and keeps legible pointed text and source arrows in the gutters.",
+    "Hebrew-only evening service, lunar blessing and Kaddish leave the desktop English side empty and progress directly from one nonempty block to the next on mobile. English resumes for six memorial passages. The final memorial paragraph continues to the colophon with no extra book section.",
+    "s671 Frankfurt direction retains a single inline RTL target in the English sentence. s673 has one Hebrew label followed by “as on page” in desktop s673 and mobile s674. s697 has one inline English insertion instruction with the Hebrew title and a separate linked reprise above the Aramaic ending.",
+    "Contents lists 22 items and indents nested items. Moon heading is legible immediately below toolbar on both landing captures; browser QA records a closed dialog and successful navigation. The 260 internal links have no missing target according to that QA. Citation superscripts 208–215 progress alongside text.",
+    "The two Metz/Mainz/Furth directions in the older content pictured by s660 are independently sourced: n655 on the Hebrew side and n656 on the English side in the frozen neilah_tov_hashem_chain_service_rows.xml files. The paired Tekiah instructions likewise occur in both physical witnesses (s680 and s681)."
+  ],
+  "limitations": [
+    "Only this frozen parallel HTML and its listed screenshots reviewed. The browser QA records geometry and navigation. No separate click test was performed by this reviewer. PDF and other profiles require their own reviews."
+  ]
+}

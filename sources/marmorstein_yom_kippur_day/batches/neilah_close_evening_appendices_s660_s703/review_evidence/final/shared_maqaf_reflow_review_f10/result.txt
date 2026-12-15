@@ -1,0 +1,43 @@
+I'd hold this candidate (`changes_required`). Nothing is broken for the inputs the new tests use, but the maqaf join in projections fails when the next piece starts with whitespace. I also found a smaller cross-element gap in `normalized_xml` and missing tests for the new behaviour. I ran no tests and no logs were supplied, so nothing here is verified by execution.
+
+```json
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "line": 394,
+      "issue": "The maqaf join only removes the separator the code inserts (quotes[-1].tail = \"\"). If the next piece starts with whitespace, that whitespace is left in place. This happens when quote.text is whitespace before a leading <pb>, when the leading pb's tail starts with a newline or indent, or when a removed leading milestone's whitespace tail gets merged into quote.text. The words then stay apart (e.g. \"עַל־\\nפְּנֵי\"). normalized_xml cannot repair this later: its regex only works inside one text field, and here the maqaf is in quotes[-1]'s last field while the newline is in a field of the next quote. The patch's own comment says raw scan readings keep their physical lines, so a newline after a page marker is a plausible input, not a made-up one.",
+      "reproduction_or_evidence": "Take the new test fixture and change the second piece to <seg type=\"quotation\" source=\"{verse}\"><pb facs=\"https://example.org/2\"/>\\nפְּנֵי הָאָרֶץ</seg>. Reading the code: the leading-pb walk still sets break=\"no\" and quotes[-1].tail becomes \"\", but pb.tail still starts with \"\\n\". So the projected itertext is \"עַל־\\nפְּנֵי הָאָרֶץ\", not \"עַל־פְּנֵי הָאָרֶץ\". The same happens through normalized_xml serialization, because the maqaf and the newline are in different fields.",
+      "proposed_minimal_fix": "In the maqaf branch, also remove leading whitespace from the deep-copied quote's first content field. Reuse the same iterwalk: before a leading pb, strip quote.text; at the leading pb, lstrip its tail (or the first non-empty text/tail reached). Only do this when the stripped text is whitespace that starts with or contains a line break. That way an authored ordinary space after a maqaf still survives. Add a test with a newline after the leading pb."
+    },
+    {
+      "id": "F2",
+      "severity": "low",
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 76,
+      "issue": "The reflow only joins a maqaf and a line wrap when both are in the same text or tail field. A wrap that crosses an element boundary is kept, for example: a maqaf at the end of a seg's text with the newline in the seg's tail; a maqaf before an inline element whose text starts with a newline; or a maqaf just before a <pb/>/<lb/> with the newline in that element's tail. The explicit layout element should stay, but only the physical whitespace after the maqaf would need removing. As written, the feature only works when the source happens to keep the wrap inside one field.",
+      "reproduction_or_evidence": "Run normalized_xml on <p xmlns=TEI><seg>כָּל־</seg>\\n  אָרֶץ</p>. Neither field matches (?<=־)…\\n, because the seg's text ends with the maqaf and the newline is in the seg's tail. The output keeps \"כָּל־\\n  אָרֶץ\".",
+      "proposed_minimal_fix": "Track the last non-empty visible field in document order (text, then children, then tail, as _inline_text_fields does). When it ends with ־, strip a leading [ \\t]*(\\r\\n|\\r|\\n)[ \\t]* from the next non-empty field. Never remove or alter elements. Do this only when normalize_unicode=True, after mark_divine_names, as now. Add a test for a wrap after a seg or pb."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "line": 962,
+      "issue": "The patch changes behaviour that no test covers. Before, every piece became its own projected <p>. Now pieces from the same source block are merged even without a maqaf, and the merged layout is not tested in the second_half_starts path. Missing cases: (a) two same-<p> pieces without a maqaf give one <p> with the ' ' separator kept and no break=\"no\"; (b) a maqaf-ending piece followed by a piece in a different <p> stays in a separate <p>, keeps its separator, and gets no break=\"no\"; (c) preserve_poetry with two pieces in the same <l> stays in separate <l> elements; (d) a pb that is not leading (after words in the continuation) is not marked; (e) second_half_starts with both pieces in one source <p>, checking the /a, /b and /adonai_adonai resolver outputs. Every existing projection test puts each piece in a different <p>, so none of them exercise the new grouping.",
+      "reproduction_or_evidence": "test_three_source_turns_… and test_complete_verse_and_existing_parts_… both put each quotation in a separate <p>. The only new projection test covers the maqaf + leading-pb case.",
+      "proposed_minimal_fix": "Add short synthetic assertions for (a)–(e), checking the paragraph count, separator text, @break values, that the source is unchanged, and resolver output for (e)."
+    }
+  ],
+  "tests_assessment": "authoring tests: the two new tests check the main contract: a same-field wrap is joined; authored '־ ' survives; other newlines survive; normalize_unicode=False is unchanged; corresp/source/facs/break attributes, divineName marking and source immutability are preserved. They do not test a wrap that crosses an element boundary (F2). Selichot test: the new test is a real end-to-end private-resolver test (index_file, then UrnResolver, then ExternalCompilerProcessor). It checks a single <p>, the joined text, break=\"no\" only on the leading pb, and that the source is unchanged. It only covers whitespace-free continuations (F1), and the grouping changes listed in F3 are untested. Reading the code, the existing three-piece and half-verse tests should still pass unchanged, because their pieces are in distinct <p> elements. No execution logs were supplied, so no claim is made that any test passes.",
+  "limits": [
+    "No tests were run and no logs were supplied; everything here comes from reading the frozen files and patch.",
+    "Read in full: the manifest, the patch, the after versions of authoring.py (lines 1–140) and selichot_opening.py, and the related after test sections. The before files were compared through the patch hunks, not read separately. The manifest SHA-256 values were not checked.",
+    "How often real source documents have whitespace or newlines after a page marker or across element boundaries (F1/F2) was not checked against production data. The repros use synthetic inputs.",
+    "mark_divine_names, hoist_block_milestones, UrnResolver and ExternalCompilerProcessor were not read; their interaction with the change is inferred from how the tests use them."
+  ]
+}
+```

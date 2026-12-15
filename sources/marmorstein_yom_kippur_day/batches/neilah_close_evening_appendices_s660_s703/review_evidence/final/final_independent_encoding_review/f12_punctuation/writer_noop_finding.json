@@ -1,0 +1,16 @@
+{
+  "status": "CHANGES_REQUIRED_SHARED_WRITER_EQUIVALENCE_SKIPS_MEANINGFUL_INLINE_SPACE_CHANGE",
+  "successful_fullbuild_receipt": "authoring/stage_attempts/full_book_20261215T034103Z/receipt.json",
+  "actual_final_XML_unchanged_vs_F10": 3031,
+  "source_flag_applied": true,
+  "actual_source_witness_plus_normalized_xml_removes_exactly_one_U0020": true,
+  "formatter_does_not_reintroduce_gap": true,
+  "actual_writer_same_returns_True_for_distinct_mixed_content": true,
+  "cause": "scan.authoring._canonical XMLParser(remove_blank_text=True) ignores semantically meaningful whitespace-only text between inline seg siblings; write_documents skips the updated serialized XML as equivalent.",
+  "old_actual_file_sha256": "b859e95114079b55da481855b3442c1fbb7eddd8204282b80486e6c39c4f7045",
+  "new_correct_normalized_file_sha256": "96ccffbe32f6aa9b4b1a49454d76d80a359a539a298605d1485278504cdea9a2",
+  "code_path": "opensiddur/importer/scan/authoring.py:_canonical/_same/write_documents",
+  "no_code_source_edits_by_reviewer": true,
+  "written_corpus_approved": false,
+  "disposition": "Preserve data approval but require shared writer comparison fix or fully reviewed clean regeneration strategy; no final written/compiled/PDF acceptance from this stale no-op build."
+}
