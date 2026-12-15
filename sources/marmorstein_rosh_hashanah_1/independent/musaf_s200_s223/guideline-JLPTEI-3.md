@@ -2033,7 +2033,7 @@ section's own conditions on it are decided even when the date is not. For exampl
       <tei:f name="shavuot"><tei:numeric value="1"/></tei:f>
    </tei:fs>
 </j:declare>
-<j:transclude type="external" target="urn:x-opensiddur:text:siddur:regalim/aqdamut"/>
+<j:transclude type="external" target="urn:x-opensiddur:text:siddur:shalosh_regalim/aqdamut"/>
 <j:endDeclare target="#gate_akdamut_declare"/>
 <j:endConditional target="#gate_akdamut"/>
 ```
