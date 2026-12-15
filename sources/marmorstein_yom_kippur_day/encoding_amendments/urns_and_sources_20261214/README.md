@@ -15,3 +15,5 @@ Both metadata components pass full daytime replay. The ownership component addit
 This amendment does not accept the remaining Adabberah/Scripture factoring, other source associations, verified competing canonical roots, caption-policy audit or full-volume exports. The703-scan transcription coverage is unchanged.
 
 Adabberah canonical factoring is accepted as a bounded amendment; see `structural_pilot/adabberah/acceptance.json`. It retains34continuousstanzas and51sharedrecitationparts, with captions at their service occurrence. Final excerpt PDF/HTML review passed after shared exporter PR463 fixed caption pagination. Full-volume URN/source audit remains open.
+
+The current title-policy cleanup is accepted as a bounded amendment:274wrappers removed in160files, exactwording/othermarkup preserved,159historicalcontexts separatedfromcurrentpolicy, fullfresh/repeated3031-file replay passed. See `divine_title_policy/cleanup_evidence/acceptance.json`. ProtectedKaddishNamecoverage and the wideraudit remain open.

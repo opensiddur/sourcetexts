@@ -1,0 +1,43 @@
+{
+  "status": "APPROVED_BOUNDED_ACROSTIC_CONTINUATION_FIX",
+  "scope": "Independent read-only followup to prior compatibility utility review; only the added acrostic-continuation helper and changed call sites/new regression. No production data activation or full-book acceptance.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "11c5fa4c720fd0ddab430e7b639cad1ff11bb5a86264a3053416d7b23d3beed0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "50f2bc9c5b0dddd64c6a33640ae2a54b2c9e94ac915dabe111d59f4ea6b02460"
+    }
+  ],
+  "findings": [],
+  "analysis": [
+    "New _continuing predicate exactly preserves the old continuing element set and adds only TEI seg whose type is exactly acrostic. Ordinary seg, quotation segments and other block boundaries remain unchanged.",
+    "Every replaced membership check is a left/right inline-word context or inline-context helper that previously treated hi/c/g identically; no new vocabulary, whole-title or contextual decision.",
+    "This prevents the final El letters of Goel being remade as a new Name when the initial gimel is separately marked acrostic. It retains true standalone El/Lord Names and source acrostic attributes/characters.",
+    "General normalization uses these helpers too, so whole-book authenticated replay/postimage comparisons remain required to prove no other active XML changes; shared utility correctness alone does not authorize unrelated output migration."
+  ],
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py opensiddur/tests/importer/util/test_divine_names.py opensiddur/tests/importer/util/test_divine_name_contexts.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_titles.py -q",
+    "status": "PASS",
+    "tests": 176,
+    "subtests": 56,
+    "duration_seconds": 0.73,
+    "old_new_controls": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v1/acrostic_independent_probes.json",
+    "old_new_controls_sha256": "63c7359d4268e2a6073aa1594681ae47c9a827fd9c5a1f4855a6d2fc8b88ccf3",
+    "control_result": "7/7 PASS: only acrostic Goel false El changes. Plain/hi Goel, ordinary/quotation segments, separated actual El, unrelated acrostic are byte-identical old/new."
+  },
+  "actual_serializer_probe": {
+    "archive_sha256": "e14c143a355f8e3c3d4bca0c7a1893b89889b4734d7c5c2653f760e6fa3e6ae5",
+    "manifest_sha256": "cf05ad1d1a563603b124688fb0e452bd2be1427a2cfa27ec3a25d6d8cab8fb1b",
+    "documents": 143,
+    "reviewed_removed_wrappers": 249,
+    "status": "PASS",
+    "method": "Independently parse each actual archived preimage, verify beforeC14N, unwrap shared rejected titles, verify afterC14N, run actual normalized_xml and verify same bound afterC14N for every document; no files written."
+  },
+  "limits": [
+    "No new full replay result or presentation acceptance claimed. Prior V2 serializer failure remains historical evidence; V3 frozen replay must pass all existing scope/schema/hash/ownership gates."
+  ],
+  "reviewer_edits": false
+}

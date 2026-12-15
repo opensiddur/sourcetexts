@@ -1,0 +1,63 @@
+{
+  "status": "APPROVED_BOUNDED_COMPOUND_REMOVALS_AND_EXACT_MATCH_HELPER",
+  "scope": "Read-only semantic enumeration of remaining positive no-King compound rows and code review of nested negative interval matching. No data activation/full replay acceptance.",
+  "exact_removals": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_followup_v1/compound_positive_rows_to_remove.json",
+    "sha256": "64716ab2538d3e1ea743ba826f9e994fcccf13a70db6f3afa2b2ef8234ac9532",
+    "rows": 12,
+    "scope": "Shared/global project:null",
+    "criterion": "Whole name, after stripping combining marks, exactly מלך מוחל וסולח; immediately preceding before-context, after stripping marks and outer whitespace, ends אין לנו.",
+    "decision": "Remove exactly these12 current positives, retain their original tuple fields/scopes in historical-only replay and use the same reviewed tuple as negative context."
+  },
+  "retained_same_name_blessings": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_followup_v1/compound_positive_rows_to_keep.json",
+    "sha256": "4e8db12fdad46c693ae33b00295534f30ebc27b6cc9a2ef90a5c763782ddbcde",
+    "rows": 7,
+    "reason": "Before-context ends direct benediction ברוך אתה יי (optional punctuation). Earlier אין לנו text in long prefix does not govern the later Name/address."
+  },
+  "other_predicate_contexts": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_followup_v1/compound_positive_other_contexts.json",
+    "sha256": "b9f38ceeda5794f927d5b011e004c34c0d3079775ca681c28866d06c9099ea67",
+    "rows": 2,
+    "disposition": "Outside the requested immediately-אין-לנו subset. Both are כי אתה אלהינו followed by compound King title; flag for separately bounded semantic correction, not silently bundled here."
+  },
+  "enumeration_method": "Enumerated actual aggregated runtime catalogs, including all CONTEXT_NAMES += AST AugAssign blocks and edition scopes. Initial bounded143 list did not inspect these augmented whole-title positives; do not describe143 as comprehensive catalog cleanup.",
+  "code_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py",
+      "sha256": "65b18ec527bcee4be2ff7e024963682a8508f3c52d9351a57f8f9eb0f8b3f4e5"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "6499a27adb961239232cb2cd9c74f8d153327ebb09edd68f02c8c51c3847cca2"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "0282c963cb904812503dc4de701a233636855968d4a64c43071dd36e042f59c6"
+    }
+  ],
+  "all_matches_review": {
+    "status": "APPROVED",
+    "findings": [],
+    "analysis": [
+      "Default all_matches=False preserves existing longest nonoverlapping positive-selection behavior. Only rejected-title discovery opts into collecting all reviewed intervals.",
+      "Exact interval-set matching permits either complete short wrapper or complete long wrapper when both negative extents are explicitly reviewed, rather than allowing a broad interval to swallow a shorter mark.",
+      "A partial/larger wrapper with no exact reviewed interval still fails. Semantic attributes still fail, and complete materialized match/mark preflight precedes all wrapper mutation.",
+      "Historical positives use separate HISTORICAL_TITLE_CONTEXTS, avoiding conversion of arbitrary new negative-only pattern extensions into old positive authoring rules."
+    ]
+  },
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py -q",
+    "tests": 14,
+    "subtests": 3,
+    "seconds": 0.11,
+    "status": "PASS",
+    "negative_probe_path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_followup_v1/all_matches_independent_probes.json",
+    "negative_probe_sha256": "df61ff3204b73dd5ad5ec9f76a970c4b73b33e4126f715ac0dc148ca2e7917ab",
+    "negative_probes": "5/5PASS: nested short/whole exact wrappers unwrap; partial/larger/id-bearing wrappers fail unchanged."
+  },
+  "limits": [
+    "The proposed149-file/263-wrapper transaction is not counted or approved as actual data by this code/semantic receipt; exact written candidate inverse proofs and complete replay remain separate.",
+    "All source text and existing live XML remain unedited by reviewer."
+  ]
+}

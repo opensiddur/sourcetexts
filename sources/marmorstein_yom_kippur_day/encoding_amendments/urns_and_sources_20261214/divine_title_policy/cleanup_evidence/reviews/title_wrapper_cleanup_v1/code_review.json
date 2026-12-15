@@ -1,0 +1,70 @@
+{
+  "status": "APPROVED_BOUNDED_SHARED_UTILITY",
+  "scope": "Read-only code review of explicit rejected-title discovery/cleanup and checker reporting; not activation of143-file private output candidate or comprehensive divineName policy audit.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py",
+      "sha256": "578daffb69c25f679e57559ae61e174ce537083ce41f5f92f4eec77a60bcf9ca"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "2419b2ee28fbe6c188f5ef3e6d84b6f9c86cc192860a80bb0e25d32fe491ea51"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_title_context_data.py",
+      "sha256": "6cd4d1f43eb43b7f9fb4a452d0e744af74ea2636f929b7d85d8bdf43a375f769"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "7d1e0c485405b4ec2eac667d5241d4e231eb29f9bc673b2420ea741ee90d8892"
+    }
+  ],
+  "negative_catalog": {
+    "expected_rows": 143,
+    "actual_rows": 143,
+    "scope_and_every_field_exact": true,
+    "authority": "/home/efeins/.cache/opensiddur/urn-review-20261214/divine_title_policy_review_v1/rows_to_remove.json",
+    "authority_sha256": "7f0adbeb0c4d82fba263d5721246649434c2caf8227b620ea93ea84ada61a2b0"
+  },
+  "findings": [],
+  "analysis": [
+    "Default context matcher still uses prior catalog and include_marked=False; the custom immutable scoped rows cache cannot change the default trie.",
+    "include_marked=True exposes interval discovery only. The consumer requires exact whole-mark boundaries and no attributes except the explicitly discardable type; any partial/larger overlap or semantic linkage fails before mutation. All decisions across all blocks are preflighted by materializing the complete match list and complete mark list.",
+    "Explicit unwrap retags only approved marks then strips wrappers, preserving children, points, text, tails and descendant semantic attributes. Routine mark_divine_names does not call cleanup, protecting historical preimages.",
+    "check adds descriptive-title findings without changing XML. Project/language and pointing/context bounds reuse the shared matcher, not broad title-word stripping."
+  ],
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py opensiddur/tests/importer/util/test_divine_name_contexts.py opensiddur/tests/importer/util/test_divine_names.py -q",
+    "status": "PASS",
+    "tests": 166,
+    "subtests": 51,
+    "duration_seconds": 0.42,
+    "additional_probes": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v1/independent_negative_probes.json",
+    "additional_probe_count": 9,
+    "additional_probes_sha256": "1d6d3c6899b70e8e4945a10ceb4f90daed242943e6b667cf9257426f7ad921cb",
+    "controls": [
+      "wrong clause and language unchanged",
+      "actual Lord wrapper retained while matching predicative King unwraps",
+      "nested styled/id-bearing child and exact tail preserved",
+      "partial/larger/link-bearing mark rejected unchanged",
+      "routine positive marking does not implicitly remove existing title wrapper"
+    ]
+  },
+  "private_inventory": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v1/inventory.json",
+    "sha256": "36399a5b4ed33407105eab990b1e6e57ad10e399a578b9faf6178f107fbc0ad6",
+    "reported_scan": 3031,
+    "reported_candidate_files": 143,
+    "reported_wrappers": 249,
+    "limits": "Receipt bound for context only; actual candidate-data inverse/whole-corpus approval is separate."
+  },
+  "operational_notes": [
+    "Initial independent Lord fixture lacked the leading predecessor required by its existing literal context and did not match; corrected fixture with a real predecessor now demonstrates actual negative-catalog match. This is documented bounded behavior, not a matcher change."
+  ],
+  "limits": [
+    "Actual production outputs have not been altered by this reviewer. Exact inverse proof and hash-bound amendment/replay must precede activation.",
+    "The current143-row catalog is bounded; additional predicative titles/false positives may remain outside it.",
+    "Private causal caption PDF artifacts are unrelated and confer no Name/data acceptance."
+  ],
+  "reviewer_edits": false
+}
