@@ -90,7 +90,7 @@
       "urns": [
         "urn:x-opensiddur:text:prayer:amidah/hodaah/veal_kullam (overlay 'מַלְכֵּנוּ תָּמִיד לְעוֹלָם וָעֶד:' → 'מַלְכֵּֽנוּ תָּמִיד לְעוֹלָם וָעֶד.')",
         "urn:x-opensiddur:text:prayer:amidah/hodaah/ukhetov (overlay 'בְרִיתֶךָ' → 'בְרִיתֶֽךָ'; occurrence conditions plus condition_instruction 'בר״ה ויו״כ.')",
-        "urn:x-opensiddur:text:siddur:rosh_hashanah/text/vekhol_hachayyim (existing host identity; one overlay from סֶּלָה through סֶלָה)"
+        "urn:x-opensiddur:text:prayer:amidah/hodaah/hatov_shimkha (existing host identity; one overlay from סֶּלָה through סֶלָה)"
       ],
       "note": "validate_occurrence_controls accepts only typed feature structures, not operators. For ukhetov, use the single structure opensiddur:holiday-aggregate {high-holidays: true}, provided JLPTEI-3 defines it as RH and YK. Otherwise see RC-G. The vekhol caller points at a legacy siddur identity: this is tolerated, not perpetuated."
     },
@@ -144,7 +144,7 @@
         "s349-ribbono_cue"
       ],
       "decision": "The rubric is documentary. The dream prayer gets a prayer identity whose first provider is the appendix. It is gated by a possible duplicate: Metsudah's prayer:ribbono_shel_olam_ani versus the legacy prayer:amidah/ribbono_shel_olam (label 'רִבּוֹנוֹ שֶׁל עוֹלָם,'). Retrieve the legacy body and the registry status of both, then choose one. Before 1.0, a renamed URN replaces the old one everywhere.",
-      "provider_in_project": "A new Hebrew unit from s348. The legacy musaf_kohanim_dreams (siddur:shalosh_regalim/musaf/text/dream) stays a protected legacy holder. Optionally it gains segment source=<chosen URN>, a mapping-only field that the baseline allows. It does not gain a corresp.",
+      "provider_in_project": "A new Hebrew unit from s348. The legacy musaf_kohanim_dreams (prayer:nesiat_kappayim/ribbono_shel_olam_ani_shelakh) stays a protected legacy holder. Optionally it gains segment source=<chosen URN>, a mapping-only field that the baseline allows. It does not gain a corresp.",
       "why_not_overlays": "There are about 15 scattered typographic differences, and the legacy holder has no prayer identity to host overlays.",
       "cue": "s349 'רִבּוֹנוֹ שֶׁל עוֹלָם.' becomes readings.navigation (documentary) targeting the dream URN. The expanded output repeats the full prayer through a reference entry, so no navigation remains."
     },
@@ -187,7 +187,7 @@
         "s350-rh_yk_rubric",
         "s350-besefer"
       ],
-      "decision": "Sim Shalom: find its existing provider in readings.json (not included in the supplied extract). If one exists, make this a canonical caller with overlays; otherwise the appendix provides it. Besefer: this printing ends before the chatimah. The only host in the project, siddur:rosh_hashanah/text/besefer, includes the chatimah, and its fragment is protected. A canonical pointer is therefore impossible, and a corresp would duplicate it.",
+      "decision": "Sim Shalom: find its existing provider in readings.json (not included in the supplied extract). If one exists, make this a canonical caller with overlays; otherwise the appendix provides it. Besefer: this printing ends before the chatimah. The only host in the project, prayer:amidah/shalom/besefer_chayyim, includes the chatimah, and its fragment is protected. A canonical pointer is therefore impossible, and a corresp would duplicate it.",
       "status": "sim_shalom gated; besefer needs a human decision (see human_questions)"
     },
     {

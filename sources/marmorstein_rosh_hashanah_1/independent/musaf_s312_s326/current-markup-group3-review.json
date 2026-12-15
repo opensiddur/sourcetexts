@@ -44,7 +44,7 @@
     {
       "severity": "high",
       "file": "prayerbook_for_the_new_year-heidenheim-1965-he/rh_tashlikh.xml",
-      "location": "tei:milestone[@unit='verse'] corresp values urn:x-opensiddur:text:siddur:rosh_hashanah/text/micah/micah/7/18, .../7/19 and .../7/20",
+      "location": "tei:milestone[@unit='verse'] corresp values urn:x-opensiddur:text:prayer:tashlikh/micah_7_18, .../7/19 and .../7/20",
       "problem": "The verse identities are malformed. They sit outside the file's own text URN (rosh_hashanah/tashlikh), contain the bogus path segment 'text/micah/micah', and are not children of their own chapter milestones (rosh_hashanah/tashlikh/quotation/micah/7/for_verse_18 and so on). Every other quote-context verse URN in this group follows the pattern <div URN>/quotation/<book>/<chapter>/<verse>.",
       "guideline_evidence": "JLPTEI-3.md:40 (URNs are hierarchical); :220-225 (quote-context chapter/verse milestones identify the bounded extent inside the enclosing liturgical context); :182 (scope resolution depends on URN component structure)",
       "practical_effect": "Resolving these verses gives a phantom 'rosh_hashanah/text/micah' identity that no div owns. Alignment with any parallel Tashlikh encoding fails, and the verse URNs can collide with whatever later uses that path.",
