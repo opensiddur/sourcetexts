@@ -1,0 +1,47 @@
+{
+  "status": "APPROVED_BOUNDED_FINAL_ATTRIBUTION_INTEGRATION",
+  "report": "/tmp/yk-urn-audit-20261214/integration_review/final_review.md",
+  "report_sha256": "c7bcda6a7e0c5b4f1dd1208fc9a9aae9055699292159c444ca55ddbfcaa51d48",
+  "production_and_test_hashes": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/attributions.py": "c79d1817601894ad27ecd8727b4133df20995e83a17e6386647b4d4b31fc2545",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "4b18f0d4909135e783c0fe979e673f0e83ff4660c58cc6441f4a0e7319e7dd31",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "6cc7097cf66e68d73d122df89c1eba1bc1057f5745bd77ee40f3fb777955e8e3",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "0e560aaab94eb1eba1be7c107d3c08a14bfdd0e107a37a95e1cbdbe7708049cb",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_attributions.py": "ab2b227b31a5a177fbbb19c4b2c206cfad66d65e8ae28742d515ff0465728d2c",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py": "423fd880473e60cde012051df3782d758f1575345556ef2ca111c8e8015fd486"
+  },
+  "shared_cleanup_restore_hashes_unchanged_from_approved_review": true,
+  "source_manifest": {
+    "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_yom_kippur_day/encoding_amendments/urns_and_sources_20261214/identity_sources.json",
+    "sha256": "a5b0269dc56331ad933cae8e4b806bd92860c23151973034ba68ddd077db393d",
+    "documents": 2262,
+    "removals": 14913,
+    "records_exact_to_independently_verified_manifest": true
+  },
+  "closed_findings": [
+    "Noncanonical/same-file path alias writes rejected before mutation.",
+    "Standalone mutating stages blocked while amendment exists; full/private/check/overwrite routes retained."
+  ],
+  "test_logs": [
+    {
+      "path": "/tmp/yk-urn-audit-20261214/scan_tests_final.log",
+      "sha256": "bcfadfdab8f1bf1402bfdb4d4b8e54dd9c50f3c5570420eb0c5d3c16276ff893"
+    },
+    {
+      "path": "/tmp/yk-urn-audit-20261214/integration_tests_final.log",
+      "sha256": "c5b0882ad130440ed61b02222051de2027a22ec45fe1d12e5a01756107190e13"
+    },
+    {
+      "path": "/tmp/yk-urn-audit-20261214/daytime_tests.log",
+      "sha256": "1f1d34c013da1aaa580114bf6445f4e682f3434e37d684814f8f6aec39237aa1"
+    }
+  ],
+  "before_promotion_requirements": [
+    "Complete fresh original reconstruction with the forward amendment applied.",
+    "Replay from already-amended outputs restores before validation and reapplies to the same final postimages.",
+    "Final source-range/presentation checks for regenerated artifacts as required by the scan guide."
+  ],
+  "broader_URN_source_audit_complete": false,
+  "file_anchor_architecture_approved": false,
+  "R_S_P_edits_by_reviewer": false
+}
