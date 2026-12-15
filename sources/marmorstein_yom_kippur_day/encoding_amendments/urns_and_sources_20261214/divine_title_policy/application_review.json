@@ -1,0 +1,49 @@
+{
+  "status": "APPROVED_BOUNDED_APPLICATION",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py",
+      "sha256": "8528396f43d9bb9219351a4d8591b2211a0a46f8ea0c628ac652255ff80f3e8f"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "e79df1a7a6135e3e63c0c5023cb6ad22b89b1ba4e037a117e6fd3d6d21eaff07"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_names.py",
+      "sha256": "3b09a635cac30c44f52846d9bdfc4a00759b423e7450f92ecf528fdf0b7750d3"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "sha256": "cabc292201a28f3b3f33879bb7b318e81037a24c18d684a210e6c36c258150b1"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+      "sha256": "7fc0b8655b75d737e1fff59c45bb150451ac5e738c4fb49f4b8f0bd10c0961a0"
+    }
+  ],
+  "patch_sha256": "3671f42262eabe0b38f957de5e1515fd343b6fcae7c8036d1785115ec02d3dec",
+  "requested_rows_sha256": "7f0adbeb0c4d82fba263d5721246649434c2caf8227b620ea93ea84ada61a2b0",
+  "verification": {
+    "removed_ast_rows": 143,
+    "added_ast_rows": 0,
+    "unexpected_removed_rows": 0,
+    "requested_rows_remaining": 0,
+    "method": "Compare scoped multiset of every9-field tuple in both AST assignments against git HEAD. Old-minus-current equals exact requested143 rows including edition ownership and every string/boolean field; current-minus-old empty. Formatting reshuffles neighboring tuple physical lines but changes no retained tuple.",
+    "docs": "Schema, scan guide and shared marker docstring explicitly distinguish names/address epithets from predicative/descriptive roles, retain proper Names in the same clause and never mark pronouns. English examples match the user policy.",
+    "regression": "New test covers user4negativeexamples plus actual bounded Lord-isKing and Thou-art-ourKing contexts; checks exact original words and idempotence. Existing direct-invocation behavior remains protected."
+  },
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_names.py -q",
+    "status": "PASS",
+    "tests": 121,
+    "subtests": 44,
+    "duration_seconds": 0.41
+  },
+  "findings": [],
+  "limits": [
+    "No generated XML silently migrated or validated by this review. Existing-output and comprehensive context/vocabulary audits remain pending.",
+    "No blanket stripping of all title words; held proper-name/benediction cases and direct invocations retained."
+  ],
+  "reviewer_edits": false
+}
