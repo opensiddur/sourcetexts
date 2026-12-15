@@ -1,9 +1,9 @@
 # URN and source attribution amendment
 
-This is an encoding amendment to the accepted 703-scan transcription. Original readings and historical acceptance records are unchanged.
+These encoding amendments apply to the accepted 703-scan transcription. Original reading evidence and historical snapshots remain intact.
 
-The first reviewed component removes 14,913 own-text identity `source` attributes from 2,262 documents. Every binding has an exact whole-document canonical XML preimage and result hash. True quotation/adaptation sources, all unclassified sources and all correspondence boundaries remain untouched. Independent classification and actual written-diff/inverse proofs are under evidence/.
+- The first reviewed component removes 14,913 own-text identity `source` attributes from 2,262 documents, with exact canonical preimage/result hashes. Genuine quotations and unclassified source associations remain protected.
+- `namespace/genre_namespace_amendment.json` records nine independently reviewed form-based genre corrections. Its preimages are retained in a byte-verified archive; current inputs and historical batch approval hashes are distinguished explicitly.
+- `ownership/ownership_namespace_amendment.json` records the shared Amidah parts Uvekhen and Beein and the independent prose formula Or Olam. Rosh ha-Shanah Ki/Od extents are corrected with explicit original-position calls; each volume keeps its own order. Historical caller bytes remain authenticated before shared, explicit URI normalization.
 
-The importer restores these intermediate association attributes only in its private staging directory before replaying the original approved recipes, then reapplies the reviewed removals after all projections and subsequent-witness checks. This preserves the old recipe evidence and makes the current output reproducible.
-
-This component does not accept the remaining namespace or literal structural-URN corrections. Their shared canonical mappings, updated providers and final PDF/HTML review remain pending. Edition-local anchors must not replace shared alignment URNs.
+Both metadata components pass full daytime replay. The ownership component additionally passes 22 actual compiler ranges and the changed Rosh ha-Shanah output schemas. Their evidence does not accept the remaining literal structural-URN factoring, source associations or final PDF/HTML presentation. Shared cross-project alignment URNs remain required; local anchors cannot replace them.
