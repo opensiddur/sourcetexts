@@ -1,0 +1,61 @@
+{
+  "status": "APPROVED_BOUNDED_CODE_REVIEW",
+  "reviewer": "Independent Codex agent /root/f3_hebrew_html; exact runtime model/effort unavailable; no external model claim.",
+  "scope": "Current marked-span factoring extension and explicit alignment-removal / retired-reference guard. Does not approve unactivated Adabberah manifest, actual source/replay/output images, or PDF/HTML.",
+  "supersedes_findings_only": "../review.json; historical preliminary report retained unchanged.",
+  "code_sha256": "b792f8ec8aa8579dd6871dcf374a84b3bfcf1f0cad68e87c496a86d6970385c4",
+  "reviewed_files": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/factoring.py": "b792f8ec8aa8579dd6871dcf374a84b3bfcf1f0cad68e87c496a86d6970385c4",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py": "a5a0f0e27af21e968ea48884179ec50fe172bc7a30ad7229766db8373f90842b",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/heidenheim_1965/test_marked_factoring.py": "baee34c3da3dbb00f3dbfe6bf888fd60b654d691b8502d101c3fbcb356660c0a",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/heidenheim_1965/test_factoring.py": "6cba707e1d7b85b44978dee10b02590dbac37fe98decde6327f1890c38b2f5c9",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py": "a6ec071737ced3fd20e10284d6152ae5a2d9db2b4db3276115cf4ab07a6381d7"
+  },
+  "open_findings": [],
+  "fixed_findings": [
+    {
+      "id": "M1",
+      "resolution": "Each selected source part milestone must carry exactly unit/corresp and no child elements before removal or retarget. The xml:id-local-note probe now rejects with Part marker carries unreviewed identity or semantics."
+    },
+    {
+      "id": "M2",
+      "resolution": "Parent canonical correspondence is checked on every descendant definition. A competing inline seg, wrong-unit milestone or multivalue parent correspondence rejects; the expected stanza milestone must occur exactly once. The duplicate seg probe now rejects with Canonical stanza has a competing definition."
+    }
+  ],
+  "verification": {
+    "repository_tests": {
+      "methods": 24,
+      "subtests": 42,
+      "result": "PASS",
+      "commands": [
+        ".venv/bin/python -m pytest -q opensiddur/tests/importer/heidenheim_1965/test_marked_factoring.py",
+        ".venv/bin/python -m pytest -q opensiddur/tests/importer/heidenheim_1965/test_factoring.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py"
+      ]
+    },
+    "independent_synthetics": {
+      "cases": 27,
+      "result": "PASS: two valid controls accepted, 25 expected safe rejection/URI-boundary outcomes matched; all earlier concrete unsafe acceptances now refuse."
+    },
+    "source_scope_control": "Valid control preserves whole stanza AB and child A/B ranges; complete source blocks remain intact.",
+    "alignment_removal": "Valid explicitly hash-bound holder removes only local Sid markers; stale holder, open outside/inside scope, meaningful marker tail and shared canonical boundary cases reject.",
+    "retired_boundary_guard": "Exact, /child, @edition and #fragment retired references reject; unrelated _longer and digit suffixes are not false matches."
+  },
+  "production_mutations_by_reviewer": false,
+  "complete_data_approved": false,
+  "presentation_approved": false,
+  "evidence_sha256": {
+    "review_marked_spans_local_refs_results.json": "7bb7acbb9d9d2d2f0fc14f7f76ed9acea76a0fcd8e3df9ba390958bdcaf21aa7",
+    "review_marked_spans_local_refs.py": "dadaf27ae13df216d63dcf97bc91abb811d693c187a812fa259e3517d3c1e72f",
+    "review_marked_alignment_results.json": "29c375430e1fed84b2cbe2ab8079d798e28b5fd597c2e029da32326c75948984",
+    "review_marked_alignment.py": "9bb35ce031ff8dc305684c8ff1ec82b4932ce28fdb445c50da3f4005ac2e42c7",
+    "review_marked_spans_edges_results.json": "4d6e89d07ac0c3499e037384862ff8a11fab6d8bb6c62eb7186bb7bd8fdedfd6",
+    "review_marked_spans_edges.py": "8b1fff2cba28ba09cc709c9e8ef68e7d05cac7249f9357a01bc48a9f17cd64d5",
+    "review_marked_spans_results.json": "eccbc9cbe75ecc741ab32c85558263fb384ab4a2136eabb1680eb8a974ae3076",
+    "review_marked_spans.py": "db4fa9b70fa1b698a0c08d724288462454a276be6c44ee1650b936b3e2ff8ac3",
+    "4_test_marmorstein_yom_kippur_day_factoring.py": "a6ec071737ced3fd20e10284d6152ae5a2d9db2b4db3276115cf4ab07a6381d7",
+    "3_test_factoring.py": "6cba707e1d7b85b44978dee10b02590dbac37fe98decde6327f1890c38b2f5c9",
+    "2_test_marked_factoring.py": "baee34c3da3dbb00f3dbfe6bf888fd60b654d691b8502d101c3fbcb356660c0a",
+    "1_factoring.py": "a5a0f0e27af21e968ea48884179ec50fe172bc7a30ad7229766db8373f90842b",
+    "0_factoring.py": "b792f8ec8aa8579dd6871dcf374a84b3bfcf1f0cad68e87c496a86d6970385c4"
+  }
+}
