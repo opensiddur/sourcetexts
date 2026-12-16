@@ -1,0 +1,118 @@
+{
+  "verdict": "approve_with_required_fixes",
+  "summary": "Hash, status and archive gates are removed cleanly. The Heidenheim factoring and the managed-stage replay keep strong semantic guards. Five fixes needed: F1 and F2 (medium-high), F3–F5 (medium). The four low items can follow.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium-high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+      "function": "stage_cli.main",
+      "lines": "157-161 (deleted diff lines 794-811)",
+      "issue": "The guard that refused a plain stage run when final amendments exist outside complete_replay_active() is gone. It looked only at whether a file exists and whether a complete replay is running, so it was an ordering guard, not an evidence gate.",
+      "repro": "With encoding/identity_sources.json present, run `python -m opensiddur.importer.marmorstein_yom_kippur_day.<stage>` with no flags. The call goes straight to function(argv) and writes into the real project. Those files never get the identity-source removals, factoring, title cleanup, caption roles, Scripture ownership or structural references, which only build.main applies.",
+      "impact": "A plain stage run silently undoes current source decisions in the committed project. Stages that go through continuation.main's non-documentary path currently fail by accident: append_sequence raises 'already appended' (continuation.py:1350). I did not check documentary, morning or Pesuqei stages; their modules are not in the snapshot.",
+      "fix": "Put the guard back. Trigger it when any encoding/*.json config, or managed_outputs.json, exists and complete_replay_active() is false."
+    },
+    {
+      "id": "F2",
+      "severity": "medium-high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py",
+      "function": "amend_documents",
+      "lines": "196-200, 219, 225-242",
+      "issue": "The canonical provider now comes from the file on disk instead of the snapshot. That is correct, but nothing checks that the file is still a literal printing and not an already consolidated wrapper.",
+      "repro": "Point the stage at a project whose <current_stem>.xml is already consolidated: the div's only child is p/choice/j:option/j:transclude. _division succeeds. The descendant-corresp, standOff and idno checks all pass. _initial_printing(prior) then builds the initial module from the wrapper, so the initial_context div holds a choice that transcludes initial_context itself.",
+      "impact": "The initial module transcludes itself and the printed words are lost. Today two things block this by accident: the complete-replay seed (only if the provider is listed in managed_xml) and the caller xml:id collision check at lines 295-300, which fires only if printing_initial_callers is non-empty for that language.",
+      "fix": "Before line 219, require the old division to hold literal text. Reject it if it contains j:option, or a j:transclude aimed at either of the entry's contexts. Optionally also require current_stem to be listed in managed_xml."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "function": "current_recipe / validate_batch_isolation",
+      "lines": "1231-1242, 1254-1263; build.py 150-179",
+      "issue": "The old approved_recipe also required encoding_recipe.json (minus resolved_sha256) to equal resolved.json. That content-agreement check went out with the hash. Rendering now reads resolved.json, but batch isolation and build gating read encoding_recipe.json units and stems.",
+      "repro": "Rename a unit stem in resolved.json only. The renderer writes the new stem, while isolation still reserves the old one. The new name can then collide with, or shadow, another batch's file without being detected. If you edit encoding_recipe.json only, rendering ignores the edit.",
+      "impact": "The two copies drift apart silently, and the filename-ownership and collision guards check the wrong stems.",
+      "fix": "Either derive one file from the other, or add a runtime equality check for the later batches (morning and Pesuqei excepted) without any hash."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "file": "opensiddur/importer/scan/amendments.py",
+      "function": "_selected_node, used by amend_identity_sources (lines 193-197)",
+      "lines": "99-110",
+      "issue": "Any absolute XPath that matches exactly one node is accepted, so purely positional paths pass. The hayom proof shows positional paths (tei:l[7]) for this book. Caption bindings are protected by _check_caption and Scripture bindings by their owner and coverage checks. Identity-source bindings are checked only for an equal source value.",
+      "repro": "A binding targets /tei:TEI/tei:text/tei:body/tei:div/tei:lg/tei:l[7]/tei:seg/@source=S. A source edit inserts a line before it, and the new l[7] has a seg that also carries S (a repeated response). The source is removed from the wrong seg, and the intended seg keeps its bookkeeping source.",
+      "impact": "When values repeat, the operation lands on the wrong node without any error. When they don't, normal line insertions break the selectors (the build fails), which works against keeping the source editable.",
+      "fix": "Require each selector to include a predicate on a semantic attribute (@corresp, @source, @xml:id or an ancestor's corresp). Alternatively, require the expected source to be unique in the nearest ancestor that has a corresp."
+    },
+    {
+      "id": "F5",
+      "severity": "medium",
+      "file": "opensiddur/importer/scan/amendments.py",
+      "function": "amend_structural_references",
+      "lines": "155-164 (deleted check `changed <= 0`)",
+      "issue": "The 'must change at least one field' check was removed along with the hash check, though it is a semantic liveness check. The title count check (removed < 1) went the same way.",
+      "repro": "Rename the old siddur URN in the source. The mapping record then matches nothing, returns 0 and the build succeeds.",
+      "impact": "A stale structural decision stops applying and nobody is told.",
+      "fix": "Raise when a record or mapping applies to zero fields."
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "function": "main",
+      "lines": "232",
+      "issue": "amend_final_attributions is not wrapped in record_generated_xml with the `<= generated` check that every other amendment gets (lines 244-272). Without a managed ledger, verify_managed_stage never runs.",
+      "impact": "An identity record naming an unmanaged file would modify that file and promote it.",
+      "fix": "Wrap the call the same way the others are wrapped."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py",
+      "function": "verified_initial_paths",
+      "lines": "72-85",
+      "issue": "Any file at initial_stem with the initial_context division is exempt from the 'Canonical source identity already exists' check in validate_batch_isolation (continuation.py:1309-1321), even if its words are stale. The `sources` argument is now unused.",
+      "impact": "In an incremental run (see F1), a stale initial module survives next to a regenerated literal provider.",
+      "fix": "Fix F1. Optionally exempt the file only during a complete replay."
+    },
+    {
+      "id": "F8",
+      "severity": "low",
+      "file": "multiple",
+      "lines": "printed_reprises.py:152-155; amendments.py:126-133, 202-209, 309-316, 556-564; factoring.py:37-41, 50-57; heidenheim_1965/factoring.py:841-842; encoding.py:45 (status param); build.py:28, 34",
+      "issue": "The `entry['original']` keys are still required even though their content is never read, which keeps an archived-snapshot field in the contract. Several docstrings and error messages still describe preimages, postimages and hashes that no longer exist. The `status` parameter in encoding.py is now unused.",
+      "fix": "Require an explicit languages field instead of `original`, and update the docstrings."
+    },
+    {
+      "id": "F9",
+      "severity": "low (CI)",
+      "file": "attributions.py:23, 27; amendments.py:104-107, 182, 195-199; printed_reprises.py:77, 125",
+      "issue": "These lines don't look like ruff format output, so CI's `ruff format` check will probably fail. I didn't run it."
+    }
+  ],
+  "proof_evaluations": {
+    "caption_wrong_role_probe.json": {
+      "accepted": false,
+      "reason": "This doesn't happen with the snapshot code. _check_caption (amendments.py:120-123) runs at line 239 (amend_caption_attributes) and line 396 (amend_caption_notes). It needs a `caption` key that matches caption_key(itertext). caption_key('ק׳') is 'ק', which can't equal a reader caption key such as 'שץ', so it raises. The probe probably ran on an earlier version. If a binding has no `caption` key, it also raises, so that case is safe too.",
+      "residual": "A shifted selector that lands on a different caption with the same words still gets that role, and the intended caption is left without one. This is low risk because the same words mean the same role."
+    },
+    "hayom_exact_difference_proof.json": {
+      "accepted": true,
+      "reason": "Both documents rebuild with the same bindings (same path, tag and source). The only difference is condition:poem: against the archived condition:prayer:. That shows the old whole-document hash would have blocked a legitimate change, which supports removing it.",
+      "side_note": "Not caused by this migration, but worth checking: under the AGENTS.md rule, a litany of petitions repeated over an alphabetic list is prayer:, not poem:. Confirm that poem:hayom_teamtseinu was decided on purpose and that the text's own identity uses the same namespace."
+    }
+  },
+  "approved_with_reason": [
+    "heidenheim_1965/factoring.py: removing the digests still leaves scope-boundary, coverage, provider-uniqueness, language, context-relocation and incoming-retired-reference (_check_retired_references) guards. _remove_reviewed_alignment still requires the exact calls and only removes milestones that carry no words and close their own scope.",
+    "scan/roundtrip.py: seed_managed_stage and verify_managed_stage still protect unmanaged files by byte hash (a runtime guard, not approval evidence) and still enforce the exact generated-ownership set.",
+    "titles.py: it now sweeps every file, but `title_outputs <= generated` (build.py:246) makes any change outside the generated set fail.",
+    "factoring.py (yom kippur): new provider paths are still admitted only through managed_xml (include_factored_outputs)."
+  ],
+  "limitations": [
+    "Not in the snapshot: authoring.py, morning.py, pesuqei.py, musaf_*.py, neilah_close.py and divine_names.py. I read authoring.py and divine_names.py from the current worktree instead.",
+    "The source config manifests (encoding/*.json) were not available, so I couldn't check whether bindings carry `caption` keys or how many selectors are positional.",
+    "No tests or reference database were run, and nothing was written."
+  ]
+}
