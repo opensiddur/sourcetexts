@@ -1,0 +1,49 @@
+{
+  "images_read": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s27.jpg",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s29.jpg",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s300.jpg",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s323.jpg"
+  ],
+  "findings": [
+    {
+      "image": "s27.jpg",
+      "page_label": "15 Morning Prayer 15",
+      "question": "Noun after 'His' in 'Remember for ever His ...'",
+      "answer": "convenant",
+      "exact_visible_text": "earth are His judgments. Remember for ever His convenant, / the word which He has commanded for thousands of genera-/tions, which He contracted with Abraham and swore to Isaac.",
+      "notes": "The page prints the misspelling 'convenant' (with an extra 'n'), not 'covenant'. It is in the second-to-last line block of the הודו paragraph, which follows the '(Chron. I. 16, 8.)' citation.",
+      "confidence": "high"
+    },
+    {
+      "image": "s29.jpg",
+      "page_label": "16 Morning Prayer 16",
+      "question": "Noun after 'eternal' in 'He established it ... as an eternal ...'",
+      "answer": "convenant",
+      "exact_visible_text": "He established it as Law for Jacob, for Israel as an eternal / convenant, saying: To you will I give the land of Canaan",
+      "notes": "'eternal' ends line 1 and 'convenant,' begins line 2. The same misspelling as s27 is printed here. The page continues the sentence from s27.",
+      "confidence": "high"
+    },
+    {
+      "image": "s300.jpg",
+      "page_label": "152 סדר הוצאת ספר התורה 152",
+      "question": "Where printed parentheses open and close around the Shema/Echad instruction and recitation lines",
+      "answer": {
+        "shema_line": "A small-type rubric (reads as הש״ץ אומר בקול רם, i.e. the reader says aloud) is printed inline at the left (line-final) end of the large-type line שְׁמַע יִשְׂרָאֵל יְיָ אֱלֹהֵינוּ יְיָ אֶחָד:. I can see exactly one parenthesis glyph on this line, a '(' at the far left edge of the small rubric, at the page's left margin. No matching parenthesis glyph is visible at the rubric's other end, the end next to the word אֶחָד:. No parentheses enclose the Shema recitation text itself.",
+        "echad_line": "On the line אֶחָד אֱלֹהֵינוּ גָּדוֹל אֲדוֹנֵנוּ קָדוֹשׁ (וְנוֹרָא) שְׁמוֹ:, a complete pair of parentheses encloses only the single word וְנוֹרָא, between קָדוֹשׁ and שְׁמוֹ:. No other parentheses appear on this line, and none enclose the line as a whole.",
+        "following_instruction": "The English italic line 'The reader, holding the scroll of the Torah in front of him, says:' under the Echad line has no parentheses.",
+        "preceding_instruction": "The italic header 'In Frankfurt a. M. and many congregations neither בריך שמה nor שמע ישראל is said, but the reader begins with גדלו' has no parentheses."
+      },
+      "confidence": "high for the וְנוֹרָא pair and for no parentheses around the recitation text; medium for the rubric. The rubric is very small, and in this RTL setting I cannot tell from the image alone whether the single visible '(' is meant as the opening or closing bracket. Only one glyph is visible, at the left-margin end."
+    },
+    {
+      "image": "s323.jpg",
+      "page_label": "163 Prayer while returning the Scolls of the Torah to the Ark 163",
+      "question": "Does the English Psalm 29 translate verse 7 (קול יהוה חצב להבות אש)?",
+      "answer": "No. The English goes straight from the 'young unicorns' phrase (verse 6) to the wilderness/Kadesh phrase (verse 8). There is no text about the voice of the Lord hewing or cleaving flames of fire.",
+      "exact_visible_transition": "Lebanon and Sirion like young / unicorns. The voice of the Lord / makes the wilderness tremble, / the Lord makes the wilderness of / Kadesh tremble.",
+      "notes": "This is in the left column under 'On the Sabbath:', headed '(Psalm 29) Psalm of David:'. The text before it is 'He made them skip like a calf,'. Nothing between 'unicorns.' and 'The voice of the Lord makes the wilderness tremble' corresponds to verse 7.",
+      "confidence": "high"
+    }
+  ]
+}

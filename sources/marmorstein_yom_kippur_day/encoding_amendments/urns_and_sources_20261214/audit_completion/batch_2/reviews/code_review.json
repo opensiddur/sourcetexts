@@ -1,0 +1,52 @@
+{
+  "status": "APPROVED_BOUNDED_CODE",
+  "scope": "Shared Scriptureownership amendment, common adapter/refactor, finalstage wiring, semanticreader children and guidance. No actualcandidate/replay approval.",
+  "findings": [
+    {
+      "id": "S1",
+      "priority": "P1",
+      "description": "Symmetric containment permits a smaller canonicalowner inside a larger selectedquotation, even if unowned words remain outside. Synthetic sourcequote Unowned intro <seg corresp=BiblePsalms1/1>First</seg> unowned end passes with only First ownerguard and removes source+quotation type.",
+      "evidence": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/partial_owner_probe.json",
+      "fix": "Validate union of owner intervals covers every selected main-recitation text event. Allow structural and whitespace-only gaps but reject any uncovered prefix/suffix/intervening recitation. Chapter-label bindings mayuse multipleverseowners; require complete selectedmaintext coverage, not merely onecontainedowner.",
+      "disposition": "CLOSED: every nonwhitespace selected text event must be covered by the union of guarded existingBibleowner ranges; no tiny nested owner may authorize outsidewords. Empty literal spans and symbolictransclusions additionally rejected."
+    },
+    {
+      "id": "S2",
+      "priority": "P1",
+      "description": "Owner guard lacks the source-node annotation/semantic-ancestor protections. A Bible milestone inside commentarynote can contribute a globalspan reaching outside the note to surroundingmainquotation and authorize deletion.",
+      "evidence": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/annotation_owner_probe.json",
+      "requested_fix": "Reject owners located in note/head/adaptation or canonical prayer/poem contexts; preserve ownership as recitation text only. Add synthetic annotation-owner rejection and nonmutation control.",
+      "disposition": "CLOSED: shared unsafe_context guard now checks both selectedsource node and everyowner/ancestor for note/head/adaptation or canonicalprayer/poem context; regression includes note,head,adaptation owners."
+    }
+  ],
+  "positive_assessment": [
+    "Originalgeneric identitysource API retains Bible protection. New API is explicit and hash-bound, not namespace deletion.",
+    "Copies preflighted before any inputmutation; fullbefore/postimage + nodehash + ownerURI/unit/text guards.",
+    "Prayers/poems/note/head/adaptation sourceancestors protected.",
+    "Common adapter preserves prior caption behavior, validates normalizedpostimage before same validatingwriter; finalstage generatedownership maintained.",
+    "Three readerchild identities distinguish delivery/action semantics and do not erase reusable captionwording; registrydiff otherwise ordering only."
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/scan/test_amendments.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_speaker_amendment.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py -q",
+    "result": "26 passed,34 subtests passed in0.45s",
+    "negative_probe": "OriginalS1/S2 reproductions are now explicit regression controls; initial unsafe receipts and probe bindings preserved.",
+    "current_result": "29 passed,37 subtests passed in0.44s, independently rerun after S2fix."
+  },
+  "input_sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py": "47e0c1bd02a0cf607b60f22e3057a8504cae4cb4333b724c51f741d5aac5c7e5",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "25fc517a0401b88e2419a71e18cdd5849ad9542f303d4c7eb079ad41f89fb802",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "1b6a074a80f5368239dba4aee9e42dec6e2f8402c373f9e088342769637425a2",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/scan/test_amendments.py": "a98765e94d48cd45854d0fd9e4d204430469be4f1fb40a8f4b9f6d1e421c9308",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/instruction.jsonl": "f282a60493949f237a2a5d74b136664ecffb035793736405d8ab781ce448c636",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SIDDUR_URN_SCHEME.md": "59295c53d882114e1698f835e63910b9079b2cb981aa94c85623f5a6f1fd19ba",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_speaker_amendment.py": "bc0645faa6c51bf2497dd9fc1dc91971a7f18e57ec2721960558b0d279eef09b"
+  },
+  "no_production_edits": true,
+  "decision": "approved",
+  "blocking_findings": [],
+  "review_limits": [
+    "Actual676source removals/334quotation types and24compositecaptions are not approved by this code-only review; data/compiler/replay/schema/export gates remain separate.",
+    "No sourcewords/URIs/scopes are created or modified by allowedoperation. Existinggeneric identitysource helper still protectsBible.",
+    "Reviewer made no production edits."
+  ]
+}
