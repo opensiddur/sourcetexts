@@ -50,3 +50,8 @@ Bible corpus; wording, paragraphs, page transitions and intrinsic apparatus come
 from this edition. Source-title citations remain at their individual occurrences.
 Subordinate layout aliases retire only after incoming-reference checks across
 the current corpus. These are live semantic authoring bindings, not review gates.
+
+`composition_factors.json` uses the same shared semantic factoring contracts for
+compositions that must be extracted after source, caption and quotation amendments.
+It preserves genuine embedded quotations and untranslated witnesses; it neither
+changes the earlier current-source recipe nor depends on historical review files.
