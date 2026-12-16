@@ -1,0 +1,84 @@
+{
+  "status": "APPROVED_BOUNDED_IMPORTER_FOLLOWUP",
+  "code_sha256": "f45b0cffcf8d22d45667c4ffbd5ecaac6dfdc2126da3c89ca86302fd10867af5",
+  "focused_tests": "11 tests, 19 subtests passed",
+  "synthetic": [
+    {
+      "case": "reversed_equal_holders",
+      "expected_rejection": "Composition callers must be in their bound root and in order",
+      "inputs_unchanged": true
+    },
+    {
+      "case": "containing_unit_terminator",
+      "expected_rejection": "Extraction changes the canonical scope of urn:x-opensiddur:text:poem:complete_example/response",
+      "inputs_unchanged": true
+    }
+  ],
+  "full_corpus_xml_documents": 24021,
+  "corpus_inventory_sha256": "1debcd57fbf49b1f0d4d8754ac7f5c879737708a7a7a4ad070e8fcee78ed4ad3",
+  "all_corpus_disk_inputs_unchanged": true,
+  "contract_sha256": "3f75f5ca2ae1857e0c07155aad8d4f038493900dff1bbae02a3f3d315a108b3e",
+  "outputs": [
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/addir_venaor.xml",
+      "existing_sha256": "b4c3c7b72053425b801b69a0dd84d70080fd344ebaf60bdcb73c83632e6ad156",
+      "generated_normalized_sha256": "c8f7638af2167091a53b934bbf0903abe41cf35b045f145c5da8e7d9c99a77d3",
+      "normalized_exact": true,
+      "normalized_canonical_equal": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_addir_venaor.xml",
+      "existing_sha256": "6554709246bc73ded46c38551747b4bac03c7692a5ac9d027667b7456fd87fe4",
+      "generated_normalized_sha256": "5e784edd5313758df137d5c851bb0cdd1766b68b1eba3b0a022caec15d6d6bd6",
+      "normalized_exact": true,
+      "normalized_canonical_equal": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_addir_venaor_service_rows.xml",
+      "existing_sha256": "cec207b3d00afd869a70d080f6fbb166ec1e9b990730bddf4ca81cfa4b73e1d3",
+      "generated_normalized_sha256": "297249a51f33459a229709b3a1e40ba07cb979ebded3e435108e1da65dffeb51",
+      "normalized_exact": false,
+      "normalized_canonical_equal": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/addir_venaor.xml",
+      "existing_sha256": "f09bb26abeba9ba25b86098e3b1c2fbbe8a4d9e0363fe45b0af6d57a0773e5fd",
+      "generated_normalized_sha256": "449f0a005f56b7465f49928ab4e31152ab6f721b1e35abc7470174ab495b9391",
+      "normalized_exact": true,
+      "normalized_canonical_equal": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_addir_venaor.xml",
+      "existing_sha256": "3b383a3d20b6d3f1935e94d7fbb99cee29a9fdd1b6ca7810f77fd635cc8ecc8d",
+      "generated_normalized_sha256": "4ad21c006dbd38ca5901b93ef1adeb4acc72628934fc1a2838a175afd65c8176",
+      "normalized_exact": true,
+      "normalized_canonical_equal": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_addir_venaor_service_rows.xml",
+      "existing_sha256": "87761b6c9799b062af8563d66a70153a0475efe04a211656a5fb67fed14b0c02",
+      "generated_normalized_sha256": "13e20c3ac5a2ddfe6e5a1af65cdbf287dcd4feaa2f81d4d5a6513714d3438ec2",
+      "normalized_exact": false,
+      "normalized_canonical_equal": true
+    }
+  ],
+  "receipt": {
+    "work": "urn:x-opensiddur:text:poem:addir_venaor",
+    "witnesses": [
+      {
+        "language": "he",
+        "provider": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/addir_venaor.xml",
+        "caller": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_addir_venaor_service_rows.xml",
+        "units": 12
+      },
+      {
+        "language": "en",
+        "provider": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/addir_venaor.xml",
+        "caller": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_addir_venaor_service_rows.xml",
+        "units": 12
+      }
+    ]
+  },
+  "comparison_note": "Both input forms passed through the normal serializer before C14N. The caller files differ only in the ordering of layout and target attributes after normalization.",
+  "limit": "This receipt covers the two importer fixes and regeneration with the live corpus. Caller-layout rendering and publication are reviewed separately."
+}
