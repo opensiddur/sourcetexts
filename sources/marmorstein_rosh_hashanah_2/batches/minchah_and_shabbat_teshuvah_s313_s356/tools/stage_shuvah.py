@@ -957,8 +957,8 @@ for sp in xpath(procession,'.//j:transclude'):
 d.append(procession)
 # Calendar-side values come from the established weekly reading feature.
 def torah_aliyah(parent,key,first,last):
- trans(parent,u+'siddur:chol/shacharit/torah/barekhu/call',lang_he)
- trans(parent,u+'siddur:chol/shacharit/torah/barekhu/response',lang_he)
+ trans(parent,u+'prayer:qeriat_hatorah/barekhu',lang_he)
+ trans(parent,u+'prayer:qeriat_hatorah/barukh_hamevorakh',lang_he)
  trans(parent,rh+'torah/before_blessing',lang_he)
  t=trans(parent,key+'/'+str(first),lang_he)
  if first!=last:t.set('targetEnd',key+'/'+str(last))
@@ -1018,8 +1018,8 @@ for select,port,ed,ranges in [
  condition(t,k,[('torah-reading','diaspora-parsha',select)],'פרשת '+port,'Next Torah portion')
  for index,extent in enumerate(ranges,1):
   h=child(t,'div');heading(h,('כהן','לוי','ישראל')[index-1],('First aliyah','Second aliyah','Third aliyah')[index-1])
-  trans(h,u+'siddur:chol/shacharit/torah/barekhu/call',lang_he)
-  trans(h,u+'siddur:chol/shacharit/torah/barekhu/response',lang_he)
+  trans(h,u+'prayer:qeriat_hatorah/barekhu',lang_he)
+  trans(h,u+'prayer:qeriat_hatorah/barukh_hamevorakh',lang_he)
   trans(h,rh+'torah/before_blessing',lang_he)
   if ed==h1:
    first_v,last_v=extent.split('/')[1].split('-')
