@@ -1,0 +1,60 @@
+{
+  "status": "APPROVED_MINIMAL_CONFLICT_RESOLUTION",
+  "scope": "Read-only independent review of the sole reledmac content conflict; not a complete main-merge or registry semantic review.",
+  "commits": {
+    "ours": "c12019ae66f7d70b22a8366d9c5f028e826a8ebd",
+    "incoming": "d606fa961a4f54bef615d390aea885b3f550ea5d",
+    "upstream_caption_fix": "f30dec2674744cd77b4c73902616e460eee18a8e",
+    "prior_shared_boundary_fix": "1de30c29fea85b51d1d808daa34bde2b87b278f6"
+  },
+  "recommendation": "Keep stage2 xsl:choose at the conflict, within the common f:sets-text-visible-line guard; retain the upstream generated tei:lb f:line-end=true fallback. No additional role @ana authoring or compiler semantic changes needed.",
+  "reasoning": [
+    "The complete stage2/stage3 stylesheet diff consists solely of these two narrow paragraph-boundary cases. The visible-line guard and all other upstream PR463 break/keep/generated-ending changes already coincide.",
+    "Documentary caller l wrapping exactly one complete external l previously inherited a paragraph close from source lg. Hoisted whole-line milestone extraction returns l directly; retaining the first case restores identical cue/attached-apparatus ownership and row endings.",
+    "Second case supports existing legacy speaker-wrapped source groups only. Reading existing @ana for backward-compatible rendering does not create or endorse new spoken-role metadata. Its strict shape, full external source line and no extra lexical siblings prevent general line-to-paragraph promotion.",
+    "Negative tests preserve ordinary inline/mixed/multiple/partial source lines as one paragraph.",
+    "Current merged external_compiler.py remains byte-identical to our HEAD, retaining hoisted-stanza heading and empty ancestor-entry fixes absent upstream. The staged compiler.py addition only chooses registry default wording when multiple alternatives remain; this is independent of flattened line-ending behavior."
+  ],
+  "probe": {
+    "2": {
+      "sha256": "1bcbc20a5c7330c52b1beea5a585c3363db154b2a33ee9dc62facc45375ac2a6",
+      "tests": 11,
+      "failures": 0,
+      "errors": 0,
+      "log": "test_complete_transcluded_line_rows_keep_cues_and_note_attachments (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_complete_transcluded_line_rows_keep_cues_and_note_attachments) ... ok\ntest_speaker_wrapped_source_group_keeps_its_boundary_before_quote (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_speaker_wrapped_source_group_keeps_its_boundary_before_quote) ... ok\ntest_partial_or_mixed_source_lines_do_not_gain_row_paragraphs (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_partial_or_mixed_source_lines_do_not_gain_row_paragraphs) ... ok\ntest_electronic_separator_shares_condition_but_stays_outside_brackets (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_electronic_separator_shares_condition_but_stays_outside_brackets) ... ok\ntest_explicit_blank_line_is_retained (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_explicit_blank_line_is_retained) ... ok\ntest_final_split_fragment_still_closes_its_line (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_final_split_fragment_still_closes_its_line) ... ok\ntest_no_extra_scope_for_normal_separator_or_french_colon (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_no_extra_scope_for_normal_separator_or_french_colon) ... ok\ntest_removed_verses_do_not_add_line_breaks (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_removed_verses_do_not_add_line_breaks) ... ok\ntest_rubric_and_marked_scope_lines_keep_their_breaks (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_rubric_and_marked_scope_lines_keep_their_breaks) ... ok\ntest_silent_container_keeps_page_label (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_silent_container_keeps_page_label) ... ok\ntest_unrelated_documentary_punctuation_spacing_is_retained (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_unrelated_documentary_punctuation_spacing_is_retained) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.751s\n\nOK\n"
+    },
+    "3": {
+      "sha256": "12cd88b514647845821dc8510806ff0dc7ed9d897d86150a8b8a35e970698885",
+      "tests": 11,
+      "failures": 2,
+      "errors": 0,
+      "log": "test_complete_transcluded_line_rows_keep_cues_and_note_attachments (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_complete_transcluded_line_rows_keep_cues_and_note_attachments) ... FAIL\ntest_speaker_wrapped_source_group_keeps_its_boundary_before_quote (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_speaker_wrapped_source_group_keeps_its_boundary_before_quote) ... FAIL\ntest_partial_or_mixed_source_lines_do_not_gain_row_paragraphs (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_partial_or_mixed_source_lines_do_not_gain_row_paragraphs) ... ok\ntest_electronic_separator_shares_condition_but_stays_outside_brackets (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_electronic_separator_shares_condition_but_stays_outside_brackets) ... ok\ntest_explicit_blank_line_is_retained (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_explicit_blank_line_is_retained) ... ok\ntest_final_split_fragment_still_closes_its_line (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_final_split_fragment_still_closes_its_line) ... ok\ntest_no_extra_scope_for_normal_separator_or_french_colon (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_no_extra_scope_for_normal_separator_or_french_colon) ... ok\ntest_removed_verses_do_not_add_line_breaks (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_removed_verses_do_not_add_line_breaks) ... ok\ntest_rubric_and_marked_scope_lines_keep_their_breaks (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_rubric_and_marked_scope_lines_keep_their_breaks) ... ok\ntest_silent_container_keeps_page_label (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_silent_container_keeps_page_label) ... ok\ntest_unrelated_documentary_punctuation_spacing_is_retained (opensiddur.tests.exporter.test_optional_poetry_layout.OptionalPoetryLayoutTests.test_unrelated_documentary_punctuation_spacing_is_retained) ... ok\n\n======================================================================\nFAIL: test_complete_transcluded_line_rows_keep_cues_and_note_attachments (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_complete_transcluded_line_rows_keep_cues_and_note_attachments)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/exporter/test_reledmac_xslt.py\", line 5819, in test_complete_transcluded_line_rows_keep_cues_and_note_attachments\n    self.assertEqual(body.count(r\"\\pstart\"), 2)\nAssertionError: 1 != 2\n\n======================================================================\nFAIL: test_speaker_wrapped_source_group_keeps_its_boundary_before_quote (opensiddur.tests.exporter.test_reledmac_xslt.TestInlineRoles.test_speaker_wrapped_source_group_keeps_its_boundary_before_quote)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/exporter/test_reledmac_xslt.py\", line 5843, in test_speaker_wrapped_source_group_keeps_its_boundary_before_quote\n    self.assertEqual(body.count(r\"\\pstart\"), 2)\nAssertionError: 1 != 2\n\n----------------------------------------------------------------------\nRan 11 tests in 0.613s\n\nFAILED (failures=2)\n"
+    }
+  },
+  "evidence": {
+    "probe_script": {
+      "path": "/tmp/main_sync_probe.py",
+      "sha256": "f4e941d7806f25350e68c4066df3ed4fafe1602930fd9015c4fb78f506e18508"
+    },
+    "probe_results": {
+      "path": "/tmp/main_sync_probe.json",
+      "sha256": "646f1b3d963cc7b49b48eb3dba9b41e7da3244be27eaf736231e2eda139d385e"
+    },
+    "external_compiler_sha256": "1056bd72d82d9c82a2a7e8108cca2785000fa7533afd5800bf341288633f55e0"
+  },
+  "tests_after_resolution": [
+    "opensiddur/tests/exporter/test_reledmac_xslt.py (including TestInlineRoles three targeted tests and caption keep/generated-ending regressions)",
+    "opensiddur/tests/exporter/test_optional_poetry_layout.py",
+    "opensiddur/tests/exporter/test_external_compiler.py (including hoisted stanza destination/heading controls)",
+    "compiler alternative-wording registry-default tests for independent incoming compiler addition"
+  ],
+  "observed_result": "Isolated stage2 stylesheet:11 tests PASS. Isolated stage3 stylesheet:9 PASS,2 FAIL: complete documentary rows and legacy speaker source-group tests each collapse expected2 pstarts to1. No production stylesheet or Git mutations.",
+  "line_evidence": {
+    "conflict_current": "reledmac.xslt:3533–3578",
+    "guard": "reledmac.xslt:3522–3532",
+    "targeted_tests": "test_reledmac_xslt.py:5799,5827,5847",
+    "optional_controls": "test_optional_poetry_layout.py:70",
+    "compiler_boundary_test": "test_external_compiler.py:2008"
+  },
+  "no_production_edits": true
+}
