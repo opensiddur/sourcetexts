@@ -319,7 +319,7 @@ Psalms 91:11; 121:8.
 
 קידוש recited at home over wine, the symbol of joy, is attributed to the men of the Great Assembly who flourished during the early period of the Second Temple. It is referred to as קידוש היום, “the sanctification of the day” (Pesaḥim 105a). When wine is not available, the Kiddush is pronounced over two loaves of bread which are in memory of the double portion of manna that was gathered on Fridays.
 
-### urn:x-opensiddur:text:siddur:shabbat/leil_shabbat/kiddush/opening
+### urn:x-opensiddur:text:prayer:kiddush/vayehi_erev
 
 Genesis 1:31; 2:1–3.
 

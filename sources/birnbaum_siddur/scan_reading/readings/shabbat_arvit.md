@@ -344,11 +344,11 @@ Genesis 2:1–3.
 
 קידוש recited by the Reader in the synagogue has its origin in the period when strangers were given their Sabbath meal in a room adjoining the Synagogue. Abudarham, writing in Spain early in the fourteenth century, says: “As our predecessors have set up the rule, though for a reason which no longer exists, the rule remains unshaken.”
 
-### urn:x-opensiddur:text:siddur:shabbat/arvit/kiddush/savri
+### urn:x-opensiddur:text:prayer:kiddush/savri
 
 סברי מרנן is used here in the sense of “Gentlemen, attention!” It is intended to call attention to the blessing which is about to be pronounced over the wine so that those present may answer Amen. According to a midrashic source (Tanḥuma, Pekudé), this phrase was originally used in the form of a question, namely: “Gentlemen, what is your opinion?” Is it safe to drink of this wine? The response was לחיים!
 
-### urn:x-opensiddur:text:siddur:shabbat/arvit/blessings_after_shema/emet_seal
+### urn:x-opensiddur:text:prayer:emet_veemunah/shabbat_seal
 
 Jeremiah 31:11.
 
