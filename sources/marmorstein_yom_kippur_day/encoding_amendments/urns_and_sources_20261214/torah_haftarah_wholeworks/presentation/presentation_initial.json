@@ -1,0 +1,112 @@
+{
+  "decision": {
+    "status": "ACCEPTED",
+    "scope_checked": "scope.json: he and en each have 15 retained actual service rows, 15 calls under yom_kippur/daytime/close_torah_occurrences/*/1/part_1 and 15 provider files. All 15 texts appear once, in the same order, in all four exports: Ein kamokha, Av harachamim heitivah, Berikh shemeh, Av harachamim hu yerachem, Asher natan, the blessing before the Haftarah, Tzur, Ne'eman, Rachem, Sammechenu, Al hatorah, Yequm purqan (scholars), Yequm purqan (congregation), Mi sheberakh (community), Hanoten teshuah.",
+    "reviewed_images": [
+      "documentary_hebrew_html_01.png",
+      "documentary_hebrew_html_02.png",
+      "documentary_hebrew_html_03.png",
+      "documentary_parallel_html_01.png",
+      "documentary_parallel_html_02.png",
+      "documentary_parallel_html_03.png",
+      "documentary_parallel_html_04.png",
+      "hebrew_pdf-1.png",
+      "hebrew_pdf-2.png",
+      "hebrew_pdf-3.png",
+      "hebrew_pdf-4.png",
+      "hebrew_pdf-5.png",
+      "hebrew_pdf-6.png",
+      "parallel_pdf-1.png",
+      "parallel_pdf-2.png",
+      "parallel_pdf-3.png",
+      "parallel_pdf-4.png",
+      "parallel_pdf-5.png",
+      "parallel_pdf-6.png",
+      "parallel_pdf-7.png",
+      "parallel_pdf-8.png",
+      "parallel_pdf-9.png"
+    ],
+    "findings": [
+      {
+        "severity": "minor (needs confirming; not a blocker)",
+        "evidence": "The rubric 'Then the reading of the Torah begins until the end of the portion when the individual who had been called upon, says:' is in English in the Hebrew-only exports (hebrew_html_01 at about y=543; hebrew_pdf-3 just before Asher natan). It also appears in English in the Hebrew column of the parallel exports (parallel_html_02 at about y=150; parallel_pdf-4). The Haftarah rubrics in the Hebrew column are in Hebrew ('קודם קריאת ההפטרה...' and 'המפטיר יברך ברכות אחרונות.'). In the RTL Hebrew PDF the English rubric is right-aligned, and 'says:' sits alone on a right-aligned last line (hebrew_pdf-3, parallel_pdf-4). The word order still reads correctly.",
+        "action": "Confirm that this rubric sits in the existing Hebrew service/structure text and not in one of the new pure providers. The providers should hold only the prayer texts, and the structural calls are meant to add no words. If it is existing source-text behaviour, it is not a regression of this change. I am not judging what the printed source shows here."
+      },
+      {
+        "severity": "info (expected behaviour)",
+        "evidence": "Page backlink arrows (↗) appear only where the source page changes, not on every row: Ein kamokha, Berikh shemeh, Av harachamim hu, Asher natan, the blessing before the Haftarah, Tzur, Al hatorah, and partway through the congregational Yequm purqan. In that last row the arrow is beside an inner line, not the first line: Hebrew line 3 and English line 4 in parallel_pdf-6 and parallel_html_03, and the second line in hebrew_html_01/02. This fits a source page break that falls inside the paragraph.",
+        "action": "None. This is how page changes are normally marked."
+      },
+      {
+        "severity": "info (expected behaviour)",
+        "evidence": "Hebrew/English alignment is correct in parallel HTML and PDF. Each Hebrew row is level with its English row, including the four Haftarah blessings after the reading (Tzur, Ne'eman, Rachem, Sammechenu), each as its own row (parallel_html_02; parallel_pdf-5), and the two rubric rows. The English text continues across pages 1–2, 3–4 and 5–6 of the parallel PDF with blank space left in the Hebrew column. This is the normal reledpar column balancing.",
+        "action": "None."
+      },
+      {
+        "severity": "info (unchanged, as required)",
+        "evidence": "The ruler petition is present and unchanged: 'את אדוננו פלוני ירום הודו' / 'raise to grandeur our lord . . . May his majesty be exalted' (hebrew_pdf-4, parallel_pdf-7, parallel_html_03, hebrew_html_01). The Shabbat alternatives are shown in brackets in both languages: [השבת הזה ויום], [לקדשה ולמנוחה] and [השבת ו] in Al hatorah; [Sabbath day and this], [for holiness and rest] and [the Sabbath] in English (hebrew_pdf-3, parallel_pdf-5/6, parallel_html_02). This matches how unknown or documentary settings normally show alternatives.",
+        "action": "None."
+      },
+      {
+        "severity": "info",
+        "evidence": "I found no clipping, overlap, cut-off words or wrong RTL/LTR text direction in any PDF page or HTML viewport. In every export the title 'תפילות קריאת התורה וההפטרה' appears once, and in the parallel exports the English subtitle 'Torah and Haftarah prayers' sits above its column. The running heads, page numbers, colophon, licence, credits and sources render normally. The blank page 2 in both PDFs and the genizah notice on the last page are the normal front and back matter.",
+        "action": "None."
+      }
+    ],
+    "limitations": [
+      "This accepts only the bounded 15-row excerpt as presented. It does not accept continuity across the whole book or any source reading, wording or pointing, and I did not compare against the scan.",
+      "documentary_hebrew_html_02.png and documentary_hebrew_html_03.png are identical, both scrolled to the end. The area between about y=1000 in viewport 01 and the top of viewport 02 is covered only because the two overlap at the Yequm purqan rows, so I could not see a separate third viewport.",
+      "I could not open the compiled XML, provider files or documentary settings. birkhot_hatorah_asher_natan.xml is not under opensiddur-projects/project/ in this worktree, and I had no shell to find the regenerated files. So I could not confirm from the files that the providers and structural calls add no words, and the first finding remains unresolved.",
+      "I checked from the images alone. I did not test the HTML at other window sizes or through the Settings/Contents menus, and the electronic exports were reviewed only with unknown (documentary) settings."
+    ],
+    "model": "Claude Opus 5.5 (claude-opus-5-5)"
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 14,
+      "outputTokens": 7903,
+      "cacheReadInputTokens": 283988,
+      "cacheCreationInputTokens": 75063,
+      "webSearchRequests": 0,
+      "costUSD": 0.8154176,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2961,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 75063,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "stream_sha256": "3630dbc180c22f5c85a86efaa2ef8f72732df16e58a1ba7f5dbd0f9a412dba65",
+  "read_files": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/scope.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew_html_03.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_html_03.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_html_04.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/hebrew_pdf-6.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-6.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-7.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-8.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/parallel_pdf-9.png",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur-projects/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/birkhot_hatorah_asher_natan.xml"
+  ],
+  "all22images_read": true
+}

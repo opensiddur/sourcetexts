@@ -1,0 +1,59 @@
+{
+  "decision": {
+    "status": "ACCEPTED",
+    "disposition": "The open minor finding (an English rubric before Asher natan in the Hebrew column) is resolved as existing behaviour, not something this change introduced. (1) The existing Hebrew service file, shacharit_close_torah_service.xml:2475-2483, has the row service_occurrences/torah_asher_natan/1. Its tei:p holds <tei:note type=\"instruction\" xml:lang=\"en\" facs=\".../page/n303.jpg\">Then the reading of the Torah begins until the end of the portion / when the individual who had been called upon, says:</tei:note>, followed by the j:transclude of close_torah_occurrences/torah_asher_natan/1/part_1. That is the actual selected row. The neighbouring rows in the same file also use English instructions on Hebrew-page facsimiles (n299, n301, n303: 'The reader, holding the scroll…', 'The congregation responds:', 'Before reading from the Torah…', 'He then repeats this and continues:', 'Cong.'). This rubric follows the file's existing pattern. (2) The occurrence file torah_asher_natan.xml contains only stanza and prayer-part milestones and one j:transclude of urn:x-opensiddur:text:prayer:birkhot_hatorah/asher_natan, with no words of its own. (3) The pure provider birkhot_hatorah_asher_natan.xml contains only the Hebrew blessing text, from בָּרוּךְ אַתָּה through נוֹתֵן הַתּוֹרָה׃, with no rubric or note. (4) In documentary_hebrew_print.xml:104-116 the note sits in the service-row tei:p before the outer p:transclude of torah_asher_natan.xml, not inside the provider transclusion. In documentary_parallel_print.xml:125-133 it is in the index.xml (service) parallelItem for the HE column. The EN column has its own rubric with the same wording, from the EN project with facs n304, before the transclusions. (5) The settings in documentary_hebrew.yaml only set paratext include/title-page, set instruction and transclusion priority to the HE project, and give no language override. The rubric is therefore the HE project's own instruction note, rendered as it is encoded. So the English text in the Hebrew column comes from how the existing HE service row is encoded. This disposition does not claim any rendering fix. It also does not approve the source reading: whether page n303 prints this rubric in English is not judged here.",
+    "evidence_files": [
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation_initial.json",
+      "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml (lines 2398-2483 read; the rubric is at 2478-2479)",
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/birkhot_hatorah_asher_natan.xml",
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/torah_asher_natan.xml",
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew_print.xml (lines 1-200)",
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_print.xml (lines 1-60 and 110-149)",
+      "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew.yaml"
+    ],
+    "limitations": [
+      "Without a shell or git, I could not diff the service file against main to prove from history that the rubric predates this branch. The conclusion rests on where it sits: in the service row, consistent with the neighbouring English instructions in the same file, and absent from both the occurrence file and the provider.",
+      "shacharit_close_torah_service.xml (288.7 KB) was read only in selected ranges: 1-60, 2000-2039 and 2300-2499. Both compiled XML files were read only in part, covering the Asher natan row and its neighbours. Other rows were not re-checked against the files.",
+      "I did not read a candidate-tree copy of shacharit_close_torah_service.xml, if one exists. I read the service file from the projects worktree as given.",
+      "The source reading was not judged: I did not compare against scan n303/n304 to see whether the Hebrew page prints this rubric in English or Hebrew. If the Hebrew page prints it in Hebrew, that is a separate source-encoding question, outside this factoring change.",
+      "This disposition does not re-open the 22 images reviewed earlier. The other findings and limitations in presentation_initial.json still apply."
+    ]
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 4613,
+      "cacheReadInputTokens": 322909,
+      "cacheCreationInputTokens": 81890,
+      "webSearchRequests": 0,
+      "costUSD": 0.8120257999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 921,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 81890,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "stream_sha256": "5bb2c389d45a9a0c0c83d1d365abcfcd3c7ae8a6b4378bca954daccdf81b2775",
+  "read_files": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation_initial.json",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/birkhot_hatorah_asher_natan.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/torah_asher_natan.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew.yaml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_hebrew_print.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_print.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_print.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/torah_factoring_20261215/presentation/documentary_parallel_print.xml"
+  ],
+  "visual_review": "presentation_initial.json, all22actualReadimages, unchanged final artifacts"
+}
