@@ -23,6 +23,15 @@
       "structural_files": 80,
       "reference_fields": 584,
       "acceptance": "main_sync_compatibility/acceptance.json"
+    },
+    {
+      "id": "caption_restoration",
+      "attribute_restorations": 557,
+      "caption_scope_repairs": 4,
+      "resulting_role_notes": 563,
+      "files": 142,
+      "new_instruction_children": 7,
+      "acceptance": "caption_restoration/acceptance.json"
     }
   ],
   "pending": {
@@ -58,10 +67,14 @@
     ],
     "source_correction_candidates": 842,
     "next_source_selection": {
-      "files": 28,
-      "source_attributes": 676,
-      "own_quotation_type_attributes": 334,
-      "status": "ACCEPTED_BATCH_2"
+      "status": "READ_ONLY_CONTRACT_REVIEW_NEXT",
+      "units": [
+        "Bible Jonah complete",
+        "Bible Leviticus18 complete"
+      ],
+      "held_source_attributes": 312,
+      "verse_scopes_HE_EN": 156,
+      "requirements": "Generalize the same shared factoring seam; preserve internal page transitions, notes and canonical chapter/verse ownership. No Bible-as-prayer workaround."
     },
     "source44_preserved_unmapped_or_partial_attributes": 450,
     "speaker_action_captions": {
@@ -86,14 +99,12 @@
     ],
     "genre_and_reuse_review": "267 current families independently reviewed. Five form holds resolved; Im Avoneinu awaits the human genre decision. Shachar, Al Hakol, Even HaRoshah and Hayom Yifneh scope contracts still need implementation. The audit is not complete.",
     "missing_speaker_captions": {
-      "status": "SEMANTICALLY_REVIEWED_NOT_YET_IMPLEMENTED",
-      "unassigned_description_notes": 668,
-      "existing_role_additions": 546,
-      "composite_role_additions": 10,
-      "new_composite_ids_proposed": 7,
-      "scope_followups_resolved_for_implementation": 6,
-      "nonrole_metadata_retained": 106,
-      "source_reading_correction": "Scan 590: correct misread XML קר״ח to the printed קו״ח; no sic/corr."
+      "status": "ACCEPTED_CAPTION_RESTORATION",
+      "unassigned_description_notes_reviewed": 668,
+      "reusable_role_notes_after_exact_splits": 563,
+      "nonrole_metadata_retained_unchanged": 107,
+      "source_reading_correction": "Scan590 printed קו״ח replaces misread XML קר״ח; independently adjudicated, not sic/corr.",
+      "caller_scope": "Original *) remains literal outside reusable role; first Hayom alternative appears only without optional prelude. No new navigation."
     }
   },
   "next_gates": [
@@ -104,7 +115,7 @@
     "Commitandpushacceptedbatch;refreshthisqueue"
   ],
   "user_role_policy": "SpeakercaptionssuchasקהלוחזןAREreusableinstructions;retainsharedroleidentitiesandprintedabbreviations. Noblanketdelabeling. Spokenprayerwordsneverbecomeinstruction-roleproviders.",
-  "presentation_limits": "Batch 2 atomic Bible and caption excerpts are accepted. The combined sparse harness and whole-volume UX are not covered. Citation-prefix rows and Shema/Echad delimiter ownership remain explicit followups.",
+  "presentation_limits": "Caption restoration accepted on complete selected documentary service-row contexts plus actual seven-page expanded closing regression. Full expanded daytime service remains outside this volume contribution. Rejected linking/capture/scope assumptions are preserved with their corrections.",
   "upstream_merge": {
     "processor": "d606fa961a4f54bef615d390aea885b3f550ea5d",
     "sources": "a2b150a19",

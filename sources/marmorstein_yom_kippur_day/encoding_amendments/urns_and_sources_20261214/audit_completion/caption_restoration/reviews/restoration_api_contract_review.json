@@ -1,0 +1,162 @@
+{
+  "status": "APPROVED_MINIMAL_SHARED_API_DESIGN_NOT_IMPLEMENTATION",
+  "reviewer": "Independent Codex agent /root/f3_parallel_html; inherited runtime, exact served model ID not exposed",
+  "production_or_code_edits": false,
+  "accepted_B2_code_binding_preserved": true,
+  "reviewed_selection": {
+    "initial_unassigned_description_notes": 668,
+    "existing_role_attribute_additions": 546,
+    "new_registered_composite_attribute_additions": 10,
+    "existing_sequential_role_attribute_addition": 1,
+    "total_simple_attribute_additions": 557,
+    "remaining_fragment_amendments": 4,
+    "fragment_cases": [
+      254,
+      381,
+      553,
+      664
+    ],
+    "explicit_no_change_scope_case": 616,
+    "original_notes_receiving_role_identity": 561,
+    "resulting_new_role_notes_after_two_splits": 563,
+    "nonrole_notes_retained": 107,
+    "count_explanation": "668 = 556 simple restorations + 1 sequential restoration + 4 original fragment-case notes + 107 nonrole notes. Two two-label splits add two note elements, so563 resulting role-note assignments do not mean563 original selected notes."
+  },
+  "existing_utilities_reviewed": [
+    {
+      "path": "opensiddur/importer/scan/amendments.py:amend_caption_attributes",
+      "reuse": "Extend existing function for genuine absent-corresp additions; preserve its current retarget/type correction behavior and atomic full-document guards. No new parallel attribute engine."
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py:_amend_reviewed_attributes",
+      "reuse": "Existing manifest loading, owned-path restriction, normalized serializer postimage check, validator and staged write path can route both caption attribute and caption-note fragment amendments. Its behavior is generic even though its name says attributes. Keep old call compatibility; do not add a per-batch renderer or direct filesystem patcher."
+    },
+    {
+      "path": "opensiddur/importer/scan/authoring.py:apply_corrections/_locate/_insert_at",
+      "not_a_better_fit": "apply_corrections specifically marks a printed source misprint with sic/corr. Case254 is a transcription error with correct source letters, so sic/corr would misrepresent the source. _insert_at is a low-level text insertion helper, not a hash-bound atomic replacement transaction and cannot alone authenticate two-note scope splits."
+    },
+    {
+      "path": "opensiddur/importer/scan/amendments.py:amend_identity_sources/remap_text_references",
+      "not_a_better_fit": "These authenticate provenance removals/restorations or canonical reference renames, not inline caption structure. Reuse their validate-on-copies transaction pattern, not their semantic operation."
+    },
+    {
+      "path": "opensiddur/importer/heidenheim_1965/factoring.py",
+      "not_a_better_fit": "Whole-work/stanza extraction is broader and assumes real canonical composition boundaries. It must not be used to split two adjacent speaker labels or extract a footnote caller."
+    }
+  ],
+  "attribute_extension_contract": {
+    "sole_new_case": "attribute='corresp', before=null, actual node.get('corresp') is None, inline tei:note type='description', after a single plain instruction:role/... identity",
+    "not_an_empty_string_equivalence": "before=null means attribute absent. corresp='', whitespace, an existing unrelated value, a multi-token value or an already-present role are not absent and must fail a restoration binding.",
+    "retain_existing_guards": [
+      "Complete detached TEI document roots, distinct paths and distinct root objects; no missing/duplicate record.",
+      "Exact complete before_c14n_sha256 and mandatory complete after_c14n_sha256; no loose ordinal-only or XPath-only authorization.",
+      "Strict integer ordinal, no bool/negative/out-of-range, unique (element, attribute) binding.",
+      "Nonempty inline description note under body, not standOff/header; no note target/targetEnd; only current safe inline children/choice markup; no active transclusion, conditional, declaration, nested notes or block content.",
+      "Add no role to spoken p/seg/l/lg words, no ana, no namespace-based semantic inference and no role deletion.",
+      "Existing role-retarget and instruction-to-description correction paths keep their current restrictions. before=null must not be accepted on an instruction note merely because another binding later changes its type.",
+      "Literal text, pointing, choice branches, facs, xml:lang, all unrelated attributes, note placement and surrounding controls remain exact.",
+      "Validate every record on copies before mutating ANY input root, including failures late in a different file."
+    ],
+    "registry": "Validate the 10 proposed uses against registered composite IDs before candidate promotion. The shared amender may validate role syntax without loading book projects at import time; do not hide missing registry entries behind a matching regex. Preserve composite delivery/action meaning."
+  },
+  "fragment_API_contract": {
+    "recommended_API": "amend_caption_notes(documents, records) in existing opensiddur/importer/scan/amendments.py",
+    "scope": "A deliberately narrow authenticated caption replacement API, not a generic arbitrary XML patch language. Supports reviewed one-note reading correction, exact two-label split, and moving an exact literal caller to an adjacent ref.",
+    "record_shape": {
+      "path": "same owned project-relative path used by other amendments",
+      "before_c14n_sha256": "complete stage input document",
+      "after_c14n_sha256": "complete reviewed stage result document",
+      "bindings": [
+        {
+          "element": "strict integer ordinal in original stage input",
+          "before_node_c14n_sha256": "exact original selected note, excluding its outside tail or with tail policy explicitly declared",
+          "kind": "one of the narrow supported caption operations",
+          "after_fragment_xml": "reviewed adjacent note(s), or one note followed by one ref; parsed with whitespace preserved",
+          "allowed_reading_change": "absent except the sole source-adjudicated case254 exact old/new strings and evidence hash"
+        }
+      ]
+    },
+    "guardrails": [
+      "Selected node must be one nonempty inline tei:note type=description under body, no target/targetEnd and only approved passive inline choice markup; no unknown header/standoff/block/control edits.",
+      "For split operation, replacement is exactly TWO adjacent description notes, with exactly the reviewed roles. For caller operation, replacement is exactly ONE description role note and ONE adjacent tei:ref. For reading correction, exactly ONE description note remains.",
+      "All non-role note attributes, especially type, xml:lang and facs, remain equal. Split notes inherit the reviewed original attributes on both labels. Do not duplicate xml:id: reject an ID-bearing original unless an explicitly reviewed ID/reference migration contract exists; the current four cases require no such generalization.",
+      "Preserve every choice subtree and all original characters in every rendered reading branch. Concatenation must include moved separators, caller text, and the original selected note's OUTSIDE tail. Do not strip, normalize or collapse whitespace.",
+      "HE/EN two-clause split: original newline between labels becomes first note.tail; original outside tail becomes final replacement note.tail. Existing prayer text begins at exactly its old position and no label is moved across it.",
+      "Caller extraction: preserve the exact original choice(abbr/expan), then original separating space, then literal *). Only caller gets the existing edition-qualified navigation target. The caller is OUTSIDE the reusable role note, and original outside tail follows the ref. Do not absorb it into the role identity, invent a new work, or change optional-prelude recitation order.",
+      "Only case254 may change visible letters: exact plain קר״ח to קו״ח, once, justified by already completed dedicated image reading. This is a transcription correction, not a printer's error; do not introduce sic/corr for it. No general fuzzy text replacement flag.",
+      "No new j: controls, active calls, Bible/text correspondence markers, spoken-role analysis or inferred metadata in replacements. Verify control sequence, canonical/source ranges and all nonselected tree content are unchanged.",
+      "Parse fragment XML securely with preserved mixed whitespace; reject malformed XML, extra roots/elements/attributes not in the narrow contract, unknown roles and missing/changed reference target.",
+      "Every replacement and all full postimages are validated on copies first. Bind original node objects before structural mutation or apply verified replacements in descending original order. Never recompute ordinals after an earlier split, which shifts later nodes.",
+      "Reject duplicate/overlapping selections and stale node hashes. A later invalid operation or document must leave all originals byte/C14N-equivalent to their preimages."
+    ],
+    "case_contracts": [
+      {
+        "ordinal": 254,
+        "operation": "plain one-note transcription correction קר״ח→קו״ח, then joint reader_and_congregation corresp",
+        "source_evidence": "caption_s590_dedicated_review.json",
+        "not_sic_corr": true
+      },
+      {
+        "ordinal": 381,
+        "operation": "HE note הש״ץ מקרא. newline הקהל אומר. becomes exact reader/prompts note, original newline tail, exact congregation note. No generic sequential-role substitution discarding prompts."
+      },
+      {
+        "ordinal": 553,
+        "operation": "Joint חו״ק/חזן וקהל choice gets reader_and_congregation identity; following literal *) becomes adjacent ref to existing same-edition neilah_az_lifnot_erev/row_1."
+      },
+      {
+        "ordinal": 664,
+        "operation": "EN Priests: newline Congregation: becomes exact kohanim note then congregation note. Preserve witness difference from HE reader-prompts label; do not harmonize translations or roles."
+      }
+    ]
+  },
+  "stage_order": [
+    "Replay frozen rich source producers in private staging, including explicitly historical stripping behavior where required for authenticated old preimages; this is compatibility, not normative authoring policy.",
+    "Run already accepted factoring/title policy and accepted B2 caption amendments unchanged, validating their existing intermediate postimages.",
+    "Apply 557 reviewed missing-corresp additions with the extended shared attribute API. Additions do not change element ordinals.",
+    "Apply 4 reviewed note-fragment operations with new shared caption-notes API, binding input document hashes to AFTER the557attribute stage. Derive each selected ordinal/hash from that stage, not from stale current-P historical coordinates.",
+    "Run existing Scripture ownership amendment in its current prescribed position; authenticate/rebind any genuinely overlapping file to the precise new stage image instead of weakening a stale guard. Current roles and Bible676 files are separate selections; verify rather than assume disjointness.",
+    "Run normalized serializer postimage checks, schema/features/names/registry/actual reference checks and managed-generated-output subset guards, then atomically promote only the complete valid private stage.",
+    "A fresh cold full replay twice must reproduce the reviewed final C14N/bytes without adopting unknown files or appending broad allow-list exemptions."
+  ],
+  "manifest_integration": "Safest minimal integration keeps accepted B2 caption manifest intact, adds one reviewed attribute-restoration manifest and one reviewed caption-note-fragment manifest through the existing book metadata stage wrapper. Consolidating them is possible only by rebuilding authenticated original preimage→combined postimage records; never pretend the current post-B2 files are historical producer preimages. New data manifests are not new per-batch conversion code.",
+  "legacy_producer_policy": {
+    "continuation.literal_speaker_captions": "Current code explicitly removes role correspondence from description notes. Keep historical behavior only where frozen replay preimage authentication requires it, label it legacy compatibility in docstrings/instructions and restoration evidence. It is NOT a new convention or recommendation.",
+    "documentary_rows": "Current code also strips instruction:role from copied before/after source instructions. Restore authenticated literal service-row captions as well as spines; do not leave556literal caption cases unaddressed because current spine metadata looks correct.",
+    "future_work": "New authoring must retain reusable caption corresp at source/service placement, preserve action/delivery children and avoid spoken-role ana. Do not let an unconditional stripping helper silently erase future captions that have no restoration manifest. A future producer-path policy switch must distinguish new authoring from frozen compatibility; do not change frozen recipe readings to make old guards pass."
+  },
+  "meaningful_synthetic_tests": [
+    "Missing corresp added to exact inline description note with choice/foreign/facs/xml:lang; assert all text, controls and unrelated attributes unchanged.",
+    "before=None fails on empty-string/existing-corresp, instruction note, standOff/header/non-note/spoken seg, target/targetEnd note, nested block/control/transclusion, or wrong/multi-token role.",
+    "Existing B2 role retarget and instruction→description tests keep passing; new additions do not weaken old deletion/spoken-word protections.",
+    "Two files plus several operations: a late wrong preimage/postimage/ordinal/target leaves ALL originals unchanged, including first valid file. Duplicate roots/paths/records/bindings and bool ordinals fail.",
+    "HE and EN two-label fixtures preserve newline and outside tail exactly, correct distinct role children, original choice branches and recited words. Validate three operations in one file so earlier split cannot shift later ordinal targeting.",
+    "Caller fixture moves literal *) outside choice-bearing role note to existing qualified ref; abbr and expanded readings both retain caller/separator; original outside tail preserved. Invalid changed caller text, wrong edition target, target lost, or extra control rejects atomically.",
+    "Exact one-note transcription correction is allowed only with explicit exact reading guard; another text/pointing change, silent sic/corr insertion or altered choice branch fails.",
+    "Reject XML IDs that would duplicate on split, overlapping/nested selections, malformed fragment and unexpected element or note type.",
+    "Integration uses existing normalized writer and private staged promotion: whitespace-only tails remain meaningful, managed-output ownership is enforced, schema/serializer failure cannot partially promote.",
+    "Registry and downstream substitution synthetic fixture: seven new semantic composites are registered before use; changing label wording doesn't change role identity, and reader/prompts versus kohanim witness labels stay distinct. No production-data-dependent unit tests."
+  ],
+  "actual_candidate_acceptance_proofs_after_implementation": [
+    "Verify all668census decisions against exact current preimages;557attribute adds,4structural/reading cases,107retained nonrole notes, no unmapped decision.",
+    "Only explicit source reading delta is one ר→ו in s590caption. All other literal text/pointing/choice branches/facs/language/scope controls exact; only2new note elements from splits and1new adjacent ref from caller extraction.",
+    "All restored caption identities resolve correctly across actual role providers and foreign project priorities. Existing accepted B2 composites/attributes remain unchanged; no role metadata appears on recitation.",
+    "Actual generated literal files AND service-row projections match reviewed outputs after full cold replay; record all final owner files, new composite registry rows and managed final hashes.",
+    "Private refdb compiles actual repeated captions, action-bearing labels, sequential Addir role, both HE/EN priest-response labels and both abbreviation reading settings. Check own and foreign instruction substitutions and annotation routing.",
+    "Native PDF/HTML desktop/mobile review of all distinct new composite/scope cases and representative repetitive simple restorations, backed by exhaustive static equivalence for the rest. Verify full instruction survives substitution, role excludes caller, caller link opens exact optional-prelude instruction, no navigation loss or extra recitation.",
+    "Keep separate existing Shema/Echad outer-parenthesis ownership hold: group delimiter belongs edition scope, not reusable reader/aloud caption. This contract does not delete its source punctuation or resolve that larger occurrence factoring hold."
+  ],
+  "remaining_acceptance_gate": "This approves API design and bounded selections only. Implementation code, synthetic tests, actual candidate guard proofs, cold replay and independent final presentation review still required.",
+  "review_bindings": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py": "47e0c1bd02a0cf607b60f22e3057a8504cae4cb4333b724c51f741d5aac5c7e5",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/authoring.py": "7f977edc6bd1e7b5bdf4b0c9e69c779ca3321f814b340be1e8231726a6f2b630",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "25fc517a0401b88e2419a71e18cdd5849ad9542f303d4c7eb079ad41f89fb802",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "1b6a074a80f5368239dba4aee9e42dec6e2f8402c373f9e088342769637425a2",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "0e560aaab94eb1eba1be7c107d3c08a14bfdd0e107a37a95e1cbdbe7708049cb",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "096a0f7f84f243fdb3ca7d45fc04190b3a263809801abf1711ce85a070e4ef69",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/scan/test_amendments.py": "a98765e94d48cd45854d0fd9e4d204430469be4f1fb40a8f4b9f6d1e421c9308",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/missing_caption_review.json": "b3ae141cbdc7b97e2f5edc03b923fcac320e7ac88aae6b8c170db0c912b5c489",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_scope_followups.json": "5d7748381b4f5fdd2182b6dbb2d941f9a8229f8d6ba16170e68fffba8f3010d1",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_dedicated_review.json": "627f7fd8be34a63372bf55377d999b13347d54c767b214e6f191faf2db14ac1c"
+  }
+}

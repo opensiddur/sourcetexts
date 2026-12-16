@@ -1,0 +1,93 @@
+{
+  "status": "reviewed_speaker_caption_scopes",
+  "authority": "Four individually reviewed caption operations after557 attribute additions; one exact transcription correction, two label splits and an existing footnote caller extraction.",
+  "node_hash_tail_policy": "exclude; after_fragment_xml excludes original outside tail; API restores it on final replacement; before_tail and complete document hashes authenticate it",
+  "documents": [
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_elohim_al_domi_ledami_service_rows.xml",
+      "before_c14n_sha256": "a18fed20a5fac6ea403579707c621606e487e99873ce5729c36e16c2daa82261",
+      "after_c14n_sha256": "252a508a04d94ca0c7f16dc131d551886c2813d4489096064152b002e7d020e2",
+      "bindings": [
+        {
+          "element": 369,
+          "before_node_c14n_sha256": "1e2f648d92d91c29cab5eaace95800fdae7f766356a1cb2fa3105f55449c55f0",
+          "before_node_hash_tail_policy": "exclude",
+          "before_tail": null,
+          "inventory_ordinal": 254,
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[19]/tei:l/tei:note",
+          "kind": "correct_transcription",
+          "allowed_reading_change": {
+            "before": "קר״ח",
+            "after": "קו״ח",
+            "evidence_sha256": "627f7fd8be34a63372bf55377d999b13347d54c767b214e6f191faf2db14ac1c"
+          },
+          "after_fragment_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n589.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_and_congregation\">קו״ח</tei:note>"
+        }
+      ]
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_kohanim_responses_service_rows.xml",
+      "before_c14n_sha256": "5f459cfb5234931207de51507d4a016c96339907d91b49bd4828a6b7eefd2e3d",
+      "after_c14n_sha256": "844ade0040d38b7357bce098dc96641c6059eb901d9c85584c6ad54d840a60ec",
+      "bindings": [
+        {
+          "element": 31,
+          "before_node_c14n_sha256": "d1a916501489c329c24ee62973a9af3dbfe8f7086e9af67de30cc51335b885a3",
+          "before_node_hash_tail_policy": "exclude",
+          "before_tail": null,
+          "inventory_ordinal": 381,
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:p/tei:note",
+          "kind": "split_caption",
+          "expected_roles": [
+            "urn:x-opensiddur:instruction:role/reader/prompts",
+            "urn:x-opensiddur:instruction:role/congregation"
+          ],
+          "separator": "\n",
+          "after_fragment_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n495.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader/prompts\">הש״ץ מקרא.</tei:note>\n<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n495.jpg\" corresp=\"urn:x-opensiddur:instruction:role/congregation\">הקהל אומר.</tei:note>"
+        }
+      ]
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_hayom_yifneh_service_rows.xml",
+      "before_c14n_sha256": "354aa12f7f65dc5d73134b1d6b4c556ea113d5e8cbb8c44eeadbfc1fb2263555",
+      "after_c14n_sha256": "73b9e8dc38b5933413032a7b8a8b2367610bd7449ee08eb0e562e814aea444b0",
+      "bindings": [
+        {
+          "element": 33,
+          "before_node_c14n_sha256": "bf080f111e5d9d89568fd4a2cd342887350606007c8be3674031279ccf7b44bb",
+          "before_node_hash_tail_policy": "exclude",
+          "before_tail": null,
+          "inventory_ordinal": 553,
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:div/tei:lg/tei:l/tei:note",
+          "kind": "extract_caller",
+          "expected_role": "urn:x-opensiddur:instruction:role/reader_and_congregation",
+          "reference_target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/rows/neilah_az_lifnot_erev/row_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+          "separator": " ",
+          "after_fragment_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n651.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_and_congregation\"><tei:choice><tei:abbr>חו״ק</tei:abbr><tei:expan>חזן וקהל</tei:expan></tei:choice></tei:note> <ns0:ref xmlns:ns0=\"http://www.tei-c.org/ns/1.0\" target=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/rows/neilah_az_lifnot_erev/row_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he\">*)</ns0:ref>"
+        }
+      ]
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_kohanim_responses_service_rows.xml",
+      "before_c14n_sha256": "e3ec963b0bdbcfd5f316c19786bee6c69599dfaa5be834a7aa2220e9ef14d431",
+      "after_c14n_sha256": "b4766d8d9b2e4982eea11394fa5352c711d6c2192fbe18dea25f296eaa429e75",
+      "bindings": [
+        {
+          "element": 31,
+          "before_node_c14n_sha256": "c899036125fca846d711ed63188601c8517345465849abef786db8cf81570609",
+          "before_node_hash_tail_policy": "exclude",
+          "before_tail": null,
+          "inventory_ordinal": 664,
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:p/tei:note",
+          "kind": "split_caption",
+          "expected_roles": [
+            "urn:x-opensiddur:instruction:role/kohanim",
+            "urn:x-opensiddur:instruction:role/congregation"
+          ],
+          "separator": "\n",
+          "after_fragment_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n496.jpg\" corresp=\"urn:x-opensiddur:instruction:role/kohanim\">Priests:</tei:note>\n<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n496.jpg\" corresp=\"urn:x-opensiddur:instruction:role/congregation\">Congregation:</tei:note>"
+        }
+      ]
+    }
+  ]
+}

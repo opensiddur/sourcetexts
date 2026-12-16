@@ -1,0 +1,57 @@
+{
+  "status": "CHANGES_REQUIRED_BOUNDED_CODE",
+  "scope": "Caption absent-corresp additions and three narrow note-fragment shapes; shared day adapters/finalstage. No candidate-data or fullbook acceptance.",
+  "findings": [
+    {
+      "id": "C1",
+      "priority": 2,
+      "location": "scan/amendments.py:amend_caption_attributes inline caption guard",
+      "problem": "New before=None restoration accepts description note nested under a commentary note in body. It becomes reusable role instruction inside apparatus, contrary to inline occurrence caption scope. Fragment API safe_note already excludes ancestor note; attribute API excludes standOff only.",
+      "reproduction": "Synthetic TEI/body/p/note[typecommentary]/note[typedescription] Reader with exact pre/post hashes and absentcorresp accepted; no guard rejection.",
+      "requested_fix": "Reject selected note having any tei:note ancestor, consistently with safe_note; add meaningful regression with valid expected postimage and late-file no-first-mutation proof. Do not broaden blanket role removal."
+    },
+    {
+      "id": "C2",
+      "priority": 2,
+      "location": "scan/amendments.py:amend_caption_notes extract_caller target validation",
+      "problem": "parse_urn permits malformed SID paths foo//bar and UPPER. Current check verifies type/namespace/project/nonemptypath only, so both are accepted with exact reviewed posthash. API says existing same-edition place but does not establish syntactic validity.",
+      "reproduction": "Both urn:x-opensiddur:text:siddur:foo//bar@edition-author-1965-he and ...:UPPER@edition-author-1965-he accepted by real function.",
+      "requested_fix": "Use shared COMPONENT_RE for every nonempty path component plus strict str(urn)==target; define fragment policy explicitly (current case needs no fragment). Retain required exact same edition. Actual target existence remains candidate executable/ref validation, no importtime corpus I/O."
+    }
+  ],
+  "positive_review": [
+    "All roots/preimages/nodehashes/postimages checked on detached copies before any original tree mutation. Captured original node references keep multiple sibling replacements stable despite ordinal shifts.",
+    "Split requires two plain notes, exact newline separator, unchanged nonrole attrs and exact outside tail; prevents choicebranch flattening by rejecting child-bearing splits.",
+    "Caller extraction reconstructs original label choice structure/text/tails before comparison; ref label is exact *) and separator one space; outside tail transferred exactly.",
+    "Plain transcription correction requires exact old/new string and64hex evidence binding, forbids changing child-bearing notes; evidence semantic validity is independent actualdata gate, not inferred by utility.",
+    "Shared existing metadata loader/ownedpath/serializer/validator/writer reused; finalphase after structural stage and before generated/ledger check. No new renderer or raw recipe rewrites.",
+    "Missing-corresp preflight uses original node state: a typeinstruction+later typedescription correction cannot silently authorize restoration in same transaction."
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest -q opensiddur/tests/importer/scan/test_caption_repairs.py opensiddur/tests/importer/scan/test_amendments.py opensiddur/tests/importer/test_marmorstein_speaker_amendment.py",
+    "result": "25passed43subtests in0.20s",
+    "independent_adversarial": {
+      "nested_commentary_note_role_addition": "ACCEPTED",
+      "urn:x-opensiddur:text:siddur:foo//bar@edition-author-1965-he": "ACCEPTED",
+      "urn:x-opensiddur:text:siddur:UPPER@edition-author-1965-he": "ACCEPTED",
+      "urn:x-opensiddur:text:siddur:foo#@edition-author-1965-he": "ValueError('Caption caller requires an existing same-edition place')"
+    },
+    "missing_meaningful_controls": [
+      "Nested apparatus selected note rejected with otherwise fullyvalid reviewedposthash.",
+      "Malformed SID paths/roundtrip qualifier controls with otherwise valid extractcaller fragment/posthash.",
+      "At least one same-document two sibling repairs proves replacement ordinals retain original-node identity and both outside tails. Existing cross-file atomicity already tests late failure."
+    ]
+  },
+  "bindings": {
+    "opensiddur/importer/scan/amendments.py": "46428845c671e1764a2b3419f68e5b93be6c6cf2739a315fbe4ca69b779a246b",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "69d83128c8e5550d20c2ad7d3ef19aa8bba92eb2c06758677fd2b73ca594e9d4",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "9b994f0ab4d6e2bbe576db41e5d3d8fbef25f602465beba1f5213a932d768e82",
+    "opensiddur/tests/importer/scan/test_caption_repairs.py": "d1339b6c6bac9b08d8f88305c7af97dcc4442d2a82c74dccbb6ae13d4ecd538b"
+  },
+  "probe_bindings": {
+    "/tmp/caption_adversarial.py": "f8f8e9a556d35cd174d4dbea85c8f316d91fd155975b28ccfba2d5034b5e822a",
+    "/tmp/caption_adversarial_results.json": "896faf897d350ca57292a73a1150f18775184b461e10b7e5396edbe71a183ff8"
+  },
+  "contract_sha256": "dd8ade1fa67526ab322686e1a35caf4c77c8a41d4949b77f917b8f46d676c265",
+  "no_production_edits": true
+}
