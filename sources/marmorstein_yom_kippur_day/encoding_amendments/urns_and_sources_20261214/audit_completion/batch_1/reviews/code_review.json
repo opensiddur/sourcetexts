@@ -1,0 +1,41 @@
+{
+  "status": "APPROVED_BOUNDED_CODE",
+  "decision": "approved",
+  "scope": "Shared explicit speaker-caption role/type amendment, adapter serializer check, and private build-stage integration. No data/presentation/fullreplay acceptance.",
+  "blocking_findings": [],
+  "initial_observation_and_disposition": {
+    "observation": "Original implementation advertised pureinline captions but accepted nested blocks/transclusions/conditionals.",
+    "resolution": "Closed: explicit descendant whitelist now limits labels to inline typography/choice/abbreviation forms; direct note target/targetEnd forbidden; blockparagraph/j:transclude/j:conditional controls rejected by regressions."
+  },
+  "verified": [
+    "Every document requires fullbeforeC14N; every exact node ordinal/attribute/beforevalue is verified; afterC14N binds the entire modifieddocument.",
+    "Allchanges are preflighted on probe trees before any inputmutation. Duplicate document identities/root objects and duplicatebindings rejected.",
+    "Only corresp\u2192another complete reusable roleURI or instruction\u2192description is supported. No deletion, spokenwordmetadata addition, source/word editing or blanket roleURIcleanup.",
+    "Adapter requires reviewed manifeststatus and owned non-index paths; allserialized finalhashes checked before validating writer.",
+    "Build runs after titlecleanup and before existing exact managed-stage ownership checks; changed captionfiles must already belong to actualgenerated set.",
+    "Userclarification retained: full/abbreviated speaker captions are reusable instructions. This change corrects only explicitlyreviewed role/actionmode metadata."
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/scan/test_amendments.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py -q",
+    "result": "21 passed,27 subtests passed in0.39s",
+    "exit_code": 0,
+    "covered": "Fullwords/choice/facs/inversemetadata preservation; stale pre/postimages; lateinvalidbinding; deletion; spokenwordnode; duplicates; block/transclude/conditional rejection."
+  },
+  "input_sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py": "be2c1a8c5589c9775a1fc118a40a08a8350923e3b3e2675f01bb898c37fc718c",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "e2e2dee2f0969d018e551970727d7a5ed74378bdcc75fcfef3594d57ddc03108",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "b87187993c646a8c33783f637e56ff2849126897197ba05c6709d2ed4cd92f9e",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/scan/test_amendments.py": "4bf26a3a6138957d86104b72831c3a73789d0220d3f46af63d0d2deaa4bef410",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_speaker_amendment.py": "bc0645faa6c51bf2497dd9fc1dc91971a7f18e57ec2721960558b0d279eef09b"
+  },
+  "limits": [
+    "Actualeightcorrections/finalpostimage data approval remains separate.",
+    "No currentXML or productioncode edited by reviewer.",
+    "No claim to complete roleaudit or validate fullbook replay/presentation."
+  ],
+  "adapter_test_followup": {
+    "result": "22 passed,27 subtests passed in0.41s",
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/test_marmorstein_speaker_amendment.py opensiddur/tests/importer/scan/test_amendments.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py -q",
+    "scope": "New adapter manifest/posthash/serializer/writer nonmutation test; productioncode unchanged."
+  }
+}
