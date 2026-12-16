@@ -43,3 +43,10 @@ alignment independently of these selectors and the physical layout.
 Review records separately bind the files and exports that were inspected. They
 remain evidence, including superseded readings and failed attempts; they are
 never refreshed merely to make a build succeed.
+
+`scripture_factors.json` defines complete biblical witnesses and their occurrence
+spines after the source amendments. The extent comes from the current canonical
+Bible corpus; wording, paragraphs, page transitions and intrinsic apparatus come
+from this edition. Source-title citations remain at their individual occurrences.
+Subordinate layout aliases retire only after incoming-reference checks across
+the current corpus. These are live semantic authoring bindings, not review gates.

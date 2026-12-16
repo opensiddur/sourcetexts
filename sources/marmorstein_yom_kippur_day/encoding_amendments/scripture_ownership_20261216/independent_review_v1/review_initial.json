@@ -1,0 +1,62 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "reviewer": "independent ci_regression_review",
+  "scope": "Read-only shared Scripture factoring implementation/current12-file candidate; not wholevolume acceptance",
+  "snapshot_files": {
+    "opensiddur/importer/heidenheim_1965/scripture_factoring.py": "662a8b6ef823cb218c0ff7b961cd6a556bda9bb41e5f5819299a46e8bef43c2b",
+    "opensiddur/tests/importer/heidenheim_1965/test_scripture_factoring.py": "15547dc2de974c3c1399bc48b76c703e8498e98edcc766930c536a7051fa6f02",
+    "opensiddur/importer/marmorstein_yom_kippur_day/factoring.py": "5fb30ae7b3c9bad5e8715a144c77e76b55faf41276d4ad95a7ada34ecf033b3d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "67493434f394e71ce70ddf1e343a002b6966ecb67fea427dacaeb9653419f956"
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/heidenheim_1965/test_scripture_factoring.py -q",
+    "result": "7 passed,11subtests passed in0.17s"
+  },
+  "history": [
+    {
+      "id": "S1",
+      "issue": "Symbolic transclusion outside verses contaminated complete Bible provider",
+      "disposition": "CLOSED by _source_content; independent repro nowraises; inputbytes unchanged"
+    },
+    {
+      "id": "S2",
+      "issue": "Foreign nonBible scope outside verses admitted",
+      "disposition": "CLOSED sameguard; ownprobe raises unchanged inputs"
+    },
+    {
+      "id": "S3",
+      "issue": "Empty literal verses claimedcompleteBook",
+      "disposition": "CLOSED requireeachverse literalwords; ownprobe raises unchanged inputs"
+    },
+    {
+      "id": "C1",
+      "issue": "Sameedition competingprovider underdifferentfilename",
+      "disposition": "Latestguard correctlyrejects ownprobe"
+    }
+  ],
+  "findings": [
+    {
+      "id": "R1",
+      "priority": "medium",
+      "location": "_row_occurrences final preflight",
+      "issue": "Extra literal p outside allconfigured rowdivs survives, yielding wordbearing SID rowcaller contrary towordless contract. Ownfixture append p.text=\"Unaccounted prayer words\" accepted.",
+      "requested": "Afterreplacement reject any nonwhitespace bodytext outside permitted localinstruction/description notes; preserve all3actual HELev directions and PB/control context."
+    },
+    {
+      "id": "R2",
+      "priority": "medium",
+      "location": "_row_occurrences entry/publication metadata",
+      "issue": "Set existing rows idno to urn:x-opensiddur:text:siddur:other/place@foreign-edition; unchanged expected bodyroot accepted.",
+      "requested": "Require exactlyone publicationURN equal binding.root@actualedition beforemutation; preserve metadata value."
+    }
+  ],
+  "positive_actual_data_evidence": {
+    "path": "actual_candidate_checks.json",
+    "sha256": "bf8c09ebd34c5a740645d14ee6aa42a8bdd2d74f4e2f9385528cdc488c0426cc",
+    "summary": "All4pureproviders preserve sourcewordspoints(normalizedwhitespace), paragraphattrs/count, everyPBattrs/order, exactName/choicesubtrees; all156canonicalrowtargets correct; HELev3directions exact. Localcitations/Naki ownership visuallyinspected atXMLlevel."
+  },
+  "limits": [
+    "Fullcurrentcorpus incoming supplied bydispatcher notyet executed inprivate actualcandidate proof. Prior independent624zero-incoming census remains bounded toits actualfrozeninputs.",
+    "No schema/compiler/presentation acceptance claimed inthisreport."
+  ]
+}
