@@ -1,0 +1,102 @@
+{
+  "status": "CODE_APPROVED_DATA_REPORT_BINDING_HOLD",
+  "scope": "Independent read-only actual current R/S/P semantic/staging review; no production edits. Code can remain frozen, final data/delivery authority must close listed receipt holds. No full replay/presentation or whole-book acceptance.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "14cf719b816cb3f8ffd8ddc2603c37f89d49956571f9f59e2c5f99a9089aef04"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py",
+      "sha256": "eec07c0e06c4e25f60b2b3fbb354c5e4dfe21c656c675318db2944056958ffe9"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_title_context_data.py",
+      "sha256": "84cfac7a2b57bac55f7509ef58926140c5855f373be8ad02d09b84a1012fd833"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "145e49c50297bbcfeefde82adfced98a6cc4d831a1f7c2079b38d1921153bd38"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py",
+      "sha256": "a72352e3e5e2af777d489549bb40e3d29ca1e87303540ed0ab0d22763b3b606e"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/identities.py",
+      "sha256": "09e17016498dc20b33e3c6f1ac85a7ae3c5b359ed131b7ccd64416a0c78741c7"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_rosh_hashanah_2/morning_shared.py",
+      "sha256": "717b8028d2b838b616e0b9918216eb44f5a23b5c1a10eea5d5ef47439b5456c3"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_rosh_hashanah_2/evening.py",
+      "sha256": "5ae9684387290e43da68b099b5cc179f84dccbf3cb5a9ac904e575651cb29bf3"
+    }
+  ],
+  "stage_report": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/yigdal_stage_v1/report.json",
+    "sha256": "c7f30e7fdac0fb4028b9b46c41fe403a4e97b7a88ea5e729cf2c7695eb5eb02b",
+    "preimages_sha256": "f7f7a1716a866fe6476155b52fe15420aaf4ce46f2808d2a14ed10b10eea57ac"
+  },
+  "findings": [
+    {
+      "id": "STAGE-1",
+      "severity": "medium",
+      "scope": "stage evidence",
+      "finding": "report.json encoding_recipe afterSHA8d309041... precedes the subsequent approved resolved_sha256 rebinding. ActualafterSHA983018b4...; metadata delta itself is correct26URI fields+1expectedhash.",
+      "required": "Preserve original report and issue corrected actual final recipe hash before final authority/replay binding."
+    },
+    {
+      "id": "STAGE-2",
+      "severity": "medium",
+      "scope": "stage evidence",
+      "finding": "report.registry.added still lists German translation labels; current actual added13canonicalchildren correctly have generic Yigdal / n labels.",
+      "required": "Refresh report registryadded to actual rows while preserving old receipt."
+    }
+  ],
+  "new_code_analysis": {
+    "negative_span_projection": "Approved. It translates each candidate generic-vocabulary span from the same text/tail field into raw block offsets used by bounded negatives; suppresses overlapping proposed spans in mark/check. Nearest block handling matches existing block_view scoping, including nested notes; existing Name wrapping preserves raw character offsets. No automatic stripping of existing semantic wrappers.",
+    "boundaries": "Slots exclude root tails and always have valid tail parents; absent block/negative interval retains prior behavior. Missing field-offset agreement fails closed. Contextual exclusions remain combined with explicit scoped exclusions; interpretation-positive patterns are not included as negatives.",
+    "current_vs_history": "Current generic vocabulary is now subject to reviewed negative intervals as contextual positives already were. Authenticated historical mode still bypasses title-negative intervals only; direct invocations/generalNames outside negatives remain visible.",
+    "exact_mapping": "Prior reviewed exact14mapping behavior unchanged: root+13knownchildren and @/# qualification only, unknowndescendants/similarfamilies untouched.",
+    "snapshot_authentication": "Historical embeddedXML hash verified before normalizing a private returned tree; source rawXML/hash unchanged."
+  },
+  "data_verified": {
+    "project_outputs": 14,
+    "reference_fields": 160,
+    "reviewed_title_wrappers_removed": 7,
+    "all_other_XML_exact": true,
+    "source_reference_leaves": 117,
+    "source_recipe_expected_resolved_hash_change": 1,
+    "source_approval_expected_hash_changes": 2,
+    "all_source_words_points_controls_embedded_snapshots_exact": true,
+    "registry_removed_old_family": 14,
+    "registry_added_shared_children": 13,
+    "existing_generic_root_and_unrelated_rows_unchanged": true,
+    "structural_registry_references_updated": 13,
+    "title_contract": {
+      "documents": 161,
+      "wrappers": 277,
+      "old160archive_entries": "Same XML under exact reviewed reference map; one new HEYigdal preimage added. Every newboundpreimage/count/postimage reproduces."
+    },
+    "ledger_additions": 2,
+    "old_ledger_entries_retained": true,
+    "kaddish": "Prior independent actualproducer/schema/inverse2edit approval remains bound separately."
+  },
+  "tests": {
+    "initial_current_attempt": "2subtestFAIL,190tests+64subtestsPASS: fixture put extra text inside a strict left/right-bounded clause. Preserved as identified reviewfinding; fixed fixture uses exact predicate own paragraph with genuineName/address siblingparagraph controls. No catalog widening.",
+    "final_command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py opensiddur/tests/importer/util/test_divine_names.py opensiddur/tests/importer/util/test_divine_name_contexts.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_day_two_morning_shared.py opensiddur/tests/importer/test_marmorstein_shared_titqabbal.py -q",
+    "final_status": "PASS",
+    "tests": 190,
+    "subtests": 66,
+    "seconds": 0.59,
+    "additional_negative_span_probes": "4PASS: plain/full-hi/split-hi generic negative positions with preceding/subsequent realNames, literal text and idempotence; actual strictblockcatalog control too."
+  },
+  "delivery_condition": "A permanent source amendment authority should preserve preimages and explicitly authorize URI-only working/resolved/approval rebindings. Old source-reader identity must not be represented as having reviewed this later metadata migration.",
+  "remaining_gates": [
+    "Corrected stage report binding and permanent source authority review.",
+    "Coordinated registry/reference/full replay and final presentation checks before push."
+  ]
+}
