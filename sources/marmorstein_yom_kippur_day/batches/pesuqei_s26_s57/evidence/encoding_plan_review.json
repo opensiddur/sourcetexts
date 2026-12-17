@@ -1,0 +1,162 @@
+{
+  "status": "approved_plan_with_required_repairs_before_encoding_acceptance",
+  "scope": "Independent encoding plan review, daytime scans26–57; not source, final XML, PDF or HTML acceptance.",
+  "reviewer": "GPT-6.2 independent agent; current session model inherited",
+  "inputs": {
+    "primary.json": "2842369d071200f10c7116679fb89319a9543e57da66a871adcc7f7d0df58fe1",
+    "candidate_recipe.json": "fafe938545bd5a40fa886d4b29913eca6285f1e6823499582f44fed37818adf1",
+    "duplicate_audit.json": "d1c14feaa37b1373c73b3d749c409e8a3dd46c909da28d95bcfbb5502e1c5d49"
+  },
+  "guidelines": [
+    "schema/JLPTEI-3.md",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+    "specs/SIDDUR_URN_SCHEME.md"
+  ],
+  "source_status": "Primary remains pending independent comparison; use only adjudicated resolved.json, hash-bound source approval and regenerated literal target words for final output.",
+  "identity_plan": [
+    "Keep registered canonical siddur:chol/shacharit/pesuqei_dezimrah subordinate identities, despite their chol path. They identify shared collected prayers, not a new YK arrangement.",
+    "Replace ONLY donor siddur:rosh_hashanah/day_two/ and siddur:rosh_hashanah/ arrangement/occurrence prefixes throughout recipe strings before generation. Actual draft residues occur in psalm19, psalm146, vehu_rachum and both Psalm repeat files. Register resulting daytime contextual identities; run naming/registry validation.",
+    "Own documentary service ROOT_URN/shacharit/pesuqei_dezimrah is appropriate and must be registered. Append once after middot conclusion inside existing morning_blessings/Shacharit; do not publish a night route or complete expanded route.",
+    "Current combined exact-corresp duplicate audit is empty, but rerun against fully retargeted final109+newXMLs and test resolver output; absence of duplicate strings does not validate extraction scope."
+  ],
+  "required_repairs": [
+    {
+      "id": "chapter_quotation_context",
+      "detail": "Draft romemu, az_yashir and morning_song_shema have empty chapter start/end markers around verse scopes. Some anthology chapter changes likewise lack meaningful starts. Current morning.literal_witness recognizes only a following canonical Bible corresp plus chapter@n. Instead inspect canonical seg/@source for each quotation and assign unique bounded contextual chapter@corresp with canonical chapter@source. Preserve existing verse IDs and terminate chapter before unrelated introductory words/next chapter. Do not claim a full Bible chapter for a quotation."
+    },
+    {
+      "id": "ps150_repeat_milestones",
+      "detail": "Draft psalm_150_repeat has only seg@source, no chapter or verse marker. Add contextual daytime occurrence chapter and verse milestones, canonical chapter/verse @source, same-unit terminators. Keep original Psalm150:6 provider unique."
+    },
+    {
+      "id": "ps91_repeat_chapter_source",
+      "detail": "Existing repeat chapter contextual corresp lacks canonical chapter source. Add Bible:psalms/91 @source, retain contextual verse with Bible:psalms/91/16 source and no new canonical provider."
+    },
+    {
+      "id": "ps136_he_singleton26",
+      "detail": "Parallel25/26 retain l/lg/div and correct emptyEN25/shared26. HE25 likewise retains poetry. HE26 singleton extraction loses all l/lg/div ancestors: verse marker and text are directly inside p:transclude. Preserve entire canonical chapter call per language (EN source already has no25) or explicitly preserve singleton26 caller lg/l; alternatively unique contextual whole-div wrapper without extra canonical provider. Existing3ranges are not all structurally safe. This is XML structural verification, not final visual export acceptance."
+    }
+  ],
+  "paragraph_plan": [
+    "Complete prose Bible chapter/range extraction starts inside source p; use one caller tei:p per coherent source paragraph, as proposed for Chronicles16:8–36 and prose Psalms. Whole-root prayer calls already retain their p and must not be wrapped again.",
+    "Keep source poetry structure in Psalm34 HE, Psalm136 HE+EN, Ashrei HE, AzYashir HE. Whole-root AzYashir and Ashrei calls retain lg; do not split their published documentary structure into bare verse calls.",
+    "Psalm136 EN lines/refrains are actual alternating source lines, not separate invented prose paragraphs; scan41-band1 independently shows long lead lines with refrain on next line and short17/18 in same line. Retain source line breaks; milestone verse scope must include its following refrain.",
+    "All complete Psalms currently have canonical chapter milestones plus verse milestones. Chronicles16:8–36 and Exodus15:19 correctly use bounded contextual chapter with canonical chapter source; never promote either excerpt to full chapter provider."
+  ],
+  "omission_and_repeat_plan": [
+    "Ps91:16 and Ps150:6 repeats are printed HE only. Documentary service calls their own daytime contextual provider, skips EN, and must not substitute canonical EN verse from first occurrence or another edition. Keep expanded_target canonical only as future unpublished order planning.",
+    "Ps136:25 has no EN translation: current recipe ranges explicitly omit it on EN side. Preserve no EN verse25 milestone/content. A full contextual documentary wrapper may preserve EN source lines while remaining absent25; verify parallel gap and verse26 resume against source.",
+    "Exodus15:19 ki_va_sus is HE only, target own edition-qualified canonical verse19; skip EN service call. Do not fall back to generic existing translation.",
+    "EN source cues stay omitted, citations stay notes, page facs remain unique target Archive leaves. A standing instruction is caller context before VayevarekhDavid, not provider text."
+  ],
+  "conditions": "No new condition inferred from Psalm136 column layout. Do not carry donor RH day/rite predicates solely by transfer. Standing instruction remains source rubric; German Torah blessing reorder belongs previous batch and is not newly invented here.",
+  "final_acceptance_checks": [
+    "Source adjudication approved and hash bound",
+    "Retargeted actual XML no rosh_hashanah contexts",
+    "Unique providers and bounded chapter/verse scopes including both HE-only repeats",
+    "Compare literal generated text to resolved target fragments with exact source provenance",
+    "Resolve every edition-qualified service call and compare recitation order/count",
+    "Compiled paragraph/lg/l inspection at Ps136 missing25, first/last verse and page changes",
+    "Parallel EN absent HE repeats/Ex15:19/Ps136:25, no drift at next shared unit",
+    "Schema, registry, names, features and refdb checks",
+    "Independent final XML plus PDF/HTML reviews separately"
+  ],
+  "compiled_poetry_boundary_check": {
+    "status": "requires_singleton_repair",
+    "detail": "Parallel25/26 retain l/lg/div and correct emptyEN25/shared26. HE25 likewise retains poetry. HE26 singleton extraction loses all l/lg/div ancestors: verse marker and text are directly inside p:transclude. Preserve entire canonical chapter call per language (EN source already has no25) or explicitly preserve singleton26 caller lg/l; alternatively unique contextual whole-div wrapper without extra canonical provider. Existing3ranges are not all structurally safe. This is XML structural verification, not final visual export acceptance.",
+    "evidence": {
+      "/tmp/yk-day/pesuqei_s26_s57/exports/documentary_parallel/print.xml": {
+        "sha256": "156eabb8be5e24858e04fd1ac856e9e4ed625d8faff0dc097aa81957ffa79187",
+        "rows": [
+          {
+            "verse": "25",
+            "ancestors": [
+              "l",
+              "lg",
+              "div",
+              "parallelItem"
+            ],
+            "lang": "he",
+            "row_languages": [
+              [
+                "he",
+                "נֹתֵן לֶֽחֶם לְכָל־בָּשָׂר כִּי לְעוֹלָם חַסְדּוֹ: "
+              ],
+              [
+                "en",
+                ""
+              ]
+            ]
+          },
+          {
+            "verse": "26",
+            "ancestors": [
+              "l",
+              "lg",
+              "div",
+              "parallelItem"
+            ],
+            "lang": "he",
+            "row_languages": [
+              [
+                "he",
+                "הוֹדוּ לְאֵל הַשָּׁמָֽיִם כִּי לְעוֹלָם חַסְדּוֹ: "
+              ],
+              [
+                "en",
+                "Thank the God of Heaven for His grace endures for ever "
+              ]
+            ]
+          },
+          {
+            "verse": "26",
+            "ancestors": [
+              "l",
+              "lg",
+              "div",
+              "parallelItem"
+            ],
+            "lang": "en",
+            "row_languages": [
+              [
+                "he",
+                "הוֹדוּ לְאֵל הַשָּׁמָֽיִם כִּי לְעוֹלָם חַסְדּוֹ: "
+              ],
+              [
+                "en",
+                "Thank the God of Heaven for His grace endures for ever "
+              ]
+            ]
+          }
+        ]
+      },
+      "/tmp/yk-day/pesuqei_s26_s57/exports/documentary_hebrew/print.xml": {
+        "sha256": "3e61044ec84abc9925c7d9b7ceac5cf120c3ca08d5704dc4b4b81acbaa8c36fe",
+        "rows": [
+          {
+            "verse": "25",
+            "ancestors": [
+              "l",
+              "lg",
+              "transclude",
+              "div"
+            ],
+            "lang": null,
+            "row_languages": null
+          },
+          {
+            "verse": "26",
+            "ancestors": [
+              "transclude",
+              "div",
+              "transclude",
+              "div"
+            ],
+            "lang": null,
+            "row_languages": null
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "decision": "CHANGES_REQUIRED_FOCUSED_F5_SOURCE_ENCODING_AMENDMENT",
+  "scope": "FocusedF5amendment only; immutablefullpageblindreadingsremainapproved. NoPDF/HTMLapproval.",
+  "candidate_recipe_sha256": "454fe204b1074d4a660e4c89ef0dcacad56ba5e14d64447194bddf7c845e5db0",
+  "before_recipe_sha256": "caef5cbf8ffc6f4ad3268461955ffdb91f028f844734674ea07aa173e635d363",
+  "actual_frozen_manifest": {
+    "path": "/tmp/yk-day/next_s660/final_presentation_v5/input_manifest.json",
+    "sha256": "edc822497eb05551e7d50fd0242f86b943b9ec5e5bc89da3b3fb44f358b04905"
+  },
+  "required_read_manifest": {
+    "path": "/tmp/yk-day/next_s660/final_independent_encoding_review/f5_claude/required_reads.json",
+    "sha256": "3c210c5de43836020345d8aa6d52c3835171107370915c4f566637af9ed0db4b"
+  },
+  "reader": {
+    "actual_model": "claude-opus-5-5",
+    "effort": "medium explicitly requested",
+    "receipt": "/tmp/yk-day/next_s660/final_independent_encoding_review/f5_claude/receipt.json",
+    "receipt_sha256": "d38741a346174770b4fa961334cc12d5265364a3fae74e14f733d1bd3f4d9356",
+    "missing_reads": []
+  },
+  "findings": {
+    "decision": "changes_required",
+    "blockers": [
+      "Hebrew and English disagree on the selichot_preface attribution, and the disposition does not explain why. prayer:kaddish/selichot_preface is canonical in canonical_registry_extract.json (parent prayer:kaddish). F5 puts it back on the English only: marmorstein .../neilah_conclusion_kaddish_preverses.xml:40-42 and the _service_rows.xml:41,47 have <seg source=prayer:kaddish/selichot_preface type=prayer> around each bounded quotation seg. The Hebrew twin (heidenheim .../neilah_conclusion_kaddish_preverses.xml:41,44 and _service_rows.xml:41,47) has only bare quotation segs (numbers/14/17, psalms/25/6) and no prayer wrapper. F4 required that, if the identity is registered, it be applied the same way in both languages. f5_semantic_and_convention_disposition.json only covers en/part_1 and en/part_2 and says nothing about the Hebrew. As frozen, the same canonical text has a prayer attribution in one language and only Bible attribution in the other. Required: either add the same outer selichot_preface seg around the Hebrew Numbers 14:17 and Psalms 25:6 quotation scopes (chapter/verse milestones inside or immediately bounding, terminators kept), or record an explicit reason why the Hebrew witness does not take it.",
+      "One verse milestone in a changed F5 file claims a canonical Bible identity instead of a local scope. marmorstein .../neilah_conclusion_kaddish.xml:66 has <milestone unit=verse corresp=urn:x-opensiddur:text:bible:psalms/113/2> and :71 has corresp=urn:x-opensiddur:text:bible:psalms/121/2. Their chapter milestones on the same lines use local occurrence corresps (.../kaddish/en/part_6/quotation/chapter, part_8/...). The row twin, _service_rows.xml:76,87, uses local .../rows/neilah_conclusion_kaddish/en/quotation_8 and quotation_12. Every other quotation scope in the 14 files uses a local verse corresp. This is probably pre-F5 (the recipe diff does not touch kaddish part_6/part_8), but the file was regenerated and refrozen in F5 for the Israel's choice. It conflicts with the required 'local chapter/verse scopes' and the 'no new canonical identities' principle. Required: change these two to occurrence-local verse corresps, or record why the canonical bible corresp is intended here."
+    ],
+    "checks": [
+      {
+        "check": "F4 blocker: undocumented change of canonical identity in kaddish_preverses/en",
+        "evidence": "Resolved for English only. exact_per_field_recipe_diff.json now lists every per-field change: /units/40/languages/en/{0,1}/source (bible→prayer:kaddish/selichot_preface), source_type (quotation→prayer), source_reference, source_reference_corresp and chapter_corresp moved into fragments/0/intrinsic_spans with bounded text_chars [0,66] and [0,94]. The frozen XML matches: the outer prayer seg holds an unattributed inner seg, which holds seg type=quotation with local chapter corresp (.../en/part_N/quotation/chapter, @source=bible:numbers/14 or psalms/25), local verse corresp, the text, then empty verse and chapter terminators before the quotation seg closes. Nothing outside the quoted words is included. There are two outer segs, one per prayer-part, which is needed because part_1 and part_2 are separately addressable parts. Not resolved for Hebrew: see blocker 1."
+      },
+      {
+        "check": "F4 finding (b): self-local English attribution for the Thirteen Attributes",
+        "evidence": "Resolved. /units/1/languages/en/0/source changed from occurrences/thirteen_attributes to prayer:vayaavor, which is canonical in the registry extract. marmorstein thirteen_attributes.xml:40 and _service_rows.xml:41 have seg source=prayer:vayaavor around Exodus 34:6 and 34:7 only. Hebrew thirteen_attributes.xml:40 does the same. In both languages Exodus 34:9 (וסלחת / 'Therefore forgive') is a separate quotation outside the vayaavor seg, so the two languages are structured identically."
+      },
+      {
+        "check": "Logical paragraphs compared against the enlarged Hebrew images and the English page",
+        "evidence": "s660-b8.png: וְסָלַחְתָּ starts mid-line right after וְנַקֵּה. on line 3, so the typography is continuous. The Hebrew thirteen_attributes.xml now has one <tei:p> (lines 40-43) with the part_2 milestone inside it. Correct. s664-b13.png: line 1 (with the ק׳ cue) ends at full measure with אָמַרְתָּ., and וְזָכַרְתִּי continues on the next line with no indent or spacing. The Hebrew zekhar_avot.xml has one p (lines 40-43). Correct. s678-b20.png: two separately centred lines, ועתה... לאמר: and זכר רחמיך... המה:. The Hebrew kaddish_preverses.xml keeps two p (lines 41-42, 44). That is justified. s679.jpg: the English ועתה block is one continuous three-line paragraph, and English kaddish_preverses.xml has one p. English thirteen_attributes.xml has one p (scan s661 was not supplied in this round, so this relies on F4's reading). Each _service_rows file I read (en and he kaddish_preverses, en thirteen_attributes) has exactly two documentary-row divs, row_1 and row_2, with clause-aligned content."
+      },
+      {
+        "check": "Scripture extents and terminators",
+        "evidence": "Numbers 14:17 is complete as printed in both languages ('And now ... said.' / ועתה ... לאמר:). Psalms 25:6 is complete. Exodus 34:6 runs to 'truth,' / ואמת., 34:7 runs from 'He retains' / נצר to 'purifies.' / ונקה., and 34:9 is the final clause from 'Therefore' / וסלחת. Leviticus 26:42 is complete in Hebrew zekhar_avot. In every changed file each quotation is closed by an empty verse milestone and then an empty chapter milestone right after the quoted words, so no neighbouring text is pulled in, and no @n verse numbers are emitted. The only scope problem is the canonical verse corresp in blocker 2."
+      },
+      {
+        "check": "The three adjudicated sic/corr choices, checked against the scans",
+        "evidence": "s677.jpg, row 12: printed 'restore us in complete repentence / before Thee.' The XML (en avinu.xml:66 and avinu_service_rows.xml:99) has 'complete <choice><sic>repentence</sic><corr>repentance</corr></choice>\\nbefore Thee.', so the printed branch is kept, in the right place, with the line break outside the choice. s679.jpg, ועתה block line 2: printed 'as Thou has said.' The XML (kaddish_preverses.xml:41 and rows:42) has 'as Thou <choice><sic>has</sic><corr>hast</corr></choice> said.' Only this 'has' is touched. Legitimate third-person forms are left alone: 'Name that has been called' (avinu part_37), 'He has created' and 'comfort that has ever been' (kaddish). s681.jpg, line 8: printed 'and for all Israel's, and say Amen.' The XML (kaddish.xml:69 and rows:82) has 'all <choice><sic>Israel’s</sic><corr>Israel</corr></choice>, and say Amen.' with the curly apostrophe matching the s681-b8 reading. The other 'all Israel' occurrences (part_5 titqabbal, part_9 oseh shalom) are not touched. Each correction matches the resolved-candidate suggested_corrections entry (s677-b17, s679-b21, s681-b8)."
+      },
+      {
+        "check": "Fourth suggestion: English linkage cue נולה→גולה (s667-b5)",
+        "evidence": "The disposition keeps it as a raw suggestion only, because the English-witness Hebrew linkage cue is omitted from the generated text on the user's instruction. None of the 14 changed files contains a restored cue or a choice for it, which is consistent with that. The s667 scan and XML were not among my inputs, so I could not confirm the omission there directly."
+      },
+      {
+        "check": "17 changes from U+05C3 to ASCII colon",
+        "evidence": "The diff paths /units/39/languages/he/23-37 (15 Avinu lines, parts 24-38) and /units/40/languages/he/0-1 (2 lines) each change only the final ׃ to ':'. No letters or pointing change, and the embedded newlines in he/36 and he/37 are kept. The frozen Hebrew avinu.xml:87-117, avinu_service_rows.xml:156-228, kaddish_preverses.xml:41,44 and its rows show ':'. This follows the spec at SCAN_DIGITIZATION_INSTRUCTIONS.md:587-589 (normalize the edition's two-dot ending to ASCII ':', keep the raw reader glyphs, and record the normalization separately), and the disposition lists these under typographic_normalizations, not corrections. Avinu parts 1-23 and thirteen_attributes/zekhar_avot already used ':', so the unit is now consistent."
+      },
+      {
+        "check": "42 registry contexts",
+        "evidence": "registry_context_proposal_f4.json is PROPOSED_NOT_APPLIED. All 42 records have status=context under urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/conclusion/{occurrences,rows}/... (row_2, en, part_2, alignment/row_2, quotation_N, attributes_quotation_N/{chapter,verse}), each with a local parent. None is under prayer:* or bible:*, and none has status canonical. The counter emitted_missing=33 differs from the 42 records listed; I assume the difference is parent-only scope records, but this is not stated."
+      },
+      {
+        "check": "Words and conditions in the changed XML",
+        "evidence": "Reading the XML myself, the printed-branch words in all 14 files match the resolved candidates and scans, apart from the recorded colon normalization and layout whitespace. The service_rows files contain no conditional or @ana markup. Instruction notes are kept ('The Holy Ark is opened.' in avinu row_1, 'The Holy Ark is closed.' in row_38, in both languages). This agrees with own_actual_xml_audit.json (printed_branch_words_identical and conditional_xml_identical true for all 14)."
+      },
+      {
+        "check": "Divine-name markup near an inserted choice (needs confirmation, not a blocker)",
+        "evidence": "In English avinu.xml:66 and avinu_service_rows.xml:99 (part/row 12, which holds the new repentence choice), 'Our Father, our King' has no <j:divineName>. English parts 1-18 otherwise all have it, and Hebrew row 12 (he avinu.xml:63) has it. English parts 19-23 also lack it, but so do the Hebrew ones, so tagging across this unit was already uneven before F5. The word-level audit (own_actual_xml_audit) ignores markup, so it cannot rule out that inserting the choice removed the tagging. The coordinator should compare v4 and v5 j:divineName counts for en avinu part_12. If v4 had the tag there, this is an undocumented markup loss."
+      },
+      {
+        "check": "Unchanged F5 service and row files",
+        "evidence": "Not re-read, as instructed. The SHA-256 values in own_actual_xml_audit.json (he/en neilah_conclusion_service.xml, he/en zekhar_avot_service_rows.xml) are the coordinator's claim, and the F4 service-order review still applies to them. I did not verify byte identity."
+      }
+    ],
+    "images_actually_read": [
+      "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s677.jpg",
+      "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s679.jpg",
+      "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s681.jpg",
+      "/tmp/yk-day/next_s660/authoring/f5_source_layout_preflight/s678-b20.png",
+      "/tmp/yk-day/next_s660/authoring/f5_source_layout_preflight/s664-b13.png",
+      "/tmp/yk-day/next_s660/authoring/f5_source_layout_preflight/s660-b8.png"
+    ],
+    "limits": [
+      "I ran no code: no schema/Schematron validation, no resolver, no hash recomputation, and no automated diff. All checks were done by eye against the files I read.",
+      "after_selected_recipe.json and before_selected_recipe.json were read only partially (the head of before, the first lines of after). Per-field changes rely on exact_per_field_recipe_diff.json plus my own reading of the XML.",
+      "The v4 frozen XML was not among the authorized inputs, so I could not confirm before-state markup such as divineName at en avinu part_12 or whether blocker 2 predates F5.",
+      "I could not tell U+05C3 from ASCII ':' by rendering alone. The colon check relies on the diff before/after strings and how the XML displays.",
+      "English zekhar_avot pure and row files, Hebrew thirteen_attributes_service_rows, and the zekhar_avot service rows were not in the required list and were not read. The s661 and s665 English scans and the s667 scan (linkage cue) were not supplied.",
+      "The registry check is limited to the two-record canonical_registry_extract.json and the 42-record proposal. The full registries were not inspected.",
+      "No PDF/HTML layout, link destination, rendering or final batch acceptance was reviewed, and no approval of those should be inferred."
+    ]
+  },
+  "own_additional_findings": [
+    "NoName markup lossV4→V5; allEnglishsequencesidentical, HebrewAvinuhas8additionalNamesperfileaftercolon-normalization. ENpart12alreadyunmarkedV4.",
+    "Own actual hashcheck confirms4relevant unchangedfiles identicalV4→V5, includingbothservicecallers.",
+    "Three choiceprintedbranches retain exactbeforetext exceptauthorizedcolon/whitespace normalization; allconditionsidentical."
+  ],
+  "own_followup": {
+    "path": "/tmp/yk-day/next_s660/final_independent_encoding_review/f5_claude/own_name_and_unchanged_file_followup.json",
+    "sha256": "dd49094c5b88d9d937e8d51246407045afdd60364d892a51461823ece8f2dfaa"
+  },
+  "required_Read_inputs_changed_since_review": [],
+  "root_resolution_pending": [
+    "F6explicitHebrewselichot_prefaceouterattribution, preservingBiblequotationmetadata.",
+    "Document deliberate canonicalcompleteBibleprovider identity versuslocalquotationcontexts for ENKaddishPs113:2/Ps121:2; do notreplacelegitimatecanonicalproviders blindly.",
+    "Disposition ofpreexistingName-contextcoverage gaps, ifrequired bycurrentguidelines."
+  ],
+  "completed_utc": "2026-12-15T01:44:43.458738+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "status": "APPROVED_BOUNDED_SEMANTIC_AND_PRODUCER_FIX_PROPOSAL",
+  "scope": "Unactivated shared Titqabbal extracted-provider name gap and redundant own-source label only. Not final implementation/data/replay/PDF/HTML acceptance.",
+  "reviewer": "Independent Codex agent /root/f3_hebrew_html; XML/code reading and private in-memory probe, no source transcription changes or questions.",
+  "bindings": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_rosh_hashanah_2/evening.py": "a2fbdf7f0b7fb170912aee051fa21c71a1e63af26a5b3ac409e38f9faac2d480",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py": "da7205b5767350a6f554c209bb23b8eea56a9b949bd6e4a6165bba22f2d831df",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md": "cabc292201a28f3b3f33879bb7b318e81037a24c18d684a210e6c36c258150b1",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/machzor_expanded-opensiddur-he/kaddish_titqabbal.xml": "3a2ba130c31a965a14a68df16dd115e0fd27b6d3047edb5100400bedecc85a54",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_new_year-heidenheim-1965-he/morning_full_kaddish.xml": "b355541450d2b6d88ae97ce2347a8012f91845830c88597df4c2e87282aee5d4",
+    "/tmp/kaddish_gap_private_probe.json": "d81a2b05a9b316e0cd8cd3c7dc1cfa24c846a834c363c2f9e02a03e736a3b256"
+  },
+  "decisions": [
+    {
+      "target": "אֲבוּהוֹן דִּי בִשְׁמַיָּא",
+      "decision": "Mark complete phrase as one divineName.",
+      "reason": "The petition asks acceptance before their Father in heaven. Under קדָם this is a nominal epithet denoting the addressee of prayer, not a predication such as Thou art ourFather. It stands for God and fits current Names/address rule.",
+      "boundary": "Exclude preceding קֳדָם, following comma and ואמרו אמן; retain all printed points and words."
+    },
+    {
+      "target": "inner tei:seg/@source=urn:x-opensiddur:text:prayer:kaddish/titqabbal/text",
+      "decision": "Remove only this redundant self-source attribute from the extracted whole-provider copy.",
+      "reason": "The outer div and publicationidno already identify this exact complete unit. Within this standalone provider it is not a separate borrowed quotation. SourceDesc and scan facs independently retain edition/source provenance.",
+      "protected": "Keep original morning_full_kaddish dependency source span untouched: within that larger Kaddish composition it remains legitimate source attribution and the producer still locates its exact boundary through it."
+    }
+  ],
+  "producer_assessment": [
+    "Current titqabbal_document parses original dependency into a private tree, selects exactlyone source span and its preceding page, copies header with existing contributors/licence, writes explicit originaledition sourceDesc pointer and dependency note, and deepcopies the selected span. Current generated tree matches actual active extracted-provider C14N exactly.",
+    "The safe sharedfix seam is only on the copied span/output before return: drop copiedsource after exact selector/identity verification and apply existing shared divine-name marking to final output. Do not mutate dependency, lexical text, names globally, or add a duplicate provider.",
+    "Existing bounded positive catalog already recognizes the pointed phrase in this exact colon-ending petition; no new broad title vocabulary or policy expansion is needed.",
+    "Attribution, CC0 licence, sourceDesc ptr/note and scan facs/page must remain exact; code regression should assert originaldependency remains unchanged and produced exactbodywords while mark is idempotent."
+  ],
+  "private_probe": {
+    "original_dependency_path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_new_year-heidenheim-1965-he/morning_full_kaddish.xml",
+    "original_dependency_sha256": "b355541450d2b6d88ae97ce2347a8012f91845830c88597df4c2e87282aee5d4",
+    "original_dependency_unchanged": true,
+    "existing_catalog_marks_added": 1,
+    "result_names": [
+      "אֲבוּהוֹן דִּי בִשְׁמַיָּא"
+    ],
+    "result_audit": [],
+    "full_text_exact": true,
+    "existing_producer_matches_actual_C14N": true
+  },
+  "findings": [],
+  "full_output_probe_file": "kaddish_gap_private_probe.json",
+  "production_edits_by_reviewer": false,
+  "implementation_or_replay_approved": false,
+  "full_book_accepted": false
+}

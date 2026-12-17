@@ -1,0 +1,50 @@
+{
+  "status": "APPROVED_BOUNDED_EXPORTER_CODE",
+  "base": "fd7c781f91a00d93b08a84ad1a000321d5d1a7f7",
+  "branch": "fix/caller-layout-transclusions",
+  "file_sha256": {
+    "opensiddur/exporter/caller_layout.py": "98ba2343b145ec91e05b96d156f8871e28140ff974a914ab1290ece5e9d747ba",
+    "opensiddur/exporter/check_book.py": "aef6433e7557ea33fe1876e265f3c1599c7c879bc13afe7f8b1afdc704542f3f",
+    "opensiddur/exporter/compiler.py": "0020e660cbc4c95b7820eeff5ca6586cff1038d8f737c39bbf4eca603af817c2",
+    "opensiddur/exporter/external_compiler.py": "da3b78a1a90bd899a64cdae9230e683d8ab32e9aee86317fd2f4e2e8c9774473",
+    "opensiddur/tests/exporter/test_caller_layout.py": "2b210fb4b7d0866d15c7287fa67d96be196fd048208f203a366ad30c0a6ec640",
+    "schema/JLPTEI-3.md": "4f713f1977e6884a089170e9190b354d368451adeb28bbf27c964e47f6d20bfd",
+    "schema/jlptei.odd.xml": "1d2a1093eae416964d0ee510c0849cac3dd129fb0dd48ee9ee869e030817fc64",
+    "schema/jlptei.odd.xml.schematron.xslt": "e1e90ce6350a47cbb2c6320450dbc265a339c239a93b3d5e4f0a399d5027ab21",
+    "specs/COMPILER_SPECIFICATION.md": "9f2502765cb64e1f6684c14d668de8cd6f7ab1405f7edd4fc2d4308c270bab91"
+  },
+  "followup_dispositions": [
+    {
+      "issue": "Canonical hints could displace shared occurrence keys moved onto leading rubrics.",
+      "fix": "Read the structural opener’s declared identity independently of the displayed boundary position.",
+      "independent_result": "PASS, original marker-stream repro preserves shared occurrence."
+    },
+    {
+      "issue": "Unique canonical hints could reorder a counterpart.",
+      "fix": "Compare resulting shared boundary order across both streams and retain original alignment if hints would change it.",
+      "independent_result": "PASS, reversed EN literal order stays SECOND/FIRST in actual compilation."
+    },
+    {
+      "issue": "A dashed range bypassed the single canonical unit requirement.",
+      "fix": "Runtime split_range and equivalent Schematron path check reject ranges, while allowing hyphens in project qualifiers.",
+      "independent_result": "PASS following schema rebuild."
+    },
+    {
+      "issue": "Missing requested half-verse coarsened to whole verse and retained a half-verse alignment hint.",
+      "fix": "Disable coarsening specifically for caller layout in compiler and book checker. Ordinary transclusions retain their previous default.",
+      "independent_result": "PASS in focused compiler tests."
+    }
+  ],
+  "tests": {
+    "command": "pytest test_caller_layout.py test_transclusion_annotations.py test_local_instructions.py test_check_book.py",
+    "passed": 74,
+    "subtests_passed": 30
+  },
+  "manual_probes": {
+    "nested_actual_parallel": "FIRST INNER LAST in both languages, no nested parallel output.",
+    "unknown_interior_note": "Actual nested local-instruction group retains conditional/note/endConditional and separator at the projected source seam.",
+    "false_interior_note": "Caption omitted, projected words and separator preserved.",
+    "state": "Local instruction and transclusion stacks unwind in both note cases."
+  },
+  "review_limits": "Applies to the checked code vector. Production Addir display and broad test run are separate gates. The interim stale-generated-schema failure was cleared by rebuilding and rerunning. No repository edits made by reviewer."
+}

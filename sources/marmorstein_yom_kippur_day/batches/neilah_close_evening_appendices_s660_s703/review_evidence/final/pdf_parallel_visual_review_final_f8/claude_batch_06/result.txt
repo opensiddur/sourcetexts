@@ -1,0 +1,80 @@
+```json
+{
+  "status": "incomplete",
+  "pdf_sha256": "44272c8e33c3b68b0a4686bc1d389e7bcad07c6fb80e49eaaf82162b54bb5cd5",
+  "images_reviewed": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-13.png",
+      "pages": "241-260",
+      "observation": "Contact sheet, 20 thumbnails. Every page has two columns, with no column collapse or swap from page to page. Hebrew appears in the left column and English in the right. Margin arrow marks are visible on many pages (for example 244, 246, 251, 253, 256), in both outer margins. On 245 and 249 the bold directions appear in both columns. On 250 a section heading in larger type ('Reading from the first Torah Scroll') is followed by short paired text, and the lower half of the page is blank. This looks like a section-end break, but its cause can't be confirmed at this scale. On 256 there is a cyan or teal highlighted box near the bottom of the left column, with a footnote rule below it. On 257-260 the flow is continuous. I couldn't read any word-level typography."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-14.png",
+      "pages": "261-280",
+      "observation": "Two columns throughout, oriented consistently. Pages 262, 264 and 265 have small teal highlighted labels at the bottom of the left column, and 262 has one at the bottom right as well. These resemble the box on 256. Pages 266 and 267 end partway down after centered headings or footnotes, which looks like section ends. Pages 278-280 are litany pages with short line-by-line pairs. Each Hebrew line sits beside a two-line English line, and the rows look aligned. Pages 273 and 280 have a footnote area at the bottom. I saw no obvious overlap at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-15.png",
+      "pages": "281-300",
+      "observation": "Two columns, oriented consistently. On 281 a red-outlined box sits in the left column around mid-page, and a thin red line runs from it toward the gutter or right column. On 288 and 289 several red-outlined spans appear inside the left column. Pages 290, 294 and 295 end partway down with footnote rules, which looks like section ends. On 292-300 the litany pairs line up row by row. I couldn't tell at this scale whether the red marks are intended rubric or highlight styling, link-rectangle debug outlines, or overlap."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-16.png",
+      "pages": "301-320",
+      "observation": "Two columns, oriented consistently. On 303 the page ends partway down after a bold paired direction. Pages 307 and 308 have bold bilingual directions ('In some communities the following is said' and 'In Frankfurt a. M. and some other communities...') in both columns. Pages 310 and 312 have short full-width Hebrew lines between paired sections. Pages 312-319 are short-line paired litanies, and they look aligned. I saw no red marks. Footnote areas appear at the bottom of 310, 312, 317 and 318."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-17.png",
+      "pages": "321-340",
+      "observation": "Two columns, oriented consistently. On 325 the top of the left column has a red-outlined block, and the red line seems to reach the right edge of that column. On 322, 323 and 326 the pages end partway down with rule-separated sections or footnotes. Pages 338 and 339 are short-line paired lists. On 340 bold bilingual directions appear near the top. Apart from 325, I saw no anomalies at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-18.png",
+      "pages": "341-360",
+      "observation": "Two columns, oriented consistently. Pages 341 and 343 have bold bilingual directions. Many pages end with footnote rules and notes (342, 345, 349, 350, 353, 356). On 358 the left column has a red-outlined span with a red underline around mid-column. Pages 359 and 360 have red-outlined spans near the top of the left column (on 360, near mid-page). The flow continues from page to page with no blank or vanished continuation that I could see."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-19.png",
+      "pages": "361-380",
+      "observation": "Two columns, oriented consistently. Red-outlined spans appear in the left column on 361, 364, 366, 368, 370, 373, 374, 379 and 380. They look like a recurring styled refrain cue in the Hebrew. On 376 a red horizontal line crosses the left column at mid-page and appears to run into the gutter, with red-outlined text at the start of the matching English row. On 377 a red line spans the left column near the bottom third, and a red-outlined English span sits opposite it. These lines may cross the gutter. Overlap or annotation boxes are possible, and I couldn't decide at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-20.png",
+      "pages": "381-400",
+      "observation": "Two columns on most pages. On 382 the left column has a red-outlined span. On 383 a red line runs from the left column across toward the right column, with a red-outlined English span next to it. On 385 a red line near the top runs from the left margin across the left column into the right column. On 397 there is a red-outlined span in the left column. Pages 393-396 switch to full-width Hebrew blocks with no English counterpart. This is consistent with untranslated material staying untranslated, with no padding. Pages 393 and 394 have short bold English directions centered between the full-width blocks. Paired columns resume on 397-400. Flow is continuous, and I saw no large unexplained blank areas."
+    }
+  ],
+  "findings": [
+    {
+      "id": "B06-1",
+      "severity": "medium",
+      "pdf_pages": [281, 325, 376, 377, 383, 385],
+      "issue": "Red horizontal lines and outlines that seem to run past the Hebrew column into the gutter or the English column. These could be overlap, misplaced link or annotation rectangles, or rule collisions.",
+      "evidence": "Contact thumbnails: on 281 there is a red box at mid-left with a line extending right. On 376 and 377 red lines cross the left column at the height of red-outlined English spans. On 383 and 385 red lines start at the left margin and continue into the right column. The scale is too small to tell intended red rubric styling from a collision. The pages are in 'unchanged' scope and no before images were supplied, so I can't classify this as a regression or as unchanged prior layout."
+    },
+    {
+      "id": "B06-2",
+      "severity": "low",
+      "pdf_pages": [288, 289, 358, 359, 360, 361, 364, 366, 368, 370, 373, 374, 379, 380, 382, 397],
+      "issue": "Recurring red-outlined spans inside the Hebrew column. They are probably intended refrain or cue styling, but not verified.",
+      "evidence": "Small red rectangles appear at consistent positions inside the left-column text. I can't tell at contact scale whether they are styled text, PDF link borders made visible, or highlight artifacts. No before images were supplied."
+    },
+    {
+      "id": "B06-3",
+      "severity": "low",
+      "pdf_pages": [256, 262, 264, 265],
+      "issue": "Teal or cyan highlighted boxes at the bottom of the columns, possibly visible link-annotation highlights.",
+      "evidence": "I see light-teal filled rectangles at the foot of the left column on 256, 262, 264 and 265, and at the foot of the right column on 262. I can't read their text at this scale."
+    }
+  ],
+  "limits": [
+    "I was assigned only contact sheets. No full-page 144 dpi renders and no before images came with this batch, so word-level typography, row pairing within lines, clipping and corrupt glyphs couldn't be checked. The scope also forbids judging those from contact sheets.",
+    "I couldn't confirm or rule out the four rejected-F3 faults from these images: the 13 Attributes 'great in / kindness' split, the Zekhor 'covenant of / the patriarchs' split, the Numbers 14 'ap-/pear' split, and the bare 513 repeat cue. That needs word-level reading, and none of the rejected_f3_comparison images were in this scope. I don't treat them as fixed.",
+    "I didn't compute the PDF SHA-256 myself. The value above is copied from scope.json, and only the Read tool was used.",
+    "Column orientation (Hebrew left, English right) is consistent across pages 241-400. The provided guideline excerpt doesn't say which side is intended, so I can't certify orientation against a specification.",
+    "The new installment boundary, the recitation continuity across it and the concluding colophon are outside pages 241-400 and weren't reviewed in this batch.",
+    "To settle B06-1 through B06-3, I recommend full 144 dpi renders of pages 256, 262, 264, 265, 281, 288, 289, 325, 358-361, 364, 366, 368, 370, 373, 374, 376, 377, 379, 380, 382, 383, 385 and 397, plus before images if any exist.",
+    "This review doesn't approve any other PDF or HTML artifact, and no visual approval was inferred from machine QA."
+  ]
+}
+```

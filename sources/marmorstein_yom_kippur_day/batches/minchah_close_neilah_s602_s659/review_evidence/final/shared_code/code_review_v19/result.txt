@@ -1,0 +1,41 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of the previous findings and their interactions with literal-source selection, row repacking, and grouped validation. Code and tests were inspected without execution.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {"finding": "V18_1", "disposition": "Fixed. Selecting rows 1 and 3 changes the verse context of row 3’s retained words when row 2 contains the intervening verse marker. The new comparison detects that change and raises. The regression also checks that the pure witness remains unchanged."},
+    {"finding": "V17_1", "disposition": "Remains fixed. Selection checks whether the referenced milestone itself was discarded, including an empty milestone."},
+    {"finding": "V16_1", "disposition": "Remains fixed. The retained-range regression places verse words in milestone tails and checks both rewritten endpoints."},
+    {"finding": "V15_1", "disposition": "Remains fixed. Wholly omitted prayer-part ranges lose their notes, and partially retained ranges raise."},
+    {"finding": "V14_1", "disposition": "Remains fixed. Selection rejects both an omitted verse endpoint and lost words inside a retained note range."},
+    {"finding": "V13_1", "disposition": "Remains fixed. Source-shape validation precedes repacking for implicit full selection as well as explicit selection."},
+    {"finding": "V13_2", "disposition": "Remains fixed. The repacking check for referenced container IDs is confined to the rebuilt section."},
+    {"finding": "V13_3", "disposition": "Remains fixed. Both note endpoints are rewritten and checked against identities in their own witness."}
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 496,
+      "finding": "Grouped validation can silently lose a part’s closing direction in one of its declared witnesses.",
+      "trigger": "In a bilingual unit, give a Hebrew-only range and part an instructions_after entry with witnesses [\"he\", \"en\"]. Let English select a different row. The excluded-range check reads only the part’s opening instructions. validate_part_instructions accepts the closing direction because Hebrew is a matching witness.",
+      "consequence": "Row construction emits the closing direction only for Hebrew. It then replaces the original parts with row targets, so the second grouped validation can no longer detect the missing English direction.",
+      "recommendation": "Before row construction, require every witness named by a part’s opening or closing instruction to belong to both the enclosing range and the part. Add a regression for a bilingual closing direction on a Hebrew-only range."
+    }
+  ]
+}

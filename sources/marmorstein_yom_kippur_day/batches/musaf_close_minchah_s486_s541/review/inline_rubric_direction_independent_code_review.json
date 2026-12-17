@@ -1,0 +1,62 @@
+{
+  "status": "CHANGES_REQUIRED_ONE_HANGING_INDENT_REGRESSION",
+  "scope": "Read-only independent shared-exporter fix review; does not approve superseded C20 exports or new C21 presentation.",
+  "worktree": "/home/efeins/.codex/worktrees/fix-inline-rubric-direction/master",
+  "file_sha256": {
+    "opensiddur/exporter/html/html.xslt": "054fef87c813d34c52d6b323e7b74addf008a223c0e921fa6589644569cdff4f",
+    "opensiddur/exporter/html/assets/reader.css": "17e11f9a1003567aefc9b47ed41ba54015c2a7c468518d7ba49e6a63a9ba3eab",
+    "opensiddur/tests/exporter/test_html_rubric_direction.py": "827ec9756e73d0f0ba008331f7c6a875e697520b39b1dffd0f3213af390e1935",
+    "opensiddur/tests/exporter/test_html_book.py": "dd0af234a00141284ef99c38dd71d7a09f530a7ddc82eb54384a22f8fe8c5e4d"
+  },
+  "approved_design_findings": [
+    "f:rubric-classes uses nearest ancestor xml:lang instead of broad RTL ancestor CSS, respecting LTR parallel-column ownership and script subtags via existing f:is-rtl.",
+    "Only explicit opposite-direction in-text notes gain the extra class. Ordinary and conditional-rubric templates both use the helper, retain source phrasing span, existing scope classes, lang/dir/ID/text.",
+    "Block+isolate+start alignment addresses desktop adjacent-rubric reversal and mobile fragment interleaving without source-word reordering or global nowrap.",
+    "New tests exercise both directions, same-direction cases, he-Latn/de-Hebr, conditional phrasing/scope and actual390/1280 paragraph layout. The updated class-token selector correctly supports additional presentation class."
+  ],
+  "issues": [
+    {
+      "id": "RUBRIC_INHERITS_POETRY_HANG",
+      "priority": "P2",
+      "file": "opensiddur/exporter/html/assets/reader.css",
+      "line": 117,
+      "finding": "New display:block rubric inherits text-indent:-1.5em from valid containing .l poetry line. Its own LTR first line then hangs outside its block/column and can be clipped.",
+      "actual_Chrome390": {
+        "parent": {
+          "left": 16,
+          "right": 316,
+          "top": 0,
+          "bottom": 72
+        },
+        "rubric": {
+          "left": 16,
+          "right": 292,
+          "top": 0,
+          "bottom": 48
+        },
+        "firstWord": {
+          "left": -8,
+          "right": 35.53125,
+          "top": 3,
+          "bottom": 20
+        },
+        "indent": "-24px"
+      },
+      "minimum_change": "Reset text-indent:0 for the independent counter-direction rubric block, and test actual tei:lg/tei:l output in Chrome with the real reader.css.",
+      "test_expectation": "First English word rectangle stays within own rubric/column left edge at390and1280; other instruction blocks/source Hebrew/acrostics/conditional visibility remain unchanged."
+    }
+  ],
+  "evidence": {
+    "root_focused_log": "/tmp/yk-day/musaf_close_s486_next/inline_rubric_fix_tests.log",
+    "root_focused_log_result": "207 passed,239subtests passed (reported log; reviewer did not rerun entire suite)",
+    "independent_probe_script": "/tmp/yk-day/musaf_close_s486_next/probe_rubric_poetry_indent.py",
+    "independent_probe_result": "/tmp/yk-day/musaf_close_s486_next/rubric_poetry_indent_probe.json",
+    "probe_execution": "Initial sandboxed Chrome could not launch(SIGTRAP); authorized local unsandboxed Chrome executed successfully and produced the concrete negative first-word bound. This is not a hypothetical CSS concern."
+  },
+  "remaining_acceptance": [
+    "Close hanging-indent regression and bind new code/test hashes.",
+    "Inspect actual re-exported s506/s522/s524 at390/1280 after renderer fix, plus same-direction EN parallel controls and condition-marker behavior.",
+    "Complete independent final PDF/HTML review against corrected source internal-reprise target and refreshed frozen artifacts."
+  ],
+  "production_modified_by_reviewer": false
+}

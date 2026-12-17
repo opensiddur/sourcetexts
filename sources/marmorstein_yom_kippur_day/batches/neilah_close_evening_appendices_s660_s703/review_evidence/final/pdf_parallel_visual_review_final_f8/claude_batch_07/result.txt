@@ -1,0 +1,80 @@
+```json
+{
+  "status": "incomplete",
+  "pdf_sha256": "44272c8e33c3b68b0a4686bc1d389e7bcad07c6fb80e49eaaf82162b54bb5cd5",
+  "images_reviewed": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-21.png",
+      "pages": "401-420",
+      "observation": "Contact-sheet scale, so only flow and columns can be judged. On every page Hebrew sits in the right column and English in the left. Full-width Hebrew passages appear on 402, 406, 407 and 410. Headings appear at the 'Haphtorah' heading on 415 and the Hebrew heading on 409. A cyan link box sits at the foot of 411 and 415. A short page on 416 ends with a rule and footer. Small red marks appear on 405. I saw no gross overlap, vanished columns or runaway blank pages. I could not read the words at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-22.png",
+      "pages": "421-440",
+      "observation": "Two-column bilingual flow throughout. The litany pages 430-433 are aligned row by row. There are headings on 435 and 436 and a cyan link on 421. Red marks appear at the top of 423 and 434. Hebrew-only full-width text sits at the top of 434. Pages end with a footer rule on 433 and 439. Margin arrows are visible in the outer margins. I saw no gross layout fault."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-23.png",
+      "pages": "441-460",
+      "observation": "Two-column flow is consistent. Full-width Hebrew appears at the top of 444. Page 443 has a short Hebrew column above a footnote rule while the English continues. That is consistent with unequal text length, not a vanished column. I saw no gross fault."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-24.png",
+      "pages": "461-480",
+      "observation": "Two-column flow is consistent. Margin arrows are present. Bold rubric lines sit inside the columns, for example on 461, 466 and 478. I saw no clipping, overlap or excessive blank areas at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-25.png",
+      "pages": "481-500",
+      "observation": "There is a cyan and red highlighted label on 481. Dense full-width Hebrew-only blocks appear on 485-488 and 491-492. Untranslated material stays full width and no English padding has been invented. Page 492 has a section heading. A red mark appears on 494. Footnote rules appear on 485, 488 and 493. The flow looks continuous."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-unchanged-26.png",
+      "pages": "501-517",
+      "observation": "A section heading appears on 504. Full-width Hebrew sits at the top of 511, and paired bold rubrics in both languages at the top of 512. Short columns appear above footnote rules on 504, 509 and 515. Two-column flow continues through 517. I saw no gross fault."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-changed_new-01.png",
+      "pages": "518-537",
+      "observation": "These are the changed/new pages, and only this contact sheet was supplied. Page 518 opens with a bilingual rubric containing a red-boxed Hebrew label, followed by paired columns. Pages 523-525 carry full-width Hebrew blocks with red highlighted labels on 524. Pages 526-528 hold aligned 'Our Father, our King' rows. A Hebrew heading and paired directions sit at 529-530. Pages 531-535 are dense full-width Hebrew with cyan link boxes on 531 and 534. A heading appears on 535, a new section heading on 536 and memorial sections on 536-537. Flow and columns look plausible. Word-level row pairing and the F3 fault sites cannot be read at this scale."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v8/qa/pdf/documentary_parallel/contact-changed_new-02.png",
+      "pages": "538-541",
+      "observation": "These are the end pages. Page 538 has the memorial section in two columns with bilingual headings. Page 539 is the final text page: two columns end mid-page above a rule, and the lower half is blank, as expected at the end of the text. Page 540 is a colophon/metadata page with Legal, Contributor credits and Sources sections and cyan URL link boxes. Page 541 is blank except for two small lines near mid-page. They look like footnotes or note continuations carried over from 540. This needs full-scale inspection."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F8-B07-01",
+      "severity": "blocking-for-approval",
+      "pdf_pages": "518-541",
+      "issue": "This batch contains no full-page 144 dpi renders of the changed/new pages, so the required word-level checks cannot be done.",
+      "evidence": "scope.json lists only contact sheets: contact-changed_new-01 for 518-537 and -02 for 538-541. Without full pages I cannot check whether any of the four rejected-F3 faults still appear: the 13 Attributes English 'great in / kindness' split across wrong Hebrew rows; the Zekhor 'covenant of / the patriarchs' split; the Numbers 14 'ap-/pear' split across a row gap; and the bare 513 repeat cue without a readable label. Linked Hebrew titles, bilingual small-print directions and the recitation continuity at the 517/518 installment boundary are also unreadable at contact-sheet scale. I have not assumed these are fixed."
+    },
+    {
+      "id": "F8-B07-02",
+      "severity": "needs-verification",
+      "pdf_pages": "540-541",
+      "issue": "The last page, 541, appears to hold only two short note-like lines on an otherwise empty page.",
+      "evidence": "On contact-changed_new-02, page 541 shows two small text lines at about mid-height and nothing else. These may be source or footnote text continued from the colophon on 540, which could make it an orphaned tail page. Whether this is intended (for example, notes to the colophon) or a stray overflow can only be decided from a full-page view. No before image was supplied, so I cannot say whether this is new."
+    },
+    {
+      "id": "F8-B07-03",
+      "severity": "needs-verification",
+      "pdf_pages": "405, 423, 434, 481, 494, 518, 521, 524",
+      "issue": "There are red and cyan highlighted marks inside the text area.",
+      "evidence": "Small red boxes or highlights are visible at contact scale on these pages, and 481 also has a cyan-red label bar. They may be intentional link or annotation styling, such as linked Hebrew titles or page references, or they may be warning/overflow markers. They cannot be identified at this scale. 518, 521 and 524 fall in the changed range."
+    }
+  ],
+  "limits": [
+    "All eight assigned images and the guidelines file were read with Read. No assigned image was unreadable or left out.",
+    "All images are contact sheets. Per the instructions they were judged only for flow, columns and page ends, not word-level typography.",
+    "No before images were supplied, so I cannot tell new regressions from the unchanged prior layout for any concern.",
+    "No rejected_f3_comparison images were assigned in this batch, so I made no comparison with them and reused no prior approval.",
+    "The PDF sha256 is copied from scope.json. I did not compute it, because only Read was allowed.",
+    "Machine-QA results were not used as evidence of visual approval.",
+    "This review does not approve any other PDF or HTML artifacts or profiles."
+  ]
+}
+```

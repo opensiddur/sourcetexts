@@ -1,0 +1,79 @@
+{
+  "status": "changes_required",
+  "baseline_reports": {
+    "documentary_hebrew": {
+      "raw_report": "documentary_hebrew_presentation_claude.json",
+      "sha256": "913b127261c5f02d084d558df8dd0494bb796a562cdf4d90bdeeae58eabaca43",
+      "decision": "changes_required",
+      "blockers": [
+        {
+          "id": "B1",
+          "medium": "PDF",
+          "issue": "Missing glyph (empty .notdef boxes). The source's four-dot divider (⁘), visible in s154 after אֱיָלוּתֶךָ, תִּפְאַרְתֶּךָ, אֲמִירָה and others, renders as an empty box in the PDF.",
+          "evidence": "page-49 (מי יאמר אמץ אֱיָלוּתֶךָ□), page-50 (כשבחך כן תפארתך□), page-51 (על כל אמר ואמירה□; כאלהים□), page-52 (בלתך□; ומעילה□). HTML 1280/390 s154–s162 draw the glyph correctly, so the problem is in the PDF font fallback."
+        },
+        {
+          "id": "B2",
+          "medium": "PDF + HTML",
+          "issue": "Two role labels on one line: 'ק׳ ח׳ בכל זוית מקטר ומגש לך.' Source s192 ends '…לעלך: ח׳ בכל זוית מקטר' and s194 continues 'ומגש לך.' The line takes only ח׳. The stray ק׳ breaks the 'only one physical label' rule at this scan join.",
+          "evidence": "page-66 (line with the s194 margin link), documentary_hebrew-1280-s194.png, documentary_hebrew-390-s194.png"
+        },
+        {
+          "id": "B3",
+          "medium": "PDF + HTML",
+          "issue": "The 'In Frankfurt a. M. one begins here.' rubric separates the ח׳ label from its ובכן line. In source s188 the English rubric sits above the line and ח׳ is attached to ובכן. In the PDF, ח׳ is left alone on a line above the rubric and the Hebrew line has no label. In the HTML, the English rubric is placed inside the labeled line between ח׳ and the Hebrew, and the full stop appears shifted toward the label (likely a bidi problem).",
+          "evidence": "PDF page-63 (scan 188) and page-69 (second scan-198 occurrence); HTML 1280-s188, 1280-s198, 1280-s200, 390-s188, 390-s198, 390-s200"
+        },
+        {
+          "id": "B4",
+          "medium": "HTML",
+          "issue": "Role labels sit alone on their own line with a gap before their text. The PDF shows the same lines with the label inline, and the earlier HTML material is inline too. This breaks call/response alignment.",
+          "evidence": "1280/390 s170–s178: 'ח׳ / ככתוב על יד נביאך', 'ח׳ / כבודו מלא עולם', 'ק׳ / כבודו מלא עולם', 'ק׳ / ממקומו', 'ח׳ / ממקומו', 'ק׳ / אחד הוא', 'ח׳ / אחד הוא', 'ח׳ / אדיר אדירנו', 'ק׳ / אדיר אדירנו'; 1280/390 s202–s204: 'קו״ח / תשגב לבדך'"
+        }
+      ]
+    },
+    "documentary_parallel": {
+      "raw_report": "documentary_parallel_presentation_claude.json",
+      "sha256": "f1b49cdd0f23a70ae016a16d14f8466602053cf22a85f159b122de8e47dfc9c1",
+      "decision": "changes_required",
+      "blockers": [
+        {
+          "id": "B1_unpaired_piyyut",
+          "where": "PDF pages 148–154 (printed 140–146). HTML 1280 s184–s187. HTML 390 s184–s187.",
+          "finding": "The מי לא יראך / יראך piyyut (scans 186/187) is not paired. About 37 English call/response lines appear first with an empty Hebrew column; the PDF shows four almost-blank Hebrew half-pages on 149–152. The matching Hebrew lines (יראך אדון…, מלך אדיר…, through זכים ישתחוו…) come afterwards as a Hebrew-only block with no English. The source-link order is also reversed: scan 187 is linked on PDF page 152, before scan 186 on page 154. Line-level verse/call/response pairing is broken in both formats."
+        },
+        {
+          "id": "B2_misplaced_note_copied_five_times",
+          "where": "PDF page 136 (notes 72–76). HTML 1280 s170–s173. HTML 390 s170–s171. browser_notes.json notes 72–76.",
+          "finding": "In the source (s169), '(Ps. 45)' is an inline gloss right after 'as with Shoshanim'. In the output it is gone from that spot (PDF p.134, HTML s168/s169). Instead it was turned into five identical footnotes reading 'Ps. 45).' (unbalanced parenthesis), attached to five unrelated stanzas: 'God in the abundance of counsel…', 'Before He brought the wind…', 'Before the wind aroused…', 'Therfore every spirit…', 'Before the spirit hovered…'. Wrong placement, duplicated, and the text is damaged."
+        },
+        {
+          "id": "B3_pdf_missing_glyph_boxes",
+          "where": "PDF pages 124, 125, 126 (twice), 127, 130.",
+          "finding": "The paragraph-ending mark after אֱיָלוּתֶךָ, תִּפְאַרְתֶּךָ, וַאֲמִירָה, בָּאֱלֹהִים, בִּלְתֶּךָ and וּמְעִילָה prints as an empty box (tofu). The HTML renders the same mark correctly (a dotted end mark in s154, s156, s158, s162 and the 390 views). The PDF font has no glyph for it. This is a visible print defect."
+        },
+        {
+          "id": "B4_double_role_label",
+          "where": "PDF page 161 (printed 153). HTML 1280 s194/s195. HTML 390 s194/s195.",
+          "finding": "The line בְּכָל זָוִית מִקְטָר וּמֻגָּשׁ לָךְ shows two labels, 'ק׳ ח׳'. In this alternating ח׳ בכל / ק׳ ברוך sequence it should carry only ח׳. The source line crosses the s193→s194 page break. A second label was printed where only one should remain."
+        },
+        {
+          "id": "B5_words_split_mid_line",
+          "where": "PDF pages 125, 126, 127, 128, 129, 131, 133, plus the matching HTML 1280/390 views.",
+          "finding": "Words show a hyphen and space in the middle of a line, not at a line end: 'great- ness', 'knowl- edge' (twice), 'glori- fication', 'nour- ished', 'court- yards', 'disinte- grating', 'stum- bling', 'thanks- offerings', 'command- ments', 'right- eousness', 'supplica- tions', 'shel- tering', 'transgres- sions', 'in- struct'. HTML also shows 'awe- inspiring'. This is the same kind of defect that got 'splen- dour' rejected. It may come from the text layer and belong to the full-word-range review, but it is plainly visible in both rendered formats."
+        }
+      ]
+    }
+  },
+  "required_closures": [
+    "pdf_four_dot_glyph",
+    "lael_column_headings",
+    "bekhol_continuation_role",
+    "regional_caption_placement",
+    "html_inline_role_binding",
+    "yiraakha_bilingual_alignment",
+    "ps45_citation_anchor_uniqueness",
+    "english_discretionary_hyphens"
+  ],
+  "acceptance_claim": false
+}

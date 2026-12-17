@@ -1,0 +1,69 @@
+{
+  "status": "accepted",
+  "scope": "Bounded supplement covering only the 10 fresh images listed in final_native_image_coverage.json under 'fresh': candidate/documentary_parallel_390_40 through _48, plus documentary_parallel_390_popup. These are the mobile-width (390px) tail of the side-by-side (documentary_parallel) view. I checked: (1) that actual_scroll_coverage.json says the scroll loop passed for all 8 baseline/candidate views, (2) that each screenshot overlaps the next and the last one reaches the true bottom of the page, and (3) clipping, right-to-left Hebrew layout, Hebrew/English pairing, rubrics (the printed instructions) and caption placement in the visible tail.",
+  "images_read_count": 10,
+  "json_read": [
+    "actual_scroll_coverage.json: status PASS. All 8 views start at 0, max_step is 850, and last_at_live_bottom is true. The candidate documentary_parallel 390 view has 48 screenshots, last_y 39123 and live height 40123, so the last screenshot ends at the bottom of the page.",
+    "final_native_image_coverage.json: 192 final images. 182 are carried forward from earlier reads with hash-bound evidence and 10 are fresh. The fresh list exactly matches the 10 paths I was asked to read."
+  ],
+  "findings": [
+    {
+      "type": "continuity",
+      "result": "pass",
+      "detail": "Each pair of neighbouring screenshots shares visible content. 40→41 overlaps at 'The reader recites the Shema' and the Shema verse. 41→42 at the Shema verse and its translation. 42→43 at 'locked so that we may seek the King's countenance'. 43→44 at 'This day is better than a thousand…'. 44→45 at 'May He proclaim salvation…'. 45→46 at the 'לעת צללי ערב' row. 46→47 at Contributors / Markup editor / Transcriptionist. 47→48 overlaps almost entirely, and 48 shows the bottom of the page (the genizah notice, then empty space, with the scrollbar at its end). No gaps."
+    },
+    {
+      "type": "completeness",
+      "result": "pass",
+      "detail": "The tail runs in order: end of Kaddish, then Yichud HaShem, the Shema / Baruch Shem / 'The Lord, He is God' sequence, the Ark-closing rubric, the 'Optional prelude and Hayom Yifneh actual service slice' heading, the full 'אז לפנות ערב' prelude, both Hayom Yifneh rows, then the colophon (title, contributors, licences, sources, software, genizah notes). Nothing is cut off between rows."
+    },
+    {
+      "type": "hayom_alternatives",
+      "result": "pass",
+      "detail": "Screenshot 46 shows both alternatives, as expected when the state is unknown. Row 1 is 'חו״ק *)היום יפנה…' and row 2 is 'קו״ח היום יפנה…', in that order, each followed by the English 'The day is waning…'. This matches row 1 being the *) prelude=false form and row 2 the prelude=true reprise. Neither row is missing."
+    },
+    {
+      "type": "rtl_bidi",
+      "result": "pass",
+      "detail": "Hebrew paragraphs are right-aligned and wrap correctly, including the two-line 'לעת צללי ערב' row and the long verses. Hebrew placed inside English rubrics ('before היום יפנה.', 'In Frankfurt a. M. ה' הוא האלהים is first recited…', 'שמע ישראל', 'ברוך שם') appears in the right order with no out-of-place punctuation."
+    },
+    {
+      "type": "clipping",
+      "result": "pass",
+      "detail": "No text runs past the side margins or is cut off. The sticky Contents/Settings header only covers the top line of each screenshot, and every line it covers is fully visible in the previous screenshot."
+    },
+    {
+      "type": "english_pairing",
+      "result": "pass",
+      "detail": "Each Hebrew verse is followed by its English translation, and the two are separated by a horizontal rule, in every prelude and Hayom row checked."
+    },
+    {
+      "type": "rubrics_captions",
+      "result": "pass_with_observations",
+      "detail": "Rubrics use the expected bold rust/red style. The section heading and the italic English caption 'The Acknowledgment of the Unity of God' / 'Optional prelude and Hayom Yifneh actual service slice' are centred below the Hebrew/English headings. Most English rubrics appear twice with small wording differences (e.g. 'Reader'/'reader', 'Holy Ark'/'holy Ark', '(The congregation repeats the Shema.)' / '(…Shema).'). This looks like the parallel view showing two rubric sources side by side, and it is consistent through the tail. It is not a layout defect."
+    },
+    {
+      "type": "minor_observation",
+      "severity": "low",
+      "detail": "Screenshots 42 and 46: the English column starts with a stray Hebrew word ('אז', 'היום') and has ↗ link markers. This looks like the translation's catchword and a link to the alternative row, and the same pattern repeats each time. In screenshot 42, the first prelude row has its Hebrew verse inside the rubric block with no rule between them, unlike the second row. That is a cosmetic inconsistency, not lost text."
+    },
+    {
+      "type": "minor_observation",
+      "severity": "low",
+      "detail": "Screenshot 41: 'Read. and cong' has no final period, while the next one, 'Read. and cong.', does. This is a transcription/source wording issue, which this supplement doesn't cover. It is not a rendering defect."
+    },
+    {
+      "type": "popup",
+      "result": "pass_with_observations",
+      "detail": "The popup screenshot shows a variant-note box 'נ״א חמודיך' over the 'אך רעה בשבטך' / 'for Thou art merciful…' rows. Covering the text underneath is expected for a temporary popup. The box is readable and the Hebrew is right-to-left. The screenshot is from higher up the page, not the tail, and it has no arrow showing which word it belongs to."
+    }
+  ],
+  "limitations": [
+    "This does not certify the 182 carried-forward images. I did not open them; they rely on the earlier hash-bound reads.",
+    "I did not check the text against the source scans, and did not check Hebrew vowel points or cantillation marks letter by letter.",
+    "I did not open the baseline screenshots, so this is not a baseline-vs-candidate visual comparison.",
+    "I could not confirm from the image which word the popup belongs to. I am accepting it on appearance only.",
+    "I did not open the earlier preserved JSON on the Hayom rulings. My Hayom check only confirms that both rows appear in the expected order in the default unknown state.",
+    "I took the scroll positions and the end-of-page check from actual_scroll_coverage.json as given. I did not re-check them against browser traces."
+  ]
+}

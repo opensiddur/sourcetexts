@@ -1,0 +1,33 @@
+{
+  "worktree": "/home/efeins/.codex/worktrees/fix-bilingual-heading-navigation/master",
+  "branch": "fix/bilingual-heading-navigation",
+  "base": "fe76a620b35c971f95ce0b693cf16ba618ca205b",
+  "status": "independently_approved_ready_pr_all_ci_success",
+  "files": [
+    {
+      "path": "opensiddur/exporter/html/assets/reader.js",
+      "sha256": "ec3e693e209f1e48a8a5cdf3b6dbecf36ef6bb59f8309a1c4f843d9491ee653d"
+    },
+    {
+      "path": "opensiddur/tests/exporter/test_reader_navigation.py",
+      "sha256": "c90f6a296f9faabacd190a09c0d4ba9ab9e5a4e4b2b40fba224af34398f50b68"
+    }
+  ],
+  "semantics": "Adjacent visible same-level sibling headings in different inherited languages settle on the first counterpart. Existing parallel opening row behavior stays intact. Later nested headings and ordinary inline anchors use their own location, never the containing division.",
+  "evidence": {
+    "before": "before_fix_regression.log: all4 routes reproduce preceding-heading clipping at about -1.39px versus toolbar50.78px",
+    "after": "browser_measurements.json:4 actual Chrome routes,390/1280px andboth HE\u2192EN/EN\u2192HE orders",
+    "tests": "tests_related.log:162 tests,316 subtests passed",
+    "lint": "ruff_full.log:PASS749files",
+    "syntax": "js_syntax.log:node --check PASS",
+    "setup": "Independent worktree .venv via directuv allgroups,submoduleinit,schema setup_schema.log success",
+    "ci": "ci_bounded.log + pr_status.json: all7 checksSUCCESS, fulltest22m24s"
+  },
+  "limitations": [
+    "Actual-book visual review belongs to root after exporter asset integration; synthetic browser and related HTML checks pass.",
+    "PR452 open/ready and not merged."
+  ],
+  "independent_review": "/tmp/yk-day/next_s660/exporter_bilingual_heading_fix/independent_review_v1.json",
+  "commit": "bd48e8b3c15cb98e505d4a790a2090d7bd039280",
+  "pull_request": "https://github.com/opensiddur/opensiddur-processor/pull/452"
+}

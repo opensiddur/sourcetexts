@@ -1,0 +1,21 @@
+{
+  "decision": "approve",
+  "actual_model": "GPT-6.2 Astra (per parent dispatch)",
+  "effort": "medium (per parent dispatch)",
+  "files_read": {
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_b6_closure/snapshot/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "9f205f1839fb818d300d3da0be40178b45d0cc78e6d0d266df84384659b08c2f",
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_b6_closure/snapshot/opensiddur/tests/importer/test_heidenheim_mixed_containers.py": "f56a9f1e1d6a1fa6e9161bbfd70bad425cffcffaa6a08fb71e44c15c7b7137c8",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "4e01f217e93d4bf18c1fd44178b8dc3a65267c5143093df754cf69f20eac6cb3",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_heidenheim_mixed_containers.py": "60f46560445482083adbf19d9de4adcd2b9853078d7c5b591deb8f2d2363fff0",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "eef57c0c785e0ae39a57513af652af51b0f03ef613c4c2e1f34f04c659949bab",
+    "/tmp/yk-day/musaf_close_s486_next/mixed_rows_junction_tests.log": "658ebdb92e91627ecf775abca67d505d11888d02e705211fb5aca2972399dd7c"
+  },
+  "scope": "The new row target remapping only.",
+  "verified": [
+    "Diff from frozen B6 snapshot changes just the mapping loop and adds one test. Existing instructions/before_target retain their mapping. Junction source_target uses the same language-specific mapping once, rejects divergent targets and changes only derived order. shacharit_close exact_call requires that derived target.",
+    "Regression exercises documentary_views and documentary_rows on genuine synthetic source and asserts rewritten junction target equals first derived call, original target and instruction text preserved. Focused log reports 37 passing tests."
+  ],
+  "limitations": [
+    "Did not rerun the tests. Semantic order of conditional clauses belongs to the caller; separate C1 review records an outstanding problem."
+  ]
+}

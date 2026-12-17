@@ -1,0 +1,58 @@
+{
+  "status": "changes_required",
+  "scope": "Static review of the listed snapshots under the literal producer's direct opening-pb contract. All three V10 findings are fixed. Two supported input combinations still fail during the grouped build.",
+  "requested_model": "GPT6.2Astra",
+  "configured_model_if_exposed": null,
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 377,
+      "trigger": "Use a fully called unit with the normal marker, direct pb, and prayer seg. Give it a standOff note targeting a retained part by URN and omit the optional documentary_part_selection field.",
+      "consequence": "The note-anchoring helper returns early. Line 713 then removes the part's corresp from the derived witness, leaving the note pointed at the old URN. The grouped validation at continuation.py:1310 checks the target against identities in that witness and rejects the build. Explicitly selecting the same full set of parts takes the anchoring path and avoids the failure.",
+      "recommendation": "Anchor part-targeted notes for fully called units using the complete set of retained parts. Cover the implicit full-selection path with a regression that checks the derived note endpoints, successful grouped validation, and unchanged pure-source bytes."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1297,
+      "trigger": "In the grouped projection fixture, give the bilingual Neilah order item a governing condition and printed condition labels for both witnesses.",
+      "consequence": "Requesting a canonical projection invokes append_canonical_wrappers, which also runs the Selichot condition-caption alignment pass. At selichot_opening.py:388 that pass looks up selichot_opening_service.xml. The grouped build has only source and canonical documents at this point, so the lookup raises KeyError before either service is rendered.",
+      "recommendation": "Let the grouped builder invoke canonical document construction independently of the Selichot service postprocessing. Add a grouped-stage regression combining a projection with bilingual condition labels and verify that each rendered service label stays inside its governing conditional."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V10_1",
+      "disposition": "fixed",
+      "evidence": "Scanned opening captions require a direct facsimile pb between the part marker and its first content seg. The code checks the page's active conditions at the insertion point and no longer copies a nested page. The regression covers original words on both sides of a midrow page turn and checks unchanged source bytes."
+    },
+    {
+      "finding": "V10_2",
+      "disposition": "fixed",
+      "evidence": "Before pruning, the code checks each local whole-element note target for discarded descendants. The preserved-lg regression targets the group containing retained and omitted lines and asserts rejection before the pure source changes."
+    },
+    {
+      "finding": "V10_3",
+      "disposition": "fixed",
+      "evidence": "The partial-selection repacking preflight rejects an enclosing lg or div carrying a non-role analysis, source, or xml:lang before reconstruction. The regression exercises the reported unrelated analysis and checks unchanged source bytes."
+    }
+  ],
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "verification": "Read-only source and test inspection. No edits, code or test execution, or network access. Manifest hashes were read without independent recomputation."
+}

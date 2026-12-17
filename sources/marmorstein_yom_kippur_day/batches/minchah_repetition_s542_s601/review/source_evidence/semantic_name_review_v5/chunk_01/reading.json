@@ -1,0 +1,406 @@
+{
+  "review": "Divine Name semantic encoding review, frozen_v5 candidate, chunk_01",
+  "scope_note": "Encoding review only. No source-reading correction, no PDF/source acceptance, no production edits.",
+  "status": "complete",
+  "completeness_notes": [
+    "guidelines.json read completely (2 entries: JLPTEI-3.md lines 808-899 sha c939d05e…f7c39; SCAN_DIGITIZATION_INSTRUCTIONS.md lines 629-673 sha ab02945a…f705).",
+    "texts.json: the first Read was truncated at line 117 of 182. Lines 114-182 were then read in full, so all 16 entries and their local_notes_and_labels_xml were reviewed."
+  ],
+  "total_documents": 16,
+  "reviewed_documents": 16,
+  "positive_inventory": {
+    "he": {
+      "minchah_repetition_avot_open.xml": {
+        "יְיָ": 1,
+        "אֱלֹהֵֽינוּ": 1,
+        "אֱלֹהֵי": 2,
+        "וֵ+אלֹהֵי (prefix outside)": 2,
+        "אֵל (incl. הָ+אֵל)": 2,
+        "עֶלְיוֹן": 1,
+        "total": 9
+      },
+      "minchah_repetition_misod.xml": {
+        "total": 0
+      },
+      "minchah_repetition_eitan_hikkir.xml": {
+        "total": 0
+      },
+      "minchah_repetition_avot_piyyut_petitions.xml": {
+        "total": 0
+      },
+      "minchah_repetition_avot_close.xml": {
+        "אֱלֹהִים": 1,
+        "וּ+מוֹשִׁיעַ": 1,
+        "וּ+מָגֵן": 1,
+        "יְיָ": 1,
+        "מָגֵן אַבְרָהָם": 1,
+        "total": 5
+      },
+      "minchah_repetition_gevurot_open.xml": {
+        "אֲדֹנָי": 1,
+        "מְחַיֵּה מֵתִים": 1,
+        "total": 2
+      },
+      "minchah_repetition_maohav_veyachid_leimmo.xml": {
+        "לָ+אֵל": 1,
+        "total": 1
+      },
+      "minchah_repetition_gevurot_piyyut_petitions.xml": {
+        "יְיָ": 1,
+        "total": 1
+      },
+      "he_total": 18
+    },
+    "en": {
+      "minchah_repetition_avot_open.xml": {
+        "Lord": 1,
+        "God": 7,
+        "most High": 1,
+        "total": 9
+      },
+      "minchah_repetition_misod.xml": {
+        "King": 1,
+        "total": 1
+      },
+      "minchah_repetition_eitan_hikkir.xml": {
+        "total": 0
+      },
+      "minchah_repetition_avot_piyyut_petitions.xml": {
+        "total": 0
+      },
+      "minchah_repetition_avot_close.xml": {
+        "King": 2,
+        "God": 1,
+        "Lord": 1,
+        "total": 4
+      },
+      "minchah_repetition_gevurot_open.xml": {
+        "Lord": 1,
+        "reviver of the dead": 1,
+        "Master of might": 1,
+        "King": 1,
+        "total": 4
+      },
+      "minchah_repetition_maohav_veyachid_leimmo.xml": {
+        "God": 1,
+        "total": 1
+      },
+      "minchah_repetition_gevurot_piyyut_petitions.xml": {
+        "Lord": 1,
+        "total": 1
+      },
+      "en_total": 20
+    },
+    "verified_correct_boundaries": [
+      "avot_open he: וֵ<j:divineName>אלֹהֵי</j:divineName> ×2, הָ<j:divineName>אֵל</j:divineName>: the prefix is outside and the name with its suffixes is inside.",
+      "maohav he: לָ<j:divineName>אֵל</j:divineName> מְרַחֲמוֹ: the prefix is outside. The en match is 'the <God> of compassion'.",
+      "avot_close he/en: <אֱלֹהִים> חַיִּים / living <God>. The adjective is outside in both languages, so they agree.",
+      "avot_open he/en: אֵל <עֶלְיוֹן> / God the <most High>. Both languages mark it, so they agree.",
+      "gevurot_open he/en: <מְחַיֵּה מֵתִים> / the <reviver of the dead>. Kept: the edition's English turns it into a noun in apposition to 'Lord', so it is an agent-noun epithet like Maker or Redeemer, and both languages mark it.",
+      "misod en: <King> sits before the j:conditional milestone and does not cross the conditional span 'full of compassion'."
+    ]
+  },
+  "exclusions": [
+    {
+      "file": "he+en minchah_repetition_avot_open.xml",
+      "context": "וּמֵבִיא גוֹאֵל לִבְנֵי בְנֵיהֶם / will bring a redeemer for their children's children",
+      "reason": "The redeemer here is the Messiah, not God. The English lowercases it with an indefinite article. Correctly unmarked in both."
+    },
+    {
+      "file": "he+en minchah_repetition_avot_open.xml",
+      "context": "וְקֹנֵה הַכֹּל / and owns everything",
+      "reason": "The edition translates this as a finite verb phrase, so it is an attribute, not a title. Unmarked in both, which is consistent."
+    },
+    {
+      "file": "he+en minchah_repetition_avot_open.xml",
+      "context": "לְמַעַן שְׁמוֹ / for His Name's sake",
+      "reason": "This is 'His Name' with a pronoun, not a name used as a name. Correctly unmarked."
+    },
+    {
+      "file": "he+en minchah_repetition_gevurot_open.xml",
+      "context": "מְחַיֵּה מֵתִים בְּרַחֲמִים רַבִּים / reviving the dead with great compassion",
+      "reason": "A verbal participle in a series of participles. The English renders it as a gerund. Correctly unmarked, unlike the epithet in part_1."
+    },
+    {
+      "file": "he+en minchah_repetition_gevurot_open.xml",
+      "context": "אַתָּה רַב לְהוֹשִֽׁיעַ / Thou art great to save; מְקַיֵּם אֱמוּנָתוֹ / keeping His faith",
+      "reason": "A predicate and a pronoun. Not names."
+    },
+    {
+      "file": "he+en minchah_repetition_eitan_hikkir.xml",
+      "context": "וְנִקְרָא אָב לְאֻמָּתֶךָ / was called father of Thy people",
+      "reason": "A human referent (Abraham). Not the divine 'Father'."
+    },
+    {
+      "file": "he+en minchah_repetition_eitan_hikkir.xml",
+      "context": "בְּצֵל שְׁכִינָתֶךָ / in the shadow of Thy Presence",
+      "reason": "'Your Shekhinah', with a possessive suffix, means God's presence here. It is not used as a stand-alone name. Left unmarked in both."
+    },
+    {
+      "file": "he minchah_repetition_eitan_hikkir.xml",
+      "context": "<acrostic>אֵ</acrostic>יתָן ; לְטַּע אֵֽשֶׁל",
+      "reason": "These letters only look like אֵל. Correctly unmarked, and no acrostic grapheme is mismarked."
+    },
+    {
+      "file": "he+en minchah_repetition_avot_piyyut_petitions.xml / gevurot_piyyut_petitions.xml",
+      "context": "בְּצֶֽדֶק אָב / for the sake of our forefather's righteousness",
+      "reason": "Human forefather (Abraham). Not 'Father' as a divine epithet."
+    },
+    {
+      "file": "he+en minchah_repetition_maohav_veyachid_leimmo.xml",
+      "context": "מִמְּרוֹמוֹ / from on high; לִשְׁמוֹ / in memory of Isaac; His daylight",
+      "reason": "Locative, human or pronominal. Not names."
+    },
+    {
+      "file": "he+en minchah_repetition_gevurot_piyyut_petitions.xml",
+      "context": "לְפָנָיו יְקִימֵנוּ / May He raise us before Him; His dew",
+      "reason": "Pronouns."
+    },
+    {
+      "file": "all he local notes",
+      "context": "פותחים/סוגרים הארון; ע״ס א״ב; ק׳; ח׳",
+      "reason": "Rubrics, and the sigla for congregation and cantor. None is a name, and none is ה׳ or ד׳. Nothing to mark."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_misod.xml",
+      "context": "לְחַלּוֹת וּלְחַנֵּן פְּנֵי מֶלֶךְ [cond]מָלֵא רַחֲמִים",
+      "proposed": "פְּנֵי <j:divineName>מֶלֶךְ</j:divineName> <j:conditional…/>מָלֵא רַחֲמִים",
+      "reasoning": "The referent is God, 'the King full of compassion' whose face is entreated. The edition's English marks <King> at the same point. Wrap only מֶלֶךְ so the mark does not cross the conditional milestone.",
+      "confidence": "high"
+    },
+    {
+      "id": "F2",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_avot_close.xml",
+      "context": "זָכְרֵֽנוּ לְחַיִּים. מֶלֶךְ חָפֵץ בַּחַיִּים",
+      "proposed": "<j:divineName>מֶלֶךְ</j:divineName> חָפֵץ בַּחַיִּים",
+      "reasoning": "God addressed in the vocative. The English renders 'O <King> who delights in life' and marks it. חָפֵץ is an attribute and stays outside.",
+      "confidence": "high"
+    },
+    {
+      "id": "F3",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_avot_close.xml",
+      "context": "מֶלֶךְ עוֹזֵר וּמוֹשִׁיעַ וּמָגֵן",
+      "proposed": "<j:divineName>מֶלֶךְ</j:divineName> עוֹזֵר …",
+      "reasoning": "God addressed in the vocative. The English has 'O <King>, helper and saviour and shield' with King marked.",
+      "confidence": "high"
+    },
+    {
+      "id": "F4",
+      "action": "REMOVE",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_avot_close.xml",
+      "context": "מֶלֶךְ עוֹזֵר וּ<j:divineName>מוֹשִׁיעַ</j:divineName> וּ<j:divineName>מָגֵן</j:divineName>",
+      "proposed": "מֶלֶךְ עוֹזֵר וּמוֹשִׁיעַ וּמָגֵן (only מֶלֶךְ marked, per F3)",
+      "reasoning": "These are attributes describing the head noun מֶלֶךְ, not separate names. The candidate is inconsistent within the series: עוֹזֵר is unmarked while מוֹשִׁיעַ and מָגֵן are marked. The edition's English 'helper and saviour and shield' is lowercase and unmarked. The alternative, if the project prefers marking every descriptor, is to ADD עוֹזֵר and the three English nouns. Either way the triad must be treated the same in both languages.",
+      "confidence": "medium"
+    },
+    {
+      "id": "F5",
+      "action": "ADD",
+      "language": "en",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_avot_close.xml",
+      "context": "blessed art Thou O Lord, the shield of Abraham.",
+      "proposed": "the <j:divineName>shield of Abraham</j:divineName>",
+      "reasoning": "This is the fixed closing title of the blessing. The Hebrew candidate marks <מָגֵן אַבְרָהָם> as one epithet whose referent is God, so the two languages currently disagree. 'the' stays outside. The alternative is to REMOVE the Hebrew mark, but the two languages must match.",
+      "confidence": "medium"
+    },
+    {
+      "id": "F6",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_gevurot_open.xml",
+      "context": "וּמִי דּֽוֹמֶה לָּךְ מֶלֶךְ מֵמִית וּמְחַיֶּה",
+      "proposed": "<j:divineName>מֶלֶךְ</j:divineName> מֵמִית וּמְחַיֶּה",
+      "reasoning": "God addressed in the vocative. The English 'O <King>, who slays and revives' marks it. The participles are verbal attributes and stay outside.",
+      "confidence": "high"
+    },
+    {
+      "id": "F7",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_gevurot_open.xml",
+      "context": "מִי כָמֽוֹךָ בַּעַל גְּבוּרוֹת",
+      "proposed": "<j:divineName>בַּעַל גְּבוּרוֹת</j:divineName>",
+      "reasoning": "A title addressed to God in the vocative. The English marks '<Master of might>' with capitals. The other fix would be to REMOVE the English mark. Either way the two languages must match.",
+      "confidence": "medium"
+    },
+    {
+      "id": "F8",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_maohav_veyachid_leimmo.xml",
+      "context": "<seg type=\"acrostic\">פּ</seg>וֹדֶה וּמַצִּיל רִחֲמוֹ.",
+      "proposed": "<tei:seg><j:divineName><tei:seg type=\"acrostic\">פּ</tei:seg>וֹדֶה</j:divineName> וּ<j:divineName>מַצִּיל</j:divineName> רִחֲמוֹ.</tei:seg>",
+      "reasoning": "The participles are used as nouns and are the subject: God, who spared Isaac. The English renders 'The Redeemer and Deliverer had mercy on him' with capitals. The whole word פּוֹדֶה must wrap the nested acrostic grapheme פּ so the name is not split. The prefix וּ stays outside מַצִּיל.",
+      "confidence": "high"
+    },
+    {
+      "id": "F9",
+      "action": "ADD",
+      "language": "en",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_maohav_veyachid_leimmo.xml",
+      "context": "The Redeemer and Deliverer had mercy on him",
+      "proposed": "The <j:divineName>Redeemer</j:divineName> and <j:divineName>Deliverer</j:divineName> had mercy",
+      "reasoning": "Capitalized nouns that stand for God as the subject. This is the counterpart of F8. 'Redeemer' is marked here because of context, not as a rule for every 'redeemer' (compare the Messiah exclusion in avot_open).",
+      "confidence": "high"
+    },
+    {
+      "id": "F10",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_maohav_veyachid_leimmo.xml",
+      "context": "<acrostic>רִ</acrostic>חֲפוֹ רַחוּם לְרוֹמֲמוֹ:",
+      "proposed": "רִחֲפוֹ <j:divineName>רַחוּם</j:divineName> לְרוֹמֲמוֹ",
+      "reasoning": "רַחוּם is used as a noun and is the subject, 'the Merciful One', meaning God. The English has 'The Merciful One raised…'. The acrostic grapheme belongs to רִחֲפוֹ, so there is no overlap with the name.",
+      "confidence": "high"
+    },
+    {
+      "id": "F11",
+      "action": "ADD",
+      "language": "en",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_maohav_veyachid_leimmo.xml",
+      "context": "The Merciful One raised (the ashes of the sacrifice) to exalt him",
+      "proposed": "The <j:divineName>Merciful One</j:divineName> raised",
+      "reasoning": "A capitalized epithet standing for God. This is the counterpart of F10. 'The' stays outside.",
+      "confidence": "high"
+    },
+    {
+      "id": "F12",
+      "action": "ADD",
+      "language": "he",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_avot_piyyut_petitions.xml",
+      "context": "מָגִנֵּנוּ כִּי לְךָ יִחָֽלְנוּ:",
+      "proposed": "<j:divineName>מָגִנֵּנוּ</j:divineName> כִּי לְךָ",
+      "reasoning": "God addressed in the vocative, 'our Shield', a nominal epithet of the same kind as צוּרֵנוּ. The suffix נוּ stays inside. Marking it keeps 'Shield' consistent with מָגֵן אַבְרָהָם (F5). If the project instead treats 'shield' as metaphor (and drops F5), leave this and F13 unmarked.",
+      "confidence": "medium"
+    },
+    {
+      "id": "F13",
+      "action": "ADD",
+      "language": "en",
+      "file": "/tmp/yk-day/minchah_repetition_s542_next/candidate_v5/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_repetition_avot_piyyut_petitions.xml",
+      "context": "do not treat us according to our sins, O our shield, for to Thee we look",
+      "proposed": "O our <j:divineName>shield</j:divineName>",
+      "reasoning": "The counterpart of F12. The English possessive 'our' stays outside, as with 'our <God>'.",
+      "confidence": "medium"
+    }
+  ],
+  "no_change_confirmations": [
+    "No marked pronoun, finite verb, human ruler, other god, number or title was found among the existing j:divineName elements.",
+    "No name is split by acrostic markup in the existing candidate. F8 is the only place where a new name overlaps an acrostic grapheme, and the proposed XML nests it correctly.",
+    "eitan_hikkir (he/en) correctly has no names."
+  ],
+  "limitations": [
+    "File and service-row SHA-256 values are taken from texts.json. The candidate XML and *_service_rows.xml files were not opened or re-hashed independently.",
+    "The local notes were reviewed only as supplied in local_notes_and_labels_xml. Any other content in the service-row files was not reviewed.",
+    "The Hebrew (Heidenheim) and English (Marmorstein) texts are treated as one bilingual edition for cross-language comparison, as instructed.",
+    "F4/F5/F7/F12/F13 are medium-confidence consistency decisions with stated alternatives, and the project should choose one policy for them. The confidence of all other findings is as listed.",
+    "No source images or PDFs were consulted. The printed readings are taken as given."
+  ],
+  "bound_source_hashes": {
+    "guidelines": {
+      "schema/JLPTEI-3.md#808-899": "c939d05e9a223d42f1d2c83604d63fcf9a172a2e1e4023328bb4313fe86f7c39",
+      "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md#629-673": "ab02945a7199cead0b9bc11aaba1b131179a74adb07407b7cc429b489485f705"
+    },
+    "documents": [
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_avot_open.xml",
+        "sha256": "a5d205d72839196ac7341f25e46a53f0d20367214e0bfa6e5b9dddf9e3247170",
+        "service_rows_sha256": "47144f58d30d80b0170571e35a10624d8c16a18a15777021b8e8fdfb338f57fe"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_avot_open.xml",
+        "sha256": "10d7956f9ddf82870b26c14d3d50d39e94fde7761c44c3475ac0b6d7276579cb",
+        "service_rows_sha256": "002a06de0fa805acf070a5100bfed7728dbd019318c4d230570aaa94fa01dc25"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_misod.xml",
+        "sha256": "d60efa7f88710c09b47971f721258292672f0548cc94a96580f17e2df73726ba",
+        "service_rows_sha256": "79728a894fb6adfb54dae05f6c1f7b6f4eaebc465ac16a6c75cd299170672095"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_misod.xml",
+        "sha256": "10a240a09cd7188405d3e28f36e9b0b847d03517496473b0726d6dd52208fcf8",
+        "service_rows_sha256": "add61f42199f28fb773e89c0cbc596de6e11e1e045d8dca2827e57ea0e512507"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_eitan_hikkir.xml",
+        "sha256": "d4d2330fe2f59a8ebf085446caad42f9698797449f72504bc10318bc58b2709c",
+        "service_rows_sha256": "ba53f986bf6f22d286ccf99233c37d8ae0fa9d971f11acec61ec75bf1b5b4424"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_eitan_hikkir.xml",
+        "sha256": "1dd9d4d13ec28b2f06e68018e9ff53c84f8c38cb40881b94fbf2c6de735e53f7",
+        "service_rows_sha256": "733e47b887ca84811a7177957af6e15df135c01d83fa491b7eb3d06793f08e49"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_avot_piyyut_petitions.xml",
+        "sha256": "185fb1881872721c149e1f46bcf0cbcd1fa466d07c2a8314ce52237e08445a63",
+        "service_rows_sha256": "ef2383092aa4ddd4748ddb06dfbe6d04ce0c60d0fa9ae2c42a8c9055cdc3d4ca"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_avot_piyyut_petitions.xml",
+        "sha256": "58b220158cfb024801f0eee63f766624d814fca37aca8367e9b61898dcbb766a",
+        "service_rows_sha256": "7215718068f66556fff58012fd9891229e7b5224e0591a7685b1bcbec33c9220"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_avot_close.xml",
+        "sha256": "fc1344f78391d5bd71b2e9e53ffbfc4f073c53508d22e0d4809b0c3713f9e89c",
+        "service_rows_sha256": "b529c3f1e0d610353d7d84956e5e387454b5ecd9e023a34d4c393076309f2deb"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_avot_close.xml",
+        "sha256": "8e30e4a9e496dcf25541601f1fd5538ec5ed1154e90d10b3a6c94fbf45478320",
+        "service_rows_sha256": "3cfc5e0588b38fb06cd1b40e5a249c4c797a9d5cf98273f91098252d8dbb1ccc"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_gevurot_open.xml",
+        "sha256": "d5db4f45a24779d3d9a3fd4cf260e9c33581560838c846c308fcb78938b1087e",
+        "service_rows_sha256": "658af951f82741dbdf357cc028905fdb717a1c6f9dbb401caf24b0d2236c2349"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_gevurot_open.xml",
+        "sha256": "d696f0c28b03c19ac297927eb4d8355a49ea0a1ab57ae508fd8af64a5647c799",
+        "service_rows_sha256": "d6c18215826365b6e7742d4c961cfaff7deb9f846ace46bc7cc4d92de552ea5c"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_maohav_veyachid_leimmo.xml",
+        "sha256": "18617b50074833deb2dde57735e22c0565d4d2ffba59309ebec8f268984ba45f",
+        "service_rows_sha256": "955037f5dbdeaa202b73c319b9f028f234a8337a7cbbe2fd758ba66fce3a2ab1"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_maohav_veyachid_leimmo.xml",
+        "sha256": "f0ac7ed4cef526e7f98ed6e74d8afa515cbe8532666b0c238b2b507dfc5be394",
+        "service_rows_sha256": "3bf296d4ed93056ea50d2abfe9f53cfe5de21ac93a2aafcf2d2ee26d15ab5b43"
+      },
+      {
+        "file": "heidenheim-1965-he/minchah_repetition_gevurot_piyyut_petitions.xml",
+        "sha256": "dfa4d7d8e15ca671ba0df4eab6a6f87320213b7e808c0adae56a03b3aacfe56d",
+        "service_rows_sha256": "e8c651e459399d3fec0cd1f5de95f195504a5d57ca31ae6df177f4a104d415d8"
+      },
+      {
+        "file": "marmorstein-1965-en/minchah_repetition_gevurot_piyyut_petitions.xml",
+        "sha256": "2bdfe0769304874f9f53fc293064f2caa1bef4a00cd18d310523d672612e4613",
+        "service_rows_sha256": "4a9fbf88baf7b600a5d8976df72dd582d93dec4e9c401cce5138bac9023224e2"
+      }
+    ]
+  },
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/semantic_name_review_v5/chunk_01/attempt_1/invocation.json",
+    "raw_sha256": "1259a0acf2e2c7e55b79fb6abeaff307c7a4375b4821ffc2d68883297578f238"
+  }
+}

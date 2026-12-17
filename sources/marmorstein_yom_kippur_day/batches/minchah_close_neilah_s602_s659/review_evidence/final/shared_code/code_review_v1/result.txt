@@ -1,0 +1,99 @@
+```json
+{
+  "status": "changes_required",
+  "review_scope": "Code review only of the shared importer refactor (continuation.py: append_service following_targets, validate_service_groups, service_recipe, documentary_grouped_documents, preserve_service plumbing), the Musaf/Minchah migration onto the grouped helper, the Minchah-repetition preservation hook, the new thin minchah_close_neilah stage, its build.py dispatch, and the three synthetic test modules. No source words are encoded. Not reviewed: source readings, encoding or final-book acceptance, batch pages s602–s659, PDF/HTML output. Nothing here approves any batch page or any PDF.",
+  "actual_model_if_exposed": "claude-opus-5-5 (Opus 5.5)",
+  "requested_effort": "medium",
+  "files_read": [
+    "/tmp/yk-day/next_s602/code_review_v1/manifest.json",
+    "/tmp/yk-day/next_s602/code_review_v1/changes.diff",
+    "/tmp/yk-day/next_s602/code_review_v1/AGENTS.md (lines 1-40; the rest matches the AGENTS.md already in session context)",
+    "/tmp/yk-day/next_s602/code_review_v1/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/schema/JLPTEI-3.md (lines 1-400 only)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py (lines 1000-1516; earlier lines only as they appear in the diff)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/build.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/shared_pipeline_tests_v4.log (full)",
+    "/tmp/yk-day/next_s602/code_review_v1/shared_pipeline_replay.json (lines 1-40 only; the file is 320 KB)"
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1105,
+      "trigger": "Calls are matched only on their exact language-qualified target: lines 1105-1107 for the destination and 1127-1130 for the following-service guard. Example: the Hebrew index.xml has no Minchah call but does contain a Neilah call with the wrong suffix, `<ROOT>/neilah@<EN project>`, or with no suffix, `<ROOT>/neilah`. musaf_close_minchah then calls append_service(index, 'he', ROOT, ROOT/minchah, following_targets=(ROOT/neilah,)). The guard looks only for `neilah@<HE project>`, so it misses that call and appends Minchah after it. The same gap affects the destination: a Hebrew minchah_repetition_service that contains `<...>/conclusion@<EN project>` gets a second conclusion call with the Hebrew suffix instead of an error.",
+      "consequence": "A wrong-suffix or unqualified call is accepted without error. The new path can then put an earlier service after a later one, or leave two calls to one service under different editions. The strictness only works in the 'call already present' branch; the 'wrong_language' subtest exercises only that branch.",
+      "recommendation": "In both branches, compare every j:transclude in the section by its URN before '@'. If that URN equals the destination or any following target but the suffix is not exactly '@' + PROJECTS[lang], raise. Add subtests for the absent-call branch: following call with the wrong language suffix, following call with no suffix, and destination with the wrong suffix."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py",
+      "line": 102,
+      "trigger": "In the minchah_repetition fixture, minchah_repetition_service never contains a Minchah-conclusion call. preserve_conclusion (minchah_repetition.py:36-39, configured at minchah_close_neilah.py:40-48) therefore always returns early at continuation.py:1344-1351. It never reaches the Neilah recipe_loader, the derived source_root or the provider check. The Neilah tests call preserve_conclusion directly with an explicit source root (test_..._minchah_close_neilah.py:146-160), not through minchah_repetition.main. No stage-level test reruns musaf_close_minchah.main against an index that already has the Minchah and Neilah calls, which is the following_services wiring at musaf_close_minchah.py:79.",
+      "consequence": "Two production rerun paths have no tests: build.py running minchah_repetition after Neilah exists (lazy circular import, derived source_root, Neilah recipe validation) and musaf_close_minchah running after Neilah. A regression there could drop or reorder the conclusion or Neilah call and the 25 passing tests would not catch it. The full-candidate replay is the only evidence, and it is not a unit test that runs in CI.",
+      "recommendation": "Add synthetic tests that (a) build the Neilah fixture, run minchah_close_neilah.main, then run minchah_repetition.main and musaf_close_minchah.main, and assert byte-identical projects with each later call present exactly once and last; (b) delete minchah_conclusion_service.xml, rerun minchah_repetition.main, and assert it raises 'provider is missing' before anything is written."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1413,
+      "trigger": "documentary_continuation_documents works out the source root as batch.parent.parent.parent. That is correct only when BOOK is one path component and batch_name is exactly two ('batches/<name>'). A caller that sets preserve_service with a batch_name of different depth, or a BOOK value containing '/', gets the wrong root. main() already has args.source_root (line 1460), and the new grouped helper takes source_root explicitly (line 1220).",
+      "consequence": "preserve_documentary_continuation resolves Path(source_root)/BOOK/batch_name to the wrong directory. It then fails with FileNotFoundError, or validates some other recipe. This only happens once a call already exists, which is the rerun case that no test covers (see the previous finding).",
+      "recommendation": "Add a source_root keyword to documentary_continuation_documents, pass args.source_root from main(), and drop the parent-chain derivation. That matches the grouped helper's contract."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1246,
+      "trigger": "In the grouped path, the canonical_verse_projections branch (lines 1246-1249: append_verse_projections; lines 1290-1291: validate_amended_batch_isolation) is allowed only for Minchah/Neilah (minchah_close_neilah.py:33). The only synthetic test with that field sets it to [] and only loads the recipe (test_..._minchah_close_neilah.py:69-75). The deepcopied projection list is passed to every service_recipe; there is no test of how documentary_views and documentary_rows handle a projection when recipes are split by service.",
+      "consequence": "Projection handling and isolation across a service boundary are untested synthetically. A projection could be emitted twice, assigned to the wrong service, or wrongly accepted by isolation, and the tests would not notice.",
+      "recommendation": "Add a synthetic test with one non-empty canonical_verse_projections entry for one service. Assert it is written exactly once, not transcluded into either service a second time, and rejected by amended isolation when it collides with an existing provider."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1190,
+      "trigger": "validate_service_groups reads item['service'] and unit['stem'] (line 1184) directly. Example: a grouped recipe has an order item without 'service', such as an instructions_only item copied from the repetition-batch convention (test_..._minchah_repetition.py:179-192).",
+      "consequence": "The loader raises a bare KeyError, not the labelled ValueError its other checks use. Callers or tests that expect ValueError from malformed recipes would misreport the error.",
+      "recommendation": "Use item.get('service') and unit.get('stem'), raise ValueError(label + ' order item requires a service') and similar messages, and add a 'missing service' subtest."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "line": 393,
+      "trigger": "No test covers the new Neilah dispatch. test_full_recipe_chain_reaches_the_new_final_stage (test_..._musaf_close_minchah.py:370-434) patches only musaf_close_minchah.main. Its name still calls that the final stage.",
+      "consequence": "Nothing checks that build runs Neilah after minchah_repetition, or that it receives the same arguments. The test name is now misleading.",
+      "recommendation": "Rename the test. Extend it, or add a sibling test, that creates the minchah_repetition and Neilah recipe stubs, patches both mains, and asserts their call order and argv."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+      "line": 51,
+      "trigger": "Production code no longer calls validate_output_ownership: the grouped helper builds its own structural map at continuation.py:1292-1294. minchah_close_neilah.preserve_neilah (lines 49-57) is used only by a test. build.py regenerates index.xml (lines 248-256), and every stage then re-appends its call, so nothing in production needs that callback.",
+      "consequence": "Dead code and a duplicated structural map that can drift from the helper's real check. The guide warns against competing implementations.",
+      "recommendation": "Remove validate_output_ownership, or make it delegate to the helper's map. Either remove preserve_neilah, or document it as a deliberate API and wire it where index.xml could be rebuilt standalone."
+    },
+    {
+      "severity": "info",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1244,
+      "trigger": "Moving Musaf/Minchah onto documentary_grouped_documents starts running tighten_variant_punctuation on Musaf/Minchah sources. The old musaf_close_minchah.main (diff lines 374-379) never called it. The new validate_service_groups is equivalent to the old two-service order check.",
+      "consequence": "This is a behavior change for an earlier batch. The replay reports 2,341 XML files and 2 settings files unchanged, but it was run before the final guard.",
+      "recommendation": "Make sure the planned full-candidate replay is run against these exact final hashes, with byte-identical Musaf/Minchah output, before merging."
+    }
+  ],
+  "limitations": [
+    "Read tool only, on the listed snapshots. I ran no tests and executed no code. The only test evidence is the supplied log: 25 passed and 17 subtests passed, which matches the 13 + 5 + 7 tests and 7 + 10 subtests in the three modules.",
+    "I did not read the helpers these files depend on (documentary_rows, documentary_views, service_document, check_service_provider, validate_destinations, validate_batch_isolation, append_verse_projections, tighten_variant_punctuation, roundtrip.write_documents/stage_cli, the package __init__ BOOK/PROJECTS/ROOT_URN). Findings that depend on their behavior, such as foreign-provider rejection for a source stem that equals an earlier service stem, are not verified.",
+    "I read only part of JLPTEI-3.md (lines 1-400), continuation.py (lines 1000-1516 plus the diff) and shared_pipeline_replay.json (lines 1-40). The replay's per-file entries were not checked one by one.",
+    "In the Hebrew-only gap test, the English minchah_conclusion_service is written with no calls and still gets a call from the English repetition service. I could not check whether service_document gives it a heading. If it does, the guide's rules against empty heading-only divisions and empty counterparts apply. Check this in the compiled output.",
+    "Whether Neilah belongs at the top level under ROOT_URN/neilah (from index.xml) and the Minchah conclusion under ROOT_URN/minchah/repetition/conclusion is a structural decision for the book specification, which I did not read. I checked only that the code builds this hierarchy consistently.",
+    "CI without submodules: the tests use only temporary directories and synthetic data, and the modules read nothing from sources or projects at import time. That is from reading the code; I did not run it in CI. The tests use unittest.TestCase.enterContext, which needs Python 3.11 or later."
+  ]
+}
+```

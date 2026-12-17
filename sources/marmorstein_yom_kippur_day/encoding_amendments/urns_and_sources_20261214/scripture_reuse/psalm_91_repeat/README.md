@@ -1,0 +1,9 @@
+# Accepted canonical Psalm 91 repetition
+
+This bounded amendment replaces the literal Hebrew-only repeat of Psalm91:16 with an inline call to its existing, exactly matching pointed provider. No new provider, identity, English text, feature or product-code path is added. The service occurrence stays structural. Four unused quote-context registry entries are retired. Original source readings/approval remain immutable; this review authorizes the recipe metadata change.
+
+The retained source page keeps scan36/printed20 and its unique Archive facsimile. Shared canonical handling qualifies its edition context and drops two redundant internal page-break copies; this does not change the four displayed source arrows or any of the eleven HTML link records. The full source image shows the printed repeat inline in smaller type after the first verse, with no required paragraph break. The initial review finding based on an assumed independent paragraph is retained and resolved by independent source inspection and the final Claude review. The artificial preview heading is corrected; the final excerpt matches both language service structures. Existing presentation limitations are explicit in the review.
+
+Fresh and repeated complete builds match3031files,225realvalidations+3020authenticatedexactcoldhitsperphase,7protectedbyteidentical and59287executionhasheswithnodrift. Original preimages, metadata decisions, complete compressed execution bindings, independent semantic/executable/actual-source/layout/replay/presentation reviews and artifact hashes are included. Raw screenshots, rendered PDFs/HTML and Claude streams remain outside Git.
+
+Other Scripture variants and the broader audit remain pending. In particular, the missing holam in Psalm150 and English translation differences must not be erased through blind reuse. The next planned larger group comprises15pairedTorah/Haftarahworks; its implementation and acceptance are separate.

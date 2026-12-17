@@ -1,0 +1,2887 @@
+{
+  "status": "pre-generation source and ownership review; corrections required",
+  "inputs": {
+    "work_plan_draft": "cc3ab06ffb3a882b114e1a98e4c485ba43eb4a20e3d03539034a13b477ca8bae",
+    "source_pages_resolved": "389c9cfa027597da36735b1693018be6301fc6f1ca37d66c7b832b58f38d2aad",
+    "canonical_identity_survey": "8036e7b0340f1393cf27d57f8cf0adfd1b08833aabb4598882bfe6af7451adce"
+  },
+  "scope": {
+    "scans": [
+      262,
+      281
+    ],
+    "blocks": 361,
+    "work_rows_in_range": 193,
+    "works": 26
+  },
+  "character_convention": "zero-based Python Unicode codepoint offsets, end exclusive; includes physical newlines",
+  "findings": [
+    {
+      "id": "A1",
+      "finding": "Vidui/16 presently takes the first three questions of /17, leaving its English alongside /17.",
+      "action": "Move Hebrew boundary; English cut already correct.",
+      "after": {
+        "he": {
+          "block": "s264-b2",
+          "chars": [
+            0,
+            134
+          ]
+        },
+        "en": {
+          "block": "s265-b1",
+          "chars": [
+            360,
+            562
+          ]
+        }
+      },
+      "following": {
+        "he": {
+          "block": "s264-b2",
+          "chars": [
+            134,
+            571
+          ]
+        },
+        "en": {
+          "block": "s265-b1",
+          "chars": [
+            562,
+            1116
+          ]
+        }
+      },
+      "provider": "vidui-200bce-he/vidui.xml, stanza milestones 16,17"
+    },
+    {
+      "id": "A2",
+      "finding": "First Amarti response currently receives the final word of the preceding English call.",
+      "action": "Split at return, O Israel, after the wrapped word transgressions and its comma.",
+      "call": {
+        "block": "s275-b2",
+        "chars": [
+          0,
+          89
+        ]
+      },
+      "reply": {
+        "block": "s275-b2",
+        "chars": [
+          89,
+          106
+        ]
+      }
+    },
+    {
+      "id": "A3",
+      "finding": "Amarti row14 is marked congregation alone although the margin marks both. The eighth row has no printed speaker abbreviation.",
+      "action": "Apply both to s274-b16; preserve the printed absences on b17 and b18, with effective roles only if qualified as inferred from the two-column sequence. Preserve the actual eight pairs, no intervening alphabet verses reconstructed.",
+      "source": [
+        "s274-b15",
+        "s274-b16",
+        "s274-b17",
+        "s274-b18"
+      ]
+    },
+    {
+      "id": "A4",
+      "finding": "Al tira combines two printed participants in one row; Hinneh is separately assigned to the reader.",
+      "action": "Split the two Al tira turns; retain the reader label for Hinneh.",
+      "turns": [
+        {
+          "he": {
+            "block": "s272-b8",
+            "chars": [
+              0,
+              42
+            ]
+          },
+          "en": {
+            "block": "s273-b7",
+            "chars": [
+              0,
+              45
+            ]
+          }
+        },
+        {
+          "he": {
+            "block": "s272-b8",
+            "chars": [
+              42,
+              62
+            ]
+          },
+          "en": {
+            "block": "s273-b7",
+            "chars": [
+              45,
+              62
+            ]
+          }
+        }
+      ],
+      "next": {
+        "he": {
+          "block": "s272-b9",
+          "chars": [
+            0,
+            51
+          ]
+        },
+        "en": {
+          "block": "s273-b8",
+          "chars": [
+            0,
+            59
+          ]
+        }
+      }
+    },
+    {
+      "id": "A5",
+      "finding": "The third and fourth Yom asher stanzas merge the reader and congregation into one English paragraph/row. Many other printed role labels are absent from plan rows.",
+      "action": "Split the two prose paragraphs at their second English sentence. Map reader, congregation and their three joint refrains at the printed placements. Citation introductions have no independently printed speaker.",
+      "splits": [
+        {
+          "he": {
+            "block": "s276-b4",
+            "chars": [
+              0,
+              34
+            ]
+          },
+          "en": {
+            "block": "s277-b4",
+            "chars": [
+              0,
+              63
+            ]
+          }
+        },
+        {
+          "he": {
+            "block": "s276-b5",
+            "chars": [
+              0,
+              56
+            ]
+          },
+          "en": {
+            "block": "s277-b4",
+            "chars": [
+              63,
+              136
+            ]
+          }
+        },
+        {
+          "he": {
+            "block": "s276-b7",
+            "chars": [
+              0,
+              34
+            ]
+          },
+          "en": {
+            "block": "s277-b6",
+            "chars": [
+              0,
+              45
+            ]
+          }
+        },
+        {
+          "he": {
+            "block": "s276-b8",
+            "chars": [
+              0,
+              55
+            ]
+          },
+          "en": {
+            "block": "s277-b6",
+            "chars": [
+              45,
+              115
+            ]
+          }
+        }
+      ],
+      "joint": [
+        "s276-b10",
+        "s278-b1",
+        "s278-b14"
+      ],
+      "cycle": "11 stanza units. Stanza4 followed by joint refrain1, stanza7 by refrain2, stanza11 by refrain3. These refrains differ in wording."
+    },
+    {
+      "id": "A6",
+      "finding": "Vidui/36 and /37 currently occupy one bilingual Al Chet row.",
+      "action": "Split after the four deaths. The Deuteronomy quotation stays within the second section, with its own narrower scope.",
+      "parts": [
+        {
+          "he": {
+            "block": "s272-b2",
+            "chars": [
+              0,
+              111
+            ]
+          },
+          "en": {
+            "block": "s273-b2",
+            "chars": [
+              0,
+              120
+            ]
+          }
+        },
+        {
+          "he": {
+            "block": "s272-b2",
+            "chars": [
+              111,
+              587
+            ]
+          },
+          "en": {
+            "block": "s273-b2",
+            "chars": [
+              120,
+              611
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "finding": "The first two words of Micah 7:19 on the Hebrew page currently align with the English end of 7:18.",
+      "action": "Close 7:18 before the two words, join the Hebrew opening of 7:19 across the page boundary to the next page and align with s283-b1. Interpolated petition there separates verses19 and20.",
+      "verse18": {
+        "he": {
+          "block": "s280-b42",
+          "chars": [
+            0,
+            124
+          ]
+        },
+        "en": {
+          "block": "s281-b21",
+          "chars": [
+            0,
+            167
+          ]
+        }
+      },
+      "verse19_start": {
+        "block": "s280-b42",
+        "chars": [
+          124,
+          144
+        ]
+      },
+      "continuation": "s282-b1 before וְכָל־; s283-b1 to before And all the sins"
+    },
+    {
+      "id": "A8",
+      "finding": "Umeahavatkha has a local Sabbath insertion in both languages and a separate parenthesized Hebrew word. Neither has an internal route in the work plan.",
+      "action": "Gate the first parenthesis on Sabbath. Preserve the second parenthesis as a separate source variant without an English addition or Sabbath inference.",
+      "sabbath": {
+        "he": {
+          "block": "s274-b20",
+          "chars": [
+            171,
+            201
+          ]
+        },
+        "en": {
+          "block": "s275-b11",
+          "chars": [
+            216,
+            238
+          ]
+        }
+      },
+      "optional": {
+        "block": "s274-b20",
+        "chars": [
+          207,
+          213
+        ]
+      }
+    },
+    {
+      "id": "A9",
+      "finding": "Both Hashivenu and Umeahavatkha have unconditional Metz-relocation flags. The footnote supplies an end incipit, without stating whether the paragraph following that incipit moves.",
+      "action": "Move Hashivenu before invocation s272-b7 exactly once in the Metz route. Record inclusive versus exclusive endpoint for Umeahavatkha as an editorial decision; an inclusive interpretation cannot be claimed as unambiguous reading. Keep main order otherwise. Preserve the separately located Frankfurt Levaddekha omission.",
+      "anchor": "s272-b7",
+      "note": "s272-b10",
+      "identified_bounds": [
+        "s274-b19",
+        "s274-b20"
+      ]
+    },
+    {
+      "id": "A10",
+      "finding": "Regional route and refrain metadata leave an English printed paragraph and Hebrew inline incipit without row-level source ownership.",
+      "action": "Keep s270-b25 as inline Frankfurt reprise after b24 and s271-b24 as a fully printed English rendering. Link the local reprise with the shared full refrain s272-b1/s273-b1. A linear reading of the Frankfurt route must give one refrain at this junction. Preserve both printed English page occurrences as documentary evidence and preserve the distinct s271-b7 faithfulness wording.",
+      "common3": [
+        "s270-b8",
+        "s270-b9",
+        "s270-b10"
+      ],
+      "ordinary": [
+        "s270-b12",
+        "s270-b16"
+      ],
+      "alternative": [
+        "s270-b19",
+        "s270-b24"
+      ],
+      "reprise": {
+        "he": {
+          "block": "s270-b25",
+          "chars": [
+            0,
+            13
+          ]
+        },
+        "en": {
+          "block": "s271-b24",
+          "chars": [
+            0,
+            82
+          ]
+        }
+      },
+      "common_full": {
+        "he": {
+          "block": "s272-b1",
+          "chars": [
+            0,
+            77
+          ]
+        },
+        "en": {
+          "block": "s273-b1",
+          "chars": [
+            0,
+            82
+          ]
+        }
+      }
+    },
+    {
+      "id": "A11",
+      "finding": "Other source-only items require explicit positions and ownership outside recited rows.",
+      "action": "Retain each rubric/structural code in the unattached-block audit. Three Rashi abbreviation variants belong at their original anchors, not as independent appended prayers. Pending human readings remain pending.",
+      "variants": [
+        {
+          "block": "s262-b13",
+          "position": "after s262-b12 before s262-b14; distinguish the Frankfurt instruction naming Ana tavo from ordinary invocation. Do not recite editorial siglum."
+        },
+        {
+          "block": "s264-b7",
+          "target": {
+            "block": "s264-b6",
+            "chars": [
+              154,
+              167
+            ]
+          },
+          "position": "in line 4, before next word"
+        },
+        {
+          "block": "s270-b17",
+          "target": {
+            "block": "s270-b16",
+            "chars": [
+              38,
+              48
+            ]
+          },
+          "position": "before the terminal colon in the ordinary route only. Preserve colon even when variant omitted."
+        }
+      ],
+      "cues": [
+        {
+          "block": "s263-b1",
+          "cue": [
+            "או״א"
+          ]
+        },
+        {
+          "block": "s263-b8",
+          "cue": [
+            "אנו"
+          ]
+        },
+        {
+          "block": "s263-b9",
+          "cue": [
+            "אלהינו"
+          ]
+        },
+        {
+          "block": "s263-b10",
+          "cue": [
+            "אשמנו"
+          ]
+        },
+        {
+          "block": "s263-b11",
+          "cue": [
+            "סרנו"
+          ]
+        },
+        {
+          "block": "s265-b1",
+          "cue": [
+            "הרשענו"
+          ]
+        },
+        {
+          "block": "s265-b2",
+          "cue": [
+            "מה"
+          ]
+        },
+        {
+          "block": "s265-b3",
+          "cue": [
+            "אתה"
+          ]
+        },
+        {
+          "block": "s265-b4",
+          "cue": [
+            "שמך"
+          ]
+        },
+        {
+          "block": "s267-b1",
+          "cue": [
+            "ובכן"
+          ]
+        },
+        {
+          "block": "s267-b2",
+          "cue": [
+            "על חטא"
+          ]
+        },
+        {
+          "block": "s273-b3",
+          "cue": [
+            "ואתה"
+          ]
+        },
+        {
+          "block": "s273-b4",
+          "cue": [
+            "ודוד"
+          ]
+        },
+        {
+          "block": "s273-b5",
+          "cue": [
+            "לבדך"
+          ]
+        },
+        {
+          "block": "s273-b6",
+          "cue": [
+            "אלהינו"
+          ]
+        },
+        {
+          "block": "s273-b7",
+          "cue": [
+            "אל"
+          ]
+        },
+        {
+          "block": "s273-b8",
+          "cue": [
+            "הנה"
+          ]
+        },
+        {
+          "block": "s275-b1",
+          "cue": [
+            "אלהינו"
+          ]
+        },
+        {
+          "block": "s275-b2",
+          "cue": [
+            "אמרתי"
+          ]
+        },
+        {
+          "block": "s275-b10",
+          "cue": [
+            "אלהינו"
+          ]
+        },
+        {
+          "block": "s275-b11",
+          "cue": [
+            "ומאהבתך"
+          ]
+        },
+        {
+          "block": "s277-b8",
+          "cue": [
+            "בעבור"
+          ]
+        },
+        {
+          "block": "s279-b1",
+          "cue": [
+            "בעבור"
+          ]
+        },
+        {
+          "block": "s279-b14",
+          "cue": [
+            "בעבור"
+          ]
+        },
+        {
+          "block": "s279-b15",
+          "cue": [
+            "אהללך"
+          ]
+        },
+        {
+          "block": "s281-b20",
+          "cue": [
+            "ככתוב"
+          ]
+        },
+        {
+          "block": "s281-b21",
+          "cue": [
+            "מי"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "finding": "The 22 call/response pairs of Ahallelcha lack stanza units; the following scripture introduction is directly adjacent to the final reply.",
+      "action": "Group rows 1–44 as pairs 1–22. Retain three preliminary pairs; omit the following 12 on Sabbath, use the locally labelled Sabbath stanza (rows31–32), then six common closing pairs. Bound the poem stanzas before row45 scripture introduction. Keep every individual English response, preserving column heading roles once at each printed heading.",
+      "sabbath_heading": "s280-b26",
+      "opening_rubric": "s280-b1"
+    },
+    {
+      "id": "A13",
+      "finding": "The candidate poem stem Yom ashamenu leaves out asher which is present in the incipit; Amarti lefosheim does not reflect the pointed prefix of its first line.",
+      "action": "Before assigning new canonicals, reconcile proposed identifiers with source and naming conventions. Candidate incipits are yom_asher_ashamenu and amarti_lapposheim; no identity decision follows from these spelling suggestions.",
+      "original_blocks": [
+        "s274-b3",
+        "s274-b22"
+      ]
+    },
+    {
+      "id": "A14",
+      "finding": "The prayer whole and repeated stanza identities must not duplicate existing providers in the same edition.",
+      "action": "Use local source occurrences with exact bounded existing identities for Ashamnu 1–24, Vidui/3 through /8 where matched, /13, /16,/17,/18,/19, and matched Al Chet petitions. Existing Shimkha corresponds to an evening context; use it as bounded documentary source if no verified neutral whole. Keep eight selected Amarti stanzas, 11 Yom stanzas with three joint refrains, and 22 Ahallelcha stanzas independently of canonical promotion."
+    }
+  ],
+  "literal_counts": {
+    "unowned_by_work_rows": [
+      {
+        "block": "s262-b2",
+        "chars": [
+          0,
+          3
+        ],
+        "kind": "speaker"
+      },
+      {
+        "block": "s262-b3",
+        "chars": [
+          0,
+          3
+        ],
+        "kind": "speaker"
+      },
+      {
+        "block": "s262-b10",
+        "chars": [
+          0,
+          61
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s262-b13",
+        "chars": [
+          0,
+          13
+        ],
+        "kind": "variant"
+      },
+      {
+        "block": "s264-b5",
+        "chars": [
+          0,
+          4
+        ],
+        "kind": "speaker"
+      },
+      {
+        "block": "s264-b7",
+        "chars": [
+          0,
+          19
+        ],
+        "kind": "variant"
+      },
+      {
+        "block": "s270-b11",
+        "chars": [
+          0,
+          73
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s270-b17",
+        "chars": [
+          0,
+          18
+        ],
+        "kind": "variant"
+      },
+      {
+        "block": "s270-b18",
+        "chars": [
+          0,
+          70
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s270-b25",
+        "chars": [
+          0,
+          13
+        ],
+        "kind": "reprise"
+      },
+      {
+        "block": "s271-b11",
+        "chars": [
+          0,
+          82
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s271-b17",
+        "chars": [
+          0,
+          75
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s271-b24",
+        "chars": [
+          0,
+          82
+        ],
+        "kind": "prayer"
+      },
+      {
+        "block": "s272-b5",
+        "chars": [
+          0,
+          31
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s272-b10",
+        "chars": [
+          0,
+          99
+        ],
+        "kind": "footnote"
+      },
+      {
+        "block": "s274-b2",
+        "chars": [
+          0,
+          13
+        ],
+        "kind": "attribution"
+      },
+      {
+        "block": "s274-b21",
+        "chars": [
+          0,
+          12
+        ],
+        "kind": "attribution"
+      },
+      {
+        "block": "s278-b15",
+        "chars": [
+          0,
+          8
+        ],
+        "kind": "attribution"
+      },
+      {
+        "block": "s280-b1",
+        "chars": [
+          0,
+          84
+        ],
+        "kind": "instruction"
+      },
+      {
+        "block": "s280-b26",
+        "chars": [
+          0,
+          12
+        ],
+        "kind": "instruction"
+      }
+    ],
+    "multi_owned_nonspace": [],
+    "out_of_bounds": [],
+    "interpretation": "Ancillary blocks need explicit structure/cue/note owners. Reprise references are work properties, without row coordinates."
+  },
+  "biblical_coordinate_overlays": [
+    {
+      "reference": "Nehemiah 9:33",
+      "kind": "verse",
+      "he": {
+        "block": "s262-b16",
+        "chars": [
+          78,
+          170
+        ]
+      },
+      "en": {
+        "block": "s263-b11",
+        "chars": [
+          91,
+          205
+        ]
+      }
+    },
+    {
+      "reference": "Isaiah 55:7",
+      "kind": "verse",
+      "he": {
+        "block": "s264-b1",
+        "chars": [
+          154,
+          284
+        ]
+      },
+      "en": {
+        "block": "s265-b1",
+        "chars": [
+          191,
+          359
+        ]
+      }
+    },
+    {
+      "reference": "Ecclesiastes 3:19",
+      "kind": "verse ending only",
+      "he": {
+        "block": "s264-b2",
+        "chars": [
+          513,
+          571
+        ]
+      },
+      "en": {
+        "block": "s265-b1",
+        "chars": [
+          1051,
+          1116
+        ]
+      }
+    },
+    {
+      "reference": "Deuteronomy 29:28",
+      "kind": "verse",
+      "he": {
+        "block": "s272-b2",
+        "chars": [
+          461,
+          587
+        ]
+      },
+      "en": {
+        "block": "s273-b2",
+        "chars": [
+          463,
+          611
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 19:13",
+      "kind": "verse",
+      "he": {
+        "block": "s272-b4",
+        "chars": [
+          35,
+          82
+        ]
+      },
+      "en": {
+        "block": "s273-b4",
+        "chars": [
+          36,
+          93
+        ]
+      }
+    },
+    {
+      "reference": "Ezekiel 36:25",
+      "kind": "verse",
+      "he": {
+        "block": "s272-b4",
+        "chars": [
+          247,
+          360
+        ]
+      },
+      "en": {
+        "block": "s273-b4",
+        "chars": [
+          275,
+          411
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 121:4",
+      "kind": "verse",
+      "he": {
+        "block": "s272-b9",
+        "chars": [
+          0,
+          51
+        ]
+      },
+      "en": {
+        "block": "s273-b8",
+        "chars": [
+          0,
+          59
+        ]
+      }
+    },
+    {
+      "reference": "Lamentations 5:21",
+      "kind": "adapted; divine name absent",
+      "he": {
+        "block": "s274-b19",
+        "chars": [
+          34,
+          97
+        ]
+      },
+      "en": {
+        "block": "s275-b10",
+        "chars": [
+          32,
+          96
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 85:5",
+      "kind": "verse",
+      "he": {
+        "block": "s274-b19",
+        "chars": [
+          98,
+          158
+        ]
+      },
+      "en": {
+        "block": "s275-b10",
+        "chars": [
+          97,
+          165
+        ]
+      }
+    },
+    {
+      "reference": "Hosea 14:2",
+      "kind": "verse",
+      "he": {
+        "block": "s274-b19",
+        "chars": [
+          265,
+          335
+        ]
+      },
+      "en": {
+        "block": "s275-b10",
+        "chars": [
+          297,
+          381
+        ]
+      }
+    },
+    {
+      "reference": "Hosea 14:3",
+      "kind": "verse",
+      "he": {
+        "block": "s274-b19",
+        "chars": [
+          346,
+          471
+        ]
+      },
+      "en": {
+        "block": "s275-b10",
+        "chars": [
+          399,
+          572
+        ]
+      }
+    },
+    {
+      "reference": "Numbers 15:26",
+      "kind": "verse",
+      "he": {
+        "block": "s274-b24",
+        "chars": [
+          25,
+          120
+        ]
+      },
+      "en": {
+        "block": "s275-b14",
+        "chars": [
+          31,
+          199
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 86:5",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b3",
+        "chars": [
+          33,
+          97
+        ]
+      },
+      "en": {
+        "block": "s277-b3",
+        "chars": [
+          36,
+          118
+        ]
+      }
+    },
+    {
+      "reference": "Isaiah 55:7",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b6",
+        "chars": [
+          30,
+          159
+        ]
+      },
+      "en": {
+        "block": "s277-b5",
+        "chars": [
+          38,
+          198
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 78:38",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b13",
+        "chars": [
+          34,
+          133
+        ]
+      },
+      "en": {
+        "block": "s277-b10",
+        "chars": [
+          36,
+          167
+        ]
+      }
+    },
+    {
+      "reference": "Isaiah 44:22",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b16",
+        "chars": [
+          30,
+          116
+        ]
+      },
+      "en": {
+        "block": "s277-b13",
+        "chars": [
+          38,
+          151
+        ]
+      }
+    },
+    {
+      "reference": "Psalms 79:8",
+      "kind": "verse",
+      "he": {
+        "block": "s278-b4",
+        "chars": [
+          33,
+          128
+        ]
+      },
+      "en": {
+        "block": "s279-b4",
+        "chars": [
+          39,
+          178
+        ]
+      }
+    },
+    {
+      "reference": "Jeremiah 50:20",
+      "kind": "verse",
+      "he": {
+        "block": "s278-b7",
+        "chars": [
+          30,
+          190
+        ]
+      },
+      "en": {
+        "block": "s279-b7",
+        "chars": [
+          39,
+          232
+        ]
+      }
+    },
+    {
+      "reference": "Leviticus 16:30",
+      "kind": "verse",
+      "he": {
+        "block": "s278-b10",
+        "chars": [
+          25,
+          124
+        ]
+      },
+      "en": {
+        "block": "s279-b10",
+        "chars": [
+          31,
+          160
+        ]
+      }
+    },
+    {
+      "reference": "Numbers 14:19",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b9",
+        "chars": [
+          25,
+          140
+        ]
+      },
+      "en": {
+        "block": "s277-b7",
+        "chars": [
+          31,
+          161
+        ]
+      }
+    },
+    {
+      "reference": "Numbers 14:20",
+      "kind": "complete Hebrew verse; English direct speech only",
+      "he": {
+        "block": "s276-b9",
+        "chars": [
+          157,
+          198
+        ]
+      },
+      "en": {
+        "block": "s277-b7",
+        "chars": [
+          181,
+          226
+        ]
+      }
+    },
+    {
+      "reference": "Exodus 34:5",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b19",
+        "chars": [
+          25,
+          98
+        ]
+      },
+      "en": {
+        "block": "s277-b16",
+        "chars": [
+          31,
+          128
+        ]
+      }
+    },
+    {
+      "reference": "Exodus 34:6",
+      "kind": "verse",
+      "he": {
+        "block": "s276-b19",
+        "chars": [
+          99,
+          208
+        ]
+      },
+      "en": {
+        "block": "s277-b16",
+        "chars": [
+          129,
+          274
+        ]
+      }
+    },
+    {
+      "reference": "Exodus 34:7",
+      "kind": "opening only, through venakkeh",
+      "he": {
+        "block": "s276-b19",
+        "chars": [
+          209,
+          276
+        ]
+      },
+      "en": {
+        "block": "s277-b16",
+        "chars": [
+          275,
+          384
+        ]
+      }
+    },
+    {
+      "reference": "Daniel 9:18",
+      "kind": "verse",
+      "he": {
+        "block": "s278-b13",
+        "chars": [
+          33,
+          254
+        ]
+      },
+      "en": {
+        "block": "s279-b13",
+        "chars": [
+          39,
+          286
+        ]
+      }
+    },
+    {
+      "reference": "Daniel 9:19",
+      "kind": "verse",
+      "he": {
+        "block": "s278-b13",
+        "chars": [
+          255,
+          401
+        ]
+      },
+      "en": {
+        "block": "s279-b13",
+        "chars": [
+          287,
+          431
+        ]
+      }
+    },
+    {
+      "reference": "Micah 7:18",
+      "kind": "verse",
+      "he": {
+        "block": "s280-b42",
+        "chars": [
+          0,
+          123
+        ]
+      },
+      "en": {
+        "block": "s281-b21",
+        "chars": [
+          0,
+          167
+        ]
+      }
+    }
+  ],
+  "qualification": "Quote coordinates describe the printed translations and source spans, not authorization to promote duplicate canonical providers. The seven human-pending Rashi readings are outside this review. Regional interpretation of the Metz endpoint still requires an explicit decision.",
+  "ashamnu_parts": [
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/1",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          0,
+          13
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          0,
+          24
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/2",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          13,
+          26
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          24,
+          48
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/3",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          26,
+          39
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          48,
+          64
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/4",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          39,
+          60
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          64,
+          85
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/5",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          60,
+          73
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          85,
+          103
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/6",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          73,
+          90
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          103,
+          117
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/7",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          90,
+          100
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          117,
+          144
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/8",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          100,
+          112
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          144,
+          167
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/9",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          112,
+          132
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          167,
+          190
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/10",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          132,
+          148
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          190,
+          217
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/11",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          148,
+          162
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          217,
+          231
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/12",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          162,
+          172
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          231,
+          247
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/13",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          172,
+          184
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          247,
+          265
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/14",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          184,
+          196
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          265,
+          283
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/15",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          196,
+          208
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          283,
+          306
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/16",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          208,
+          219
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          306,
+          329
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/17",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          219,
+          233
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          329,
+          353
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/18",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          233,
+          245
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          353,
+          375
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/19",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          245,
+          265
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          375,
+          402
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/20",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          265,
+          278
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          402,
+          421
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/21",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          278,
+          291
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          421,
+          443
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/22",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          291,
+          304
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          443,
+          475
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/23",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          304,
+          316
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          475,
+          500
+        ]
+      }
+    },
+    {
+      "identity": "urn:x-opensiddur:text:prayer:ashamnu/24",
+      "he": {
+        "block": "s262-b15",
+        "chars": [
+          316,
+          331
+        ]
+      },
+      "en": {
+        "block": "s263-b10",
+        "chars": [
+          500,
+          515
+        ]
+      }
+    }
+  ],
+  "al_chet_parts": [
+    {
+      "row": 1,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_01",
+      "he": [
+        {
+          "block": "s266-b2",
+          "chars": [
+            0,
+            55
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b2",
+          "chars": [
+            0,
+            73
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_01.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 2,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_02",
+      "he": [
+        {
+          "block": "s266-b3",
+          "chars": [
+            0,
+            54
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b3",
+          "chars": [
+            0,
+            77
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_02.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 3,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_03",
+      "he": [
+        {
+          "block": "s266-b4",
+          "chars": [
+            0,
+            50
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b4",
+          "chars": [
+            0,
+            61
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_03.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 4,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_04",
+      "he": [
+        {
+          "block": "s266-b5",
+          "chars": [
+            0,
+            59
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b5",
+          "chars": [
+            0,
+            75
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_04.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 5,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_05",
+      "he": [
+        {
+          "block": "s266-b6",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b6",
+          "chars": [
+            0,
+            60
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_05.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 6,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_06",
+      "he": [
+        {
+          "block": "s266-b7",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b7",
+          "chars": [
+            0,
+            64
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_06.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 7,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_07",
+      "he": [
+        {
+          "block": "s266-b8",
+          "chars": [
+            0,
+            50
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b8",
+          "chars": [
+            0,
+            69
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_07.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 8,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_08",
+      "he": [
+        {
+          "block": "s266-b9",
+          "chars": [
+            0,
+            58
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b9",
+          "chars": [
+            0,
+            74
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_08.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 9,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_09",
+      "he": [
+        {
+          "block": "s266-b10",
+          "chars": [
+            0,
+            53
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b10",
+          "chars": [
+            0,
+            75
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_09.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 10,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_10",
+      "he": [
+        {
+          "block": "s266-b11",
+          "chars": [
+            0,
+            55
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b11",
+          "chars": [
+            0,
+            79
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_10.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 11,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_11",
+      "he": [
+        {
+          "block": "s266-b12",
+          "chars": [
+            0,
+            50
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b12",
+          "chars": [
+            0,
+            75
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_11.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 12,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_12",
+      "he": [
+        {
+          "block": "s266-b13",
+          "chars": [
+            0,
+            55
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b13",
+          "chars": [
+            0,
+            80
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_12.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 13,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_13",
+      "he": [
+        {
+          "block": "s266-b14",
+          "chars": [
+            0,
+            57
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b14",
+          "chars": [
+            0,
+            73
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_13.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 14,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_14",
+      "he": [
+        {
+          "block": "s266-b15",
+          "chars": [
+            0,
+            62
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b15",
+          "chars": [
+            0,
+            87
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_14.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 15,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_15",
+      "he": [
+        {
+          "block": "s266-b16",
+          "chars": [
+            0,
+            48
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b16",
+          "chars": [
+            0,
+            72
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_15.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 16,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_16",
+      "he": [
+        {
+          "block": "s266-b17",
+          "chars": [
+            0,
+            55
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b17",
+          "chars": [
+            0,
+            84
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_16.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 17,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_17",
+      "he": [
+        {
+          "block": "s266-b18",
+          "chars": [
+            0,
+            52
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b18",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_17.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 18,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_18",
+      "he": [
+        {
+          "block": "s266-b19",
+          "chars": [
+            0,
+            59
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s267-b19",
+          "chars": [
+            0,
+            74
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_18.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 19,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_19",
+      "he": [
+        {
+          "block": "s268-b1",
+          "chars": [
+            0,
+            50
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b1",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_19.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 20,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_20",
+      "he": [
+        {
+          "block": "s268-b2",
+          "chars": [
+            0,
+            63
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b2",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_20.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 21,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/refrain",
+      "he": [
+        {
+          "block": "s268-b3",
+          "chars": [
+            0,
+            77
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b3",
+          "chars": [
+            0,
+            82
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_21.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 22,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_22",
+      "he": [
+        {
+          "block": "s268-b4",
+          "chars": [
+            0,
+            52
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b4",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_22.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 23,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_23",
+      "he": [
+        {
+          "block": "s268-b5",
+          "chars": [
+            0,
+            57
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b5",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_23.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 24,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_24",
+      "he": [
+        {
+          "block": "s268-b6",
+          "chars": [
+            0,
+            51
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b6",
+          "chars": [
+            0,
+            64
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_24.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 25,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_25",
+      "he": [
+        {
+          "block": "s268-b7",
+          "chars": [
+            0,
+            46
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b7",
+          "chars": [
+            0,
+            62
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_25.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 26,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_26",
+      "he": [
+        {
+          "block": "s268-b8",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b8",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_26.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 27,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_27",
+      "he": [
+        {
+          "block": "s268-b9",
+          "chars": [
+            0,
+            61
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b9",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_27.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 28,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_28",
+      "he": [
+        {
+          "block": "s268-b10",
+          "chars": [
+            0,
+            60
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b10",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_28.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 29,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_29",
+      "he": [
+        {
+          "block": "s268-b11",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b11",
+          "chars": [
+            0,
+            76
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_29.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 30,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_30",
+      "he": [
+        {
+          "block": "s268-b12",
+          "chars": [
+            0,
+            53
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b12",
+          "chars": [
+            0,
+            66
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_30.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 31,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_31",
+      "he": [
+        {
+          "block": "s268-b13",
+          "chars": [
+            0,
+            63
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b13",
+          "chars": [
+            0,
+            77
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_31.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 32,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_32",
+      "he": [
+        {
+          "block": "s268-b14",
+          "chars": [
+            0,
+            54
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b14",
+          "chars": [
+            0,
+            59
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_32.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 33,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_33",
+      "he": [
+        {
+          "block": "s268-b15",
+          "chars": [
+            0,
+            54
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b15",
+          "chars": [
+            0,
+            67
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_33.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 34,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/refrain",
+      "he": [
+        {
+          "block": "s268-b16",
+          "chars": [
+            0,
+            77
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b16",
+          "chars": [
+            0,
+            82
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_34.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 35,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_35",
+      "he": [
+        {
+          "block": "s268-b17",
+          "chars": [
+            0,
+            51
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b17",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_35.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 36,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_36",
+      "he": [
+        {
+          "block": "s268-b18",
+          "chars": [
+            0,
+            49
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b18",
+          "chars": [
+            0,
+            69
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_36.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 37,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_37",
+      "he": [
+        {
+          "block": "s268-b19",
+          "chars": [
+            0,
+            52
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b19",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_37.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 38,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_38",
+      "he": [
+        {
+          "block": "s268-b20",
+          "chars": [
+            0,
+            53
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b20",
+          "chars": [
+            0,
+            68
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_38.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 39,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_39",
+      "he": [
+        {
+          "block": "s268-b21",
+          "chars": [
+            0,
+            51
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b21",
+          "chars": [
+            0,
+            61
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_39.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 40,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_40",
+      "he": [
+        {
+          "block": "s268-b22",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s269-b22",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_40.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 41,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_41",
+      "he": [
+        {
+          "block": "s270-b1",
+          "chars": [
+            0,
+            59
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b1",
+          "chars": [
+            0,
+            75
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_41.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 42,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_42",
+      "he": [
+        {
+          "block": "s270-b2",
+          "chars": [
+            0,
+            49
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b2",
+          "chars": [
+            0,
+            66
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_42.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 43,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_43",
+      "he": [
+        {
+          "block": "s270-b3",
+          "chars": [
+            0,
+            54
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b3",
+          "chars": [
+            0,
+            61
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_43.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 44,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_44",
+      "he": [
+        {
+          "block": "s270-b4",
+          "chars": [
+            0,
+            55
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b4",
+          "chars": [
+            0,
+            70
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_44.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 45,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_45",
+      "he": [
+        {
+          "block": "s270-b5",
+          "chars": [
+            0,
+            52
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b5",
+          "chars": [
+            0,
+            65
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_45.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 46,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_46",
+      "he": [
+        {
+          "block": "s270-b6",
+          "chars": [
+            0,
+            54
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b6",
+          "chars": [
+            0,
+            76
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_46.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 47,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/refrain",
+      "he": [
+        {
+          "block": "s270-b7",
+          "chars": [
+            0,
+            77
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b7",
+          "chars": [
+            0,
+            83
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_47.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 48,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_48",
+      "he": [
+        {
+          "block": "s270-b8",
+          "chars": [
+            0,
+            51
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b8",
+          "chars": [
+            0,
+            50
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_48.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 49,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_49",
+      "he": [
+        {
+          "block": "s270-b9",
+          "chars": [
+            0,
+            52
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b9",
+          "chars": [
+            0,
+            48
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_49.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    },
+    {
+      "row": 50,
+      "identity": "urn:x-opensiddur:text:prayer:al_chet/verse_50",
+      "he": [
+        {
+          "block": "s270-b10",
+          "chars": [
+            0,
+            56
+          ]
+        }
+      ],
+      "en": [
+        {
+          "block": "s271-b10",
+          "chars": [
+            0,
+            76
+          ]
+        }
+      ],
+      "comparison_witness": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/silent_al_chet_50.xml",
+      "scope": "Contextual repetition; reference existing part, retain own words and pointing."
+    }
+  ],
+  "remaining_al_chet_refrain": {
+    "row": 62,
+    "identity": "urn:x-opensiddur:text:prayer:al_chet/refrain",
+    "he": {
+      "block": "s272-b1",
+      "chars": [
+        0,
+        77
+      ]
+    },
+    "en": {
+      "block": "s273-b1",
+      "chars": [
+        0,
+        82
+      ]
+    }
+  },
+  "source_extent_summary": {
+    "English and Hebrew role labels": "Hebrew locates speakers. English heading cues do not supply speaker words; carry alignment to English without inventing printed English role labels.",
+    "Al tira": "The initial two reader phrases and the congregational Hos 14:2 incipit are fragments, not complete Bible verses (first fragment has parallel possible sources).",
+    "Stanza and quote": "Close stanza/subverse milestones at the indicated bounds, preserving printed paragraphs independently. A verse citation overlay forms no extra source-text occurrence.",
+    "Named communities": "The Frankfurt rubric names additional communities without identifying them; expose the source wording in documentation and preserve existing local setting semantics."
+  }
+}

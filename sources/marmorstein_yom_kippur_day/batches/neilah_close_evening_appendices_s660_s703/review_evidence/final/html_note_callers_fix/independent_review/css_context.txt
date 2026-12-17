@@ -1,0 +1,75 @@
+
+.rubric { color: var(--accent); }
+/* A foreign-direction instruction wraps in its own paragraph, in source order.
+   Keep phrasing markup so its surrounding prayer/conditional scope stays intact. */
+.rubric-counterdirection {
+  display: block;
+  unicode-bidi: isolate;
+  text-align: start;
+  text-indent: 0;
+  max-inline-size: 100%;
+}
+
+/* Adjacent language labels are independent bidi runs, including their punctuation. */
+.rubric > .foreign { display: inline-block; unicode-bidi: isolate; }
+.rubric > .foreign + .foreign { margin-inline: 0.3em; }
+
+/* Inline text supplies line-breaking behavior; the native button is its hit area. */
+.note-anchor { position: relative; }
+.note-mark {
+  vertical-align: super;
+  line-height: 1;
+  color: var(--accent);
+  padding: 0 0.15em;
+}
+.note-ref {
+  position: absolute;
+  inset-inline: 0;
+  top: -0.5em;
+  height: 1em;
+  font: inherit;
+  line-height: 1;
+  color: transparent;
+  background: none;
+  border: 0;
+  padding: 0 0.15em;
+  cursor: pointer;
+}
+.note[popover] {
+  max-width: min(36rem, calc(100vw - 32px));
+  margin: auto;
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.note-number { padding-inline-end: 0.5em; color: var(--accent); }
+
+/* ── Parallel text ───────────────────────────────────────────────────── */
+
+/* The browser's own scroll anchoring is off. With rows laid out only as they are reached
+   (content-visibility below), it anchors on rows still taking their heights, and pulls the page
+   back as the reader scrolls on: scrolling down shows blank space and more to scroll. The book
+  padding: 0.6rem;
+  text-align: center;
+  color: var(--muted);
+  background: var(--panel);
+}
+
+@media print {
+  body { padding: 0; background: none; color: #000; }
+  .os-toolbar, .os-dialog, .note-ref, .note-mark, .os-viewer { display: none !important; }
+  body.os-viewing-vertical { margin-right: 0; }
+  body.os-viewing-horizontal { padding-bottom: 0; }
+  .os-viewing-vertical .par { grid-template-columns: 1fr 1fr; }
+  .par { content-visibility: visible; }
+}
+
+/* Recompute from inherited logical values instead of compounding physical em sizes.
+   The separate role family lets an explicit styles.*.font override script defaults. */
+:is(.os-book, .os-about), :is(.os-book, .os-about) :where(*) {
+  text-align: var(--os-role-align, var(--text-align));
+  font-family: var(--os-role-family, var(--os-script-family, var(--font-latin)));
+  font-size: calc(
+    var(--os-absolute-size,

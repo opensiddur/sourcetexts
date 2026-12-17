@@ -1,0 +1,83 @@
+
+# FULL function test_physical_maqaf_wraps_join_without_changing_scopes_or_source, original opensiddur/tests/importer/scan/test_authoring.py:227–247
+    def test_physical_maqaf_wraps_join_without_changing_scopes_or_source(self):
+        root = etree.fromstring(
+            f'<div xmlns="{a.TEI}" xmlns:j="{a.J}"><p>'
+            '<milestone unit="verse" corresp="urn:test:one"/>'
+            'עַל־\nפְּנֵי <seg source="urn:test:quotation">כָּל־ \n  '
+            'אָרֶץ</seg><pb facs="https://example.org/page" break="no"/>'
+            "<j:divineName>יְיָ</j:divineName>"
+            '<milestone unit="verse"/></p></div>'
+        )
+        before = etree.tostring(root)
+        out = etree.fromstring(a.normalized_xml(root).encode())
+        self.assertEqual(
+            "".join(out.find("{" + a.TEI + "}p").itertext()),
+            unicodedata.normalize("NFKD", "עַל־פְּנֵי כָּל־אָרֶץיְיָ"),
+        )
+        self.assertEqual(out.xpath("//@corresp"), ["urn:test:one"])
+        self.assertEqual(out.xpath("//@source"), ["urn:test:quotation"])
+        self.assertEqual(out.xpath("//@facs"), ["https://example.org/page"])
+        self.assertEqual(out.xpath("//@break"), ["no"])
+        self.assertEqual(etree.tostring(root), before)
+        self.assertEqual(len(out.findall(".//{" + a.J + "}divineName")), 1)
+
+# FULL function test_maqaf_context_crosses_inline_fields_but_not_notes_or_paragraphs, original opensiddur/tests/importer/scan/test_authoring.py:249–265
+    def test_maqaf_context_crosses_inline_fields_but_not_notes_or_paragraphs(self):
+        root = etree.fromstring(
+            f'<div xmlns="{a.TEI}"><p><seg>כָּל־</seg><note xml:id="n">'
+            "בתוך־\nהערה</note>\n  <seg>אָרֶץ</seg></p>"
+            "<p>שורה־</p><p>\n חדשה</p></div>"
+        )
+        before = etree.tostring(root)
+        out = etree.fromstring(a.normalized_xml(root).encode())
+        paragraphs = out.findall("{" + a.TEI + "}p")
+        note = paragraphs[0].find("{" + a.TEI + "}note")
+        self.assertEqual(note.text, "בתוך־הערה")
+        self.assertEqual(note.tail or "", "")
+        self.assertEqual(note.get(a.XML + "id"), "n")
+        self.assertEqual(paragraphs[0][0].text, "כָּל־")
+        self.assertEqual(paragraphs[0][-1].text, "אָרֶץ")
+        self.assertEqual(paragraphs[2].text, "\n חדשה")
+        self.assertEqual(etree.tostring(root), before)
+
+# FULL function test_inline_page_marker_retains_words_without_an_inserted_gap, original opensiddur/tests/importer/scan/test_authoring.py:267–275
+    def test_inline_page_marker_retains_words_without_an_inserted_gap(self):
+        root = etree.fromstring(
+            f'<div xmlns="{a.TEI}"><p><seg>עַל־</seg>'
+            '<seg><pb facs="https://example.org/2"/>\nפְּנֵי</seg></p></div>'
+        )
+        out = etree.fromstring(a.normalized_xml(root).encode())
+        paragraph = out.find("{" + a.TEI + "}p")
+        self.assertEqual("".join(paragraph.itertext()).strip(), "עַל־פְּנֵי")
+        self.assertEqual(out.xpath("//@facs"), ["https://example.org/2"])
+
+# FULL function test_authored_inline_spaces_survive_formatter_linebreaks, original opensiddur/tests/importer/scan/test_authoring.py:277–291
+    def test_authored_inline_spaces_survive_formatter_linebreaks(self):
+        for authored_space in ("", " ", "\t"):
+            with self.subTest(authored_space=repr(authored_space)):
+                root = etree.fromstring(
+                    f'<div xmlns="{a.TEI}"><p><seg>כָּל־{authored_space}</seg>'
+                    "<seg>אָרֶץ</seg></p></div>"
+                )
+                before = etree.tostring(root)
+                out = etree.fromstring(a.normalized_xml(root).encode())
+                paragraph = out.find("{" + a.TEI + "}p")
+                self.assertEqual(
+                    "".join(paragraph.itertext()).strip(),
+                    unicodedata.normalize("NFKD", "כָּל־" + authored_space + "אָרֶץ"),
+                )
+                self.assertEqual(etree.tostring(root), before)
+
+# FULL function test_root_tail_retains_serialized_escaping_and_terminal_newline, original opensiddur/tests/importer/scan/test_authoring.py:293–303
+    def test_root_tail_retains_serialized_escaping_and_terminal_newline(self):
+        root = self.parent()
+        root.text = "Alpha־\nBeta"
+        root.tail = "suffix & tail<"
+        before = etree.tostring(root, encoding="unicode", pretty_print=True)
+        self.assertEqual(
+            a.normalized_xml(root), before.replace("Alpha־\nBeta", "Alpha־Beta")
+        )
+        self.assertEqual(
+            etree.tostring(root, encoding="unicode", pretty_print=True), before
+        )

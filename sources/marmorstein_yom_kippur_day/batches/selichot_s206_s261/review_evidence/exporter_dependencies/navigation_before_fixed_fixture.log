@@ -1,0 +1,94 @@
+.                                                                      [100%]
+=================================== FAILURES ===================================
+_ TestReaderNavigation.test_opening_pair_nested_heading_and_body_link (width=1280) _
+
+self = <opensiddur.tests.exporter.test_reader_navigation.TestReaderNavigation testMethod=test_opening_pair_nested_heading_and_body_link>
+
+    def test_opening_pair_nested_heading_and_body_link(self):
+        filler = "<tei:p>Spacing words before the destination.</tei:p>" * 35
+        body = (
+            filler
+            + (
+                '<p:parallel><p:parallelItem role="primary" xml:lang="he">'
+                "<tei:div><tei:head>Primary opening</tei:head><tei:p>Opening words.</tei:p></tei:div>"
+                '</p:parallelItem><p:parallelItem role="parallel" xml:lang="en">'
+                "<tei:div><tei:head>Translated opening</tei:head><tei:p>Translated words.</tei:p></tei:div>"
+                "</p:parallelItem></p:parallel>"
+            )
+            + filler
+            + (
+                '<p:parallel><p:parallelItem role="primary" xml:lang="he"><tei:div>'
+                "<tei:head>Other opening</tei:head>"
+                + filler
+                + "<tei:div><tei:head>Nested target</tei:head><tei:p>Nested words.</tei:p></tei:div>"
+                "<tei:p>Body words.</tei:p></tei:div></p:parallelItem>"
+                '<p:parallelItem role="parallel" xml:lang="en"><tei:div>'
+                "<tei:head>Other translation</tei:head>"
+                + filler
+                + "<tei:p>Other words.</tei:p></tei:div></p:parallelItem></p:parallel>"
+            )
+            + filler
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            (base / "proj").mkdir()
+            (base / "proj/index.xml").write_text(INDEX)
+            source = base / "compiled.xml"
+            source.write_bytes(_compiled(body, lang="he"))
+            settings = base / "settings.yaml"
+            settings.write_text(
+                yaml.safe_dump(
+                    {
+                        "book": {"project": "proj", "file_name": "index.xml"},
+                        "distribution": {"notice": "none", "back_notice": "none"},
+                    }
+                )
+            )
+            page = build_book(source, settings, base)
+            # Deliberately different heading metrics expose the same clipping
+            # independently of which system fonts a test runner has installed.
+            page = page.replace(
+                "</head>",
+                "<style>.col-primary .head {margin-top:60px} .col-parallel .head {margin-top:0}</style></head>",
+            )
+            output = base / "book.html"
+            output.write_text(page.replace("</body>", SCRIPT + "</body>"))
+            for width in (390, 1280):
+                with self.subTest(width=width):
+                    result = subprocess.run(
+                        [
+                            CHROME,
+                            "--headless=new",
+                            "--no-sandbox",
+                            "--disable-gpu",
+                            "--disable-dev-shm-usage",
+                            f"--user-data-dir={base / str(width)}",
+                            f"--window-size={width},850",
+                            "--virtual-time-budget=7000",
+                            "--dump-dom",
+                            output.as_uri(),
+                        ],
+                        capture_output=True,
+                        text=True,
+                        timeout=45,
+                        check=True,
+                    )
+                    match = re.search(
+                        r'<pre id="navigation-proof">(.*?)</pre>', result.stdout
+                    )
+                    error = re.search(
+                        r'<pre id="navigation-error">(.*?)</pre>', result.stdout, re.S
+                    )
+                    self.assertIsNotNone(
+                        match,
+                        html.unescape(error[1]) if error else result.stderr[-2000:],
+                    )
+                    proof = json.loads(html.unescape(match[1]))
+                    for key, top in proof["opening"].items():
+>                       self.assertGreaterEqual(top, proof["toolbar"] - 1, (key, proof))
+E                       AssertionError: -8.84375 not greater than or equal to 49.78125 : ('parallel', {'opening': {'primary': 51.15625, 'parallel': -8.84375}, 'nested': 51.078125, 'body': 51.390625, 'toolbar': 50.78125})
+
+opensiddur/tests/exporter/test_reader_navigation.py:133: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(width=1280) opensiddur/tests/exporter/test_reader_navigation.py::TestReaderNavigation::test_opening_pair_nested_heading_and_body_link
+1 failed, 1 passed, 1 subtests passed in 0.99s

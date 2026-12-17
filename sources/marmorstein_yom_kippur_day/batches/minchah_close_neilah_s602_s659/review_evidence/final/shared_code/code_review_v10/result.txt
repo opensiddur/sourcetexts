@@ -1,0 +1,68 @@
+{
+  "status": "changes_required",
+  "scope": "All four V9 triggers are fixed in the listed snapshots. Static inspection found three additional cases affecting page provenance, note extent, and unrelated analyses. The grouped path uses the existing canonical wrapper renderer. The conditional fixture keeps the page, caption, and prayer inside the same condition in that order, so the false route displays none of them.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "effort": "medium",
+  "actual_model_if_exposed": null,
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 130,
+      "trigger": "In the fully called opening-caption regression, give the first seg source text before its nested pb and leave continuation words in the pb tail. The first pb in the row now marks a turn to the next page.",
+      "consequence": "The completed-row check copies that later page to the start of the row. The caption and the words before the original page turn acquire the next page's facsimile. Explicit selections validate the source page before caption insertion, but fully called rows skip that precheck.",
+      "recommendation": "Before inserting captions in a fully called scanned row, establish that the candidate page precedes its original words. Resume that page only when the inserted caption caused the ordering failure. Add a regression with source words on both sides of the page turn."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 344,
+      "trigger": "On the preserved-row path, put one retained line and one omitted line in an identified lg. Target the whole group from a standOff note using target=\"#group\" without targetEnd.",
+      "consequence": "The group ID survives, so the local-reference check passes. The extent check skips the single-target note, and removing the omitted line silently narrows the passage to which the note applies.",
+      "recommendation": "Before pruning, check whether an element targeted as a whole contains a discarded row. Reject a partially retained target or preserve its full extent. Cover the preserved-group case separately from repacking."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 339,
+      "trigger": "Use the V9 enclosing-lg repacking fixture with ana=\"urn:analysis:other\" on the group enclosing the retained line and no local reference to that group.",
+      "consequence": "Repacking copies the line attributes and children, then removes the original group. The derived row silently loses the unrelated group analysis. The role-token filter never sees it. The pure tree retains the annotation.",
+      "recommendation": "Preserve the annotated group around its corresponding retained content, or reject repacking when its analysis scope cannot be represented exactly. Assert both the derived annotation and unchanged source bytes."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V9_1",
+      "disposition": "Fixed for the reported repacking path. The preflight checks local references to discarded lg and nested div containers before reconstruction. The regression covers both tags and checks unchanged source bytes."
+    },
+    {
+      "finding": "V9_2",
+      "disposition": "Fixed. The prefix check includes the pb tail and rejects insertion of an opening caption after raw prayer words. The regression checks rejection and unchanged source bytes."
+    },
+    {
+      "finding": "V9_3",
+      "disposition": "Fixed for the reported nested opening page. Fully called scanned rows receiving an opening caption now run the completed-row check. The regression asserts an initial pb, exact caption and prayer text, and unchanged source bytes."
+    },
+    {
+      "finding": "V9_4",
+      "disposition": "Fixed. The grouped ownership map normalizes both the wrapper stem and expected URN. The main-stage regression covers identity-only and combined stem-and-identity respelling and compares rebuild bytes."
+    }
+  ],
+  "limitations": [
+    "Review used read-only static inspection of the listed snapshots. No code or tests were executed, no files were edited, and no network was used.",
+    "The manifest hashes were read but not independently recomputed. The exact runtime model identifier was unavailable."
+  ]
+}

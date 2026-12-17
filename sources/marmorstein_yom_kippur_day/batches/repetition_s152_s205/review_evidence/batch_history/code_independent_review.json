@@ -1,0 +1,46 @@
+{
+  "scope": "Independent review of batch renderer integration, reuse, per-printing scripture markup and synthetic tests. Includes coordinator-authorized fixes. Final edition source and XML are separate review scopes.",
+  "hashes": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "ea698847cabfc76c93360ddf590a4c1ce531b44b3f3fe60767fce66fd63326ed",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "54034104478c8eca89704af570daa57d6faa02ba0ed83e26f9a51690d76ee02c",
+    "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py": "0826685ad12f572c0cb4dc4d8dafd211b9e4741372b6701d3316a02e227de2e5",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "4ebb77bd4a94f0ea04b3a8c077121064e53871668c04190db55324e040ad3639",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py": "304ed485aabd5d9b866ce02986f751abd457ae8e15064e83d8299d4829285ff0",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_printed_reprises.py": "7eed078a34f4bbf090375ca011a64e4f3cf2f66182cb85966db924cc0d174f24",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py": "c88c3d51b355e5c91e6a8dcb762387d1f35f44e730c72468f35b56694a796fc6"
+  },
+  "findings": [
+    {
+      "severity": "rebuild regression",
+      "status": "fixed; synthetic regression and negative cases pass",
+      "reproducer": "reproduce_rebuild_isolation.py (saved original pre-fix reproducer)",
+      "details": "Earlier nishmat isolation rejects its own two full-verse providers after relocation on a second build. Only an approved, digest-verified subsequent recipe, byte-identical newly regenerated former witness and exact derived initial module at its recorded path now excuse a collision. Other projects, batches, files, edits and stale approvals remain guarded."
+    },
+    {
+      "severity": "CI lint",
+      "status": "fixed",
+      "details": "Ruff B007 unused caller-audit iteration variable."
+    }
+  ],
+  "implementation": [
+    "read-only preflight rebuilds reviewed wrappers and initial/caller selections from the approved later recipe before the earlier full-build stages can replace existing content; it writes no files.",
+    "When no subsequent recipe exists, the new hook leaves prior rendering and isolation rules unchanged. Default continuation has no document amender. The new service follows the previous repetition and uses the same source witness machinery.",
+    "Per-occurrence quotations are bounded via quotation_words. Source edition punctuation stays outside seg where specified. Chapter/verse numbers are stripped only in the selected local printed option. Existing unquoted options still use words.",
+    "Earlier and new documentary call sites each locally declare both inverse flags, and scopes close around the single transclusion. Direct canonical lookup retains the documentary choice."
+  ],
+  "tests": {
+    "command": "python -m pytest -q opensiddur/tests/importer/test_marmorstein_yom_kippur_day*.py opensiddur/tests/importer/test_marmorstein_source_encoding.py opensiddur/tests/common/test_text_encoding.py -p no:cacheprovider",
+    "result": "97 passed, 88 subtests passed",
+    "static": "Ruff check and format --check, all seven files pass.",
+    "negative_cases": [
+      "Edited regenerated earlier source",
+      "Edited moved initial XML",
+      "Edited canonical wrapper",
+      "Edited earlier caller",
+      "Unexpected third provider",
+      "Stale next recipe approval"
+    ],
+    "existing_corpus_check": "Regenerated prior silent_vetimlokh and silent_qadosh_attah with prior corrections and normalization; all four language/file serializations match stored snapshots byte-for-byte."
+  },
+  "limitation": "The regression exercises preflight and the earlier isolation stage against real synthetic XML files; it does not claim a complete real-edition two-pass build, source adjudication or final XML acceptance."
+}

@@ -1,0 +1,427 @@
+{
+  "status": "independent_structural_source_review_with_required_actions_not_batch_acceptance",
+  "reviewer": "GPT-6.2 Astra inherited parent model; reasoning setting inherited (not independently exposed)",
+  "scope": [
+    380,
+    429
+  ],
+  "inputs": [
+    {
+      "path": "/tmp/yk-day/musaf_s380_next/working_source_pages_v2.json",
+      "sha256": "3f356c2bd4aa0fd48c16e3cad3a646fe015ae5364ba8dfefd4b58dc51ed867a0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+      "sha256": "65f52d733bb66629479c11c72bf27351973dafc383ccfcdcff645f90dd728f47"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/features.yaml",
+      "sha256": "6ae792bc5488590e048c8b59948cd2591b3c7a704a8369450b832bb727b821af"
+    }
+  ],
+  "method": "Read every source block in working collection; inspect original full-page images for regional omissions, typography and endpoints. This is post-blind independent structural review, not a new blind reading, not code/export approval. Eight coordinator-listed pending human questions are left untouched.",
+  "image_checks": [
+    {
+      "scan": 390,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s390.jpg",
+      "sha256": "ee1cc0a915d563b88740fb24432aa365a0691e561e0b7ea635704de571f60cbb"
+    },
+    {
+      "scan": 392,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s392.jpg",
+      "sha256": "14146d561ea77cb6b359ed6755f240a0931d409877fa60e122e6baf65e74b174"
+    },
+    {
+      "scan": 412,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s412.jpg",
+      "sha256": "9f781d332231cd126e826552c7734c5b3e1e01877205f119133d2313079ce6c3"
+    },
+    {
+      "scan": 414,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s414.jpg",
+      "sha256": "de48042f563624c0632ff6804fc70c806220070ee41459fe941bcc5792de0301"
+    },
+    {
+      "scan": 416,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s416.jpg",
+      "sha256": "3a83cc2d12df3335e2f162e1c398b0476be9ab55f47370fdbf136a31a4f2e567"
+    },
+    {
+      "scan": 418,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s418.jpg",
+      "sha256": "ea4c412fbe9432c9a8f720b98982052a1a0cc6e8d5ab714f4714cacfbd1e2f12"
+    },
+    {
+      "scan": 424,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s424.jpg",
+      "sha256": "24752120a30c95f7fa6dcd75bc9e4c0a3284909c7c9afd93599fc8bdd5072876"
+    }
+  ],
+  "settings": {
+    "rite": "Use registered open opensiddur:rite binary features frankfurt_am_main and metz, already used by earlier recipes. Neither needs a new type. german alone does not establish a particular local omission.",
+    "calendar": "Use existing Shabbat date/day derivation. A decided true Shabbat passage prints without undecided brackets; false omits; unknown retains choice semantics.",
+    "recitation": "This is the repetition. Existing opensiddur:recitation/repetition and /silent can describe actual performer modes; quoted ancient priestly narration is not a global setting change.",
+    "unnamed_communities": "Several other communities and most communities identify no named local feature. Preserve their wording and represent an explicit locally labelled variant/optional selection; do not infer geographic membership or treat all non-Frankfurt rites identically.",
+    "role": "Exact ק׳, ח׳ and קו״ח labels are occurrence paratext, distinct from semantic voices. Do not duplicate labels from page-level metadata; inheritance can span unlabelled continuation."
+  },
+  "conditions": [
+    {
+      "id": "frankfurt_tussaggev",
+      "evidence": "s388_b29",
+      "omit": [
+        "s388_b30"
+      ],
+      "en": [
+        "s389_b4"
+      ],
+      "resume": "s390_b1",
+      "interpretation": "Frankfurt skips both Tussaggev and its following Kakhatuv/Zechariah quotation; resumes Uvekhen ten pachdekha. Keep condition at performance occurrence, not globally on pure reusable words.",
+      "confidence": "high from explicit wording"
+    },
+    {
+      "id": "shabbat_insertions",
+      "spans": [
+        {
+          "block": "s390_b7",
+          "words": "השבת הזה לקדשה ולמנוחה ואת יום"
+        },
+        {
+          "block": "s392_b1",
+          "words": "באהבה"
+        },
+        {
+          "block": "s392_b3",
+          "words": "השבת הזה ואת מוסף יום [צום]"
+        },
+        {
+          "block": "s392_b5",
+          "words": "entire Numbers 28:9–10 quotation; caption b4 belongs inside gate"
+        },
+        {
+          "block": "s394_b3",
+          "words": "entire Yismechu; caption b2 belongs inside gate"
+        }
+      ],
+      "interpretation": "Parenthetical השבת additions and explicitly captioned Sabbath quotation/Yismechu are conditional. באהבה in sanctification formula is the familiar same conditional insertion; verify against previously encoded same-edition Amidah before finalizing. Nested [צום] is a separately bracketed wording addition: do not mechanically make its scope identical to the outer Shabbat group.",
+      "confidence": "high for explicit Sabbath texts; verify local nested wording convention"
+    },
+    {
+      "id": "offering_variant",
+      "evidence": "s394_b1",
+      "interpretation": "נ״א ושעיר לכפר מלבד חטאת הכפרים replaces ושני שעירים לכפר. It is a signed textual alternative, not additional recitation and not an evidenced local rite assignment. Keep source main reading and anchored apparatus; no second reading appended to prayer words."
+    },
+    {
+      "id": "frankfurt_veneemar",
+      "evidence": "s396_b2",
+      "omit": [
+        "s396_b3"
+      ],
+      "en": [
+        "s397_b2"
+      ],
+      "resume": "s396_b4",
+      "interpretation": "Omit the two-colon Psalm69 verse introduced ונאמר in Frankfurt. Do not include preceding Exodus33:19 verse or following Ochilah in omission. Ark opening remains universal before Ochilah.",
+      "confidence": "high"
+    },
+    {
+      "id": "mareh_kohen_middle",
+      "evidence": [
+        "s414_b12",
+        "s414_b13",
+        "s414_b15"
+      ],
+      "omit_frankfurt": [
+        "s414_b14"
+      ],
+      "en": [
+        "s415_b8"
+      ],
+      "metz": "Explicit inclusion",
+      "resume": [
+        "s414_b16",
+        "s415_b10"
+      ],
+      "interpretation": "Opening four couplets b4–b11 universal; fifteen middle stanzas b14 conditionally omitted; final three b16–b21 and coda b22 universal. Unknown other communities require a labelled local omission choice. Caption בְמיץ says Metz, not Mainz.",
+      "confidence": "high from full-page typography and explicit restart"
+    },
+    {
+      "id": "ashrei_ayin_middle",
+      "evidence": [
+        "s416_b8",
+        "s416_b9"
+      ],
+      "omit_frankfurt": [
+        "s416_b10",
+        "s416_b11",
+        "s416_b12"
+      ],
+      "en": [
+        "s417_b3",
+        "s417_b4",
+        "s417_b5"
+      ],
+      "metz": "Explicit inclusion; b11 independently parenthesized subgroup remains optional rather than automatically forced by metz",
+      "resume": [
+        "s416_b13",
+        "s417_b6"
+      ],
+      "interpretation": "Initial three call/refrain pairs b2–b7 universal. Small type middle omitted in Frankfurt/several others. Final two call/refrain pairs universal. Preserve all three independent stanzas inside parenthesized b11 as a coherent optional group as printed.",
+      "confidence": "high"
+    },
+    {
+      "id": "most_communities_post_ashrei",
+      "evidence": [
+        "s416_b17",
+        "s417_b7"
+      ],
+      "omittable_disjoint_spans": [
+        [
+          "s416_b18",
+          "s418_b1",
+          "s418_b2",
+          "s418_b3"
+        ],
+        [
+          "s418_b5"
+        ]
+      ],
+      "en_disjoint_spans": [
+        [
+          "s417_b8",
+          "s419_b1",
+          "s419_b2",
+          "s419_b3"
+        ],
+        [
+          "s419_b5"
+        ]
+      ],
+      "universal_between": [
+        "s418_b4",
+        "s419_b4"
+      ],
+      "universal_after": [
+        "s418_b6",
+        "s418_b7",
+        "s418_b8",
+        "s418_b9",
+        "s418_b10",
+        "s419_b6",
+        "s419_b7"
+      ],
+      "interpretation": "Rule expressly says passages in small print. It governs a cross-page initial small-type block, then a second small-type block b5. Large b4 between them must survive omission. Do not use one contiguous conditional from b18 through b5, and do not forget b5. Use a single labelled optional custom setting at two disjoint occurrences. These are recited lament texts, not instructional prose.",
+      "confidence": "high from original full pages"
+    },
+    {
+      "id": "metz_gemalanu_entry",
+      "evidence": "s424_b25 star anchor immediately before s424_b8",
+      "omit_metz": [
+        "s424_b8",
+        "s424_b9",
+        "s424_b10",
+        "s424_b11",
+        "s424_b12",
+        "s424_b13"
+      ],
+      "en": "s425_b3 initial clauses through How can we answer Him from whom alone an answer comes.",
+      "resume": "s424_b14 / s425_b3 He has benefited us with good deeds",
+      "interpretation": "Metz starts at Gemalanu at this marked internal entry. The footnote anchor does not justify skipping preceding b2–b7 or any later poem. Move note to occurrence-specific condition and keep its original documentary wording/evidence; expanded sequence skips only obsolete directions.",
+      "confidence": "high from star location + exact footnote"
+    },
+    {
+      "id": "optional_year_petitions",
+      "span": [
+        "s412_b26"
+      ],
+      "en": "two corresponding petitions inside s413_b3",
+      "interpretation": "The two sentences שנה שתוליכנו קוממיות לארצנו and שנה שלא תפיל אשה את פרי בטנה are one parenthesized optional group. Original image shows opening parenthesis before its first שנה; working text currently retained only closing parenthesis. Fix literal evidence before encoding.",
+      "confidence": "high full source image"
+    }
+  ],
+  "non_conditions": [
+    {
+      "span": "s422_b15–s422_b21",
+      "reason": "Every אם is part of the prayer’s supplication/hypothesis. All lines are recited; do not turn them into JLPTEI recitation conditions."
+    },
+    {
+      "span": "s412_b13",
+      "reason": "אם שחונה is prayer wording within requested year, not a runtime weather branch."
+    },
+    {
+      "span": "s402_b3,s404_b4,s408_b4",
+      "reason": "וכך היה אומר introduces recited ancient priest confession text. Preserve the three differing confessors and full words at all three positions."
+    },
+    {
+      "span": "s406_b4,s406_b7,s408_b1",
+      "reason": "וכך היה מונה is recited enumeration. Preserve all three full counting sequences; do not deduplicate because repeated."
+    },
+    {
+      "span": "s402_b4+s404_b1; s404_b5+s406_b1; s408_b5+s408_b6",
+      "reason": "Three quoted response/conclusion cycles are recited narrative. Typography alone does not make them a modern bowing instruction or justify replacing words with an action note."
+    },
+    {
+      "span": "s412_b3–s414_b1",
+      "reason": "Priest festive-day narration, annual petitions and Sharon prayer remain recited text despite prose typography."
+    }
+  ],
+  "place_specific_actions": [
+    {
+      "at": "s382_b3",
+      "action": "Open Ark before Haochez; close after its complete final response at s384_b13, not at a physical page boundary."
+    },
+    {
+      "at": "s394_b4 and s394_b5",
+      "action": "Open at Aleinu; close at שלא שם חלקנו; open at ואנחנו כורעים. Retain source wording and bind interior action anchors to exact words. English prints only opening instruction; do not invent its absent translated internal cues."
+    },
+    {
+      "at": "s394_b6–b8",
+      "action": "Reader quietly recites b7 while congregation says Hu Eloheinu; then reader repeats Hu Eloheinu aloud through end of paragraph including Veyadata, per already-authorized edition rule. Exact small verb and rubric vowel questions remain pending. Treat the verse sequence as concurrent/quiet performance and do not lose the audible reprise."
+    },
+    {
+      "at": "s394_b9–b11",
+      "action": "Close Ark, reader chants Heyeh im pifiyyot. Preserve local role/rendition without polluting pure canonical words."
+    },
+    {
+      "at": "s396_b4–b7",
+      "action": "Open Ark for Ochilah and its three Scripture verses, close after them."
+    }
+  ],
+  "boundaries": [
+    [
+      "elekha_teluyot",
+      "s380_b2",
+      "s380_b14",
+      "Complete alphabetic poem followed by distinct Addir refrain b15. Confirm whether final common response b14 belongs whole poem range from established provider; do not mint second whole identity."
+    ],
+    [
+      "haochez_beyad_middat_mishpat",
+      "s382_b6",
+      "s384_b12",
+      "Complete doubled alphabetic work; preserve abbreviated refrain expansions via documentary choice, full expanded responses. Ark rubric excluded."
+    ],
+    [
+      "veeyzo_tehillah",
+      "s384_b16",
+      "s384_b37",
+      "Psalm150:6 b14 and caption b15 are outside core poem; 11 call-response strophes."
+    ],
+    [
+      "lekha_yaadir",
+      "s384_b40",
+      "s386_b17",
+      "Uvekhen ulekha hakol yaadiru b38 and caption b39 precede core; cross-page first response b45→386_b1 must stay continuous."
+    ],
+    [
+      "haechad_beolamo",
+      "s386_b20",
+      "s388_b4",
+      "Uvekhen neyached b18 and caption b19 precede; penultimate call b38 continues onto388_b1."
+    ],
+    [
+      "haomrim_echad",
+      "s388_b7",
+      "s388_b28",
+      "Shema b5 is introductory Bible; caption b6 excluded. Keep performer changes at b25–b26 exact."
+    ],
+    [
+      "ammitz_koach",
+      "s398_b3",
+      "s412_b2",
+      "Heading/caption398_b1–b2 outside core; final Ashrei haam belongs closing poem/narrative extent; next Veyom tov b3 begins separate narration."
+    ],
+    [
+      "mareh_kohen",
+      "s414_b2",
+      "s414_b22",
+      "Emet mah nehedar preface; alphabetic stanzas b4–21 and closing kol elleh b22. Can expose poem core distinct from preface/coda without dropping them."
+    ],
+    [
+      "ashrei_ayin",
+      "s416_b2",
+      "s416_b16",
+      "Alphabetic omission/optional middle retained in pure full source work."
+    ],
+    [
+      "umeet_chasarnu",
+      "s418_b12",
+      "s420_b3",
+      "Caption and Lev9:22 preceding excluded; reversed alphabet poem with final Adon bayit coda in b3."
+    ],
+    [
+      "umishacharav",
+      "s420_b5",
+      "s420_b12",
+      "Complete reversed alphabet core and Adon haqel ending."
+    ],
+    [
+      "umerov_avoneinu_taavat",
+      "s420_b14",
+      "s422_b3",
+      "Complete reversed alphabet to Bet/Gimel ending with separate following caption."
+    ],
+    [
+      "vehen_anu_attah",
+      "s422_b5",
+      "s422_b12",
+      "Complete coherent set of similes, one work."
+    ],
+    [
+      "veattah_eloheinu",
+      "s422_b14",
+      "s422_b21",
+      "Signed Veattah/Veattah variant apparatus; אם clauses all prayer text."
+    ],
+    [
+      "umerov_avoneinu_tainu",
+      "s424_b2",
+      "s424_b17",
+      "Do not split into new works at typography shifts or internal Metz start."
+    ],
+    [
+      "titten_acharit",
+      "s424_b20",
+      "s426_b2",
+      "Prefatory Eloheinu b19 kept but canonical core can start20; poem spans page."
+    ],
+    [
+      "al_taas_immannu_kalah",
+      "s426_b5",
+      "s426_b11",
+      "Prefatory Eloheinu b4 distinct; ATBSh caption b3 distinct."
+    ],
+    [
+      "tomar_limchot",
+      "s426_b14",
+      "s426_b20",
+      "Prefatory Eloheinu b13 distinct; caption b12 distinct."
+    ],
+    [
+      "orekha_tazriach",
+      "s426_b23",
+      "s428_b3",
+      "Prefatory Eloheinu b22 distinct; caption b21 distinct."
+    ],
+    [
+      "ofel_almanah",
+      "s428_b6",
+      "s428_b27",
+      "Prefatory Eloheinu b5 and disputed caption b4 distinct; Isaiah56:7 quotation b28 separate coda, Selichot instruction b29 separate occurrence rubric."
+    ]
+  ],
+  "required_actions": [
+    "Close eight pending human readings without inferring answers from this report.",
+    "Correct the stale Mainz hypothesis in boundary_survey_draft.json to Metz.",
+    "Represent the two disjoint most-communities omission spans; test universal b4 survives both modes.",
+    "Restore s412_b26 opening-parenthesis evidence and expose one optional group.",
+    "Audit every literal role prefix against actual lexical offset; block kind call/response is not a sufficient role declaration.",
+    "Keep each work continuous and contextual condition/caption out of substitutable canonical work scope.",
+    "Verify paired English spans by meaning; source physical page end is not bilingual row endpoint.",
+    "After encoding, independently test local settings true/false/undefined, conflicting local rites labelled, role attachment and repetition extents in actual compiled PDF+HTML."
+  ],
+  "limitations": [
+    "This report verifies structural interpretation of source, not a complete fine-mark transcription review.",
+    "No candidate XML or settings recipe was supplied, therefore this is not guideline-adherence approval of actual encoding.",
+    "No final PDF/HTML exists for these new leaves; presentation acceptance remains outstanding.",
+    "Exact canonical naming/identity decisions still require provider/registry audit beyond this review."
+  ]
+}

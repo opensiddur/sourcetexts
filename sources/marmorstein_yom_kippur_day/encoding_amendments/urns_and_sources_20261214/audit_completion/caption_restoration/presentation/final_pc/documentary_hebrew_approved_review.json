@@ -1,0 +1,45 @@
+{
+  "status": "accepted",
+  "scope": "Final follow-up for the documentary_hebrew profile only. I read the earlier review (documentary_hebrew_first_review.json, status rejected, 63 images), the carryforward manifest and hayom_source_condition_disposition.json. I then read all 10 fresh PNGs natively: chosen_hayom true/false at 1280 and 390, optional_contents true/false at 1280 and 390, and visible_prelude at 1280 and 390. The 55 carried images (HTML at 1280 and 390, the popups, and PDF pages 1–19) were not reread. For those I rely only on the positive presentation findings the earlier review already recorded. The earlier overall rejection stays on record and is not relabeled. This acceptance covers only the two earlier blocks and the fresh captures.",
+  "images_read_count": 10,
+  "findings": [
+    {
+      "severity": "resolved (prior blocking #1: conditional row)",
+      "png": "chosen_hayom_documentary_hebrew_false_1280.png; chosen_hayom_documentary_hebrew_false_390.png; chosen_hayom_documentary_hebrew_true_1280.png; chosen_hayom_documentary_hebrew_true_390.png",
+      "issue": "The disposition file shows that in the source (neilah_service.xml in both the HE and EN witnesses), row_1 is wrapped in conditional daytime_neilah_128 (az_lifnot_erev=false) and row_2 in daytime_neilah_129 (az_lifnot_erev=true). The two rows are alternatives, not a fixed call plus a response. The earlier blocker assumed row 2 had to appear in the false route, and that assumption was wrong. The renders match the source: false shows only 'חז״ק *)הַיּוֹם יִפְנֶה. הַשֶּׁמֶשׁ יָבֹא וְיִפְנֶה. נָבוֹאָה שְׁעָרֶיךָ:', and true shows only 'קו״ח הַיּוֹם יִפְנֶה…'. Each route shows exactly one Hebrew Hayom row at both widths. The earlier default renders showed both rows because the default/unknown route displays both undecided alternatives, which is expected. No production condition changed."
+    },
+    {
+      "severity": "resolved (prior blocking #2: capture gap)",
+      "png": "chosen_hayom_documentary_hebrew_true_1280.png; chosen_hayom_documentary_hebrew_true_390.png; visible_prelude_documentary_hebrew_1280.png; visible_prelude_documentary_hebrew_390.png",
+      "issue": "The new true screenshots now reach the Hayom area instead of stopping at the top of the book. visible_prelude shows the section heading 'Optional prelude and Hayom Yifneh actual service slice' and the caption 'In some communities the following is recited before היום יפנה.', followed by אז לפנות ערב through כרענו קומה. chosen_hayom_true picks up at נגד קריאתנו and runs through קדמו ברחש, the קו״ח row and the colophon. The two captures overlap at both widths, so the whole prelude and the chosen row are covered with no gap. As expected for true, the *) marker is absent, and so is the חז״ק first-row alternative."
+    },
+    {
+      "severity": "pass",
+      "png": "chosen_hayom_documentary_hebrew_false_1280.png; chosen_hayom_documentary_hebrew_false_390.png",
+      "issue": "In the false route, the section heading is followed directly by the single חז״ק row. There is no prelude caption and no prelude lines. The *) is present as plain text in the same dark text color, right after the bold חז״ק caption and before הַיּוֹם. It is not underlined or link-colored, and there is no new hyperlink. The ↗ action marker is kept at the start edge. Nothing is clipped at 390, and RTL alignment is correct. The colophon follows."
+    },
+    {
+      "severity": "pass",
+      "png": "chosen_hayom_documentary_hebrew_true_1280.png; chosen_hayom_documentary_hebrew_true_390.png",
+      "issue": "The true route uses the approved קו״ח caption, shown as a colored role label ahead of the Hayom text. The prelude lines are right-aligned and nothing is clipped at 390. The prelude's ↗ marker is kept. As the earlier review already noted (non-blocking), it lines up with the 'לְעֵת צִלְלֵי עֶרֶב, שִׂיחֵנוּ / לְךָ יֶעֱרַב…' line break, and no text is lost."
+    },
+    {
+      "severity": "pass",
+      "png": "optional_contents_documentary_hebrew_false_1280.png; optional_contents_documentary_hebrew_false_390.png; optional_contents_documentary_hebrew_true_1280.png; optional_contents_documentary_hebrew_true_390.png",
+      "issue": "The Contents dialog shows the same 15 entries in both routes, including יחוד השם and 'Optional prelude and Hayom Yifneh actual service slice'. It is not clipped at 390, where entry 15 wraps cleanly, and both × and Close are visible. The page behind the dialog now shows the route difference: in false, the section heading is followed directly by the חז״ק *) row; in true, it is followed by the 'In some communities…' caption and the start of the prelude. The earlier non-blocking evidence gap is closed."
+    },
+    {
+      "severity": "pass",
+      "png": "all 10 fresh PNGs",
+      "issue": "Viewport check: the 1280 captures are 1280px wide and the 390 captures are 390px wide. The sticky Contents/Settings header covers only content above the target region. Every target area (section heading, chosen row, prelude, colophon start) is fully inside the frame. English rubrics in the Hebrew witness ('In Frankfurt a. M.…', 'Then the Holy Ark is closed…', 'Read. and cong') still read correctly with embedded Hebrew. As instructed, no bare English 'Priests' label is required from this Hebrew-only profile."
+    }
+  ],
+  "limitations": [
+    "The overall rejection in documentary_hebrew_first_review.json is preserved and not relabeled. This acceptance covers the follow-up scope only: the two prior blocks and the 10 fresh captures.",
+    "The 55 carried images were not reread. Only their earlier positive presentation findings are relied on, based on the manifest's byte-identity and earlier-read claims, which I did not recompute.",
+    "No PDF was regenerated for the true/false routes. The carried PDF shows the default route, which displays both alternatives.",
+    "The source conditions (daytime_neilah_128 and daytime_neilah_129) are accepted as quoted in the disposition JSON. I did not open neilah_service.xml or retranscribe it. The instant-scroll scrollY assertions are not shown in the images, so I judged positioning only from what is visible.",
+    "No claim is made that all 142 XMLs were visually sampled. The independent static proof is separate.",
+    "Not checked: whether the true-route קו״ח row has its own action marker apart from the prelude block's marker. No ↗ appears next to that row line itself."
+  ]
+}

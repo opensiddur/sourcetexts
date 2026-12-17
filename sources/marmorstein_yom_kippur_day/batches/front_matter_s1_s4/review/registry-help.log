@@ -1,0 +1,21 @@
+usage: urn_registry.py [-h] [--registry REGISTRY] [--check] [--no-refdb]
+                       [--no-projects] [--project-directory PROJECT_DIRECTORY]
+                       [--reference-db REFERENCE_DB]
+
+Validate the canonical URN registry: grammar, parentage, alias resolution, and
+agreement with what projects actually emit.
+
+options:
+  -h, --help            show this help message and exit
+  --registry REGISTRY   Registry directory (default:
+                        /home/efeins/.codex/worktrees/marmorstein-yom-kippur-
+                        day-processor/master/specs/urn_registry).
+  --check               Exit non-zero if anything is wrong. For CI.
+  --no-refdb            Skip the cross-check against the reference database.
+  --no-projects         Skip the contributor cross-check against the projects.
+  --project-directory PROJECT_DIRECTORY
+                        Base project directory (defaults to the repo's
+                        project/).
+  --reference-db REFERENCE_DB
+                        Path to reference.db (defaults to the repo's
+                        database/reference.db).

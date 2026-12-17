@@ -1,0 +1,95 @@
+{
+  "status": "changes_required_actual_Aseh_range_truncation",
+  "scope": "Independent frozen Candidate C XML/range/conditional QA; no PDF/HTML or whole-batch/source acceptance. Private SQLite only. Frozen inputs untouched.",
+  "bindings": {
+    "original_QA_script": "77cce506b5bc75d06c77aa8a2cc7cfc1a2cc690db5ef271853474529320723d1",
+    "original_raw_report": "60bb327e28c205a053884bebd34aa5f9b5d58ee7748d4aba09f5c76ce7695fcd",
+    "frozen_manifest": "6897532c21ec6af63f4bf0c1d04196f939a3608cc7f12dfbcfcf8f2517471551",
+    "recipe": "482d72314c256221cb9e1ec5880e29d16c3db18d1e443bbd5272a1401e87e84e",
+    "human_decisions": "260b9a0d90da979411b88db55aa6f24ca7ef0a22be3a7a3c6cd04694a39d7226",
+    "synthetic_remedy_script": "81e807c528fd815693293db6684569cc448b3c792f583b5998b14500ebcfc20c",
+    "synthetic_remedy_report": "1c145ff014c5daeceddc3cf0904257ce03c43ecfe2bd0d1659a01a596f9f04e8",
+    "supplemental_harness_checks.py": "0086be786875c95d0512e0a74ba416ad506c82b68eed951715ddac8ff6326121",
+    "supplemental_harness_checks_report.json": "83aa2bfa76410ee00e6b0f8c730642d2cb408bb8a1103cf084eeb8987f6ab174"
+  },
+  "actual_defect": {
+    "severity": "high",
+    "identity_HE_EN": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/aseh_immanu_opening/1/part_1",
+    "outer_stanza": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/selichot_occurrences/aseh_immanu_opening/stanza_1",
+    "actual_range_words": "",
+    "expected_by_language": {
+      "he": "עֲשֵׂה עִמָּֽנוּ כְּמוֹ שֶׁהִבְטַחְתָּֽנוּ. וְאַף גַּם זֹאת בִּהְיוֹתָם בְּאֶֽרֶץ אֹיְבֵיהֶם לֹא מְאַסְתִּים וְלֹא גְעַלְתִּים לְכַלֹּתָם לְהָפֵר בְּרִיתִי אִתָּם כִּי אֲנִי יְיָ אֱלֹהֵיהֶם׃",
+      "en": "Do with us just as Thou hast promised us: And nevertheless when they are in the land of their enemies, I will not reject them neither will I abhor them to destroy them or to break my covenant with them, for I am the Lord, their God."
+    },
+    "effect": "Aseh introduction and complete printed Lev26:44 are omitted in every one of81actual condition combinations in each language. Whole source file remains correct, so only actual resolved service/stanza range QA catches it.",
+    "cause": "The inserted milestone unit=phrase with existing shallow Metsudah identity terminates outer local prayer-part/stanza via fallback range-depth logic before any spoken text.",
+    "route_failures": 162,
+    "route_failures_exactly_equal_this_omission": 162,
+    "remedy_assessment": "Replace only this nonrepeated bounded prayer-opening phrase milestone pair with meaningful tei:seg/@corresp around exact introduction. Keep known outer stanza/prayer-part and bounded Bible milestones; no exporter containment extension needed. Synthetic nested source proves part/stanza retain intro+quote, phrase selects intro only, Bible context selects quote only, next unrelated stanza excluded, source facs order retained."
+  },
+  "completed_checks": {
+    "range_comparisons": 2007,
+    "route_combinations_per_language": 81,
+    "route_compilations": 162,
+    "all_individual_check_counts": {
+      "frozen_input_hashes": 1,
+      "unique_provider": 3029,
+      "conditional_stack_restored": 3029,
+      "service_part_words": 981,
+      "service_part_facs": 981,
+      "service_role": 648,
+      "actual_service_call_order": 2,
+      "whole_source_words": 117,
+      "whole_source_facs": 117,
+      "outer_stanza_words": 909,
+      "outer_stanza_facs": 909,
+      "absent_English_not_created": 13,
+      "bounded_Bible_words": 852,
+      "Bible_attribution": 852,
+      "conditional_route_words": 162,
+      "decided_source_label_scope": 2430,
+      "weekday_ElMelekh_cue_survives": 54,
+      "standalone_vidui7_ungated": 6,
+      "vidui15_unknown_alternatives_marked": 2,
+      "Af_initial_reader": 1,
+      "Af_midpoint_K_present": 1,
+      "accepted205_missing": 1,
+      "accepted205_controlled_changes": 1,
+      "exactly_one_new_morning_append": 2,
+      "morning_change_only_append": 2,
+      "inputs_unchanged_after_QA": 1
+    },
+    "part_words_failures": 2,
+    "stanza_words_failures": 2,
+    "whole_source_failures": 0,
+    "facs_failures": 0,
+    "bounded_Bible_failures": 0,
+    "other_true_defects": "None detected outside Aseh omission by corrected checks below.",
+    "all162route_expected_actual_after_restoring_Aseh_match": true,
+    "baseline_preservation": "Accepted205 manifest: only two morning_prayers_service.xml changed, no missing files; removing exactly one added Selichot call reproduces prior morning XML. Checks passed.",
+    "absent_English": "All Hebrew-only units lack generated English counterparts; checks passed.",
+    "standalone_vidui": "vidui7 ungated across Frankfurt true/false/unknown; vidui15 alternatives retain unknown j:conditional markers; checks passed.",
+    "source_labels": "All decided conditional label scope checks passed across162routes; remaining marked scope features were unknown."
+  },
+  "harness_corrections_transparent": [
+    {
+      "raw_failing_check": "Af_initial_reader",
+      "count": 1,
+      "why_not_production_defect": "Initial harness incorrectly required ana=role/reader over whole merged row. Frozen reviewed design is reader_then_congregation, with leading H and source midpoint K. Supplemental direct assertions all passed.",
+      "corrected_checks": {
+        "sequential_role_correct": true,
+        "one_leading_H": true,
+        "one_midpoint_K": true,
+        "midpoint_before_response": true
+      }
+    },
+    {
+      "raw_failing_check": "weekday_ElMelekh_cue_survives",
+      "count": 27,
+      "why_not_production_defect": "These are EN-only assertions: frozen English intentionally omits Hebrew linkage/reprise cues. Every HE weekday case retains cue. English absence is required, not a lost cue.",
+      "English_fabricated_cues": 0,
+      "HE_weekday_checks_passed": 27
+    }
+  ],
+  "remaining_gate": "Repair Aseh in a newly generated candidate and rerun actual part/stanza/service conditional checks against its frozen bytes. Candidate C cannot be accepted unchanged."
+}

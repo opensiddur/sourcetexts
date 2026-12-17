@@ -1,0 +1,214 @@
+{
+  "status": "APPROVED_BOUNDED_SIX_CAPTION_SCOPE_CONTRACTS",
+  "reviewer": "Independent Codex agent /root/f3_hebrew_html; exact runtime model/effort unavailable. Source590 fresh dedicated Claude actualmodel/medium trace bound separately.",
+  "no_production_edits": true,
+  "scope": "Six previously held description notes, current source images and actual XML verified. No source reading question remains.",
+  "existing_ids_reviewed": {
+    "urn:x-opensiddur:instruction:role/reader_then_congregation": {
+      "urn": "urn:x-opensiddur:instruction:role/reader_then_congregation",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Reader then congregation"
+    },
+    "urn:x-opensiddur:instruction:role/congregation_then_reader": {
+      "urn": "urn:x-opensiddur:instruction:role/congregation_then_reader",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Congregation then reader"
+    },
+    "urn:x-opensiddur:instruction:role/reader/prompts": {
+      "urn": "urn:x-opensiddur:instruction:role/reader/prompts",
+      "status": "canonical",
+      "parent": "urn:x-opensiddur:instruction:role/reader",
+      "label_en": "Reader prompts",
+      "note": "Composite speaker/action instruction: the reader calls out or prompts the following words. Distinct from merely attributing the words to the reader, and from the reader replacing absent priests."
+    },
+    "urn:x-opensiddur:instruction:role/reader_and_congregation": {
+      "urn": "urn:x-opensiddur:instruction:role/reader_and_congregation",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Reader and congregation",
+      "note": "Joint participation by the reader and congregation. The order of the two participants in a source label does not specify sequential recitation or create another role; preserve the source abbreviation and expansion in each witness."
+    },
+    "urn:x-opensiddur:instruction:role/kohanim": {
+      "urn": "urn:x-opensiddur:instruction:role/kohanim",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Kohanim"
+    },
+    "urn:x-opensiddur:instruction:role/congregation": {
+      "urn": "urn:x-opensiddur:instruction:role/congregation",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Congregation"
+    },
+    "urn:x-opensiddur:instruction:role/reader": {
+      "urn": "urn:x-opensiddur:instruction:role/reader",
+      "parent": "urn:x-opensiddur:instruction:role",
+      "status": "canonical",
+      "label_en": "Reader"
+    }
+  },
+  "decisions": [
+    {
+      "inventory_ordinal": 254,
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_repetition_elohim_al_domi_ledami_service_rows.xml",
+      "file_sha256": "9797205c613e3a4e92f74331b42dbdc5be9a0b2b745e745dd8f4c80be4e9eb29",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[19]/tei:l/tei:note",
+      "before_node_c14n_sha256": "1e2f648d92d91c29cab5eaace95800fdae7f766356a1cb2fa3105f55449c55f0",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n589.jpg\">קר״ח</tei:note>",
+      "decision": "CORRECT_TRANSCRIPTION_AND_RESTORE_EXISTING_JOINT_ROLE",
+      "rationale": "Fresh isolated Claude Opus5.5 medium image reading confidently קו״ח; source print is correct. Correct XML transcription literally, no sic/corr. User/current guide defines this shared joint abbreviation.",
+      "operations": [
+        {
+          "kind": "set_text",
+          "before": "קר״ח",
+          "after": "קו״ח"
+        },
+        {
+          "kind": "set_attribute",
+          "name": "corresp",
+          "before": null,
+          "after": "urn:x-opensiddur:instruction:role/reader_and_congregation"
+        }
+      ],
+      "after_note_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n589.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_and_congregation\">קו״ח</tei:note>",
+      "dedicated_reading": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_dedicated_review.json"
+    },
+    {
+      "inventory_ordinal": 379,
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_addir_venaor_service_rows.xml",
+      "file_sha256": "51edcd4a5ecbe7f6cfb90cedb68bd1649ead38ca617e728bccbc1afbeb4f1bb4",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:lg[1]/tei:l/tei:note[2]",
+      "before_node_c14n_sha256": "af281e50b8b9a7961a306dff5eed5797624550225dae38bafb8d873e0de64174",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n489.jpg\">חזן\nקהל</tei:note>",
+      "decision": "RESTORE_EXISTING_SEQUENTIAL_ROLE",
+      "rationale": "Actual source490 shows reader heading over right stanza column and congregation heading over left MiElKamokha response column. Current linear row orders reader clause then response. Existing reader_then_congregation captures sequence, not simultaneous joint role; no new ID or words/notes movement needed.",
+      "operations": [
+        {
+          "kind": "set_attribute",
+          "name": "corresp",
+          "before": null,
+          "after": "urn:x-opensiddur:instruction:role/reader_then_congregation"
+        }
+      ],
+      "after_note_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n489.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_then_congregation\">חזן\nקהל</tei:note>"
+    },
+    {
+      "inventory_ordinal": 381,
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_kohanim_responses_service_rows.xml",
+      "file_sha256": "a0d5885b6862045b3f11cc73711965000b2a98828ccf838540d29befaf13d6e6",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:p/tei:note",
+      "before_node_c14n_sha256": "d1a916501489c329c24ee62973a9af3dbfe8f7086e9af67de30cc51335b885a3",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n495.jpg\">הש״ץ מקרא.\nהקהל אומר.</tei:note>",
+      "decision": "SPLIT_EXACT_TWO_CLAUSE_CAPTION_WITH_EXISTING_ROLES",
+      "rationale": "Actual Hebrew496 says reader prompts, congregation says; generic reader_then_congregation would discard prompting action. Existing reader/prompts plus congregation on two exact clauses preserves it.",
+      "operations": [
+        {
+          "kind": "replace_note_with_two_adjacent_notes",
+          "split_original_text_at": "\n",
+          "first_corresp": "urn:x-opensiddur:instruction:role/reader/prompts",
+          "second_corresp": "urn:x-opensiddur:instruction:role/congregation",
+          "preserve_original_separator_as_first_note_tail": true,
+          "first_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n495.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader/prompts\">הש״ץ מקרא.</tei:note>\n",
+          "second_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n495.jpg\" corresp=\"urn:x-opensiddur:instruction:role/congregation\">הקהל אומר.</tei:note>",
+          "all_other_note_attrs_retained": true
+        }
+      ],
+      "after_note_xml": null,
+      "hypothetical_visible_text_exact": true
+    },
+    {
+      "inventory_ordinal": 553,
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_hayom_yifneh_service_rows.xml",
+      "file_sha256": "9f2de8054db0caf74addb583a23a15acd9039964e268cd1c5cac47886cf4952e",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:div/tei:lg/tei:l/tei:note",
+      "before_node_c14n_sha256": "bf080f111e5d9d89568fd4a2cd342887350606007c8be3674031279ccf7b44bb",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n651.jpg\"><tei:choice><tei:abbr>חו״ק</tei:abbr><tei:expan>חזן וקהל</tei:expan></tei:choice> *)</tei:note>",
+      "decision": "BOUND_ROLE_TO_CAPTION_AND_KEEP_CALLER_OUTSIDE",
+      "rationale": "Speaker abbreviation/expansion is reusable joint role; *) belongs to source footnote referring to optional AzLifnotErev prelude. Excluding marker from role note prevents cross-edition role substitution swallowing navigation. Keep literal marker as adjacent ref to existing edition-qualified row containing footnote instruction; no new text identity.",
+      "operations": [
+        {
+          "kind": "replace_note_with_role_note_and_adjacent_ref",
+          "role_note_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n651.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_and_congregation\"><tei:choice><tei:abbr>חו״ק</tei:abbr><tei:expan>חזן וקהל</tei:expan></tei:choice></tei:note> ",
+          "adjacent_ref_xml": "<ns0:ref xmlns:ns0=\"http://www.tei-c.org/ns/1.0\" target=\"urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/rows/neilah_az_lifnot_erev/row_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he\">*)</ns0:ref>",
+          "preserves_exact_original_visible_caption_and_caller_text": true,
+          "target_is_existing_navigation_scope_not_new_identity": true
+        }
+      ],
+      "after_note_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n651.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader_and_congregation\"><tei:choice><tei:abbr>חו״ק</tei:abbr><tei:expan>חזן וקהל</tei:expan></tei:choice></tei:note> ",
+      "actual_footnote": {
+        "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/neilah_az_lifnot_erev_service_rows.xml",
+        "sha256": "f8ee59abc38cdecf4bddd9579a18232b746faf44e94e49d3c8dfa6669db16da0",
+        "row_xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]",
+        "instruction_xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:div/tei:lg/tei:l/tei:note",
+        "instruction_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"instruction\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n651.jpg\">In some communities the following is recited before <tei:foreign xml:lang=\"he\">היום יפנה</tei:foreign>.</tei:note>",
+        "current_explicit_backlink": false,
+        "current_representation": "Printed source652 lower-page footnote already expanded as optional AzLifnotErev prelude; original *) remains unlinked in HayomYifneh speaker note.",
+        "navigation_target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/rows/neilah_az_lifnot_erev/row_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he"
+      },
+      "hypothetical_visible_text_exact": true
+    },
+    {
+      "inventory_ordinal": 616,
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repetition_opening_service.xml",
+      "file_sha256": "122cce1b593df9620323d89d3b2213716d98d7a5a5686da476eb3790e8c950aa",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[19]/tei:lg/tei:l[1]/tei:note[1]",
+      "before_node_c14n_sha256": "8f1fdce8e0dca845657f43acd860a1827562c27d0964386fc29891a24961db22",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n117.jpg\">ע״ס א״ב כפול. זה אומר החזן כולו בנגון אאפיד.</tei:note>\n                ",
+      "decision": "RETAIN_NONROLE_COMPOSITION_AND_TUNE_NOTE_UNCHANGED",
+      "rationale": "Whole note begins doubled-acrostic attribution and gives particular full-performance/tune direction. Already separate immediately following חזן note has canonical reader corresp. Adding a role to attribution would permit wholesale replacement of metre/tune metadata and duplicate role. Keep note literal/nonrole and keep existing reader caption.",
+      "operations": [],
+      "after_note_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n117.jpg\">ע״ס א״ב כפול. זה אומר החזן כולו בנגון אאפיד.</tei:note>\n                ",
+      "next_caption": {
+        "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[19]/tei:lg/tei:l[1]/tei:note[2]",
+        "node_c14n_sha256": "4509a4b26b8e4d5ea42fa97e7d16b51f02bd8413f62a8733525f0b5690187f8a",
+        "xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"he\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n117.jpg\" corresp=\"urn:x-opensiddur:instruction:role/reader\">חזן</tei:note>\n                "
+      }
+    },
+    {
+      "inventory_ordinal": 664,
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_kohanim_responses_service_rows.xml",
+      "file_sha256": "1ebd545ce1b543007de4e190bea4234c9cfb6469477bed5d6696b2e6ebeec364",
+      "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:div/tei:div[1]/tei:p/tei:note",
+      "before_node_c14n_sha256": "c899036125fca846d711ed63188601c8517345465849abef786db8cf81570609",
+      "before_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\" type=\"description\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n496.jpg\">Priests:\nCongregation:</tei:note>",
+      "decision": "SPLIT_EXACT_TWO_CLAUSE_CAPTION_WITH_EXISTING_ROLES",
+      "rationale": "Actual English497 explicitly labels Priests and Congregation, unlike Hebrew reader-prompts caption. Keep this witness difference. Existing kohanim plus congregation on two exact labels avoids inventing or asserting a simultaneous joint identity.",
+      "operations": [
+        {
+          "kind": "replace_note_with_two_adjacent_notes",
+          "split_original_text_at": "\n",
+          "first_corresp": "urn:x-opensiddur:instruction:role/kohanim",
+          "second_corresp": "urn:x-opensiddur:instruction:role/congregation",
+          "preserve_original_separator_as_first_note_tail": true,
+          "first_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n496.jpg\" corresp=\"urn:x-opensiddur:instruction:role/kohanim\">Priests:</tei:note>\n",
+          "second_xml": "<tei:note xmlns:tei=\"http://www.tei-c.org/ns/1.0\" type=\"description\" xml:lang=\"en\" facs=\"https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n496.jpg\" corresp=\"urn:x-opensiddur:instruction:role/congregation\">Congregation:</tei:note>",
+          "all_other_note_attrs_retained": true
+        }
+      ],
+      "after_note_xml": null,
+      "hypothetical_visible_text_exact": true
+    }
+  ],
+  "new_instruction_ids_required": [],
+  "genuinely_unsettled_source_cases": [],
+  "remaining_gates": [
+    "Validate resulting wholeXML and exact current before/after hashes",
+    "Verify split captions remain at actual two-part performance occurrence, genuine HE/EN role difference retained",
+    "Exercise cross-edition instruction substitution: *) link survives while caption changes",
+    "Check actual final PDF/HTML caption order, footnote link and optional-prelude navigation"
+  ],
+  "bindings": {
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/missing_caption_review.json": "b3ae141cbdc7b97e2f5edc03b923fcac320e7ac88aae6b8c170db0c912b5c489",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_dedicated_review.json": "627f7fd8be34a63372bf55377d999b13347d54c767b214e6f191faf2db14ac1c",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/review_scope_followups.py": "63fcef617133c7c5bbe2c64721e82a20db538106fb4cfb7d8c4b0a9fd7ea47cc",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/instruction.jsonl": "f282a60493949f237a2a5d74b136664ecffb035793736405d8ab781ce448c636",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "015fa3f85f37fda648cf3f91fbf7b87d4d703f0919e8f37002f8e22b52a9face",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s490.jpg": "ba09092fb5fb6d889df8f5b87c68c064647bcc2c53f0c4d93a28ab65c3b72c1e",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s496.jpg": "af79ebe705bb0f139916a7b0360c2cd91cbb898b7c004608a7e60b5328c7bc0c",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s497.jpg": "8e4919e33907304fd3f27ea82e221c94daff4def108ab19cbc415acf66e5d65f",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s590.jpg": "b69dc5b9141030c0cf6cda69bb1373b2f3707982fa53cb2526a2e41c835c5b62",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s652.jpg": "3b234fc70dc8c7257fb9781a7b88e239cf83758ef9d694c70b79935d408debfa"
+  }
+}

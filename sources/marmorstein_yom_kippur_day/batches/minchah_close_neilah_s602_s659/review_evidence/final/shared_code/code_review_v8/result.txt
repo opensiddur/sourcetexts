@@ -1,0 +1,96 @@
+{
+  "status": "changes_required",
+  "scope": "Static review of the five V7 findings in the supplied snapshots, including explicit partial rows, bounded printing reconstruction, caption page context, printing-call validation, and spoken-role removal.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_documentary_printing_choices.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "effort": "medium",
+  "actual_model_if_exposed": null,
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 130,
+      "trigger": "Use the unconditional case in test_literal_caption_keeps_an_unconditional_page_before_its_words. The fixture puts the prayer words in page.tail and inserts a caption before the containing seg.",
+      "consequence": "deepcopy(page) copies its tail. Inserting that copy at the start of the row emits the prayer words before the caption and again after it. The regression checks the first element and the presence of the caption, so it misses the duplicated words.",
+      "recommendation": "Clear resume.tail before insertion. Assert the exact visible text order and that the prayer words occur once, alongside the existing pure-source equality check."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 112,
+      "trigger": "Add a literal opening instruction to selected row 2 of the partial-row fixture. Its conditional opens before the marker and page and closes after the seg. The inserted caption is inside that same condition.",
+      "consequence": "_page_precedes_words returns true because the page, caption, and prayer words share the condition. The early return accepts a captioned callable row whose only opening page is conditional.",
+      "recommendation": "For rows with literal captions, require an unconditional opening page before accepting the completed row. Cover a condition enclosing the page and caption together."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 632,
+      "trigger": "Add the same literal opening instruction to both bounded calls in test_documentary_rows_retain_one_choice_with_local_selection_declarations. This supported one-part printing fixture has no documentary_part_selection.",
+      "consequence": "The caption is inserted before the seg containing the printing choice. Each printing's page comes after the caption, and the chosen guard skips completed-row validation entirely.",
+      "recommendation": "Check opening page context whenever a bounded callable row receives a caption. Reject the layout if the caption cannot be given verified page context for its printing."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+      "line": 223,
+      "trigger": "In the English bounded fixture, put a pb with the expected facs and n between “God ” and “first.”, with the latter word in its tail. Both the flattened words and page attributes match.",
+      "consequence": "The wrapper accepts the mid-text page break, removes it, and emits the page before “God”. The first printing changes which words follow the source page boundary.",
+      "recommendation": "Validate the position of supplied page markers relative to the words before clearing the division. Reject a mid-text marker that the one-opening-page reconstruction cannot reproduce."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+      "line": 242,
+      "trigger": "Wrap the English bounded fixture's first-printing words in an allowed seg with ana=\"urn:analysis:other\". The tag, text, and page checks still pass.",
+      "consequence": "Removing the paragraph erases the unrelated analysis from the first-printing provider. The later documentary deep copy faithfully copies a provider that has already lost the annotation.",
+      "recommendation": "Preserve supported annotations when reconstructing the first printing, or reject unrepresented attributes before removing source children."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 380,
+      "trigger": "Repack an explicitly selected source paragraph as one documentary row. Give the paragraph an xml:id and target that ID from a standOff note. Keep the prayer-part marker, opening page, and seg directly bounded as in the partial-row fixture.",
+      "consequence": "Repacking removes the paragraph ID while retaining the note. Subsequent reference checks build their ID set from the repacked tree, so the missing ID escapes detection and the returned note has a dangling target. The mixed-row path also drops the ID at line 346.",
+      "recommendation": "Preserve the ID for a one-to-one container mapping. For splits or merges, remap references to their exact source extent or reject before returning a view."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V7_1",
+      "disposition": "Partially resolved. The reported extra punctuation, extra words, and different-page marker now reject before mutation. A matching page at the wrong text position still passes."
+    },
+    {
+      "finding": "V7_2",
+      "disposition": "Resolved for the reported choice branches. A pb under tei:choice or tei:note cannot satisfy the opening-page predicate, including when the predicate authorizes removal of a duplicate outer page."
+    },
+    {
+      "finding": "V7_3",
+      "disposition": "Partially resolved. The original conditional-inside-seg case now rejects. The unconditional repair duplicates a text-bearing page tail, and the completed-caption check still has coverage gaps."
+    },
+    {
+      "finding": "V7_4",
+      "disposition": "Resolved. A generated printing descriptor recognized by stem or row URN must declare its origin before the no-flags exit. Direct calls covering all flags cannot excuse the derived call."
+    },
+    {
+      "finding": "V7_5",
+      "disposition": "Resolved for documentary derivation. The renderer deep-copies the source before removing spoken-role ana tokens and retains unrelated tokens and literal caption text. The earlier printing reconstruction has a separate annotation-loss defect."
+    }
+  ],
+  "limitations": [
+    "All seven Python snapshot SHA-256 digests matched manifest.json. Only the eleven listed files were read. No edits, network access, importer execution, or test runs were performed.",
+    "The triggers follow from static inspection. Production occurrence, source scans, page accuracy, and exported output were outside this code review. No whole-call expansion was assumed.",
+    "The requested model identifier was not exposed for verification."
+  ]
+}

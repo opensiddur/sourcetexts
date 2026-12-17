@@ -1,0 +1,109 @@
+{
+  "decision": {
+    "status": "CHANGES_REQUIRED",
+    "reviewed_images": [
+      "documentary_hebrew_html_01.png",
+      "documentary_hebrew_html_02.png",
+      "documentary_parallel_html_01.png",
+      "documentary_parallel_html_02.png",
+      "documentary_parallel_html_03.png",
+      "hebrew_pdf-1.png",
+      "hebrew_pdf-2.png",
+      "hebrew_pdf-3.png",
+      "hebrew_pdf-4.png",
+      "hebrew_pdf-5.png",
+      "parallel_pdf-1.png",
+      "parallel_pdf-2.png",
+      "parallel_pdf-3.png",
+      "parallel_pdf-4.png",
+      "parallel_pdf-5.png",
+      "parallel_pdf-6.png",
+      "parallel_pdf-7.png"
+    ],
+    "also_read": [
+      "scope.json",
+      "../candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/uvenuchoh_yomar_shuvah.xml"
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "severity": "major",
+        "title": "English direction 'When the scroll of the Torah is returned to the Holy Ark:' is in the Hebrew (heidenheim-1965-he) stream",
+        "evidence": [
+          "hebrew_pdf-3.png: the Hebrew-only book shows the English heading 'When the scroll of the Torah is returned to the Holy Ark:' directly above וּבְנֻחֹה יֹאמַר. It is the only English text in the Hebrew body.",
+          "documentary_hebrew_html_01/02.png: the Hebrew-only HTML shows the same English heading, in rubric colour, above the וּבְנֻחֹה row.",
+          "documentary_parallel_html_02/03.png and parallel_pdf-5.png: the heading appears twice, once in the English column and once in the Hebrew column. In parallel_pdf-5 the Hebrew-column copy is set right-aligned and hyphenated ('re-/turned'), so it is typeset as an RTL Hebrew paragraph.",
+          "Every other direction in the Hebrew stream is in the edition's Hebrew or Judeo-German (e.g. 'והכהנים מברכין.', 'נאכדעם דיא כהנים…', 'מי שברך. ומגביהין וגוללין…', '[ החזן מסיים.]').",
+          "The Hebrew provider uvenuchoh_yomar_shuvah.xml contains only the biblical verses (Num 10:36, Ps 132:8–10, Prov 4:2, 3:18, 3:17, Lam 5:21) and no rubric, so the English heading comes from the he service wrapper or occurrence file for torah_uvenuchoh. That contradicts the claim that the wrappers are wordless and that source words are unchanged."
+        ],
+        "action": "Remove the English rubric from the Hebrew service/occurrence wrapper for close_torah_occurrences/torah_uvenuchoh (heidenheim-1965-he). If the Hebrew side of the source page has its own direction here, encode that in the source's language instead (checked against the scan through the normal source-reading process; this review does not decide it). Then regenerate, and confirm that the Hebrew stream has no Latin-script rubric and that the parallel shows the heading once, in the English column only."
+      },
+      {
+        "id": 2,
+        "severity": "minor",
+        "title": "Directions are inline in the Hebrew-only output but separate headings in the parallel output",
+        "evidence": [
+          "documentary_hebrew_html_01.png and hebrew_pdf-3.png: 'מי שברך. ומגביהין וגוללין. כשמגביהין הס\"ת מביטין נגד הכתב של ס\"ת ואומרין.' runs inline at the start of the וזאת התורה row, and 'נאכדעם דיא כהנים…' runs inline before אַדִּיר בַּמָּרוֹם.",
+          "parallel_pdf-4/5.png and documentary_parallel_html_02.png: the same Hebrew directions are separate heading blocks, aligned against the English headings."
+        ],
+        "action": "No change needed if this is the expected difference between the single-language and parallel layouts. Otherwise make it consistent. It does not change any text."
+      }
+    ],
+    "verified_ok": [
+      "All 14 scope.json calls show as rows, each with a source arrow, in both languages and all four outputs: opening, sarnu, hirshanu, hazedonot, mah anu, al-chet introduction, sheotekha closing, modim derabbanan, priests' blessing formula, addir bamarom, oseh hashalom (בא\"י עושה השלום), Kaddish preface (ועתה יגדל־נא), וזאת התורה, ובנחה.",
+      "Parallel PDF and HTML: Hebrew and English rows line up block for block, with no column drift. Where one side is longer, the other side has white space. Page transitions (PDF pp. 1→2→3) keep the rows aligned, and the split English paragraph continues correctly ('superi-/ority').",
+      "No clipping or overlap in any image. Running heads and page numbers are correct. The title 'וידוי ותפילות סדר היום' and the English subtitle 'Confession and service prayers' are present. The colophon (CC0 licence; Codex as markup editor and transcriptionist; Heidenheim and Marmorstein (eds.) 1965 bibliography with the archive.org identifier and URL; Varady imaging credit) and the genizah notice are present in PDF and HTML.",
+      "Bracketed or documentary directions ('[ החזן מסיים.]' with an HTML down-arrow, and 'מודים וגו׳.' as a link) display as expected for documentary or unknown conditions.",
+      "Divine Names show as יְיָ, with pointing intact where visible. Paragraph rows keep their structure, and multi-line paragraphs wrap without breaking up rows."
+    ],
+    "limitations": [
+      "No shell or listing, so I did not find or read the he service/occurrence wrapper or the compiled XML. The origin of finding 1 is inferred from the provider not containing the heading.",
+      "I did not decide any scan readings, including whether the Hebrew page has its own direction before ובנחה, and I did not check translation completeness.",
+      "I read the other 13 provider files only through the rendered output, not as XML.",
+      "The review covers only the 14 matched service occurrences, not continuity across the whole volume."
+    ]
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 12,
+      "outputTokens": 6069,
+      "cacheReadInputTokens": 190181,
+      "cacheCreationInputTokens": 63097,
+      "webSearchRequests": 0,
+      "costUSD": 0.6642402,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1708,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 63097,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "stream_sha256": "30a580f9c3ecef9ade52c4b4a72fcfbdf5e943fc8d7483675d25be6d2214ae43",
+  "read_files": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/scope.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_hebrew_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_hebrew_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_parallel_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_parallel_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_parallel_html_03.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/hebrew_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/hebrew_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/hebrew_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/hebrew_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/hebrew_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-6.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/parallel_pdf-7.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/uvenuchoh_yomar_shuvah.xml"
+  ],
+  "all_expected_images_read": 17
+}

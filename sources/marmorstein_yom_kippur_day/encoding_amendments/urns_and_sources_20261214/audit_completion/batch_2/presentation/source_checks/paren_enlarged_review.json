@@ -1,0 +1,112 @@
+{
+  "image": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s300_shema_echad_enlarged.png",
+  "lines_examined": [
+    "line 1 (right to left): small rubric 'החזן אומר בקול רם' then large text 'שְׁמַע יִשְׂרָאֵל יי אֱלֹהֵינוּ יי אֶחָד׃'",
+    "line 2 (right to left): 'אֶחָד אֱלֹהֵינוּ גָּדוֹל אֲדוֹנֵנוּ קָדוֹשׁ (וְנוֹרָא) שְׁמוֹ׃'"
+  ],
+  "excluded_regions": "The cut-off strip at the top edge and the cut-off English italic line at the bottom edge show no complete parenthesis glyphs. I did not count them.",
+  "parenthesis_glyphs": [
+    {
+      "id": "P1",
+      "line": 1,
+      "x_position": "far right edge of the line (about x=1985)",
+      "relative_to_words": "directly to the right of the first rubric word 'החזן', with no space",
+      "role": "opening (Hebrew right-to-left order)",
+      "size": "small, matching the small rubric type",
+      "confidence": 0.95
+    },
+    {
+      "id": "P2",
+      "line": 2,
+      "x_position": "about x=1145, just left of 'קָדוֹשׁ' with a normal word space between them",
+      "relative_to_words": "directly to the right of 'וְנוֹרָא', touching or almost touching its vav",
+      "role": "opening",
+      "size": "full body-text size",
+      "confidence": 0.97
+    },
+    {
+      "id": "P3",
+      "line": 2,
+      "x_position": "about x=935",
+      "relative_to_words": "directly to the left of the alef at the end of 'וְנוֹרָא', and to the right of 'שְׁמוֹ' with a small space",
+      "role": "closing",
+      "size": "full body-text size",
+      "confidence": 0.97
+    },
+    {
+      "id": "P4",
+      "line": 2,
+      "x_position": "far left edge of the line (about x=215)",
+      "relative_to_words": "directly to the left of the sof-pasuq colon that follows 'שְׁמוֹ'. Order from right to left: 'שְׁמוֹ' then ':' then this parenthesis",
+      "role": "closing",
+      "size": "full body-text size, the same height as P2 and P3",
+      "confidence": 0.9
+    }
+  ],
+  "checks_for_absent_glyphs": [
+    {
+      "location": "line 1, between the last rubric word 'רם' and 'שְׁמַע'",
+      "finding": "There is only blank space here. I see no closing parenthesis after the small rubric.",
+      "confidence": 0.9
+    },
+    {
+      "location": "line 1, left end after 'אֶחָד׃'",
+      "finding": "No parenthesis",
+      "confidence": 0.95
+    },
+    {
+      "location": "line 2, right end before the first 'אֶחָד'",
+      "finding": "No parenthesis",
+      "confidence": 0.95
+    },
+    {
+      "location": "line 2, between 'וְנוֹרָא)' and 'שְׁמוֹ'",
+      "finding": "Only P3 is here. No parenthesis directly to the right of 'שְׁמוֹ'.",
+      "confidence": 0.93
+    }
+  ],
+  "pairs": [
+    {
+      "pair": [
+        "P2",
+        "P3"
+      ],
+      "encloses": "וְנוֹרָא",
+      "evidence": "The two glyphs are the same size and sit right against the word on both sides. Nothing else is inside them.",
+      "confidence": 0.97
+    },
+    {
+      "pair": [
+        "P1",
+        "P4"
+      ],
+      "encloses": "everything from the small rubric 'החזן אומר בקול רם' through 'שְׁמוֹ׃', across both lines, including the nested (וְנוֹרָא)",
+      "evidence": "I paired these by elimination, because P1 and P4 are the only glyphs without a partner. Nothing visible confirms they belong together, and P1 is small while P4 is full size. The pairing comes only from the glyphs on the page, not from any meaning.",
+      "confidence": 0.6
+    }
+  ],
+  "distinctions": {
+    "small_reader_rubric": {
+      "text": "החזן אומר בקול רם",
+      "parenthesis_evidence": "It is opened by P1 (small type). The image shows no closing parenthesis right after the rubric.",
+      "is_own_closed_parenthetical": false,
+      "confidence": 0.85
+    },
+    "ונורא": {
+      "parenthesis_evidence": "It is fully enclosed by the full-size pair P2 and P3. Nothing else is inside.",
+      "is_own_closed_parenthetical": true,
+      "confidence": 0.97
+    },
+    "final_שמו": {
+      "parenthesis_evidence": "There is no parenthesis directly to its right. A full-size closing parenthesis (P4) comes after its sof-pasuq colon, at the end of the line. The word itself is not separately enclosed. P4 sits outside the colon.",
+      "is_own_closed_parenthetical": false,
+      "trailing_closing_paren_present": true,
+      "confidence": 0.9
+    }
+  },
+  "caveats": [
+    "I did not judge which way each glyph curves at this resolution. Opening and closing are based on where each glyph sits next to the words, in right-to-left order.",
+    "P4 has a slightly lower confidence (0.9) because it is at the image edge and very close to the colon. It is clearly separate from the colon dots, though.",
+    "The P1–P4 pairing is structural only (0.6). A closing parenthesis for the rubric that is missing or hard to see cannot be fully ruled out, but nothing like one appears in the space before 'שְׁמַע'."
+  ]
+}

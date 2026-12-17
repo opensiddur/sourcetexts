@@ -1,0 +1,23 @@
+{
+  "status": "approved",
+  "reviewer": "GPT-6.2 Astra, medium",
+  "scope": "Bounded book generator review and qualified exporter dependency review",
+  "findings": [],
+  "inputs": {
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/exporter_test_qualified_annotations.py": "d79acf831e15172ad11fcd7ce8444e6c11cacca82cae333cd6a150f4ac9b4ad2",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/exporter_refdb.py": "7954732bbb8d45a43e1620b9003b2127a2883738b06d7d32d70119528c05fb37",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/exporter_compiler.py": "5ae69ec293e9ad759ce22274b24aa8d451efa965f6800a468a33484a81524fe6",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/test_marmorstein_yom_kippur_day_selichot.py": "550001cb0eea3ab76dffeb30aae622dc5d797864b74ccba20a248097505c8547",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/continuation.py": "23818293f52679a86e3d369246b7e340f459575004fe24d971be5f1fa854383f",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/code/selichot_opening.py": "045fa3eb5b335f680dae5fe871796f6c477d3d35c1c5a360588e5450ee746cc3",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/exporter_inputs.json": "a96afde40ba5f62b7785d489d9a88b43ca0653cce38588bb0b90f9a30fa13d79",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/evidence/qualified_exporter_review.json": "382ca33c6415696b0082815c63aee059382e0fe8d1315a25064740fc99124417",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_H/evidence/qualified_exporter_dependency.json": "cb31ca0521787ce76f254d4885ee894f1b195f48dfe4a452fd3cf1f769f2ead2",
+    "/tmp/yk-day/selichot_s206_next/review_candidate_G/encoding_reviews/code_review_astra.json": "b94a3b320c32f913c782f15f752739fe30292888f82f37982e3767a113465c30"
+  },
+  "details": [
+    "The generator checks one source anchor, a first call with a publication qualifier, and exactly one corresponding service standoff note. It changes only the target and removes the temporary empty anchor with tail preservation. The frozen XML reconstruction independently checks these effects for all 20 notes.",
+    "The exporter supplies the current text provider project to note lookup. Bare and same-edition qualified targets are queried with bound SQL parameters while retaining note-owner metadata and existing annotation selection. The unchanged local-ID lookup and document ordering continue to apply. Frozen compiler and refdb match the nominated dependency commit 1d07051.",
+    "Reviewed the generator regression and qualified-annotation regression covering milestone/div providers, two editions, bare and qualified notes and annotation selection. The actual four compiled H outputs additionally verify exact caption texts/facsimiles/multiplicities, original shared-caption ordering and no appearance in English parallel items."
+  ]
+}

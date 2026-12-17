@@ -1,0 +1,90 @@
+{
+  "status": "changes_requested",
+  "scope": "Independent importer code review only",
+  "reviewer": "GPT-6.2 Astra, medium, as configured by parent",
+  "inputs": {
+    "previous_claude_review.json": "e31aa707ee9736bdc484aac96f144fae73234109f4187d183ad5a6ac6800b699",
+    "prior_output_equivalence.json": "1f0bdc3e86b301d723d14fb071ba127771a0448833efdf26b3046d243e6c852b",
+    "tests.txt": "d5f7c62fe1caf853af42d80115b8ca3642e75cb857652eb647715a4e0620b6df",
+    "tracked_diff.patch": "d67757cec6b3a9269bce71f3d468ebf4647151755d65900edc2f9f0f81386c9c",
+    "manifest.json": "7ce7af1b0d12b78cb3505aee1fe98f9f7dea6a7232d03046b3238ff1d12062fc",
+    "test_marmorstein_yom_kippur_day_musaf_opening.py": "586047237e79d0385607f14e104371c211f5b59dfb55ef8df9e33a80d5212dd6",
+    "shacharit_close.py": "2b1031431e1d6c7724e82ccc24f20097ce10e4e4238833072a986764ab0975da",
+    "continuation.py": "089ad0049e9932d41905878b0ba9a5f42f5e4b8bffa2065b45f8473eedc48dc6",
+    "build.py": "e2fe52a80037417332c168c8f5cb75fd602a9480c12838f86dcd7b969afa4979",
+    "musaf_opening.py": "bf8a0c2b9ace47e5157779365e61ba25b8c7edfa95b81b48eb8615041c5698aa"
+  },
+  "manifest_verified": true,
+  "findings": [
+    {
+      "id": "service-destination-ownership",
+      "priority": "P2",
+      "file": "musaf_opening.py",
+      "line": 89,
+      "finding": "The fixed musaf_opening_service.xml path bypasses all ownership checks. First installation silently overwrites a pre-existing document with a different publication URN and root identity. A second source-output tuple is unnecessary.",
+      "observed": "Using the supplied actual-entry-point fixture, put a copy of the structural index at the EN service destination, leave the approved recipe untouched and run standalone main. The file was overwritten. Only the schema validator was stubbed as in the existing fixture.",
+      "fix": "For an existing generated service check edition/language, publication URN, and root service corresp against the newly rendered service. Permit its legitimate transclusions on repeat builds. Add first-install conflict and repeat-build coverage."
+    },
+    {
+      "id": "multiple-junctions-after-one-anchor",
+      "priority": "P2",
+      "file": "shacharit_close.py",
+      "line": 473,
+      "finding": "Each after instruction starts its insertion from the original conditional closer, or from the original row when unconditioned. A second instruction at the same source location precedes the first.",
+      "observed": "Actual service_document with two English and Hebrew after-instructions First and Second at the same boundary emitted English notes in order Second, First. This applies after the merged-run fix as well.",
+      "fix": "Retain the last inserted node per concrete after-anchor, as for ordinary placements above. Exercise two after-instructions on a conditional end and an unconditioned row."
+    },
+    {
+      "id": "promotion-reverts-unrelated-edits",
+      "priority": "P2",
+      "file": "build.py",
+      "line": 190,
+      "finding": "Promotion enumerates the entire staged XML tree. A live edit or deletion of an unrelated pre-existing XML file during a build is overwritten by the unchanged private snapshot.",
+      "observed": "Used real build.main receipt and promotion with test fixture. The stage callback changed only live unrelated.xml from <old/> to <edited/> and left staged files untouched. On successful return live contents were <old/>.",
+      "fix": "Record the input snapshot (or generated write set). Promote only generated changes relative to that snapshot. Check changed destination files for independent modifications before beginning promotion to avoid clobbering a competing edit."
+    }
+  ],
+  "prior_finding_dispositions": [
+    {
+      "prior": "P2 destination ownership",
+      "status": "resolved for claimed source paths; fixed service destination still has a distinct hole",
+      "reason": "Normalized source path duplication, earlier structural source collision, and existing non-service idno/root disagreement are rejected before the writer."
+    },
+    {
+      "prior": "P2 merged condition junctions",
+      "status": "resolved for reported single junction cases",
+      "reason": "Source boundaries split adjacent runs at an internal before/after direction. Endpoint junctions use the run opener/closer index. Separate ordering defect for multiple after-instructions is reproduced above."
+    },
+    {
+      "prior": "P3 full book promotion",
+      "status": "requested index-last and per-file atomic behavior implemented",
+      "reason": "Candidates sorted with both indexes last. Each changed target promoted by same-directory rename after write and flush. Bundle-wide rollback is not implemented; a second-index or later promotion failure can still expose a partially promoted bundle, and retry is required. Unrelated-edit regression above."
+    },
+    {
+      "prior": "P3 normal-entry-point testing",
+      "status": "substantially resolved for the review target",
+      "reason": "Standalone runs approved_recipe, real renderer/isolation/normalization and writer with schema validator mocked. Full-book tests genuinely reach receipt validation, staging and promotion; inner _build is mocked, so they do not establish complete book composition or schema validity. Independent run of the frozen test file passed 11 tests and 22 subtests."
+    },
+    {
+      "prior": "P3 unsupported wrapper/projection claims",
+      "status": "resolved",
+      "reason": "Non-empty canonical_wrappers or canonical_verse_projections cause a ValueError immediately after approved_recipe before structural checks or writes."
+    },
+    {
+      "prior": "earlier stale approval, morning dependency, idempotent index order",
+      "status": "existing fixes retained",
+      "reason": "Receipt gate, matching closing provider, predecessor existence and tail-order checks intact."
+    }
+  ],
+  "evidence": {
+    "supplied_test_receipt": "62 passed, 67 subtests passed",
+    "supplied_equivalence": {
+      "documents": 204,
+      "mismatches": []
+    },
+    "independent_probes": "/tmp/yk-day/musaf_s324_next/importer_v3_independent_probes.py",
+    "probe_sha256": "5a5658e901be7a762cb5c70d08905f43be20cb81bf710a673bc7e0a264ae54dc",
+    "repository_changes": false
+  },
+  "limits": "Independent review used temporary fixtures; actual publication sources, encoding and exported artifacts were not approved."
+}

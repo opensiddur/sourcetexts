@@ -1,0 +1,55 @@
+{
+  "status": "APPROVED_BOUNDED_END_SCOPE_AMENDMENT",
+  "scope": "Read-only end-probe code/data scope and observed stanza grouping repair; no production installation, full replay or complete PDF/HTML acceptance.",
+  "reviewer": "Independent Codex agent /root/f3_hebrew_html, native full-page image inspection; exact runtime model/effort unavailable.",
+  "bindings": {
+    "/tmp/yk-urn-audit-20261214/factoring_end_probe.py": "6ca0d45c02144c36e967a0f08218377363e8e5ed3cd38b42fa3ff89ee488f00b",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/factoring.py": "b792f8ec8aa8579dd6871dcf374a84b3bfcf1f0cad68e87c496a86d6970385c4",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/tex/reledmac.xslt": "0bc29c325c647e3cbef6d7dbbdddf38a95e3006a5891cfcdba525045c857cd81",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_compile_v2_end_probe/report.json": "a6fcfe3c57d7f5c2bbf36c2af98ed15f5c5632e93ad62e52c6c331e432cf66a6",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_real_callers_v2_end_probe/report.json": "0a9a2bf4fed4930315c19b6a41caeff9835da6f94f622193ce70e634365e49c1",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/schema_and_pages.json": "5ce550a05cec5892454252ed52327003b0516adb6181b4035f3fbad4a21e2512",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_preview_v6_end_probe/png/hebrew-3.png": "c14d22ab697cddd3673574e86f946711dc59245225d0d1a052dad4c1d24f6457",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_preview_v6_end_probe/documentary_hebrew_print.xml": "e33b92b9d272068902b3934f1e95d5e491b4351846c51b7de277d7bf669e2166",
+    "/tmp/yk-urn-audit-20261214/adabberah_before_with_caption_fix.tex": "276892d5e6a7203f72991dab5bf39141d8adc054a60d38a3bf82e3a93c312e2c",
+    "/tmp/yk-urn-audit-20261214/adabberah_after_with_caption_fix.tex": "068106ad3519ed73ac7b8075caca0731673beae47cf8107249f5b2427b20194d",
+    "/tmp/yk-urn-audit-20261214/adabberah_end_probe.tex": "a7008e467fc106bbe0f6b2641286772ae12d3090d7121ed7d3fa604cf4af9573",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/selichot_opening_service.xml": "1319c42bbd2a6670348ecd8a8ec604d3dba5e9912d96e3c0a89717f5232dcdf9",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/adabberah_tachanunim.xml": "437b37489a3f42c135aedf9447c1f8eb06b30acbf232cc21049364910ada4211",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/selichot_opening_service.xml": "37e714c9b9efc2071adc61ab538df1bcecf331f1d729dec8a50621a2c2aff22b",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/adabberah_tachanunim.xml": "39b4f929605c264b55effb0432588c1da487461e744650e4eafaf61505931c87"
+  },
+  "findings": [],
+  "scope_reasoning": [
+    "The final child reaches exactly the containing original L end. A bare same-unit terminator immediately after that block closes the same lexical range while allowing the compiler to retain the complete closing block wrapper. It does not include words of the next stanza.",
+    "Parent stanza scope uses a different unit and is unchanged by the moved prayer-part terminator. First child stops at the existing second-child marker; second child stops immediately after L. Same-unit scoping remains coherent.",
+    "Removing only the obsolete semantically empty old terminator is needed at the final stanza; otherwise an earlier in-L endpoint would still truncate the selected block wrapper. Existing early-close/content-following guards remain necessary; unsupported metadata on such an endpoint rejects.",
+    "Independent four-file delta proof: after removing bare prayer-part terminators from both old stageV2 and end-probe trees with exact tail preservation, all four canonical C14Ns are equal. Thus source words, other markup, pages, quotation metadata and callers are unchanged."
+  ],
+  "own_stage_checks": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/adabberah_tachanunim.xml",
+      "source_block_count": 34,
+      "bare_child_ends": 17,
+      "all_end_immediately_after_original_block": true,
+      "all_ends_semantically_empty": true
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_stage_v3_end_probe/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/adabberah_tachanunim.xml",
+      "source_block_count": 34,
+      "bare_child_ends": 17,
+      "all_end_immediately_after_original_block": true,
+      "all_ends_semantically_empty": true
+    }
+  ],
+  "verification": {
+    "probe_module_tests": "Loaded actual probe as shared core module;24tests+42subtests PASS.",
+    "same_renderer_differential": "Before34pstarts/50hardlbs; oldcandidate18/49; endprobe34/49, independently recounted actual TeX. Difference of one hardlb is not silently claimed pixel-equivalent and remains final presentation scope.",
+    "actual_compile_reports": "Inspected recorded whole/34parent/51part scopes in HE/EN,51third-edition parallel pairs and full caller words/notes/columns PASS; bound report hashes.",
+    "native_visual": "V6 Hebrew page3 now visibly separates complete odd stanzas and groups the two even-stanza responsive rows together. Next odd stanza starts a distinct paragraph. Complete original before-page also viewed for grouping comparison, without asserting exact pixel equivalence."
+  },
+  "superseded_recommendation": "Earlier diagnosis suggested broader wordless-external-row normalization. Current end-probe shows this is unnecessary for the observed stanza grouping: retain the narrow source scope/end placement correction plus separately reviewed caption-break fix. Do not implement the broader normalization based on the superseded suggestion.",
+  "full_replay_approved": false,
+  "final_presentation_approved": false,
+  "production_edits_by_reviewer": false
+}

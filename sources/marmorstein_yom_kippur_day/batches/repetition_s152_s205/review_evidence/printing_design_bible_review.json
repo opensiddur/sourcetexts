@@ -1,0 +1,19 @@
+{
+  "verdict": "Approved for moving the known earlier quotation into the initial edition-context module; literal source-specific project still requires provider/compilation validation.",
+  "files": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py": "032becd6f34f01319f3ab8499732f11a37ba9f5e9fcfa7dc75513f175927940a",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_printed_reprises.py": "112ecf0b50138e06a83a4c57483cdbf98af2b13d119bd5c107040eb8dd17547c"
+  },
+  "tests": "8 tests passed, 8 subtests passed. Both languages checked.",
+  "schema": {
+    "both_languages": true,
+    "validated_module_count": 12,
+    "schemas": "RelaxNG and Schematron"
+  },
+  "evidence": [
+    "Prior ReferenceDatabase points the verse to canonical_words.xml. After project synchronization exactly one surviving XML provider of this verse exists per language, initial_words.xml; canonical_words.xml remains sole provider of the prayer.",
+    "All descendant milestone attributes match the prior hash-bound XML. Ordered verse start and closing reset survive, as does the bounded seg source and its original printed wording.",
+    "Eight real compilations: per language, direct verse transclusion returns only old wording, isolated earlier service old, repeated service new, reentered morning service old/new/old."
+  ],
+  "scope": "The extension permits ancillary chapter/verse correspondences in the source body. Actual repeated witnesses and other project documents should not also claim a full-verse identity already provided by the earlier witness. Coincident @source descriptions do not create duplicate providers."
+}

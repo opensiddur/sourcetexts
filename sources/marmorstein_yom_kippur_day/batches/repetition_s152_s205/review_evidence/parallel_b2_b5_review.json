@@ -1,0 +1,30 @@
+{
+  "status": "source_verified_patch_prepared_not_applied",
+  "reviewer": "/root/source114_final_role",
+  "scope": "Parallel reviewer B2 citation and B5 discretionary word-breaks; source-printed English oddities. No exporter-code or official artifact change.",
+  "hashes": {
+    "/tmp/yk-day/repetition_close_s152_s205/recipe_draft.json": "cdd8310d2c4306546f4bafb82bcaa55a1ae2a195d0cca6f8219890b7d492d7d5",
+    "/tmp/yk-day/repetition_close_s152_s205/source_derivation_ledger.json": "c240e19131ed388ad20732ad5f7e2e5c30245a1761ecda68aa18ccea739c8848",
+    "/tmp/yk-day/repetition_close_s152_s205/patch_parallel_b2_b5.py": "321e9e3df72d5e1e3f4dda92cefdaeb05a5e8c6e19854ffbca6bd1b9c40e09e6"
+  },
+  "B2": {
+    "decision": "confirmed",
+    "source": "Direct s169 image: Shoshanim (Ps.45). is in prior continuous Umikol poem, above new Then will angels paragraph and much earlier than El berov.",
+    "fix": "Move one citation to umikol_yamim row4 explicit target and anchor_after=Shoshanim. Display Ps.45 without parentheses; retain sentence full stop after Shoshanim. Chapter reference matches printed citation; raw source remains (Ps.45)."
+  },
+  "B5": {
+    "decision": "confirmed",
+    "count": 16,
+    "classification": "14 discretionary lexical joins; 2 real compounds awe-inspiring and thanks-offerings retain hyphen but lose physical line-wrap whitespace. Other genuine compounds unchanged.",
+    "audit": "All English newbatch fragment strings scanned for letter-hyphen-whitespace-letter, including every source block. Exact raw wrap forms kept in source and raw ledger; only rendered forms joined, no sic/corr for layout hyphens."
+  },
+  "source161_oddities": {
+    "direct_image_inspected": true,
+    "snake n his": "Source really prints n; append explicit sic snake n his/corr snake in his.",
+    "near /his": "Source really prints stray slash; append explicit sic /his/corr his.",
+    "no_silent_normalization": true
+  },
+  "script": "patch_parallel_b2_b5.py",
+  "script_action": "Root runs sequentially once; script updates recipe/rendered ledger and decisions only, binds before/after hashes in parallel_b2_b5_amendment.json, leaves resolved source bytes/raw ledger spans unchanged.",
+  "required_proof": "After regeneration verify exactly one Ps45 note after Shoshanim, no wrap-split words, true compounds retained, and two explicit sic/corr choices. Final source/recipe hash receipts need extension."
+}

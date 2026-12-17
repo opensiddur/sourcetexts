@@ -1,0 +1,51 @@
+{
+  "status": "APPROVED_INCORPORATION",
+  "commit_R": "3007b4e",
+  "commit_W": "e6a2490bf743dad7c933a5eac29b99b5a1883b56",
+  "actual_R_six_file_hashes": [
+    {
+      "path": "opensiddur/exporter/html/html.xslt",
+      "reviewed_W_sha256": "aaec10f56d004e053e47142866c1a10642e161e602a4bae5d5e57e49310c9bb3",
+      "actual_R_sha256": "aaec10f56d004e053e47142866c1a10642e161e602a4bae5d5e57e49310c9bb3",
+      "exact": true
+    },
+    {
+      "path": "opensiddur/exporter/html/assets/reader.css",
+      "reviewed_W_sha256": "8262d3e7a960249f0c77436b0244d28314f89df593df406bed144afa9185750b",
+      "actual_R_sha256": "4cbc89b36c9455d4173fada3704b6b9f5961d2035641967ed32e350ca63ae3e0",
+      "exact": false
+    },
+    {
+      "path": "opensiddur/exporter/html/css.py",
+      "reviewed_W_sha256": "b324dac1fb8f37529fa8ee7f21cfb12b9378faa3404c0b2def2927c2b7c2bd48",
+      "actual_R_sha256": "b324dac1fb8f37529fa8ee7f21cfb12b9378faa3404c0b2def2927c2b7c2bd48",
+      "exact": true
+    },
+    {
+      "path": "opensiddur/tests/exporter/test_html_book.py",
+      "reviewed_W_sha256": "3faa650120a497ec9b058d3c25c8f30835f13b39af9843d2dc69ead2957b17e2",
+      "actual_R_sha256": "3faa650120a497ec9b058d3c25c8f30835f13b39af9843d2dc69ead2957b17e2",
+      "exact": true
+    },
+    {
+      "path": "opensiddur/tests/exporter/test_html_typography.py",
+      "reviewed_W_sha256": "1313a2f3b8c9db3e89cd09e0588ea88e4a5e6850ccee1a706eb115d0f3746c3a",
+      "actual_R_sha256": "1313a2f3b8c9db3e89cd09e0588ea88e4a5e6850ccee1a706eb115d0f3746c3a",
+      "exact": true
+    },
+    {
+      "path": "opensiddur/tests/exporter/test_html_note_layout.py",
+      "reviewed_W_sha256": "450298ef5c01864a4ee3e1b215cbc4ae448ef9035dbeb82d802c76fae566bb4a",
+      "actual_R_sha256": "450298ef5c01864a4ee3e1b215cbc4ae448ef9035dbeb82d802c76fae566bb4a",
+      "exact": true
+    }
+  ],
+  "accepted_F15_css": "/tmp/yk-day/next_s660/final_presentation_v15/reviewed_exporter_assets/reader.css",
+  "accepted_F15_css_sha256": "e6c7ea7ad8744f0296c1d33c54b7329c76118ba5add7de728cd1d34182c0c99d",
+  "exact_F15_css_after_undoing_only_note_patch": true,
+  "retained_features": [
+    "Existing .l .tr .l inline padding/text-indent reset",
+    "Existing compound Divine Names retain ordinary wrapping rather than forced nowrap"
+  ],
+  "assessment": "Read actual R rules and full W/R difference. The only incorporation differences preserve two already accepted F15 renderer features outside the note-caller rules; all other five files match approved W bytes and every new note rule matches. No claim W and R CSS hashes are identical. Actual F16 presentation review remains a separate gate."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "APPROVED_INDEPENDENT_QUALIFIED_SOURCE_NOTE_GUARD_REVIEW",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/qualified_source_note_review_v6/manifest.json",
+    "sha256": "ae6a8e0d5368b6a3a53c4987cced6214408655a9486c456db7d6c389e6ec8a29",
+    "scope": "Onlycontinuation.py+existingcontinuationtest; currentRbeforeSHA==pre-amendmentF10baselineSHA"
+  },
+  "reviewer": {
+    "actual_model": "claude-opus-5-5",
+    "effort": "medium",
+    "receipt": "/tmp/yk-day/next_s660/qualified_source_note_review_v6/receipt.json",
+    "sha256": "55199b4202352b5d7f6c961e41e411650ff6490a27b600f2757a239a691add86",
+    "report": "/tmp/yk-day/next_s660/qualified_source_note_review_v6/findings.json",
+    "report_sha256": "5ae7a403fd2c8dc1b1ece94786d07a46f3e8ef3454bed0391046cdd62b73ed44"
+  },
+  "tests": {
+    "path": "/tmp/yk-day/next_s660/qualified_source_note_review_v6/tests.log",
+    "sha256": "98f639e54bdc26080bf6c362fe537c887f29624c0fd4739e1640510a6f1dfb97",
+    "result": "53PASS executed; ownbare/qualifiedacceptbothlanguages,target/targetEndforeign/wronglang/empty/missing/otherfilereject; Ruff2PASS"
+  },
+  "provider_identity_scope": {
+    "path": "/tmp/yk-day/next_s660/qualified_source_note_review_v6/current_provider_inventory.json",
+    "sha256": "34dd0ff34aa69207aa81755edc6ad040da55db0ef3948cc18417b2a370186ba0"
+  },
+  "actual_source_rendering_unchanged_by_patch": true,
+  "production_R_changed_by_author": false,
+  "runtime_still_matches_frozen": true,
+  "blocking_findings": [],
+  "nonblocking_notes": [
+    {
+      "id": "V6-I1",
+      "severity": "info",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1120,
+      "issue": "The check is now stricter for any source `corresp` token that itself carries an `@project` suffix. `known` is still built from raw `corresp` tokens (excerpt lines 8-16). Before, a note target `X@P` was accepted if the literal `X@P` was in `known`. Now only the bare `X` is looked up, so a source that writes qualified identities into `corresp` would have its matching notes rejected.",
+      "reproduction_or_evidence": "Reasoning from the code, not run: a source with `<div corresp=\"urn:x-opensiddur:text:a@P\">` and a note `target=\"urn:x-opensiddur:text:a@P\"`, where P == PROJECTS[lang]. `split_project` gives (`urn:\u2026:a`, P). The bare identity is not in `known`, so the note is rejected. Before V6 it was accepted. The fixtures and `source_witness` output shown use only bare `corresp` values, so this is unlikely to happen in practice. It fails closed.",
+      "proposed_minimal_fix": "None needed if emitters never write `@` into `corresp`, which is consistent with what was reviewed. If they can, either normalize `known` with `split_project` when it is built (which widens scope, so only do it if needed) or add an assertion that `corresp` tokens are bare."
+    },
+    {
+      "id": "V6-I2",
+      "severity": "info",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1119,
+      "issue": "`PROJECTS[lang]` is now looked up for every target that has an `@`. If `sources` ever holds a `lang` that is not in `PROJECTS`, a qualified target raises `KeyError` instead of the `ValueError` the code is meant to raise. Bare targets short-circuit and are not affected. This is a constant dict lookup, not a provider or resolver lookup, so scope has not widened.",
+      "reproduction_or_evidence": "`same_source = project is None or project == PROJECTS[lang]`. The rest of the function already iterates `for lang in PROJECTS`, and the fixtures use only he/en.",
+      "proposed_minimal_fix": "Optional: use `PROJECTS.get(lang)`, so an unknown language falls through to the existing `ValueError`. Not required for approval."
+    },
+    {
+      "id": "V6-T1",
+      "severity": "low",
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+      "line": 869,
+      "issue": "Small gaps in test strength. (a) The other-file negative has no positive control in the same arrangement, and it does not assert that the error names the other-file target. (b) No case mixes a bare `target` with a qualified `targetEnd`. (c) No new case shows `#local` anchors still pass. That check is unchanged, so (c) is only a regression guard.",
+      "reproduction_or_evidence": "The test asserts only the regex `absent source identity`. That regex does not match the later `Service target is absent from its source witness` message, so the rejection must come from the note check. The test still does not pin which target triggered it.",
+      "proposed_minimal_fix": "Optional: use `assertRaisesRegex(ValueError, re.escape(other_identity + \"@\" + PROJECTS[lang]))`, and add one mixed bare/qualified accept case."
+    }
+  ],
+  "limits": [
+    "Qualifiedtargetguardcodeapprovalonly; finalfullsourcebuild/schema/actualnoteplacement/PDFHTMLseparategates.",
+    "Unknownlanguage/qualifiedprovidercorrespinputs failclosedorareunsupportedproductionshapes; no resolverfallbackorbroaderprovideracceptance added."
+  ]
+}

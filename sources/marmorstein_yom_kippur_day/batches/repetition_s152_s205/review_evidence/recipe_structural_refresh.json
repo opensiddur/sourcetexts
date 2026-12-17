@@ -1,0 +1,25 @@
+{
+  "status": "approved_recipe_level_bounded_structural_amendments",
+  "reviewer": "/root/source114_final_role",
+  "hashes": {
+    "/tmp/yk-day/repetition_close_s152_s205/recipe_draft.json": "9398afe9abdde70ad16fceb092aaf52a2429a3729ac4fc8204d268e5a206b204",
+    "/tmp/yk-day/repetition_close_s152_s205/source_pages_resolved.json": "28fddc1b507252fb8542ee70d0766309723fd12e205302954b86d0331c90fa06",
+    "/tmp/yk-day/repetition_close_s152_s205/source_derivation_ledger.json": "3179e3c83fe88a289bfd86f26ea78316e63fc0744e2fc25ed17de52ae4808113",
+    "/tmp/yk-day/repetition_close_s152_s205/structural_group_amendment.json": "39dfe714f7c666638991adbec154cb0cba87b075abf34240bfbb6313a6d2f384",
+    "/tmp/yk-day/repetition_close_s152_s205/filename_collision_amendment.json": "9fee2cb6a601be9cedd13e398e1ceaea9d6112bbf2b59fcd425f11acda0dfbcd"
+  },
+  "checks": {
+    "all_81_order_groups_use_unique_continuation_section": true,
+    "old_full_repetition_group_not_reassigned_by_recipe": true,
+    "filename_collision_removed_from_recipe_keys_and_ledger_modules": true,
+    "renamed_module_preserves_existing_new_occurrence_urn": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/repetition_close_frames/yimlokh",
+    "source_raw_ledger_substrings_match": true,
+    "main_documentary_calls_in_both_languages": [
+      "repetition_opening",
+      "repetition_before_selichot"
+    ]
+  },
+  "rationale": "Opening group mapping stays with its accepted earlier service; continuation receives a distinct section context and main order explicitly calls both. Renaming the new Yimlokh filename avoids overwriting earlier accepted file without inventing a new text identity or changing source words. The section context claims only the current before-Selichot continuation.",
+  "caveat": "At inspection time draft_xml continuation service still has old group correspondence; regeneration is running. Current recipe is approved, stale generated XML is not. Verify both languages regenerated with new group and existing earlier Yimlokh file byte-preserved; then rerun registry/provider and compiled alignment checks.",
+  "acceptance_limits": "Five source cases and final actual XML/PDF/HTML checks remain outstanding; no artifact acceptance implied."
+}

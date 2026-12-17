@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/yk-day/selichot_s206_next/review_candidate_D/qa/range_conditional_qa.py", line 154, in <module>
+    candidates=[n for n in notes if spec['printed'] in ''.join(n.itertext()) and n.getnext() is not None and norm(n.getnext().tail or '').startswith(norm(spec['before']))]
+                                                                                                                                                          ~~~~^^^^^^^^^^
+KeyError: 'before'

@@ -1,0 +1,141 @@
+{
+  "status": "independent_intrinsic_parenthesis_translation_review_with_interpretive_limitation",
+  "source_sha256": "7219c5f17fc2e322ce8d58f6e359d0ec724baf4c7482d643636ea2e3ec32e9a6",
+  "alignment_discovery_sha256": "de5e7a374b1d95a9cec32ce7d25a0f227a60eae3e39912df20a7a02b46770d6e",
+  "reviewer": {
+    "identity": "dedicated source/encoding reviewer",
+    "model": "inherited; exact runtime model not exposed",
+    "reasoning_setting": "inherited; not exposed"
+  },
+  "method": "Read the exact Hebrew and English source blocks and bilingual alignment rows. Directly inspected whole original scans382,386,422,423 for parentheses, typography and translational counterpart. No source or recipe changes.",
+  "image_inputs": [
+    {
+      "scan": 382,
+      "sha256": "e8988ddeb4beba2e2d08e4f8aa5f958b80df6d014c852e7b79c585d2bf377414"
+    },
+    {
+      "scan": 386,
+      "sha256": "49d8d00ededd72b402be06a383fa94baf78a6abb3441c493634db77bcca42bc5"
+    },
+    {
+      "scan": 422,
+      "sha256": "dfb7978122489a545563652ec44fd6f4769afdef134ea62ff56667bc0cf0cc60"
+    },
+    {
+      "scan": 423,
+      "sha256": "82b053687460b73cbfb3bb0819bc65a7fcd6bcf48641bc2d4e873e880e858297"
+    }
+  ],
+  "cases": [
+    {
+      "hebrew": {
+        "block": "s382_b16",
+        "chars": [
+          15,
+          22
+        ],
+        "text": "וְהֹוֶה"
+      },
+      "source_parentheses": true,
+      "alignment_row": "haochez.r05",
+      "interpretation": "intrinsic optional present-tense addition",
+      "confidence": "high",
+      "english_counterpart": {
+        "block": "s383_b11",
+        "chars": [
+          25,
+          27
+        ],
+        "text": "is"
+      },
+      "english_context": {
+        "block": "s383_b11",
+        "chars": [
+          0,
+          41
+        ],
+        "text": "All believe that He was, is and shall be."
+      },
+      "english_parentheses": false,
+      "english_behavior": "The printed unparenthesized is actually translates Hebrew והוה. It may share the same optional-content selector; lack of English parentheses does not mean the counterpart is absent.",
+      "punctuation_attachment_suggestion": {
+        "block": "s383_b11",
+        "chars": [
+          23,
+          27
+        ],
+        "text": ", is"
+      },
+      "punctuation_note": "For grammatical omission in English, the preceding comma plus space can belong to the optional addition: deleting comma-space-is yields All believe that He was and shall be. Record this as an editorial punctuation-boundary decision, not additional source words."
+    },
+    {
+      "hebrew": {
+        "block": "s386_b16",
+        "chars": [
+          24,
+          40
+        ],
+        "text": "חַיָּה וָרֶֽמֶשׂ"
+      },
+      "source_parentheses": true,
+      "alignment_row": "lekha_yaadir.r11",
+      "interpretation": "intrinsic optional addition of wild animals and creeping things",
+      "confidence": "high for source parentheses and absence of distinct English counterpart",
+      "english_counterpart": null,
+      "english_context": {
+        "block": "s387_b1",
+        "chars": [
+          727,
+          768
+        ],
+        "text": "Animals and every winged bird honour Thee"
+      },
+      "english_behavior": "No distinct printed translation of חיה ורמש. Animals already translates the main בהמה (and may summarize the animal list collectively), so do not condition or remove Animals when the Hebrew parenthetical is omitted. Do not invent wild animals/creeping things in English. Keep the existing English line unchanged."
+    },
+    {
+      "hebrew": {
+        "block": "s422_b1",
+        "chars": [
+          157,
+          170
+        ],
+        "text": "בִּרְכוֹתֶיהָ"
+      },
+      "source_parentheses": true,
+      "alignment_row": "w08.r2",
+      "interpretation": "unsigned parenthetical synonym/alternative gloss, provisionally linked to יבולי שדה; not an evidenced independently recited optional addition",
+      "confidence": "moderate semantic inference; high for literal typography and English absence",
+      "english_counterpart": null,
+      "main_hebrew_phrase": {
+        "block": "s422_b1",
+        "chars": [
+          140,
+          155
+        ],
+        "text": "יְבוּלֵי שָׂדֶה"
+      },
+      "english_main_phrase": {
+        "block": "s423_b1",
+        "chars": [
+          149,
+          183
+        ],
+        "text": "The crops of the field were cursed"
+      },
+      "english_behavior": "Translation follows the main crops-of-the-field wording and contains no second blessings/her blessings phrase. Do not label The crops of the field as a translation of a separately optional ברכותיה addition; it is the extant translation of יבולי שדה.",
+      "visible_evidence": [
+        "Parenthesized ברכותיה appears inline immediately after the already complete noun phrase יבולי שדה, in regular pointed Hebrew body type.",
+        "No נ״א siglum, named rite, speaker change or recitation directive accompanies it.",
+        "The main clause is complete without the parenthesis; ברכותיה (her blessings) is semantically an alternative or gloss for agricultural yield rather than a separate new clause.",
+        "Facing English renders only The crops of the field were cursed, without parenthesized or additional blessings wording."
+      ],
+      "encoding_recommendation": "Retain the literal unsigned parenthesis in documentary evidence. Represent it as an unsigned variant/gloss annotation at יבולי שדה unless a separate edition-wide typography convention establishes optional recitation; do not claim that the scan explicitly instructs add-or-omit. Preserve the moderate interpretive confidence. An editorial apparatus label such as unsigned parenthetical reading avoids pretending that the source printed נ״א.",
+      "unresolved_interpretive_limit": "Typography plus translation does not establish whether the historical editor intended a replacement reading, explanatory gloss, or optional apposition with certainty. It is sufficient to reject an unqualified assertion that this is an independently optional recitation instruction; no source letters/points are in doubt."
+    }
+  ],
+  "remaining_source_reading_questions": [],
+  "limitations": [
+    "The lexical status of ברכותיה as gloss/replacement is an explicitly qualified semantic inference; source notation does not expressly specify recitation behavior.",
+    "This review does not approve generated optional-content markup, actual compiled selectors or final PDF/HTML presentation."
+  ]
+}

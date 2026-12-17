@@ -1,0 +1,93 @@
+# Fine-mark correction review: scan 92 (printed page 48)
+
+I found 4 corrections. The candidate is not accepted. I read all six images in full: `source.png` and `band_1.png` through `band_4.png`. I also read `candidate.json` and `blind_response.json`.
+
+```json
+{
+  "scan": 92,
+  "reader_model": "claude-opus-5-5",
+  "reader_effort": "low reasoning-effort setting; single pass over source.png and all four bands at the resolution provided (no further zoom or crop tools available)",
+  "inspected_images": [
+    "/tmp/yk-day/nishmat_s58_s101/fine_s92/source.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s92/band_1.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s92/band_2.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s92/band_3.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s92/band_4.png"
+  ],
+  "complete_all_word_marks_review": false,
+  "coverage_first_last": {
+    "running_head": "48 תְּפִלַּת שַׁחֲרִית לְיוֹם כִּפּוּר 48 (not in candidate; out of scope as a running head)",
+    "first_body_line": "וּצְדָקָה וּבְרָכָה וְרַחֲמִים וְחַיִּים וְשָׁלוֹם. וְטוֹב בְּעֵינֶיךָ לְבָרֵךְ — matches the start of sim_shalom part index 1 (part 0 is presumably on the previous scan)",
+    "last_body_line": "שֶׁתִּסְלַח לָנוּ עַל כָּל חַטֹּאתֵינוּ. וְתִמְחָל־לָנוּ — matches the end of uvekhen part 0; the sentence continues on the next scan",
+    "note": "The brief says the candidate starts at אדני שפתי. This scan's candidate starts mid-sim_shalom, which fits a later page in the same batch. Nothing on the page is mapped to the wrong key."
+  },
+  "corrections": [
+    {
+      "key": "besefer",
+      "part_index": 0,
+      "source_text_exact": "וְכָל־עַמְּךָ",
+      "replacement_full_part": "בְּסֵֽפֶר חַיִּים בְּרָכָה וְשָׁלוֹם וּפַרְנָסָה טוֹבָה נִזָּכֵר וְנִכָּתֵב לְפָנֶֽיךָ אֲנַֽחְנוּ וְכָל עַמְּךָ בֵּית יִשְׂרָאֵל לְחַיִּים טוֹבִים וּלְשָׁלוֹם. בָּרוּךְ אַתָּה יְיָ עוֹשֵׂה הַשָּׁלוֹם:",
+      "reason": "Body line 4 has a clear space between וְכָל and עַמְּךָ with no maqaf; the candidate's maqaf seems to come from another printing. The replacement also includes the dagesh in נִזָּכֵר (see the next item), so the two fixes go together.",
+      "confidence": "high (maqaf); medium (dagesh)",
+      "image_evidence": "band_1.png line beginning לְפָנֶיךָ אֲנַחְנוּ וְכָל עַמְּךָ (about y≈680 in band display); source.png about y≈420"
+    },
+    {
+      "key": "besefer",
+      "part_index": 0,
+      "source_text_exact": "נִזָכֵר",
+      "replacement_full_part": "(same full replacement as the previous correction; both changes go into one part)",
+      "reason": "At band resolution the zayin of נִזָּכֵר seems to have an internal dot followed by qamatz, so the candidate's dagesh-less נִזָכֵר does not match. The blind reading also has נִזָּכֵר, but I am basing this on the image.",
+      "confidence": "medium",
+      "image_evidence": "band_1.png line 3 (בְּסֵפֶר … נִזָּכֵר וְנִכָּתֵב), word third from the left end"
+    },
+    {
+      "key": "mah_nommar",
+      "part_index": 0,
+      "source_text_exact": "יוֹשֵׁב מָרוֹם.",
+      "replacement_full_part": "מַה נֹּאמַר לְפָנֶֽיךָ יוֹשֵׁב מָרוֹם, וּמַה נְּסַפֵּר לְפָנֶֽיךָ שׁוֹכֵן שְׁחָקִים. הֲלֹא כָּל־הַנִּסְתָּרוֹת וְהַנִּגְלוֹת אַתָּה יוֹדֵֽעַ:",
+      "reason": "The mark after מָרוֹם is a comma that sits low at the baseline, not a period. Compare the period dot after שְׁחָקִים on the next line. The replacement also adds the maqaf in כָּל־הַנִּסְתָּרוֹת (next item).",
+      "confidence": "high",
+      "image_evidence": "band_3.png line מַה נֹּאמַר לְפָנֶיךָ יוֹשֵׁב מָרוֹם, וּמַה … (about y≈790); source.png about y≈1490"
+    },
+    {
+      "key": "mah_nommar",
+      "part_index": 0,
+      "source_text_exact": "כָּל הַנִּסְתָּרוֹת",
+      "replacement_full_part": "(same full replacement as the previous correction)",
+      "reason": "There is a raised maqaf between כָּל and הַנִּסְתָּרוֹת, the same height as the maqaf in כָּל־הַבָּא two lines up.",
+      "confidence": "high",
+      "image_evidence": "band_3.png and band_4.png line שְׁחָקִים. הֲלֹא כָּל־הַנִּסְתָּרוֹת וְהַנִּגְלוֹת אַתָּה יוֹדֵעַ:"
+    }
+  ],
+  "verified_without_change": [
+    "sim_shalom p1: words, maqafs (אֶת־עַמְּךָ, בְּכָל־עֵת, וּבְכָל־שָׁעָה), period after וְשָׁלוֹם and final period all match",
+    "eloheinu_veelohei_avoteinu heading: centred, ends with a period; matches",
+    "tavo: comma after תְּפִלָּתֵנוּ, period after מִתְּחִנָּתֵנוּ, final colon; יְיָ is printed with two yods under the divine-name points; matches",
+    "ashamnu: 24 entries in order, each followed by a dot (some printed as raised or centred points, normalised to a period); דֹפִי, שֶׁקֶר, רָע and עֹרֶף are attached to their entries; matches",
+    "sarnu: there is a colon after לָנוּ in mid-line before וְאַתָּה; splitting the part at the verse boundary is consistent with the source; כָּל־הַבָּא maqaf present; final colon",
+    "attah_yodea: כָל־ falls at a line end with a maqaf, and חָי: begins the next line (qamatz under ח); colons after חָי, וָלֵב, עֵינֶיךָ; the dot after מִמֶּךָּ is a centred point normalised to a period",
+    "uvekhen: יְיָ אֱלֹהֵינוּ וֵאלֹהֵי is set tightly and וֵאלֹהֵי uses an alef-lamed ligature; it is encoded as separate standard letters, which loses no content; וְתִמְחָל־לָנוּ maqaf present"
+  ],
+  "source_rubrics_exact": [],
+  "source_rubrics_note": "There are no rubrics, parenthetical variants, Hebrew-script German labels, footnotes or scripture references on this page.",
+  "uncertainties": [
+    "Meteg: metegs are visible as small vertical ticks in several places, e.g. אֲנַֽחְנוּ (band_2), עֹֽרֶף, בְּסֵֽפֶר. At this resolution I could not check every one of the candidate's ~70 metegs individually, so meteg presence or absence is NOT fully verified.",
+    "Dagesh in small text (normal and small type): נֹּאמַר, נְּסַפֵּר, תָּבֹא, וְנִכָּתֵב, כִּזַּבְנוּ, מִמֶּךָּ (final kaf) and נִזָּכֵר seem consistent with the candidate (except נִזָּכֵר, corrected above), but I cannot confirm them firmly.",
+    "Shin/sin dots in the smaller type (חוֹפֵשׂ, עָשִׂיתָ, עוֹשֵׂה) seem to be on the expected side but are near the limit of resolution.",
+    "Holam on the bet of תָּבֹא and on the nun of נֹּאמַר could not be confirmed separately from the following alef.",
+    "The cantillation class does not apply: no taamim were seen on the page.",
+    "No Jerusalem occurrence on this page, so the lamed patah/qamatz+meteg+U034F+hiriq rule does not apply."
+  ],
+  "potential_omissions": [
+    "None found. Every body line from וּצְדָקָה to וְתִמְחָל־לָנוּ is accounted for in the candidate keys, in order. The running head and page numbers are deliberately left out."
+  ],
+  "accepted": false
+}
+```
+
+**Notes:**
+- **Real corrections:** The maqaf (וְכָל עַמְּךָ), the comma after מָרוֹם and the maqaf in כָּל־הַנִּסְתָּרוֹת are clearly visible differences from the source. They look like markings carried over from another printing.
+- **Medium-confidence correction:** I'm only moderately sure of the dagesh in נִזָּכֵר. The blind reading agrees, but I based it on the band image.
+- **Not verified:** Meteg and small dagesh marks were only checked at the resolution provided, so `complete_all_word_marks_review` is set to false and nothing here should be taken as acceptance.
+
+I didn't edit any files or look in any other directories.

@@ -1,0 +1,78 @@
+{
+  "status": "APPROVED",
+  "scope": "Bounded final documentary Hebrew and parallel HTML for complete Leviticus18 and Jonah1–4 excerpts, not whole-volume or PDF acceptance.",
+  "artifacts": {
+    "documentary_hebrew": {
+      "book.html": "f15e92739b749f69ef83bffa95df3daedf643033b4dc29a954ff74ec578298ba"
+    },
+    "documentary_parallel": {
+      "book.html": "2b4fca1e94ec5133ab2ee81ff473e4bca6818a8e3bc3e81c9f10b5185799f5d7"
+    }
+  },
+  "reviewer": "Independent GPT native DOM/geometry and screenshot review; no new external model call",
+  "native_image_reads": 45,
+  "coverage": {
+    "continuous_mobile_parallel_frames": 17,
+    "all_visible_text_and_heading_blocks": 177,
+    "uncovered_blocks": 0,
+    "horizontal_overflow": false,
+    "opening_heading_screens": 8,
+    "native_popup_cases": 16,
+    "uncropped_F1_close_contexts": 4,
+    "DPR": "2 for main desktop/mobile QA and desktop close context;3 for additional uncropped mobile close contexts"
+  },
+  "findings": [
+    {
+      "id": "Claude-F1",
+      "status": "CLOSED",
+      "evidence": "Exact accepted original Git source seg, both final HTML paragraphs and all4 native DOM records agree including every vowel/accent. Native glyph rectangles contain all letters in ימים and יסבבני with no internal whitespace. All4 full native low-viewport images show complete words. No renderer or source repair required."
+    }
+  ],
+  "popups": "Four parallel language-local title citations and intrinsic Hebrew Naki note, plus Hebrew-only equivalents, were each tested at1280/390. Exact text/language/direction, native mouse open, bounds, click-outside dismissal, Enter open, Escape close/focus restoration all pass. All16 popup screenshots actually viewed.",
+  "visual_observations": "Both book openings are visible in all4 profile/width combinations. Continuous mobile parallel sequence covers every verse, rubric and transition through final Jonah4 and colophon. No text loss, clipping within the content column, bidi defect or horizontal overflow observed. Normal viewport-edge clipping is covered by overlapping captures.",
+  "machine_reports": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_followup_v2/browser.json",
+      "sha256": "359eedea8dc97803a041fe6b30ff37d824ee1ed460a77a5646f7715aac366a3e",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_f1_viewport_v2/browser.json",
+      "sha256": "ba3f4f5b174d0c55aaa88ffb95114e12173c46d92968c6854d4e7d2c2886b262",
+      "status": "PASS"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/jonah2_4_source_comparison.json",
+      "sha256": "8b153d98ae3e799e1391b94dfe8282408a41fa99b39f5f0d912b57692bdf3ba1",
+      "status": "PASS"
+    }
+  ],
+  "manifest": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/html_native_followup_manifest.json",
+    "sha256": "10b17f48c1ec89733dd57191c389e42e6edf142e781c291cbaea145d7bcece1f"
+  },
+  "preserved_prior_review": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/claude.stream.jsonl",
+    "sha256": "168ef33443dcbe015eaa29e3b43afd2f34e8f3242e9e41c29612ed2ad4b43015",
+    "disposition": "Original Claude60-frame read approval and F1 verify-before-release limitation preserved; this independent native followup closes F1 and adds complete mobile coverage."
+  },
+  "invalid_harness_attempts": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_followup/browser.json",
+      "reason": "First native Enter event omitted character payload; product did not receive a complete native activation. Superseded by corrected v2 key event."
+    },
+    {
+      "paths": [
+        "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_followup",
+        "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_followup_v2"
+      ],
+      "reason": "Four clip-based close screenshots per attempt had invalid screenshot coordinate/layout targeting. Excluded; replaced by settled full native viewport screenshots."
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/scripture_implementation/exports/independent_presentation/native_f1_viewport/browser.json",
+      "reason": "Initial low-viewport parallel scroll targets moved during browser layout. Report correctly CHANGES_REQUIRED; preserved, not approved. Iterative live DOM scrolling in v2 asserts each entire target visible before capture."
+    }
+  ],
+  "product_or_CSS_changes": false,
+  "remaining_blockers": []
+}

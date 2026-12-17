@@ -1,0 +1,58 @@
+{
+  "status": "structural code and source fidelity verified; one local-role caption correction required for faithful compilation",
+  "reviewer": "independent GPT-6.2 Astra medium",
+  "scope": "paired Musaf documentary row derivation, production wiring, repeat generation and current candidate output",
+  "hashes": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "0bdad29408baafcb2f4905091ad2f5180fc26075bf76bcde6291d1363a906422",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/musaf_opening.py": "aabff3401dc7f1ddbe9941ee4a15e17b2764aa85dbe63990b87e8fb37ded10a7",
+    "recipe_annotated_draft_v10.json": "176a9db26eb8dfedc998d0a6c07001af4178603dcd95b00cce881c89051e0fe9",
+    "documentary_row_membership.json": "7bb8bf1b7b5ad8c1f02f2126188e7c05e673acf76604b18e277d8d3c689db0d8",
+    "paired_candidate_validation.json": "cd3c85a76a9f1996da12ba8527acd5b98522e945a64818fcb5e4fc29e03b75d0",
+    "final_candidate_validation.json": "a79a0b8ba580056733abc4dae65222c12574ea4f641fe3b3cdc93fdfd47c757b",
+    "independent_source_324_341/rows_review.py": "4ed214a8604880f0a78f3f8dd34075aef05af96bc9235b9691eea86c4baefa80",
+    "independent_source_324_341/rows_final_checks.py": "b09adbd731ef80b6cab353bb7fd412f7139e89f9d480720236d3dd4c41e102ed",
+    "independent_source_324_341/rows_final_checks.json": "eae71ce7edfbd477c2d39f302d22a2a3d730f5c954ca287ad3f0d8caaecec0ce",
+    "paired_actual_parallel_row_review.json": "1dd5f7c8cf949ed9afad4b8ac4b4a462bc25edf8df19057040f193a0c7f433de",
+    "documentary_row_tests.log": "696fdd69340a72ab55476ab6f81bdc96278f61c40b0670f1c0eb422956126980"
+  },
+  "checks": {
+    "schema_validated": 274,
+    "documentary_language_views": 107,
+    "language_rows": 950,
+    "pure_files_and_indexes_byte_identical_to_previous": 165,
+    "pure_modules_unchanged": 163,
+    "checked_semantic_source_attributes": 1293,
+    "matched_attached_roles": 716,
+    "exact_instructions_before_after": {
+      "instructions": 181,
+      "instructions_after": 1
+    },
+    "stand_off_notes_preserved_and_retargeted": 11,
+    "local_broken_refs": 0,
+    "reprise_refs_resolve_to_called_project_and_row": 7,
+    "conditional_openers_and_closers_preserved_in_source_views": [
+      65,
+      65
+    ],
+    "service_condition_pairs_unchanged_by_language": 9,
+    "actual_called_rows_order_matches_original_membership_per_language": true,
+    "word_and_page_sequence_mismatches": 0,
+    "unintended_text_providers": 0,
+    "regenerated_view_hashes_identical": 107,
+    "helper_input_trees_and_recipe_immutable": true,
+    "existing_destination_ownership_check": 274
+  },
+  "guard_dispositions": [
+    "Current ordered-membership guard rejects reversed or duplicated real Hebrew source parts. Every actual row equals the complete ordered source paragraph.",
+    "Current normal importer invokes documentary_rows, validates the derived service/roots together, extends output before destination and batch checks, and writes both documentary services.",
+    "The role or direction for each part remains tied to its source speech segment; all original part text and page changes match. The seven authored reprint captions retain wording and point to a called row in their witness.",
+    "Both recipe and source trees retained their original content on two independent derivations. New outputs regenerate identically, and existing destination ownership accepts all 274 emitted paths."
+  ],
+  "finding": [
+    {
+      "priority": "P2",
+      "evidence": "paired_compile.log:1–4; derived note role/reader_and_congregation is reused for both actual captions קו״ח and חו״ק. Compiler says only one wording will be used in both places. JLPTEI-3.md line 934 makes note @corresp a substitution key.",
+      "fix": "Remove substitutable @corresp from newly inserted literal local speaker-description notes when it names the role. Keep semantic role on spoken seg @ana. Preserve note content, including abbreviation/expansion, facsimile, language and local occurrence. Keep authored general instruction IDs and reprise ref targets."
+    }
+  ]
+}

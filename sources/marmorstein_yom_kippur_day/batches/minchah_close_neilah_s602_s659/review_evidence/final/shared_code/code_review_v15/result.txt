@@ -1,0 +1,52 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of the previous findings and their interactions with literal-source selection, row repacking, and grouped validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {
+      "finding": "V14_1",
+      "disposition": "fixed for both reported triggers",
+      "evidence": "Before pruning, documentary_rows.py:387 resolves both verse URNs and checks the span through the end verse for discarded rows. The regression at test_marmorstein_yom_kippur_day_partial_documentary_rows.py:218 covers an omitted end verse and an omitted interior row. Grouped validation at continuation.py:797 now checks targetEnd against the same witness as target."
+    },
+    {
+      "finding": "V13_1",
+      "disposition": "remains fixed",
+      "evidence": "musaf_continuation.py:206 validates source shape before rebuilding the division, including for implicit full selection."
+    },
+    {
+      "finding": "V13_2",
+      "disposition": "remains fixed",
+      "evidence": "musaf_continuation.py:210 limits the referenced-container check to the rebuilt section. A referenced header paragraph and its pointer survive repacking."
+    },
+    {
+      "finding": "V13_3",
+      "disposition": "remains fixed",
+      "evidence": "documentary_rows.py records the replacement identity of each retained verse and rewrites matching standOff note pointers before grouped validation."
+    }
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 393,
+      "trigger": "Use the existing three-row fixture with only row 3 selected. Replace the fixture note's target with the row 1 prayer-part URN and set targetEnd to the row 2 prayer-part URN. The entire note range belongs to omitted parts.",
+      "consequence": "The new range check raises on row 1 before the existing whole-range omission branch at line 469 can remove the note from the rendition. This regresses a supported partial selection and stops grouped document generation even though every annotated word is outside the selection.",
+      "recommendation": "Handle ranges whose endpoints are both declared prayer-part URNs using the existing source-order and membership logic. Add a regression asserting that the row 3 rendition succeeds, omits the note, and leaves the note in the pure witness. Keep the rejection cases for partially retained ranges."
+    }
+  ]
+}

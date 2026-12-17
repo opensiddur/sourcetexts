@@ -1,0 +1,21 @@
+--- reviewed_W.css
++++ actual_R.css
+@@ -63,7 +63,7 @@
+ /* A transcluded group inside an already arranged recitation line contributes
+    inline words. Its source containers must not separate a role label from them. */
+ .l .lg, .l .tr .div { display: inline; margin: 0; }
+-.l .lg .l { padding-inline-start: 0; text-indent: 0; }
++.l .lg .l, .l .tr .l { padding-inline-start: 0; text-indent: 0; }
+ /* A single source paragraph can share its caller's paragraph and speaker label.
+    A compiled range can end with an empty paragraph after its closing milestone. */
+ p .tr > span.div:has(> span.np:only-child, > span.np:first-child + span.np:empty:last-child),
+@@ -85,7 +85,8 @@
+ .rend-sup, .rend-superscript, .rend-suspended, .rend-raised { vertical-align: super; --os-rend-scale: 0.75; }
+ .rend-centered, .rend-centred, .rend-center { --os-role-align: center; }
+ .rend-align-right { display: block; --os-role-align: right; }
+-.divineName { white-space: nowrap; }
++/* A Divine Name may be a full epithet. Inherit ordinary word wrapping so a
++   compound name fits its column; individual words retain normal word boundaries. */
+ 
+ .v {
+   vertical-align: super;

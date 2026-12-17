@@ -1,0 +1,42 @@
+```json
+{
+  "status": "approved",
+  "findings": [
+    {
+      "id": "V6-I1",
+      "severity": "info",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1120,
+      "issue": "The check is now stricter for any source `corresp` token that itself carries an `@project` suffix. `known` is still built from raw `corresp` tokens (excerpt lines 8-16). Before, a note target `X@P` was accepted if the literal `X@P` was in `known`. Now only the bare `X` is looked up, so a source that writes qualified identities into `corresp` would have its matching notes rejected.",
+      "reproduction_or_evidence": "Reasoning from the code, not run: a source with `<div corresp=\"urn:x-opensiddur:text:a@P\">` and a note `target=\"urn:x-opensiddur:text:a@P\"`, where P == PROJECTS[lang]. `split_project` gives (`urn:…:a`, P). The bare identity is not in `known`, so the note is rejected. Before V6 it was accepted. The fixtures and `source_witness` output shown use only bare `corresp` values, so this is unlikely to happen in practice. It fails closed.",
+      "proposed_minimal_fix": "None needed if emitters never write `@` into `corresp`, which is consistent with what was reviewed. If they can, either normalize `known` with `split_project` when it is built (which widens scope, so only do it if needed) or add an assertion that `corresp` tokens are bare."
+    },
+    {
+      "id": "V6-I2",
+      "severity": "info",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1119,
+      "issue": "`PROJECTS[lang]` is now looked up for every target that has an `@`. If `sources` ever holds a `lang` that is not in `PROJECTS`, a qualified target raises `KeyError` instead of the `ValueError` the code is meant to raise. Bare targets short-circuit and are not affected. This is a constant dict lookup, not a provider or resolver lookup, so scope has not widened.",
+      "reproduction_or_evidence": "`same_source = project is None or project == PROJECTS[lang]`. The rest of the function already iterates `for lang in PROJECTS`, and the fixtures use only he/en.",
+      "proposed_minimal_fix": "Optional: use `PROJECTS.get(lang)`, so an unknown language falls through to the existing `ValueError`. Not required for approval."
+    },
+    {
+      "id": "V6-T1",
+      "severity": "low",
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+      "line": 869,
+      "issue": "Small gaps in test strength. (a) The other-file negative has no positive control in the same arrangement, and it does not assert that the error names the other-file target. (b) No case mixes a bare `target` with a qualified `targetEnd`. (c) No new case shows `#local` anchors still pass. That check is unchanged, so (c) is only a regression guard.",
+      "reproduction_or_evidence": "The test asserts only the regex `absent source identity`. That regex does not match the later `Service target is absent from its source witness` message, so the rejection must come from the note check. The test still does not pin which target triggered it.",
+      "proposed_minimal_fix": "Optional: use `assertRaisesRegex(ValueError, re.escape(other_identity + \"@\" + PROJECTS[lang]))`, and add one mixed bare/qualified accept case."
+    }
+  ],
+  "tests_assessment": "53 tests passed (tests.log). In the main test, notes come from `source_witness` citations plus a real standOff `targetEnd`, for both he and en. It accepts bare/bare and own-qualified/own-qualified. For `target` and `targetEnd` separately, it rejects the other language's project, `another_project`, and an empty qualifier (`X@`). It also rejects a missing bare identity with an own-project qualifier at each end. Each negative uses a deepcopy, so the other attribute stays valid and the failure can only come from the attribute under test. The extra-provider test puts the identity in a different (lang, stem) file with a correct qualifier and expects rejection, which shows `known` is checked per file, not globally. The logic is correct. `split_project` uses the last `@`, so `X@` gives project `''`, which is neither None nor PROJECTS[lang], so it is rejected. The `#local` computation is unchanged. A `#id` target with no matching xml:id still fails because `known` holds only `urn:x-opensiddur:text:` tokens. The diff touches nothing else: no renderer change, no code bypass, no new canonical IDs, no change to how `known`/`owners` are built, no normalization, and no change to service-range, condition or source-words checks.",
+  "limits": [
+    "Read-only review: I did not run the tests or compute SHA-256 hashes. Hashes and the pass count come from manifest.json and tests.log.",
+    "I did not see the definitions of `PROJECTS`, `source_witness` or `validate_printing_selections`. I assumed PROJECTS['he'] and PROJECTS['en'] are distinct and non-empty; the test passing with the empty and foreign suffixes supports this.",
+    "I read only excerpts of the test file (fixture, sources, the existing variant-note test and the two new tests), not the whole file.",
+    "I could not check whether any real emitter writes `@project` into `corresp` (see V6-I1).",
+    "Source PDF/HTML acceptance was out of scope, as requested."
+  ]
+}
+```

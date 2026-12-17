@@ -1,0 +1,35 @@
+{
+  "status": "Code and tests frozen after final post-refinement verification.",
+  "reviewed_findings_sha256": "782f13e08ac47f5485840944866ff523e7855884846c640d6b7b238c8b6177ff",
+  "hashes": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "ea698847cabfc76c93360ddf590a4c1ce531b44b3f3fe60767fce66fd63326ed",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "5c512bc6ea03ca684aeebaedbafae7392b4ff9549ba69ab606e17ba8ab96efc8",
+    "opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py": "fd56adb9001bc0d552f631dabb59ba2aafd003009c457527e1839fa5b1aeab9f",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "4943ddf80834b19a639404f7637c65ddd6ad86eb08cc7f81d52c87a4bad5409e",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py": "750caeb5cd73eb34b5dc0ee41c76d75ec039173e0e64b2d3bf514f1605befdf2",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_printed_reprises.py": "259f17f8b3072a4e73030bf9a3f65ece3cbf08eabe4a459383aaaee145235fe6",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_repetition.py": "75b051b675abfeeca00f78a82cf7ab54effe09c8170bc3c4a9eb1eb8dbb9d677"
+  },
+  "closures": [
+    "1. Printing choices accept one source segment and fragment per physical occurrence, reject structured fields, page resumptions and word separators, and preserve a marked poetry witness inside lg/l. If the occurrence also includes fragments, exactly one must match text, page and supplied quotations; identical quoted fragments are preserved. Multiple source records cannot be flattened into a single page.",
+    "2. Each translated printing selector must have matching Hebrew evidence; duplicate or invalid condition URNs are rejected. A Hebrew-only selector can remain without an English rendering.",
+    "3. Every explicit documentary order item for a printed choice declares each flag exactly once as a boolean in opensiddur:variant and selects exactly one. Both the service rendering entrypoint and full documentary validator enforce this. Free canonical selection retains unknown options.",
+    "4. Removed the predecessor name guard. Only an actual owning regenerated source and exact stored initial-module bytes allow a collision. Source stems are matched using standard filename normalization.",
+    "5. Book preflight recreates owning sources using the actual stage renderer, correction path, normalization and approved-source contract before any full-build output is written. Missing/ambiguous owners, changed baselines and drift fail. Re-rendered eight earlier works in both languages matched current recipe snapshots byte-for-byte.",
+    "6. Shared rendered_sources helper now supplies both normal continuation and preflight with identical correction keys, source ordering and XML. Preflight of an existing consolidated edition reconstructs and verifies wrappers, initial witnesses and prior callers without writes.",
+    "Additional guards reject service xml:id collisions, invalid selection and text identity namespace prefixes, and flags shared by separate reuse entries or by other local printed occurrence choices. The schema-backed test now passes real normalized documents through the production writer."
+  ],
+  "bounded_observations": [
+    "Existing same-project documentary caller scope is preserved. Canonical lookup without a place still exposes the documented options.",
+    "Repeated printings use evidence-backed pages and punctuation. Chapter/verse numerals absent from the print are removed, while structural half-verse labels survive. Missing source bibliography is explicitly rejected.",
+    "Regeneration of a consolidated edition runs the whole book build. Predecessor-only invocation is intermediate; the shared-tree build is not a transaction across its stages."
+  ],
+  "checks": {
+    "last_focused_run": "107 passed, 120 subtests passed in 11.25 seconds on the final seven-file hashes.",
+    "actual_drafts": "Both 102–151 and 152–205 printed-occurrence sources render after final refinements; the 2 older and 8 newer witnesses also passed schema validation after the initial quotation fix. A synthetic HE poetry choice passed RNG+Schematron.",
+    "lint": "Ruff check and format --check passed for all seven reviewed files.",
+    "real_source_approval": "No source or final edition XML acceptance claimed.",
+    "new_regression": "Identical fragment/option quotation produces exactly one segment with intact source and words. A changed fragment attribution and a later option split across two pages both fail without altering the XML."
+  },
+  "packet": "/tmp/yk-day/repetition_close_s152_s205/code_review_packet_final"
+}

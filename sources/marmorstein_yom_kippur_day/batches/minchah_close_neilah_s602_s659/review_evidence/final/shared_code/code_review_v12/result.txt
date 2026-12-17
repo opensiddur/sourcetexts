@@ -1,0 +1,57 @@
+{
+  "status": "changes_required",
+  "scope": "Static review of both V11 fixes and the source-preservation, condition, and annotation behavior of the supplied V12 grouped-build snapshots. Both reported V11 triggers are fixed. Two additional annotation cases remain.",
+  "requested_model": "GPT6.2Astra",
+  "configured_model_if_exposed": null,
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 714,
+      "trigger": "Use the implicit full-selection fixture with all three parts called. Set the standOff note's target to the enclosing source division's URN instead of the first part's URN.",
+      "consequence": "The pure-witness validator accepts the target because the division carries that identity. The note helper skips it because it only recognizes segment identities. Row derivation then replaces the division's corresp with the documentary context and leaves the note pointing to the old URN. Grouped validation at continuation.py:1310 rejects the derived witness.",
+      "recommendation": "Retarget a whole-division note to the derived division when its complete source extent survives. Reject a selection that would narrow that extent. Cover the full-selection case through grouped validation and assert that the pure witness retains its original target."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 207,
+      "trigger": "Use a fully called unit without documentary_part_selection. Give a source lg a non-role ana token, put directly marked lines inside it, and assign documentary row numbers that require repacking.",
+      "consequence": "The group-annotation check runs only for explicit selection. Repacking copies the line attributes and children, removes the enclosing group, and builds new containers. The derived rows silently lose the analysis that governed their words. The pure witness retains it, so a pure-source byte comparison alone misses the loss.",
+      "recommendation": "Apply the existing group analysis and provenance check whenever repacking would remove the group, or preserve its scope in the derived rows. Extend the existing group-analysis regression to implicit full selection with row numbers that force the grouped builder to repack."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V11_1",
+      "disposition": "fixed",
+      "evidence": "documentary_rows.py:377–379 now treats omitted selection as all segment identities. The helper inserts anchors around the retained part before its URN is removed, and the ID rewrite updates both note pointers. The regression at test_marmorstein_yom_kippur_day_partial_documentary_rows.py:90 checks unique local resolution of both endpoints and unchanged serialized pure-source bytes."
+    },
+    {
+      "finding": "V11_2",
+      "disposition": "fixed",
+      "evidence": "continuation.py:1297 calls canonical_documents directly. The Selichot caption-alignment pass remains in append_canonical_wrappers. Each grouped service renders its witness-specific label inside the conditional that carries the governing features. The regression at test_marmorstein_yom_kippur_day_minchah_close_neilah.py:434 checks both Neilah witnesses and the single requested projection."
+    }
+  ],
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "limitations": [
+    "Read-only static inspection. No edits, code or test execution, or network access. Manifest hashes were read without independent recomputation.",
+    "The V11_1 regression calls row derivation directly. Its grouped-validation outcome was traced in code. The V11_2 regression stubs the final XML validator.",
+    "Review scope is code behavior only. Source, scan, and export acceptance were outside scope."
+  ]
+}

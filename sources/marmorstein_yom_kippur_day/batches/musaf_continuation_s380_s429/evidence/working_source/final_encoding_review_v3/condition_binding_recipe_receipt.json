@@ -1,0 +1,392 @@
+{
+  "status": "private_condition_draft_requires_independent_scope_review",
+  "service": [
+    {
+      "name": "frankfurt_tussaggev",
+      "source_blocks": [
+        "s388_b30"
+      ],
+      "rows": [
+        "tisgav"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:rite",
+          "features": {
+            "frankfurt_am_main": false
+          }
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "frankfurt_veneemar",
+      "source_blocks": [
+        "s396_b3"
+      ],
+      "rows": [
+        "hp-11-regional"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:rite",
+          "features": {
+            "frankfurt_am_main": false
+          }
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "mareh_kohen_middle",
+      "source_blocks": [
+        "s414_b14"
+      ],
+      "rows": [
+        "w02.r6",
+        "w02.r7",
+        "w02.r8"
+      ],
+      "conditions": [
+        {
+          "operator": "any",
+          "conditions": [
+            {
+              "type": "opensiddur:rite",
+              "features": {
+                "metz": true
+              }
+            },
+            {
+              "operator": "all",
+              "conditions": [
+                {
+                  "type": "opensiddur:rite",
+                  "features": {
+                    "frankfurt_am_main": false
+                  }
+                },
+                {
+                  "type": "opensiddur:variant",
+                  "features": {
+                    "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/musaf/include_extended_mareh_kohen": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "ashrei_ayin_middle",
+      "source_blocks": [
+        "s416_b10",
+        "s416_b11",
+        "s416_b12"
+      ],
+      "rows": [
+        "w03.r4",
+        "w03.r5",
+        "w03.r6"
+      ],
+      "conditions": [
+        {
+          "operator": "any",
+          "conditions": [
+            {
+              "type": "opensiddur:rite",
+              "features": {
+                "metz": true
+              }
+            },
+            {
+              "operator": "all",
+              "conditions": [
+                {
+                  "type": "opensiddur:rite",
+                  "features": {
+                    "frankfurt_am_main": false
+                  }
+                },
+                {
+                  "type": "opensiddur:variant",
+                  "features": {
+                    "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/musaf/include_extended_ashrei_ayin": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "small_print_laments",
+      "source_blocks": [
+        "s416_b18",
+        "s418_b1",
+        "s418_b2",
+        "s418_b3",
+        "s418_b5"
+      ],
+      "rows": [
+        "w04.r1",
+        "w04.r2",
+        "w04.r3",
+        "w04.r4",
+        "w04.r5",
+        "w04.r6",
+        "w05.r2"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:variant",
+          "features": {
+            "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/musaf/include_small_print_laments": true
+          }
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "metz_gemalanu_entry",
+      "source_blocks": [
+        "s424_b10",
+        "s424_b11",
+        "s424_b12",
+        "s424_b13",
+        "s424_b8",
+        "s424_b9"
+      ],
+      "rows": [
+        "w11.r3",
+        "w11.r4",
+        "w11.r5"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:rite",
+          "features": {
+            "metz": false
+          }
+        }
+      ],
+      "marked": false
+    },
+    {
+      "name": "optional_year_petitions",
+      "source_blocks": [
+        "s412_b26"
+      ],
+      "rows": [
+        "kg-23"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:variant",
+          "features": {
+            "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/musaf/include_additional_year_petitions": true
+          }
+        }
+      ],
+      "marked": true
+    },
+    {
+      "name": "sabbath_offering",
+      "source_blocks": [
+        "s392_b5"
+      ],
+      "rows": [
+        "b4-8"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:holiday-aggregate",
+          "features": {
+            "shabbat": true
+          }
+        }
+      ],
+      "marked": true
+    },
+    {
+      "name": "sabbath_yismechu",
+      "source_blocks": [
+        "s394_b3"
+      ],
+      "rows": [
+        "b4-13"
+      ],
+      "conditions": [
+        {
+          "type": "opensiddur:holiday-aggregate",
+          "features": {
+            "shabbat": true
+          }
+        }
+      ],
+      "marked": true
+    }
+  ],
+  "intrinsic": [
+    {
+      "block": "s382_b16",
+      "chars": [
+        14,
+        23
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_haochez_beyad_middat_mishpat/row_5/he/part_2",
+      "event": {
+        "kind": "variant",
+        "printed": "(וְהֹוֶה)",
+        "text_chars": [
+          14,
+          23
+        ],
+        "condition": "urn:x-opensiddur:condition:poem:haochez_beyad_middat_mishpat/hehagui/vehoveh"
+      }
+    },
+    {
+      "block": "s386_b16",
+      "chars": [
+        23,
+        41
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_lekha_yaadir/row_11/he/part_1",
+      "event": {
+        "kind": "variant",
+        "printed": "(חַיָּה וָרֶֽמֶשׂ)",
+        "text_chars": [
+          23,
+          41
+        ],
+        "condition": "urn:x-opensiddur:condition:siddur:yom_kippur/daytime/musaf/include_chayyah_va_remes"
+      }
+    },
+    {
+      "block": "s390_b7",
+      "chars": [
+        54,
+        109
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_2/he/part_1",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(הַשַּׁבָּת הַזֶּה\nלִקְדֻשָּׁה וְלִמְנוּחָה וְאֶת יוֹם)",
+        "text_chars": [
+          54,
+          109
+        ]
+      }
+    },
+    {
+      "block": "s391_b7",
+      "chars": [
+        53,
+        111
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_2/en/part_1",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(of the Sabbath for sanctification and rest, and this day)",
+        "text_chars": [
+          53,
+          111
+        ]
+      }
+    },
+    {
+      "block": "s392_b1",
+      "chars": [
+        65,
+        77
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_2/he/part_2",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(בְּאַהֲבָה)",
+        "text_chars": [
+          65,
+          77
+        ]
+      }
+    },
+    {
+      "block": "s393_b1",
+      "chars": [
+        26,
+        35
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_2/en/part_2",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(in love)",
+        "text_chars": [
+          26,
+          35
+        ]
+      }
+    },
+    {
+      "block": "s392_b3",
+      "chars": [
+        425,
+        469
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_7/he/part_1",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(הַשַּׁבָּת הַזֶּה וְאֶת מוּסַף יוֹם [צוֹם])",
+        "text_chars": [
+          18,
+          62
+        ]
+      }
+    },
+    {
+      "block": "s393_b2",
+      "chars": [
+        1038,
+        1063
+      ],
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_7/en/part_1",
+      "event": {
+        "kind": "shabbat",
+        "printed": "(Sabbath and this day of)",
+        "text_chars": [
+          44,
+          69
+        ]
+      }
+    }
+  ],
+  "normalizations": [
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_8/he/part_1",
+      "kind": "omit source conditional delimiters from spoken words",
+      "printed": "(וּבְיוֹם הַשַּׁבָּת שְׁנֵי כְבָשִׂים בְּנֵי שָׁנָה תְּמִימִם וּשְׁנֵי עֶשְׂרֹנִים סֹֽלֶת מִנְחָה\nבְּלוּלָה בַשֶּׁמֶן וְנִסְכּוֹ: עֹלַת שַׁבַּת בְּשַׁבַּתּוֹ עַל עֹלַת הַתָּמִיד וְנִסְכָּהּ:)",
+      "spoken": "וּבְיוֹם הַשַּׁבָּת שְׁנֵי כְבָשִׂים בְּנֵי שָׁנָה תְּמִימִם וּשְׁנֵי עֶשְׂרֹנִים סֹֽלֶת מִנְחָה\nבְּלוּלָה בַשֶּׁמֶן וְנִסְכּוֹ: עֹלַת שַׁבַּת בְּשַׁבַּתּוֹ עַל עֹלַת הַתָּמִיד וְנִסְכָּהּ:"
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_8/en/part_1",
+      "kind": "omit source conditional delimiters from spoken words",
+      "printed": "On the Sabbath day two flawless lambs in their first year\nand two tenths of flour mixed with oil as a meal offering, and its drink\noffering. The Sabbath whole-offering on its Sabbath day in addition\nto the regular whole-offering and its drink offering.)",
+      "spoken": "On the Sabbath day two flawless lambs in their first year\nand two tenths of flour mixed with oil as a meal offering, and its drink\noffering. The Sabbath whole-offering on its Sabbath day in addition\nto the regular whole-offering and its drink offering."
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_13/he/part_1",
+      "kind": "omit source conditional delimiters from spoken words",
+      "printed": "(יִשְׂמְחוּ בְּמַלְכוּתְךָ שֹׁמְרֵי שַׁבָּת וְקוֹרְאֵי עֹנֶג עַם מְקַדְּשֵׁי\nשְׁבִיעִי. כֻּלָּם יִשְׂבְּעוּ וְיִתְעַנְּגוּ מִטּוּבֶךָ וּבַשְּׁבִיעִי רָצִיתָ בּוֹ\nוְקִדַּשְׁתּוֹ חֶמְדַּת יָמִים אוֹתוֹ קָרָֽאתָ זֵֽכֶר לְמַעֲשֵׂה בְרֵאשִׁית:)",
+      "spoken": "יִשְׂמְחוּ בְּמַלְכוּתְךָ שֹׁמְרֵי שַׁבָּת וְקוֹרְאֵי עֹנֶג עַם מְקַדְּשֵׁי\nשְׁבִיעִי. כֻּלָּם יִשְׂבְּעוּ וְיִתְעַנְּגוּ מִטּוּבֶךָ וּבַשְּׁבִיעִי רָצִיתָ בּוֹ\nוְקִדַּשְׁתּוֹ חֶמְדַּת יָמִים אוֹתוֹ קָרָֽאתָ זֵֽכֶר לְמַעֲשֵׂה בְרֵאשִׁית:"
+    },
+    {
+      "target": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation/occurrences/musaf_musaf_yk_amidah_b4_kedushat_hayom_part1/row_13/en/part_1",
+      "kind": "omit source conditional delimiters from spoken words",
+      "printed": "Let those who observe the Sabbath and call it a delight, the\npeople who sanctify the seventh day, rejoice in Thy kingdom. Let them\nall be satisfied and find delight out of Thine abundance. Thou hast\nfavoured the seventh day and sanctified it, the most precious of day\nhast Thou called it, a reminder of the work of creation.)",
+      "spoken": "Let those who observe the Sabbath and call it a delight, the\npeople who sanctify the seventh day, rejoice in Thy kingdom. Let them\nall be satisfied and find delight out of Thine abundance. Thou hast\nfavoured the seventh day and sanctified it, the most precious of day\nhast Thou called it, a reminder of the work of creation."
+    }
+  ]
+}

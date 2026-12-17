@@ -1,0 +1,239 @@
+
+# FULL function _source_page_at, original opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py:226–247
+def _source_page_at(node, field):
+    """Resume the scanned page inside a separately reusable source range."""
+    t = "{http://www.tei-c.org/ns/1.0}"
+    pages = list(node.iter(t + "pb")) if field == "tail" else []
+    if not pages:
+        pages = node.xpath(
+            "preceding::tei:pb[@facs][1]",
+            namespaces={"tei": t[1:-1]},
+        )
+    pages = [page for page in pages if page.get("facs")]
+    if not pages:
+        raise ValueError("Reusable scanned source range has no source page")
+    return etree.Element(
+        t + "pb",
+        attrib={
+            key: value
+            for key, value in pages[-1].attrib.items()
+            # This resumes page provenance at a reusable range; it is not
+            # another physical word break from the original scanned page.
+            if key not in {"{http://www.w3.org/XML/1998/namespace}id", "break"}
+        },
+    )
+
+# FULL function append_verse_projections, original opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py:278–490
+def append_verse_projections(documents, recipe, project_directory):
+    """Expose a full verse crossing performance turns without reciting it twice."""
+    from opensiddur.importer.scan.authoring import (
+        join_maqaf_linebreaks,
+        source_inline_events,
+    )
+
+    t = "{http://www.tei-c.org/ns/1.0}"
+    result = list(documents)
+    roots = {path: root for path, root in result}
+    for spec in recipe.get("canonical_verse_projections", []):
+        languages = spec.get("languages", list(PROJECTS))
+        if not languages or set(languages) - PROJECTS.keys():
+            raise ValueError("Verse projection requires known source languages")
+        for lang, project in PROJECTS.items():
+            if lang not in languages:
+                continue
+            path = project_directory / project / (spec["stem"] + ".xml")
+            if path in roots:
+                raise ValueError("Verse projection would overwrite a source file")
+            source = roots[project_directory / project / (spec["source_key"] + ".xml")]
+            pieces = source.xpath(
+                "//tei:text//tei:seg[@type='quotation' and @source=$verse]",
+                namespaces={"tei": t[1:-1]},
+                verse=spec["verse"],
+            )
+            if len(pieces) < 2:
+                raise ValueError(
+                    "Verse projection requires at least two exact quoted pieces"
+                )
+            if "second_half_starts" in spec and len(pieces) != 2:
+                raise ValueError(
+                    "Half-verse projection requires two exact quoted pieces"
+                )
+            root = deepcopy(source)
+            for notes in list(root.findall(t + "standOff")):
+                root.remove(notes)
+            body = root.find(t + "text/" + t + "body")
+            body.clear()
+            division = etree.SubElement(body, t + "div", corresp=spec["context"])
+            root.find(
+                t + "teiHeader/" + t + "fileDesc/" + t + "publicationStmt/" + t + "idno"
+            ).text = spec["context"] + "@" + project
+            if spec.get("bound_bibliography"):
+                # A later page change cannot establish the opening page. The
+                # selected source must carry it before its first actual word.
+                opening_page = None
+                for event, node in etree.iterwalk(pieces[0], events=("start", "end")):
+                    if event == "start" and node.tag == t + "pb":
+                        opening_page = node.get("n")
+                        break
+                    text = node.text if event == "start" else node.tail
+                    if (node is not pieces[0] or event == "start") and (
+                        text or ""
+                    ).strip():
+                        break
+                if not opening_page:
+                    raise ValueError(
+                        "Projection bibliography needs an opening page before its words"
+                    )
+                labels = [
+                    marker.get("n")
+                    for piece in pieces
+                    for marker in piece.iter(t + "pb")
+                    if marker.get("n")
+                ]
+                scopes = root.findall(
+                    ".//"
+                    + t
+                    + "sourceDesc/"
+                    + t
+                    + "bibl/"
+                    + t
+                    + "biblScope[@unit='pages']"
+                )
+                if not labels or len(scopes) != 1:
+                    raise ValueError(
+                        "Projection bibliography needs source pages and one scope"
+                    )
+                scopes[0].set("from", labels[0])
+                scopes[0].set("to", labels[-1])
+            if title := spec.get("title", {}).get(lang):
+                root.find(
+                    t + "teiHeader/" + t + "fileDesc/" + t + "titleStmt/" + t + "title"
+                ).text = title
+            poetry = spec.get("preserve_poetry", False)
+            if poetry:
+                for piece in pieces:
+                    block = next(
+                        (
+                            node
+                            for node in piece.iterancestors()
+                            if node.tag in (t + "p", t + "l", t + "ab")
+                        ),
+                        None,
+                    )
+                    if block is None or block.tag != t + "l":
+                        raise ValueError(
+                            "Poetic verse projection requires source lines"
+                        )
+            container = etree.SubElement(division, t + "lg") if poetry else division
+            quotes, paragraphs = [], []
+            previous_block = None
+            for piece in pieces:
+                source_block = next(
+                    (
+                        node
+                        for node in piece.iterancestors()
+                        if node.tag in {t + "p", t + "l", t + "ab"}
+                    ),
+                    None,
+                )
+                quote = deepcopy(piece)
+                quote.tail = " "
+                for marker in list(quote.iter(t + "milestone")):
+                    _remove_preserving_tail(marker)
+                if (
+                    not poetry
+                    and paragraphs
+                    and source_block is previous_block
+                    and source_block is not None
+                ):
+                    paragraph = paragraphs[-1]
+                    previous_words = []
+                    for kind, node, field in source_inline_events(quotes[-1]):
+                        if kind == "boundary":
+                            previous_words.clear()
+                        elif kind == "text":
+                            previous_words.append(getattr(node, field))
+                    if "".join(previous_words).rstrip().endswith("־"):
+                        quotes[-1].tail = ""
+                        for kind, node, field in source_inline_events(quote):
+                            if kind == "boundary":
+                                break
+                            if kind == "start" and node.tag == t + "pb":
+                                node.set("break", "no")
+                                break
+                            if kind == "text" and getattr(node, field).strip():
+                                break
+                else:
+                    paragraph = etree.SubElement(
+                        container, t + ("l" if poetry else "p")
+                    )
+                    paragraphs.append(paragraph)
+                paragraph.append(quote)
+                quotes.append(quote)
+                previous_block = source_block
+            chapter = etree.Element(
+                t + "milestone", unit="chapter", corresp=spec["context"] + "/chapter"
+            )
+            chapter.set("source", spec["verse"].rsplit("/", 1)[0])
+            paragraphs[0].insert(0, chapter)
+            paragraphs[0].insert(
+                1, etree.Element(t + "milestone", unit="verse", corresp=spec["verse"])
+            )
+            if "second_half_starts" in spec:
+                paragraphs[0].insert(
+                    2,
+                    etree.Element(
+                        t + "milestone",
+                        unit="half-verse",
+                        n="a",
+                        corresp=spec["verse"] + "/a",
+                    ),
+                )
+                text = "".join(value for _, _, value in _inline_text_fields(quotes[1]))
+                cut = text.find(spec["second_half_starts"][lang])
+                if (
+                    cut <= 0
+                    or text.find(spec["second_half_starts"][lang], cut + 1) >= 0
+                ):
+                    raise ValueError(
+                        "Verse projection needs one evidenced half-verse boundary"
+                    )
+                _marker_at(quotes[1], cut, "half-verse", spec["verse"] + "/b")
+                _marker_at(quotes[1], cut, "verse-part")
+                _marker_at(quotes[1], 0, "verse-part", spec["verse"] + "/adonai_adonai")
+            endings = (
+                ("half-verse", "verse", "chapter")
+                if "second_half_starts" in spec
+                else ("verse", "chapter")
+            )
+            for unit in endings:
+                etree.SubElement(paragraphs[-1], t + "milestone", unit=unit)
+            join_maqaf_linebreaks(root)
+            result.append((path, root))
+            roots[path] = root
+    # The already printed opening of verse7 is a registered pair of subverses,
+    # not another complete verse provider. Only its initial literal printing maps.
+    for spec in recipe.get("canonical_subverse_printings", []):
+        for lang, project in PROJECTS.items():
+            root = roots[project_directory / project / (spec["source_key"] + ".xml")]
+            [quote] = root.xpath(
+                "//tei:text//tei:seg[@type='quotation' and @source=$verse]",
+                namespaces={"tei": t[1:-1]},
+                verse=spec["verse"],
+            )
+            text = "".join(value for _, _, value in _inline_text_fields(quote))
+            from unicodedata import normalize
+
+            comparable = normalize("NFD", text)
+            needle = normalize("NFD", spec["last_part_starts"][lang])
+            if len(comparable) != len(text):
+                raise ValueError(
+                    "Subverse boundary needs explicit decomposition mapping"
+                )
+            cut = comparable.find(needle)
+            if cut <= 0 or comparable.find(needle, cut + 1) >= 0:
+                raise ValueError("Subverse requires one evidenced literal boundary")
+            _marker_at(quote, len(text), "verse-part")
+            _marker_at(quote, cut, "verse-part", spec["verse"] + "/venakeh")
+            _marker_at(quote, 0, "verse-part", spec["verse"] + "/notzer_chesed")
+    return result

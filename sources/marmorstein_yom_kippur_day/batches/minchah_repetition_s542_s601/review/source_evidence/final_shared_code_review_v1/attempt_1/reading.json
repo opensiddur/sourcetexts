@@ -1,0 +1,123 @@
+{
+  "decision": "changes_required",
+  "summary": "The shared extraction is clean. musaf_close_minchah now uses the shared helpers, minchah_repetition.py contains only configuration, and the loader has no review-status or hash gates. The edition-scoped Name mechanics in divine_name_contexts.py and divine_names.py are sound for what they check. One defect is concrete: the new bound_bibliography / poetic verse projection takes its page extent only from page markers (pb) inside the quoted pieces. That can silently write the wrong biblScope, and the projection loses its opening or between-pieces page provenance. Separately, I can't confirm how the 176 rows and the two global-row changes were applied: the Name data module and editions YAML are not in the packet or in diff.patch.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "blocking": true,
+      "area": "poetic canonical verse projection: bibliography and extent",
+      "location": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py:189-210 (with 231-240)",
+      "issue": "With bound_bibliography, labels are gathered only from tei:pb inside the two quotation segs (piece.iter(pb)). The page in effect at the start of piece 1 (a pb before the seg) and any page change between the pieces (a pb in the excluded intervening turn) are ignored. Case A: piece 1 has no internal pb and piece 2 has pb n=11. Then from=11, which is wrong. Case B: piece 2 sits on page 11, but its pb lies between the pieces. Then to=10, which is wrong, and the projection's second line has no source facs. Neither case raises an error. The projection pieces also never resume their opening page, unlike the existing _source_page_at helper used for half-verse markers. The guidelines say to resume the verified page inside a reusable range and to derive end pages through nested or optional spans.",
+      "recommendation": "For each piece, resolve the page in effect at its first word (internal leading pb, else preceding::pb[@facs][1]). Insert a resumed pb at the piece start when it doesn't begin with one, and compute from/to from those resolved pages plus internal pbs. Add tests where the opening pb precedes piece 1 and where a page change falls between the pieces, checking biblScope and the compiled @facs sequence."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "blocking": true,
+      "area": "Name application: completeness of reviewable evidence",
+      "location": "packet / diff.patch",
+      "issue": "divine_name_contexts.py imports CONTEXT_NAMES and EDITION_CONTEXT_NAMES from divine_name_context_data.py. That file is not in the packet or bindings.json, and diff.patch doesn't touch it. The adjudication snapshot lists its hash (530693236dac…) and the YAML's (divine_names_editions.yaml b0ea3f9c…), but neither file was provided. minchah_repetition.py and its test are also absent from diff.patch, presumably because they are untracked new files. So I can't verify that the 176 proposals are present exactly under the two DayIV project keys only, that CONTEXT_NAMES changed in exactly the two rows in divine_name_existing_catalog_changes_v1.json, or that the exclusions JSON matches the YAML.",
+      "recommendation": "Add the before/after (or a diff) of divine_name_context_data.py and divine_names_editions.yaml to the packet. Or add a mechanical equality record: EDITION_CONTEXT_NAMES == divine_name_context_proposals_v5.json, CONTEXT_NAMES differs from base only by the two listed rows, and the YAML entries == divine_name_edition_exclusions_v5.json."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "blocking": false,
+      "area": "global row change scope (our Glory → Glory)",
+      "location": "divine_name_existing_catalog_changes_v1.json; divine_name_contexts.py:171-173",
+      "issue": "The two global rows move English 'our' outside the name, which matches the stated principle. However, a context match that falls inside an existing mark is skipped, and check() won't flag an older 'our Glory' wrapper. Previously generated outputs of other services/batches that print this passage keep the wider mark unless they are regenerated from source. The scope is correctly limited to two rows, but the change has effects outside this batch.",
+      "recommendation": "Regenerate and compare the earlier occurrences of this passage, following the guidelines' shared-rule-change requirement. Do this at the regeneration/export gate."
+    },
+    {
+      "id": "F4",
+      "severity": "low",
+      "blocking": false,
+      "area": "edition-scoped positive contexts",
+      "location": "opensiddur/importer/util/divine_name_contexts.py:149-158",
+      "issue": "The edition project is checked only for fields touched by the name interval [a,b), not for the fields supplying the before/after context. In a block with a nested p:project change, an edition_one row can match using context words owned by edition_two. This is rare in practice, but it isn't fully isolated.",
+      "recommendation": "Either require the whole context span to resolve to the row's project, or document that only the name's own words are scoped. Add a test with the context inside a foreign-project seg."
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "blocking": false,
+      "area": "projection spec strictness",
+      "location": "selichot_opening.py:162-279",
+      "issue": "canonical_verse_projections specs are not checked for an exact key set, unlike canonical_wrappers. A misspelled preserve_poetry or bound_bibliography silently produces a prose projection or leaves the bibliography unbounded. The poetic check also doesn't require the two pieces to come from distinct source lines.",
+      "recommendation": "Validate the allowed keys and require distinct source tei:l ancestors when preserve_poetry is set."
+    },
+    {
+      "id": "F6",
+      "severity": "info",
+      "blocking": false,
+      "area": "edition exclusions",
+      "location": "divine_name_edition_exclusions_v5.json",
+      "issue": "The same Hebrew pattern 'להרגם בכח *ולאל*' is registered for the English (marmorstein-1965-en) project. That is harmless if the English witness contains no such Hebrew, but confirm it is intended (for example, Hebrew printed inside the English edition) and not a copy slip."
+    }
+  ],
+  "verified_ok": [
+    "Shared helpers: literal_speaker_captions, append_service, load_documentary_recipe and validate_documentary_destinations moved into continuation.py unchanged in logic. musaf_close_minchah.py now imports them, and its allowed-field set is reproduced as base + extra_fields. There are no parallel per-batch copies; minchah_repetition.py contains only configuration and partials.",
+    "No runtime review gates: load_documentary_recipe reads encoding_recipe.json only, checks fields strictly and rejects duplicate stems. It doesn't read approval or hash records, and the minchah test confirms an edited reading loads without a hash.",
+    "Instructions-only items require ranges == [] explicitly plus notes, and reject before_target. An accidental empty range list still fails (tested).",
+    "Navigation: page_navigation now rejects only abbreviations, numbers, uncertain_characters and source_pages. Each language span must be unique and lie wholly before or after the phrase; spans overlapping the phrase or ambiguous spans are rejected (both tested). Surrounding words go through rubric_words, so source words are preserved.",
+    "External links: http(s) targets are left without an edition qualifier (case-insensitive); everything else keeps the @project qualifier, and resp is carried. Tested for https, HTTPS and urn.",
+    "Verse projection per language: languages must be a known, non-empty subset, and absent languages produce no file. Half-verse/verse-part markers are emitted only when second_half_starts is present, and endings match that. The source tree is not mutated (tested). Provider uniqueness is rechecked after amendments via validate_amended_batch_isolation.",
+    "preserve_documentary_continuation leaves the rebuilt Minchah service unchanged when no continuation exists. It validates the existing predecessor call, the recipe and the provider before re-appending, and fails before any write if the provider is missing (tested). append_service normalizes before appending, as the serialization-boundary guideline requires.",
+    "Edition-scoped Name contexts: rows are tagged with (row, project) in the trie. Project resolution is shared with the vocabulary exceptions through _project_for_field (text versus tail owner, nested p:project, header idno, explicit override). Explicit negatives are applied through excluded intervals in both marking and check()."
+  ],
+  "tests_assessment": {
+    "log": "shared_final_code_tests_v2.log: 365 passed, 269 subtests passed in 21.47s. The log has no command line or test file list, so I can't confirm which modules make up the 365 (for example, whether test_marmorstein_yom_kippur_day_musaf_close_minchah.py, which the new test imports, ran).",
+    "meaningful": [
+      "Minchah repetition: byte-identical idempotent rerun; a Hebrew-only unit doesn't borrow English (closing.xml absent in en); exactly one continuation call per language; earlier provider captions keep role corresp while new source captions lose it; the preserve guard re-appends; a missing provider fails with no rewrite; the loader accepts edits without a hash and rejects unknown fields; instructions-only renders the link with no transclusion and the explicit-empty failure holds.",
+      "Poetic projection runs through the real ReferenceDatabase, UrnResolver and ExternalCompilerProcessor, checking words, the facs sequence, divineName survival, lg/l structure, absence of subverse markers and biblScope narrowing.",
+      "Edition contexts: header-selected project, a foreign project, detached fragment with and without an explicit project, nested foreign seg, a tail split across a foreign seg, explicit-negative precedence, idempotence and text preservation."
+    ],
+    "gaps": [
+      "No projection test with the opening pb outside piece 1 or a page change between the pieces (F1).",
+      "No rerun-idempotence test of the documentary path with canonical_verse_projections present (isolation against an existing projection file).",
+      "No edition-context test with before/after words in a foreign-project field (F4).",
+      "http:// (as opposed to https) external targets are untested.",
+      "The packet has no evidence that earlier batch output is unchanged after the extraction (musaf_close_minchah regeneration bytes), beyond tests that weren't supplied."
+    ]
+  },
+  "files_reviewed": {
+    "note": "Hashes are as declared in bindings.json. I had only a file-read tool, so I couldn't recompute SHA-256 values; treat these as unverified by me.",
+    "files": {
+      "diff.patch": "18eb58b903e3a870d966c8affdb33c0fb4d4c4f89dfe2d756a4f1a5795f4cc87",
+      "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py (lines 1-50, 200-460, 900-1366)": "33c051fd677130078de5573d18080d48f2ea099fc0ed090469e8cc524826babd",
+      "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py (full)": "24e4eb994be05752318dfafd0e32f4c9d5ad081385e233e8b3a9da4605a0e0b1",
+      "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py (full)": "39fe9574c8a612391c410e4fd0306810cca55705c2d84b1b79d5f26fa5df978b",
+      "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py (lines 1-300)": "cdfc29601f4e9a0983075080211e747b2d3b791d1f3592cc3f234fbc1e94e530",
+      "opensiddur/importer/util/divine_name_contexts.py (full)": "48f8ca6ca1e2fb0f8618352e571c7248e1f703ede9933a27ce8341bf4f840ba0",
+      "opensiddur/importer/util/divine_names.py (lines 1640-1980)": "e9fe5a348595c68d16cad13cd6c01e81cbc3483e1bdf624341eea752b0f0c6a1",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py (full)": "3a8daa94d9a7b197a1e720a4ce2d6e0d013cc043f81e59483131098930cd7304",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py (diff hunks)": "1c0de64f5d3cc35cd9a78bd702b4761b320cdcd23deb6b0c79b7ad3a89ca2044",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py (diff hunks)": "c0e38f06fce9a9d5d88073ea78b91777394757ab26dc544cd5b70be90fcdcf2e",
+      "opensiddur/tests/importer/util/test_divine_name_contexts.py (lines 1-60 + diff hunks)": "ef4cafef6e9093eb9d5df494f4f43415238b6abc38db4b60928daeecdf8d6e33",
+      "guidelines.md (full)": "3d2187ffcda2e2834cdf4fe056ac00019026ce78b374ab48fb886763498abdb5",
+      "shared_final_code_tests_v2.log (full)": "8e613dc1a7d4e406df32be1fb7a8f782b4a4b8b14a5b7a2069b7bf697c7989b8",
+      "divine_name_existing_catalog_changes_v1.json (full)": "b3023f7a7309d68d43164fb495e9e0a8eb579a6518c94ad1856a393195efa0c4",
+      "divine_name_edition_exclusions_v5.json (full)": "55eb5ac23f8243cf66c5ef2bd9b166ce7f4e98c3b862fe299e4b609c900442d6",
+      "divine_name_context_proposals_v5.json (lines 1-120 only)": "3c49565154759c5215ef3419a14e7a6d445092f8fa48b46e7162fe7ee168105e",
+      "divine_name_semantic_adjudication_v5.json (lines 1-269, 330-409; partial)": "0bed066349ce5c26c8e57b2fb1b0d3ee9c6760590c4e3db0a0270eaf7e5fc43c",
+      "bindings.json": "(not self-bound)"
+    }
+  },
+  "limitations": [
+    "No directory listing or shell: I found files by path and bindings.json, and couldn't recompute hashes.",
+    "These files were not provided: divine_name_context_data.py, divine_names_editions.yaml, musaf_continuation.py (documentary_rows/service_document/check_service_provider), musaf_opening.validate_destinations, encoding.normalize_document_names, heidenheim_1965.units.rubric_words, the test_marmorstein_yom_kippur_day_musaf_close_minchah.py fixtures, and the actual minchah_repetition encoding_recipe.json. I reviewed how instructions-only items render and how rows are built only through the tests.",
+    "Read in part only: the middle of continuation.py (lines 51-199 and 461-899, which are outside the diff), the rest of selichot_opening.py after line 300, the proposals JSON after row 11, and the middle of the adjudication JSON (lines 270-329, 410+). I didn't re-adjudicate the 176 rows semantically; you said that was done independently.",
+    "I didn't check the actual project outputs (candidate_v5 XML) against F1. Whether the real projection pieces each start with their own page marker is unverified.",
+    "Source/transcription fidelity and final export (PDF/HTML) review were out of scope, as you said; those gates are separate."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/final_shared_code_review_v1/attempt_1/invocation.json",
+    "raw_sha256": "4127ba3de9e38dad2bf94d97ebe0c5e69f1008cd4ded06b956c52ddd7aad38d9"
+  }
+}

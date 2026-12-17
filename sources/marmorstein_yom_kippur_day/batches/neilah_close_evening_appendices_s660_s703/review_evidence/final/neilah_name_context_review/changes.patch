@@ -1,0 +1,37 @@
+diff --git a/opensiddur/importer/util/divine_name_context_data.py b/opensiddur/importer/util/divine_name_context_data.py
+index d73921b..0645055 100644
+--- a/opensiddur/importer/util/divine_name_context_data.py
++++ b/opensiddur/importer/util/divine_name_context_data.py
+@@ -832,6 +832,32 @@ EDITION_CONTEXT_NAMES = {
+         ("he", "אל", "מלך", "יושב וכו׳.", None, False, False, False, False),
+     ),
+     "prayerbook_for_the_day_of_atonement-marmorstein-1965-en": (
++        # Direct divine address in the daytime Neilah witness (scans677/679).
++        # Bound to the petition prefix, so a later sic/corr or the seal formula
++        # does not hide the already nominal compound Name. Other editions do not
++        # inherit these positive readings.
++        (
++            "en",
++            "",
++            "Our Father, our King",
++            ", restore us in complete ",
++            None,
++            True,
++            False,
++            False,
++            False,
++        ),
++        (
++            "en",
++            "",
++            "Our Father, our King",
++            ", seal us in the book of ",
++            None,
++            True,
++            False,
++            False,
++            False,
++        ),
+         (
+             "en",
+             "book of life for Thy sake, O living God. O King,",

@@ -1,0 +1,100 @@
+{
+  "status": "accepted",
+  "scope": "This is the final follow-up for the documentary_parallel profile only. I read the three evidence JSONs and then opened all 10 new PNGs listed in the carryforward manifest: 4 chosen_hayom (false/true at 1280 and 390), 4 optional_contents (false/true at 1280 and 390) and 2 visible_prelude (1280 and 390). Under the carry rule (same PNG bytes plus a recorded earlier read), the 95 unchanged images are carried forward only for the positive presentation findings the earlier review already made: the קו״ח transcription, the split between הש״ץ מקרא. and הקהל אומר., the English Priests/Congregation labels, captions and actions being kept, columns/RTL/mobile layout, popups, and all 29 PDF pages. I did not look at those 95 again. The earlier overall rejection stays on record as it was. This follow-up only decides the two earlier blocking items and the earlier needs-confirmation item, using the source-condition disposition and the new screenshots.",
+  "images_read_count": 10,
+  "findings": [
+    {
+      "severity": "resolved (prior blocking #1 / needs-confirmation)",
+      "type": "the two Hayom rows are alternatives chosen by a condition, not a lost row",
+      "png": [
+        "chosen_hayom_documentary_parallel_false_1280.png",
+        "chosen_hayom_documentary_parallel_false_390.png",
+        "chosen_hayom_documentary_parallel_true_1280.png",
+        "chosen_hayom_documentary_parallel_true_390.png"
+      ],
+      "detail": "According to hayom_source_condition_disposition.json, the existing source conditions are unchanged. Condition daytime_neilah_128 (az_lifnot_erev=false) controls row_1, and daytime_neilah_129 (=true) controls row_2. The HE and EN witnesses use the same condition IDs and values. The renders follow this. In the false route, exactly one HE Hayom row appears: 'חו״ק *)היום יפנה. השמש יבא ויפנה. נבואה שעריך:'. In the true route, exactly one HE Hayom row appears: 'קו״ח היום יפנה. השמש יבא ויפנה. נבואה שעריך:'. Both widths match. The default (unknown) full build shows both rows, which the earlier review saw. That fits a build where neither choice has been made. My earlier question, whether the קו״ח row is an unconditional response that the false route drops, is answered: it is not unconditional. Nothing is lost."
+    },
+    {
+      "severity": "resolved (prior blocking #1 capture)",
+      "type": "the corrected true-route screenshots show the chosen row",
+      "png": [
+        "chosen_hayom_documentary_parallel_true_1280.png",
+        "chosen_hayom_documentary_parallel_true_390.png"
+      ],
+      "detail": "The earlier true screenshots stopped at the document title. The new ones are scrolled to the end of the prelude (לעת צללי ערב… / עריצי אל רם… / קדמו ברחש…) followed by the chosen קו״ח Hayom row and its English row ('היום' / 'The day is waning, the sun is setting and waning, we would enter Thy gates.'). The site footer follows. The *) marker is absent, as expected for the true route, because row_1 is not chosen. That absence is correct. It is not a lost caller."
+    },
+    {
+      "severity": "resolved (prior blocking-adjacent #2)",
+      "type": "mobile coverage of the prelude and the chosen Hayom row",
+      "png": [
+        "visible_prelude_documentary_parallel_390.png",
+        "chosen_hayom_documentary_parallel_true_390.png",
+        "chosen_hayom_documentary_parallel_false_390.png"
+      ],
+      "detail": "At 390px there is now: (a) the true-route prelude opening, with the section heading, the HE-witness rubric 'In some communities the following is recited before היום יפנה.', the line אז לפנות ערב…, then the EN rubric, the 'אז' caption and 'Now at the turn of evening…'; (b) the end of the true-route prelude and the קו״ח Hayom row; (c) the false route, which goes straight from the Ark-closed/Tekiah rubrics to the heading and the חו״ק *) row, with no prelude. In each case Hebrew is stacked above English. Nothing is clipped, and the target rows sit fully below the sticky Contents/Settings bar."
+    },
+    {
+      "severity": "pass",
+      "type": "the prelude appears only in the true route",
+      "png": [
+        "visible_prelude_documentary_parallel_1280.png",
+        "optional_contents_documentary_parallel_true_1280.png",
+        "chosen_hayom_documentary_parallel_true_1280.png",
+        "chosen_hayom_documentary_parallel_false_1280.png",
+        "optional_contents_documentary_parallel_false_1280.png"
+      ],
+      "detail": "At 1280px, three true-route screenshots overlap and together cover the prelude from start to finish. Behind the dialog, optional_contents_true_1280 shows the rubric and the start of אז לפנות ערב. visible_prelude_1280 covers 'Prepare in prayer…' through 'The mighty servants…'. chosen_hayom_true_1280 covers the remainder through the Hayom row. Each pair of HE and EN rows lines up, with EN on the left and HE on the right. In both false-route 1280 screenshots the heading is followed directly by the Hayom row, with no prelude."
+    },
+    {
+      "severity": "pass",
+      "type": "*) stays plain text outside the role caption, only in the false route",
+      "png": [
+        "chosen_hayom_documentary_parallel_false_1280.png",
+        "chosen_hayom_documentary_parallel_false_390.png",
+        "optional_contents_documentary_parallel_false_1280.png"
+      ],
+      "detail": "'*)' appears in ordinary black body text right after the red חו״ק caption and before היום. It is not inside the caption, and it has no underline or link color. It does not appear in either true-route screenshot. The ↗ icon at the edge of the row also appears beside the English row and beside other rows (for example לעת צללי ערב in the true route). So it belongs to the row and is not attached to *). I saw no new hyperlink."
+    },
+    {
+      "severity": "pass",
+      "type": "role labels, order, kept actions, and expected HE/EN differences",
+      "png": [
+        "chosen_hayom_documentary_parallel_false_1280.png",
+        "chosen_hayom_documentary_parallel_false_390.png",
+        "chosen_hayom_documentary_parallel_true_1280.png",
+        "chosen_hayom_documentary_parallel_true_390.png",
+        "optional_contents_documentary_parallel_false_390.png",
+        "optional_contents_documentary_parallel_true_390.png"
+      ],
+      "detail": "The red role captions are חו״ק (false) and קו״ח (true). The EN witness keeps its own red 'היום' catchword caption in both routes. The order is correct: the Shema block, then 'Then the Holy Ark is closed… Tekiah…' (two different HE/EN rubric wordings, both kept), then the section heading, then [prelude, true only], then the Hayom row. The Shema-area action rubrics are also kept: 'The Reader recites the Shema:' / 'The reader recites the Shema:', '(The congregation repeats the Shema.)' and the Frankfurt notes. HE and EN wording differs where the witnesses differ, as expected. Following the instructions, I did not ask this HE-only scope for the English bare Priests label."
+    },
+    {
+      "severity": "pass",
+      "type": "Contents dialog in both routes",
+      "png": [
+        "optional_contents_documentary_parallel_false_1280.png",
+        "optional_contents_documentary_parallel_false_390.png",
+        "optional_contents_documentary_parallel_true_1280.png",
+        "optional_contents_documentary_parallel_true_390.png"
+      ],
+      "detail": "All four show the same 15 entries, ending with 'Optional prelude and Hayom Yifneh actual service slice'. Each has a × and a Close button, both fully inside the 1280 and 390 viewports, with nothing clipped. The page behind the dialog matches the route: the true-route backgrounds show the prelude, and the false-route background shows the חו״ק *) row with no prelude."
+    },
+    {
+      "severity": "non-blocking (harness only, carried from prior)",
+      "type": "harness section heading",
+      "png": [
+        "chosen_hayom_documentary_parallel_false_1280.png",
+        "chosen_hayom_documentary_parallel_false_390.png"
+      ],
+      "detail": "The 'Optional prelude and Hayom Yifneh actual service slice' heading is a large title in the HE column and smaller italic in the EN column. At 390 it is printed twice, one after the other. This is harness scaffolding and not book source, so it does not block."
+    }
+  ],
+  "limitations": [
+    "These are screenshots, not live pages. I cannot test clicks, so I cannot confirm what the row-level ↗ does. I can only see that it is not attached to *).",
+    "The instant-scroll scrollY assertions are recorded by the capture harness. I checked only what the images show. I did not inspect the assertion logs.",
+    "At 390px the middle of the prelude (between 'Let not the gates of compassion…' and 'When the day is waning…') is not shown in any of the new screenshots. The opening and the end are shown.",
+    "The source conditions (daytime_neilah_128 and 129, unchanged and the same in HE and EN) come from the disposition JSON. I did not open neilah_service.xml myself, and I did not re-transcribe any source text.",
+    "The positive findings about the 95 unchanged images come from the earlier review, under the carry rule. I did not re-read those images. The earlier overall rejection is kept as it was and has not been relabeled.",
+    "This does not mean all 142 XMLs were visually sampled. Static proof is handled separately. The English bare Priests label belongs to the parallel profile and is outside this scope."
+  ]
+}

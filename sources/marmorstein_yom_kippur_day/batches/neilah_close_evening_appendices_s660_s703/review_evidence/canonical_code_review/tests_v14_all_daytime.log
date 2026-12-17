@@ -1,0 +1,125 @@
+..................................... [ 11%]
+........................ [ 18%]
+....................................................................... [ 40%]
+................................... [ 50%]
+.................................................................................................................................................................                                                      [100%]
+=================================== FAILURES ===================================
+_ TestDocumentaryRecipeValidation.test_all_parts_absent_do_not_create_any_layout_wrapper (layout={'continuous_prose': ['en']}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestDocumentaryRecipeValidation testMethod=test_all_parts_absent_do_not_create_any_layout_wrapper>
+
+    def test_all_parts_absent_do_not_create_any_layout_wrapper(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+        from opensiddur.importer.util.validation import validate
+    
+        for layout in (
+            {"continuous_prose": ["en"]},
+            {"poetry_wrapper": ["en"]},
+            {"prose_range": True},
+        ):
+            with self.subTest(layout=layout):
+                recipe = self.fixture()
+                recipe["title"] = {"he": "Example", "en": "Example"}
+                item = recipe["order"][0]
+                item.update(layout)
+                for part in item["ranges"][0]["parts"]:
+                    part["witnesses"] = ["he"]
+                    part["omission_by_language"] = {
+                        "en": "Reviewed documentary omission"
+                    }
+                self.validate(recipe)
+                root = service_document(recipe, "en")
+                self.assertFalse(
+                    root.xpath(
+                        "//tei:text//tei:p|//tei:text//tei:lg|//tei:text//tei:l",
+                        namespaces=N,
+                    )
+                )
+                ok, errors = validate(etree.tostring(root, encoding="unicode"))
+>               self.assertTrue(ok, errors)
+E               AssertionError: False is not true : ['XML:35:16: error: element "tei:body" incomplete; expected element "j:conditional", "j:declare", "j:divineName", "j:endConditional", "j:endDeclare", "j:read", "j:transclude", "j:written", "tei:ab", "tei:anchor", "tei:bibl", "tei:byline", "tei:cb", "tei:div", "tei:divGen", "tei:docAuthor", "tei:docDate", "tei:epigraph", "tei:fs", "tei:gb", "tei:head", "tei:l", "tei:label", "tei:lb", "tei:lg", "tei:link", "tei:linkGrp", "tei:list", "tei:milestone", "tei:note", "tei:p" or "tei:pb"']
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:798: AssertionError
+_ TestDocumentaryRecipeValidation.test_all_parts_absent_do_not_create_any_layout_wrapper (layout={'poetry_wrapper': ['en']}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestDocumentaryRecipeValidation testMethod=test_all_parts_absent_do_not_create_any_layout_wrapper>
+
+    def test_all_parts_absent_do_not_create_any_layout_wrapper(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+        from opensiddur.importer.util.validation import validate
+    
+        for layout in (
+            {"continuous_prose": ["en"]},
+            {"poetry_wrapper": ["en"]},
+            {"prose_range": True},
+        ):
+            with self.subTest(layout=layout):
+                recipe = self.fixture()
+                recipe["title"] = {"he": "Example", "en": "Example"}
+                item = recipe["order"][0]
+                item.update(layout)
+                for part in item["ranges"][0]["parts"]:
+                    part["witnesses"] = ["he"]
+                    part["omission_by_language"] = {
+                        "en": "Reviewed documentary omission"
+                    }
+                self.validate(recipe)
+                root = service_document(recipe, "en")
+                self.assertFalse(
+                    root.xpath(
+                        "//tei:text//tei:p|//tei:text//tei:lg|//tei:text//tei:l",
+                        namespaces=N,
+                    )
+                )
+                ok, errors = validate(etree.tostring(root, encoding="unicode"))
+>               self.assertTrue(ok, errors)
+E               AssertionError: False is not true : ['XML:35:16: error: element "tei:body" incomplete; expected element "j:conditional", "j:declare", "j:divineName", "j:endConditional", "j:endDeclare", "j:read", "j:transclude", "j:written", "tei:ab", "tei:anchor", "tei:bibl", "tei:byline", "tei:cb", "tei:div", "tei:divGen", "tei:docAuthor", "tei:docDate", "tei:epigraph", "tei:fs", "tei:gb", "tei:head", "tei:l", "tei:label", "tei:lb", "tei:lg", "tei:link", "tei:linkGrp", "tei:list", "tei:milestone", "tei:note", "tei:p" or "tei:pb"']
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:798: AssertionError
+_ TestDocumentaryRecipeValidation.test_all_parts_absent_do_not_create_any_layout_wrapper (layout={'prose_range': True}) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestDocumentaryRecipeValidation testMethod=test_all_parts_absent_do_not_create_any_layout_wrapper>
+
+    def test_all_parts_absent_do_not_create_any_layout_wrapper(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+        from opensiddur.importer.util.validation import validate
+    
+        for layout in (
+            {"continuous_prose": ["en"]},
+            {"poetry_wrapper": ["en"]},
+            {"prose_range": True},
+        ):
+            with self.subTest(layout=layout):
+                recipe = self.fixture()
+                recipe["title"] = {"he": "Example", "en": "Example"}
+                item = recipe["order"][0]
+                item.update(layout)
+                for part in item["ranges"][0]["parts"]:
+                    part["witnesses"] = ["he"]
+                    part["omission_by_language"] = {
+                        "en": "Reviewed documentary omission"
+                    }
+                self.validate(recipe)
+                root = service_document(recipe, "en")
+                self.assertFalse(
+                    root.xpath(
+                        "//tei:text//tei:p|//tei:text//tei:lg|//tei:text//tei:l",
+                        namespaces=N,
+                    )
+                )
+                ok, errors = validate(etree.tostring(root, encoding="unicode"))
+>               self.assertTrue(ok, errors)
+E               AssertionError: False is not true : ['XML:35:16: error: element "tei:body" incomplete; expected element "j:conditional", "j:declare", "j:divineName", "j:endConditional", "j:endDeclare", "j:read", "j:transclude", "j:written", "tei:ab", "tei:anchor", "tei:bibl", "tei:byline", "tei:cb", "tei:div", "tei:divGen", "tei:docAuthor", "tei:docDate", "tei:epigraph", "tei:fs", "tei:gb", "tei:head", "tei:l", "tei:label", "tei:lb", "tei:lg", "tei:link", "tei:linkGrp", "tei:list", "tei:milestone", "tei:note", "tei:p" or "tei:pb"']
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:798: AssertionError
+=========================== short test summary info ============================
+SUBFAILED(layout={'continuous_prose': ['en']}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py::TestDocumentaryRecipeValidation::test_all_parts_absent_do_not_create_any_layout_wrapper
+SUBFAILED(layout={'poetry_wrapper': ['en']}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py::TestDocumentaryRecipeValidation::test_all_parts_absent_do_not_create_any_layout_wrapper
+SUBFAILED(layout={'prose_range': True}) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py::TestDocumentaryRecipeValidation::test_all_parts_absent_do_not_create_any_layout_wrapper
+3 failed, 328 passed, 408 subtests passed in 53.56s

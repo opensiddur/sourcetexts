@@ -1,0 +1,115 @@
+{
+  "status": "changes_required",
+  "reviewed_inputs": [
+    "final_encoding_review_v3/input_manifest.json (29 entries; SHA-256 not recomputed, no shell)",
+    "final_encoding_review_v3/SCAN_DIGITIZATION_INSTRUCTIONS.md (full)",
+    "final_encoding_review_v3/JLPTEI-3.md (targeted: milestone scopes/terminators, quote-context, undecided conditional delimiters, running-order conditions)",
+    "final_encoding_review_v3/validation.json (172 results; recipe_sha256 28fd610c…, equal to candidate_compact.original_recipe_sha256 and final_existing_identity_binding.output_sha256)",
+    "final_encoding_review_v2/parsed.json (original F1–F6 text) and final_encoding_review_v3/final_encoding_findings_resolutions.json",
+    "source_reading_checkpoint.json; source_pages_adjudicated.json (targeted: s382 Haochez, s396_b7, s398_b1, s399, s416_b8–b18, s417_b1–b8, s418_b1–b4, s424_b7–b9/b25, English typo blocks)",
+    "existing_stanza_binding_receipt.json (Heye/Haochez groups), optional_abbreviation_binding_receipt.json, condition_binding_recipe_receipt.json (Sabbath/intrinsic), final_existing_identity_binding.json (full), responsive_split_resolution.json (head), questions/s382_jerusalem_final_reader.json, contributor.jsonl, both index.xml copies",
+    "candidate_compact.json (head and corrections block, lines 1–60 and 47640–47714 only)",
+    "Candidate XML, read in full or substantially: he musaf_continuation_service.xml (header, 530–980, 1060–1140, 1560–1820, 1880–2000); en musaf_continuation_service.xml (header, 917–962, 1127, 1975–1990); he+en b4 _service_rows.xml (full); he b4 _offering_variant.xml (full); he musaf_haochez_beyad_middat_mishpat.xml (full body); en musaf_haochez_beyad_middat_mishpat.xml (stanzas 1–7); he haochez/titten/tainu/uvaet/ammitz/aleinu/heyeh _service_rows (relevant rows); en titten _service_rows rows 1–2",
+    "Corpus-wide greps of all 172 files: j:conditional/endConditional, tei:head, captions (Frankfurt/Metz/small print), standOff note types, sic/corr, divineName on אֲדֹנָי, canonical poem/prayer/siddur corresp counts per file, tei:ref reprise targets, Jerusalem spellings, foreign סליחות"
+  ],
+  "findings": [
+    {
+      "id": "N1",
+      "priority": "required",
+      "topic": "Hebrew Haochez canonical stanzas 2–22 are cut short: the stanza terminator sits between the abbreviated refrain and its printed remainder",
+      "evidence": [
+        "he musaf_haochez_beyad_middat_mishpat.xml:43 (habochen): …<tei:abbr>וְ״מַ</tei:abbr>…</tei:seg> <tei:milestone unit=\"stanza\"/><tei:milestone unit=\"prayer-part\" corresp=\"…/row_2/he/part_2/after_abbreviation\"/>…שֶׁהוּא <seg type=acrostic>בּ</seg>וֹחֵן כְּלָיוֹת: lies outside the stanza scope. The same pattern repeats at lines 44–63 (hagoel through hatam).",
+        "he :46 (hehagui): the stanza closes before שֶׁהָיָה (וְהֹוֶה) וְיִהְיֶה. The conditional keyed urn:x-opensiddur:condition:poem:haochez_beyad_middat_mishpat/hehagui/vehoveh therefore falls outside the canonical hehagui stanza it is named for. The second acrostic letter of every Hebrew stanza 2–22 is also outside its stanza.",
+        "en musaf_haochez_beyad_middat_mishpat.xml:42–47: the English stanzas are complete, with the terminator after the full response, so Hebrew and English canonical extents now disagree.",
+        "Root cause in receipts: existing_stanza_binding_receipt.json:290–296 lists only row_N/he/part_1 and part_2 as members. optional_abbreviation_binding_receipt.json:5–12 binds part_2 and part_2/after_abbreviation together as one abbreviation unit.",
+        "The bare stanza terminators were also copied into the documentary rows file (he musaf_haochez_beyad_middat_mishpat_service_rows.xml:43, :49 and following). They have no opening there."
+      ],
+      "reason": "The scan guide and JLPTEI require canonical stanza ranges to match their verified extents and to keep scopes intact across inner parts. The claim that the existing Haochez stanzas are bounded does not hold for 21 of the 22 Hebrew stanzas. The earlier mechanical stanza-extent check evidently did not resolve these ranges through the after_abbreviation split.",
+      "required": "Add each after_abbreviation member to its stanza group. Emit the stanza terminator after the remainder segment, at the end of the tei:l. Drop the stray terminators from the rows rendition. Re-run the resolver on he/en stanza ranges, especially hehagui with vehoveh true, false and undefined. Pure words do not change."
+    },
+    {
+      "id": "N2",
+      "priority": "required",
+      "topic": "The F3 fix moves the new tei:head סדר. ahead of the earlier-page rubric סוגרים הארון., reversing source order, and the head covers only Ammitz Koach",
+      "evidence": [
+        "he musaf_continuation_service.xml:1129–1134: inside sections/musaf_ammitz_koach come pb n397 → <tei:head facs=…n397>סדר.</tei:head> → transclude rows/musaf_ammitz_koach/row_1.",
+        "he musaf_ammitz_koach_service_rows.xml:43: row_1 opens with <tei:note type=\"instruction\" facs=…n395>סוגרים הארון.</tei:note> (s396_b7), then the ע״ס caption and ק׳.",
+        "Source order: s396_b7 (last block of s396) comes before s398_b1 (heading 'סדר.'). The reading order is now סדר. → סוגרים הארון. → caption, and page provenance runs n397 → n395 → n397. In v2, row_1 kept the correct order, with סדר. after the ark rubric.",
+        "The head is a child of the Ammitz Koach section only. The kohen_gadol, avodah_close_sharon, emet_mah_nehdar, ashrei_ayin and lament sections are flat siblings, so Contents would present 'סדר.' as the title of Ammitz Koach alone."
+      ],
+      "reason": "The guide says to preserve source order, and says that 'A structural heading must contain the text it titles.' F3 asked for the head of the Avodah structural division, and the title-statement part of F3 is fixed. This placement creates a new order and provenance defect.",
+      "required": "Move s396_b7 to the end of the preceding section (musaf_verses_after_ochilah), or anywhere before the head, keeping its n395 facs. Then either wrap the Avodah sections in an editorially credited parent div headed by סדר., or record an explicit edition decision on the heading's scope. Recheck the English side, which has no printed heading on s399; that gap is legitimate."
+    },
+    {
+      "id": "N3",
+      "priority": "should_fix",
+      "topic": "Documentary spine: neither book index transcludes the continuation",
+      "evidence": [
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he-index.xml:112 and the marmorstein en index :112 transclude only daytime/shacharit and daytime/musaf/opening.",
+        "No file in final_encoding_candidate, and no receipt, transcludes urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/continuation@…; the URN appears only as each service file's idno."
+      ],
+      "reason": "The spine and order check cannot confirm that s380–429 can be reached from the book root. musaf/opening was not supplied, so it may already chain to the continuation.",
+      "required": "Show that musaf/opening transcludes the continuation in both editions, or add the continuation transclusion to both indexes."
+    },
+    {
+      "id": "N4",
+      "priority": "should_fix",
+      "topic": "English optional counterparts are typed 'marked' although the English print has no delimiters",
+      "evidence": [
+        "en musaf_haochez_beyad_middat_mishpat.xml:45: <j:conditional type=\"marked\"> around ', is'. Source English (source_pages_adjudicated.json:735) reads 'All believe that He was, is and shall be.' with no parentheses.",
+        "en musaf_ashrei_ayin_service_rows.xml:62: type=\"marked\" around 'Fortunate the eye that beheld the shapely towers…'. s417_b4 prints no parentheses; only Hebrew s416_b11 is parenthesized."
+      ],
+      "reason": "JLPTEI defines @type='marked' as 'the source itself marks the passage off'. When the condition is undecided, the English would get brackets the book does not print. Sharing the Hebrew selectors is correct and accepted.",
+      "required": "Use an untyped conditional for the English counterparts, or record an explicit edition decision that bracket display is wanted."
+    },
+    {
+      "id": "N5",
+      "priority": "low",
+      "topic": "Remaining unmerged and uncaptioned identical gates",
+      "evidence": [
+        "he/en musaf_continuation_service.xml: the he lines are 1925–1969, where daytime_continuation_336/337/338 are three consecutive identical metz=false gates over contiguous tainu rows 3–5. The F1 resolution says identical outer gates 'now merge across their complete governed units'.",
+        "he :1778–1792: daytime_continuation_311 (include_small_print_laments) gates uvaet row_2 'לֹא אַרְמוֹן…' with no note and no @type. When undecided, this small-print passage shows with no delimiters, unlike the captioned 304 scope. The printed caption s416_b17 says 'the following passages in small print' (plural)."
+      ],
+      "required": "Merge 336–338 into one scope. For 311, consider type=\"marked\" (small type sets the passage off) or a recorded decision that the plural caption on 304 is enough."
+    },
+    {
+      "id": "N6",
+      "priority": "low",
+      "topic": "The 32 source-only associations cannot be pinned down from the receipt",
+      "evidence": [
+        "final_existing_identity_binding.json:5 says \"assignments\": 32 but lists 53 records: b3 12, b4 26, Aleinu 10, Od yizzakher 5. Nothing marks which 32 are new or source-only, versus pre-existing or identity_part_2 splits.",
+        "Several records point @source at the edition's own occurrence context rather than a canonical work: b4 row_7/part_1, aleinu row_4/identity_part_2, titten/uvaet row segments (for example, he b4 _service_rows.xml:78, he aleinu _service_rows.xml:56)."
+      ],
+      "reason": "I could check that each listed member range exists and that its source matches the generated seg/@source in the files I read. I cannot confirm the exact 32 count against 'independently reviewed member ranges' as asked.",
+      "required": "Add a field identifying the 32 assignments, or correct the count. Confirm that self-context @source is the intended convention for unregistered YK-specific wording."
+    }
+  ],
+  "remaining_source_questions": [],
+  "verified": [
+    "F1 closed in substance. Mareh Kohen: daytime_continuation_289 (he :1593–1636) has the bilingual caption s414_b12/b13 as its direct tei:note and governs emet rows 6–8. The '(In Frankfurt a. M. they begin again here)' closer stays an ordinary note in row_9, outside the gate (en emet _service_rows.xml:86). Ashrei: 299 (he :1674–1717) carries s416_b8/b9 and governs rows 4–6. The r5 parenthetical is a nested type=marked conditional only on row_5 in both languages (he ashrei _service_rows:60, en :62). Small print: 304 (he :1730–1770) carries s416_b17 over aval_avonot rows 1–6. English mirrors this (en :1589, :1667, :1720). Tisgav (154) and Veneemar (193) Frankfurt labels are direct notes, and the Tisgav gate covers 'כַּכָּתוּב עַל יַד נְבִיאֶֽךָ' (tisgav rows :41). Leftover: N5.",
+    "F2 closed: the anchor sits right after 'וּשְׁנֵי שְׂעִירִים לְכַפֵּר.' at the end of row_10 (he b4 _service_rows.xml:95; pure he :76) and after 'two goats to atone' (en rows :106; pure en :87). The offering variant is a separate edition-qualified module (he _offering_variant.xml), transcluded only from standOff. The service spine has no offering row: rows 11/12 map to alignment row_12/13 in both languages (he :946–962, en :946–962).",
+    "F3 partly closed: the titles are accurate and credited, 'מוסף: המשך וסדר העבודה' (he :5) and 'Musaf continuation and Avodah' (en :5), both resp=codex. s398_b1 is now a tei:head and no longer commentary. Head placement reopens as N2.",
+    "F4 closed: the English apparatus is tei:note type=\"editorial\" resp=codex, with the 'Alternative reading:' label (en b4 _service_rows.xml:36; pure en :36). The quoted alternate is a transclusion. The Hebrew signed variant keeps the printed נ״א as seg type=variant in a commentary note, consistent with ki_maqdishekha, od_yizzakher, veattah, umeet and taavat_lev.",
+    "F5 closed: j:divineName wraps אֲדֹנָי only in Ps 69:7, in pure he :65 and rows :86. Grep finds no other occurrence of אֲדֹנָי.",
+    "F6 closed: the by/be sic/corr is narrowed to one word (en kohen_gadol.xml:45 and rows :48). The reprise ref targets the displayed rows/musaf_aleinu_musaf_yk/row_4 (he heyeh _service_rows.xml:41) and comes before 'סוגרים הארון.' and 'החזן אומר בנגון.'. Aleinu row_4 holds the full 'הוּא אֱלֹהֵֽינוּ … אֵין עוֹד:' with Deut 4:39 Veyadata as a bounded quotation, role=congregation. Heye rows are role=reader.",
+    "Four English sic/corr appear in both pure and row renditions: rebulid→rebuild, by→be, jov→joy, day→days. The printed forms are present in source (s393/s395_b3/s413/s423), and evidence is recorded in candidate_compact corrections 1–4.",
+    "Four Sabbath labels are direct notes of type=marked conditionals: he '(אַם שַׁבָּת:)' de-Hebr at :921/:952 and en '(On the Sabbath)' at :920/:951. They govern b4 row_8 (Num 28:9–10) and row_12 (Yismechu). The inline Shabbat and nested [צוֹם] scopes in b4 rows 2 and 7 are bounded.",
+    "Heye stanzas 1–10 and 12 are opened with canonical corresp and closed with bare terminators (he heyeh pure, 11 claims). Partial stanza 11 'כַּכָּתוּב בְּתוֹרָתֶֽךָ…' carries only seg/@source=heyeh_im_pifiyot/11 (he heyeh rows :82).",
+    "Rows (_service_rows) files carry no canonical poem/prayer/siddur corresp. Elekha and Addir pure files carry none either. Canonical claims appear once per URN per edition in pure files (112 claims across 44 files). Each language project provides its own edition, as expected.",
+    "Common invocation is split from the poem opening: titten alignment row_1/common_invocation vs row_1/poem_opening, the same in he :1988–1995 and en :1978–1984. Haochez abbreviation plus remainder stay in one response row (he rows :49).",
+    "Metz footnote s424_b25 (the de-Hebr text אין מיץ…) is anchored at the start of s424_b8 דְּבָרְךָ (he tainu rows :59), the block carrying the printed marker. Gates 336–338 skip tainu rows 3–5 exactly up to גְּמָלָֽנוּ טוֹבוֹת (row 6), matching the footnote.",
+    "The Jerusalem spelling in ki_maqdishekha is encoded lamed + patah + meteg U+05BD + CGJ U+034F + hiriq ('יְרוּשָׁלַֽ͏ִם', pure :48, rows :49). This matches questions/s382_jerusalem_final_reader.json and the AGENTS.md rule.",
+    "The English instruction '(Here follow the סליחות)' wraps the Hebrew term in tei:foreign xml:lang=he in both witnesses. English rubrics on Hebrew pages are xml:lang=en; Judeo-German is de-Hebr.",
+    "Each page break inspected has an Archive /page/nNNN.jpg facs plus printed @n. Bibliography uses the file/fragment pointer index#daytime_source_bibl. That entry gives Heidenheim (arrangement), Marmorstein (translation), publisher and date, the Archive URL and Varady (imaging). Licence is CC0. Credits are trc/mrk to the contributor URN opensiddur.org/codex, which is canonical in contributor.jsonl."
+  ],
+  "limitations": [
+    "No shell: I did not recompute any SHA-256, so the hash binding of inputs, XML and checkpoint is unverified. The recipe hash agrees across validation.json, candidate_compact.json and final_existing_identity_binding.json by string comparison only.",
+    "I did not read all 172 files word for word, and read candidate_compact.json only at its head and corrections block. Exact words, the 682 acrostics, 73 quotation scopes and 256 roles rest on prior mechanical checks plus my targeted reads. The N1 truncation shows those checks did not catch a stanza-extent defect.",
+    "I did not read row_membership.json. The b4 row-index mapping was checked only through the service files.",
+    "I could not verify canonical-provider uniqueness against earlier projects or volumes, the registry or the reference database. musaf/opening was not supplied (see N3).",
+    "I could not check earlier-volume translation gaps for Elekha/Addir beyond the absence of canonical corresp in this candidate.",
+    "The cache also contains other candidate directories (for example final_encoding_candidate_v5). I reviewed only final_encoding_candidate as instructed.",
+    "No image access: I re-adjudicated no source readings and raise no new pointing questions.",
+    "This is encoding, guideline, alignment and order review only. It implies no approval of PDF/HTML output or of an expanded daytime release."
+  ]
+}

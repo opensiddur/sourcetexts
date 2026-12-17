@@ -1,0 +1,62 @@
+{
+  "status": "prepared; release compilation and PDF not started",
+  "project_default": "/tmp/yk-day/repetition_close_s152_s205/staged/project",
+  "release_output": "/tmp/yk-day/repetition_close_s152_s205/exports_release",
+  "task_inputs": {
+    "browser_controls_release.mjs": "5e6f9f3971405bc2fcbd9a396cc356bd320faa14592548e5940de2942d55bdcd",
+    "browser_new_routes_release.mjs": "e66caf62a21a7477d7460925b413c0ee87dce2d8eea9aa94d6ba06d49bf2211d",
+    "browser_notes_release.mjs": "7d7ea7798d6a58201cb0bcf8d55b2cf225a59ef546ad93169857512e11c67d36",
+    "browser_repeat_release.mjs": "0b3540e286af40fee0c969a1b061d8c7eac51455153dfc3f0eb945651b758760",
+    "browser_scan_release.mjs": "49b0a45ac1e4cca8c376bf650d79396d7335cc8a442d4889ee4b9c7e350459a1",
+    "release_jobs.py": "826ccb76cc8052202ea5ec1eda6544a0106f79fe2ad6686827360ecb8d2fa3db",
+    "build_release_proofs.py": "4a9593d1354be398c632ae2501b7ebd04355c24593875c86f0b07e213bfc1101",
+    "pdf_qa_release.py": "2fc6a49b82fd57245931d40a9cb48cac83dfc19e19af0b8dc76a90d01b3df4ab",
+    "release_link_packets.py": "71aa4748419892943ab79f7d893110aa6807b292962bd8026fef56e73ea26d43",
+    "run_release_qa.sh": "1015ee855ea70d19427038cb433fa7fa0ca888f4c1e169d53fb024425751e71e"
+  },
+  "initialized_private_caches": {
+    "documentary_hebrew": {
+      "path": "/tmp/yk-day/repetition_close_s152_s205/release_font_caches/documentary_hebrew",
+      "seed_names_sha256": "23e11600b04527033403fa05c57e0833a7caa80944176d2e53849e4f2ae3168c"
+    },
+    "documentary_parallel": {
+      "path": "/tmp/yk-day/repetition_close_s152_s205/release_font_caches/documentary_parallel",
+      "seed_names_sha256": "17a7275c1128b49c9a56f9a7f4ee90073f8091cd1bbb1ed6f49c01eb9dc75b56"
+    }
+  },
+  "compile": "python3 release_jobs.py start compile --project <frozen-directory>",
+  "pdf": "After compilation finishes, issue python3 release_jobs.py start <profile> --project <frozen-directory> for each profile. Each launcher detaches, reports PID, logs to release_jobs/<profile>.log and publishes atomic JSON status. Separate TEXMFCACHE and TEXMFVAR for each worker.",
+  "qa": "run_release_qa.sh browser; run_release_qa.sh <profile> independently after each PDF, then run_release_qa.sh packet <profile> after both browser and respective PDF QA. All checks use exports_release.",
+  "preflight_only": {
+    "input": "existing exports_draft HTML; no release PDF or compile",
+    "sample_scans": [
+      152,
+      153,
+      204,
+      205
+    ],
+    "trusted_click_report": "78f27dfeacc8491a61864c8d763d6827737544b22cd7d4c44ae8d02f5fe21336",
+    "condition_roles_gap_navigation_contents_report": "15c34c45abb2ee94fdc4841db2e821e1dde699a6ba3b4e1b77b5615db078e58f",
+    "profiles": [
+      "documentary_hebrew",
+      "documentary_parallel"
+    ],
+    "widths": [
+      1280,
+      390
+    ],
+    "ports": [
+      58430,
+      58431,
+      58432,
+      58433,
+      58434,
+      58435,
+      58436,
+      58437,
+      58438,
+      58439
+    ]
+  },
+  "coverage": "parallel full scans 1\u2013205 and all 54 new scan links; Hebrew prior accepted scan set plus even 152\u2013204; render every PDF page; check local named PDF targets and HTML destinations; screenshot each available new physical-page link at both viewport widths. Source-gap and resumption, registered conditions, combined role, both contents widths and local navigation checked in live Chrome."
+}

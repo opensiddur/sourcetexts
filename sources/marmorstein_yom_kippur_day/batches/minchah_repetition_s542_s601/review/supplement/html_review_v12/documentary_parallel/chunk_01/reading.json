@@ -1,0 +1,97 @@
+{
+  "decision": "approve",
+  "decision_scope_note": "Approval covers only the 18 images assigned in this chunk's manifest. The prior s584 issue (missing real space before a cue after a colon) could NOT be checked against the new images, because neither documentary_parallel-1280-s584.png nor documentary_parallel-390-s584.png is in this chunk's manifest. That item stays unchecked here. It is not fixed by assumption.",
+  "HTML_sha256": "6ce91148e7855c698efaa968434e37e6662031c9eaaed5a80e7001b9103773f9",
+  "HTML_sha256_consistency": "Same value in manifest.json, qa_summary.json (HTML_sha256 and default_view_QA.artifact_sha256) and DOM_delta.after_sha256. I did not hash the files myself (no shell available).",
+  "blockers": [],
+  "prior_issue_check": {
+    "issue": "F11 Hebrew chunk1: missing real space before a cue on s584",
+    "status": "not_verified_in_this_chunk",
+    "reason": "s584 screenshots exist in qa_summary screenshot lists for both widths but are not assigned to this chunk's manifest, so I did not open them.",
+    "supporting_non_visual_evidence": "DOM_delta reports PASS_whitespace_only_same_DOM_and_attributes: 13 span tails changed from '' to ' ' across 231426 nodes, stylesheet unchanged. This fits a whitespace-only fix but does not show the visible gap on s584.",
+    "required_follow_up": "Someone must open documentary_parallel-1280-s584.png and documentary_parallel-390-s584.png and confirm there is a visible word gap between the colon and the following cue."
+  },
+  "nonblocking_findings": [
+    {
+      "image": "documentary_parallel-1280-s554.png",
+      "position": "right (Hebrew) column, paragraph 'כי מקדישיך בקדשתך…' around y≈270–315",
+      "finding": "In reading order, note marker 194 (after בקדשתך) comes before note marker 190 (after איום) in the same paragraph. This may be correct if 190 is a shared or reprised note numbered at its first occurrence. Please check that note numbering and order are intended. It is small at this resolution."
+    },
+    {
+      "image": "documentary_parallel-1280-s560.png",
+      "position": "left (English) column, paragraph 'Rescue those who cling to Thee…' around y≈659",
+      "finding": "Stray period in the English text: 'from the .foe'. This looks like source text, not a rendering defect."
+    },
+    {
+      "image": "documentary_parallel-390-s596.png",
+      "position": "first Hebrew block near the top, 'אשר . נואלנו'",
+      "finding": "Space before the period in the Hebrew. This looks like source text, not a rendering defect."
+    },
+    {
+      "image": "documentary_parallel-1280-s554.png",
+      "position": "left column y≈510–970 against the Hebrew 'ובכן תן פחדך…' through 'ורחם עלינו…' blocks",
+      "finding": "The English column is empty next to a long Hebrew run with no translation. This is expected for documentary_parallel and is not misaligned. The next English row (y≈981) lines up with '(The Selichot are now said)'."
+    },
+    {
+      "image": "n/a (Contents landing)",
+      "position": "qa_summary contents_navigation",
+      "finding": "Bilingual heading landing is only reported in the DOM, with no landing screenshot in this chunk. 1280: English 'Mincha…' at top 74.2 and Hebrew heading at 91.3, both below toolbar_bottom 50.8. 390: Hebrew at 91.7 and English at 170.9, both below the toolbar. dialog_open is false after navigation. The landing looks correct by the numbers but is not visually confirmed."
+    }
+  ],
+  "visual_checks_on_assigned_images": {
+    "clipping": "No horizontal clipping or overflow at either width. 390 scrollWidth=390. The top row of each capture is cut off by the sticky toolbar, which is expected for scroll captures.",
+    "columns": "1280: English on the left and Hebrew on the right, rows aligned by unit, with blank cells where there is no translation. 390: single column alternating Hebrew block, then English, with a rule above each Hebrew block.",
+    "speaker_and_instruction_boundaries": "Speaker labels ח׳ / ק׳ / קו״ח / חזן and rubrics (סוגרים הארון, פותחים הארון, ע״ס א״ב…, עקדה., (The Selichot are now said)) are rendered in the distinct colour and stay inside their own units. I saw no rubric bleeding into a neighbouring row.",
+    "word_gaps": "I saw no fused words in the assigned images at either width. s584 was not checked (see prior_issue_check).",
+    "note_citation_order": "Superscript note markers are visible (191 on 1280-s542; 194 and 190 on 1280-s554). The order question on s554 is listed above.",
+    "source_arrow_gutters": "The ↗ source arrows sit in the outer gutters: left of the English and right of the Hebrew at 1280, left edge at 390. None overlaps text.",
+    "contents_panel": "1280-contents: the modal is centred, the list (items 1–16) is fully visible with correct RTL nesting (4–10 indented under 3), and the Close/× controls are visible. The page behind is dimmed."
+  },
+  "images_actually_reviewed": [
+    "documentary_parallel-1280-contents.png",
+    "documentary_parallel-1280-s542.png",
+    "documentary_parallel-1280-s554.png",
+    "documentary_parallel-1280-s560.png",
+    "documentary_parallel-1280-s568.png",
+    "documentary_parallel-1280-s578.png",
+    "documentary_parallel-1280-s588.png",
+    "documentary_parallel-1280-s594.png",
+    "documentary_parallel-1280-s600.png",
+    "documentary_parallel-390-document-start.png",
+    "documentary_parallel-390-s546.png",
+    "documentary_parallel-390-s555.png",
+    "documentary_parallel-390-s562.png",
+    "documentary_parallel-390-s570.png",
+    "documentary_parallel-390-s580.png",
+    "documentary_parallel-390-s590.png",
+    "documentary_parallel-390-s596.png",
+    "documentary_parallel-390-s601.png"
+  ],
+  "images_unreadable": [],
+  "html_tests_reported_in_qa_summary": {
+    "condition_states": "Shabbat '' / false / true (166 scopes each); Frankfurt am main '' / false / true (47 scopes each)",
+    "local_choices": "metz null/false/true; abbreviated sequence null/false/true; use hayyom kammah 3×3 flag×frankfurt matrix. All have failures: [].",
+    "note": "note-195 opened, text 'נ״א היום'",
+    "navigation": "#cend-398 target exists, source_urls_valid true",
+    "reprise_links": "4 of 4 targets exist",
+    "all_source_arrows": "internal_links 237, missing_targets []. link_count 620 at both widths. geometry_count 62, geometry_failures [] at both widths",
+    "all_errors": "[]",
+    "caveat": "These are reported results that I read from qa_summary.json. I did not re-run them."
+  },
+  "scope_and_limitations": [
+    "I reviewed only the 18 images in this chunk's manifest. I did not review the other screenshots listed in qa_summary (for example s546/s550/s554/s555/s556/s560/s562/s566/s570/s574/s580/s584/s590/s592/s596/s598/s601 at 1280, and s542/s550/s554/s556/s560/s566/s568/s574/s578/s584/s588/s592/s594/s598/s600 at 390).",
+    "I did not review the PDF or the source XML. Those are separate.",
+    "Image SHA-256 values in the manifest were not checked against the files (Read tool only).",
+    "I did not open or inspect the HTML artifact directly. DOM and interaction results come from qa_summary.json and DOM_delta.json.",
+    "No files were edited."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/html_review_v12/documentary_parallel/chunk_01/attempt_1/invocation.json",
+    "raw_sha256": "a6338144191284597633a8d412f9897b78fe43e5e15597cca15d12791f9d09de"
+  }
+}

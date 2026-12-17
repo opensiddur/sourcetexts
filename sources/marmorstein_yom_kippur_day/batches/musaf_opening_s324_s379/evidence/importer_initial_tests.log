@@ -1,0 +1,58 @@
+.F........                                                          [100%]
+=================================== FAILURES ===================================
+_ TestMusafStructure.test_service_identity_and_bounded_group_heading_are_local _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_musaf_opening.TestMusafStructure testMethod=test_service_identity_and_bounded_group_heading_are_local>
+
+    def test_service_identity_and_bounded_group_heading_are_local(self):
+        part = ROOT_URN + "/synthetic_musaf/text"
+        group = SERVICE_URN + "/silent_amidah"
+        recipe = {
+            "title": {"he": "Musaf"},
+            "units": [
+                {
+                    "stem": "example",
+                    "urn": part,
+                    "title": {"he": "Example"},
+                    "languages": {"he": [{"fragments": [{"text": "example"}]}]},
+                }
+            ],
+            "order": [
+                {
+                    "key": "example",
+                    "witnesses": ["he"],
+                    "group": group,
+                    "heading": {"he": "Heading"},
+                    "heading_alignment_corresp": group + "/heading",
+                    "prose_range": True,
+                    "ranges": [{"target": part, "parts": [{"target": part}]}],
+                }
+            ],
+        }
+>       result = service_document(recipe, "he", service_urn=SERVICE_URN)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_opening.py:71: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py:340: in service_document
+    root = base_service(r, lang, service_urn=service_urn)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+opensiddur/importer/marmorstein_yom_kippur_day/continuation.py:646: in service_document
+    targets = _target_ranges(item, unit, lang)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+item = {'group': 'urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/opening/silent_amidah', 'heading': {'he': 'Heading'},...corresp': 'urn:x-opensiddur:text:siddur:yom_kippur/daytime/musaf/opening/silent_amidah/heading', 'key': 'example', ...}
+unit = {'languages': {'he': [{'fragments': [{'text': 'example'}]}]}, 'stem': 'example', 'title': {'he': 'Example'}, 'urn': 'urn:x-opensiddur:text:siddur:yom_kippur/daytime/synthetic_musaf/text'}
+lang = 'he'
+
+    def _target_ranges(item, unit, lang):
+        for span in item.get("ranges", []):
+>           if lang not in unit["languages"] or lang not in span["witnesses"]:
+                                                            ^^^^^^^^^^^^^^^^^
+E           KeyError: 'witnesses'
+
+opensiddur/importer/marmorstein_yom_kippur_day/continuation.py:451: KeyError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_opening.py::TestMusafStructure::test_service_identity_and_bounded_group_heading_are_local
+1 failed, 9 passed, 5 subtests passed in 0.33s

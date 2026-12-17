@@ -1,0 +1,95 @@
+--- Rbefore/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
++++ V6/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
+@@ -17,6 +17,7 @@
+ from opensiddur.common.constants import PROJECT_DIRECTORY, SOURCETEXTS_ROOT
+ from opensiddur.common.urn_registry import COMPONENT_RE, parse_urn
+ from opensiddur.common.validate_names import load_spellings, respell, respell_urns
++from opensiddur.exporter.urn import split_project
+ from opensiddur.importer.heidenheim_1965.units import (
+     rubric_words,
+     unit_urn,
+@@ -1114,7 +1115,9 @@
+                 local = target.startswith("#") and bool(
+                     root.xpath("//*[@xml:id=$identity]", identity=target[1:])
+                 )
+-                if not local and target not in known[(lang, stem)]:
++                identity, project = split_project(target)
++                same_source = project is None or project == PROJECTS[lang]
++                if not local and not (same_source and identity in known[(lang, stem)]):
+                     raise ValueError(
+                         "A source note targets an absent source identity: " + target
+                     )
+--- Rbefore/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py
++++ V6/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py
+@@ -825,6 +825,71 @@
+         with self.assertRaisesRegex(ValueError, "note targets an absent"):
+             self.validate(recipe)
+ 
++    def test_source_note_project_suffix_is_bound_to_its_witness(self):
++        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
++            validate_documentary_recipe,
++        )
++
++        for lang in ("he", "en"):
++            recipe = self.fixture()
++            unit = recipe["units"][0]
++            identity = unit["urn"] + "/1"
++            unit["citations"] = {lang: [{"target": identity, "text": "Variant"}]}
++            sources = self.sources(recipe)
++            note = sources[(lang, unit["stem"])].find(T + "standOff/" + T + "note")
++            note.set("targetEnd", identity)
++            validate_documentary_recipe(recipe, sources)
++            note.set("target", identity + "@" + PROJECTS[lang])
++            note.set("targetEnd", identity + "@" + PROJECTS[lang])
++            validate_documentary_recipe(recipe, sources)
++            for attribute in ("target", "targetEnd"):
++                for suffix in (
++                    PROJECTS["en" if lang == "he" else "he"],
++                    "another_project",
++                    "",
++                ):
++                    with self.subTest(lang=lang, attribute=attribute, suffix=suffix):
++                        broken = deepcopy(sources)
++                        broken_note = broken[(lang, unit["stem"])].find(
++                            T + "standOff/" + T + "note"
++                        )
++                        broken_note.set(attribute, identity + "@" + suffix)
++                        with self.assertRaisesRegex(
++                            ValueError, "absent source identity"
++                        ):
++                            validate_documentary_recipe(recipe, broken)
++                broken = deepcopy(sources)
++                broken_note = broken[(lang, unit["stem"])].find(
++                    T + "standOff/" + T + "note"
++                )
++                broken_note.set(attribute, identity + "_missing@" + PROJECTS[lang])
++                with self.assertRaisesRegex(ValueError, "absent source identity"):
++                    validate_documentary_recipe(recipe, broken)
++
++    def test_qualified_note_cannot_target_an_identity_in_another_source_file(self):
++        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
++            validate_documentary_recipe,
++        )
++
++        for lang in ("he", "en"):
++            recipe = self.fixture()
++            unit = recipe["units"][0]
++            other_identity = unit["urn"] + "/other_file"
++            unit["citations"] = {
++                lang: [
++                    {"target": other_identity + "@" + PROJECTS[lang], "text": "Variant"}
++                ]
++            }
++            sources = self.sources(recipe)
++            other = etree.fromstring(
++                f'<TEI xmlns="{T[1:-1]}"><text><body>'
++                f'<div corresp="{other_identity}"><p>Other words</p></div>'
++                "</body></text></TEI>"
++            )
++            sources[(lang, "other_file")] = other
++            with self.assertRaisesRegex(ValueError, "absent source identity"):
++                validate_documentary_recipe(recipe, sources)
++
+     def test_validation_runs_on_the_final_corrected_source_trees(self):
+         from unittest.mock import patch
+ 

@@ -1,0 +1,65 @@
+{
+  "decision": "approve",
+  "HTML_sha256": "9941fc9f6ba80f5678c920fd6d2856f1ab5131b28f1639e9dd73b3dd77ee1aa4",
+  "images_actually_reviewed": [
+    "documentary_hebrew-1280-document-start.png",
+    "documentary_hebrew-1280-s546.png",
+    "documentary_hebrew-1280-s560.png",
+    "documentary_hebrew-1280-s580.png",
+    "documentary_hebrew-1280-s594.png",
+    "documentary_hebrew-390-document-start.png",
+    "documentary_hebrew-390-s546.png",
+    "documentary_hebrew-390-s562.png",
+    "documentary_hebrew-390-s584.png",
+    "documentary_hebrew-390-s596.png"
+  ],
+  "observed_issue_checks": [
+    {
+      "issue": "Space inserted before colon at Hebrew footnotes 157/158 (around s546)",
+      "images": [
+        "documentary_hebrew-1280-s546.png",
+        "documentary_hebrew-390-s546.png"
+      ],
+      "location": "1280: rows 'ח׳ דָּגוּל מֵרְבָבָה … וּפַחַד¹⁵⁷:' (y≈741) and 'ח׳ זִקִּים וּבְרָקִים … מִצְפּוּנָיו¹⁵⁸:' (y≈797). 390: wrapped rows ending 'וְעִמּוֹ צְבָא הַמָּשָׁל וָפַחַד¹⁵⁷:' (y≈773) and 'סְתָרִים בְּאַרְבַּע פִּנּוֹת מִצְפּוּנָיו¹⁵⁸:' (y≈847)",
+      "visible_outcome": "Fixed. At 390 the colon sits right against the superscript numeral for both 157 and 158, with no word space. At 1280 there is a very small gap of about 3px between the numeral and the colon. That is narrower than the ordinary word spaces on the same rows, and it looks like the superscript's side-bearing rather than a real space character. There is no space before the colon at either width."
+    },
+    {
+      "issue": "Space inserted before colon at parallel 192/193 (around s546)",
+      "images": [],
+      "location": "n/a",
+      "visible_outcome": "Not in my assigned images. This profile shows the Hebrew documentary text only, with no parallel/English column, so footnotes 192/193 do not appear in any of these screenshots."
+    },
+    {
+      "issue": "Missing ordinary word space before short cue after colon (around s584)",
+      "images": [
+        "documentary_hebrew-1280-s580.png",
+        "documentary_hebrew-390-s584.png"
+      ],
+      "location": "1280-s580 second-to-last row: 'בָּרוּךְ יְיָ. שֶׁלֹּא נְתָנָנוּ טֶרֶף לְשִׁנֵּיהֶם: לַייָ הַיְשׁוּעָה וכו׳.' (y≈958). 390-s584: cue rows such as 'אֵל מֶלֶךְ יוֹשֵׁב וכו׳. אַל תָּבוֹא…' (y≈841) and 'לַייָ הַיְשׁוּעָה וכו׳. ע״ס א״ב…' (y≈951)",
+      "visible_outcome": "Fixed. At 1280 there is a normal word space between the colon after 'לְשִׁנֵּיהֶם' and the red cue 'לַייָ הַיְשׁוּעָה וכו׳'. In the 390 cue rows, the red cues and the black text after them are separated by ordinary spaces, and no words run together."
+    }
+  ],
+  "blockers": [],
+  "nonblocking_findings": [
+    "1280-s594 (y≈932) and 390-s596 (y≈391): in 'אַל נָא תָשֵׁת עָלֵינוּ חַטָּאת אֲשֶׁר . נוֹאַלְנוּ וַאֲשֶׁר חָטָאנוּ:' there is a visible space before the period. It looks the same at both widths, so it may come from the source text. Worth checking against the source; not one of the targeted issues.",
+    "There are spaces after maqaf in places such as 'וְרַב־ חֶסֶד' (1280-s560 y≈735; 390-s562 y≈509) and 'כָל־ לֵבָב' (1280-s594 y≈335). These look the same at both widths and are probably in the source, but they are worth a check.",
+    "At the top of each mid-document screenshot, the first line is partly hidden under the sticky Contents/Settings header bar. That is a normal effect of where the page was scrolled, not a content clip.",
+    "Document start (both widths): the title page is laid out correctly. Hebrew and English titles are centred, the logo and links are intact, and the header-metadata and section arrows are present. Nothing overflows sideways at 390.",
+    "In 390-s596, the mixed-direction instruction 'In Frankfurt a. M. … טהר רבי ישמעאל is now recited…' displays correctly, with the Hebrew text placed properly inside the English sentence.",
+    "Across all images: rows of verse are cleanly separated, wrapped rows indent consistently at 390, red instructions and cues are distinct from the prayer text, source arrows sit at the left margin, nothing runs off the side, and the navigation buttons are visible."
+  ],
+  "limitations": [
+    "This review is based only on looking at the screenshots at their rendered resolution. Gaps of 2–4px at 1280 can only be judged by eye.",
+    "The parallel/English footnotes 192/193 are outside this documentary_hebrew image set.",
+    "Electronic HTML only. No interaction testing beyond what the static screenshots show. context.json reports interactions PASS and no source-link errors, but I did not check this visually."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/html_review_v14/documentary_hebrew/chunk_02/attempt_1/invocation.json",
+    "raw_sha256": "2cc8a21aab10577c1989da4480ae9df2c16b29be31dad6e2b40365b9677e505a"
+  }
+}

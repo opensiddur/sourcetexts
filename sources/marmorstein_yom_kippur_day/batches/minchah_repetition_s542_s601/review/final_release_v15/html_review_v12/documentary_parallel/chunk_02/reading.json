@@ -1,0 +1,86 @@
+{
+  "decision": "changes_required",
+  "HTML_sha256": "6ce91148e7855c698efaa968434e37e6662031c9eaaed5a80e7001b9103773f9",
+  "blockers": [
+    {
+      "image": "documentary_parallel-1280-s546.png",
+      "position": "Hebrew column, row at y≈841 (\"…וְעִמּוֹ צְבָא הַמְשֵׁל וָפַחַד¹⁹² :\") and row at y≈915 (\"…סְסִים בְּאַרְבַּע פִּנּוֹת מְצֻפּוּנָיו¹⁹³ :\")",
+      "issue": "The end-of-verse colon (sof pasuq) is shown apart from its word. There is a word-sized gap between note numbers 192 and 193 and the colon after them. Note 191 at y≈98 (\"וְתָחֵן¹⁹¹ עַמּוֹ:\") and 194/195 in s555 look correct. The DOM delta adds a \" \" tail after 13 <span> nodes and doesn't say which ones. It is plausible that a note-reference span before a colon got this added space. From the image I can't tell whether this is a real space character (new, or there before) or just CSS margin on the note number. Either way the colon looks detached, and at narrower widths it could wrap onto a line by itself. Please check that none of the 13 changed nodes are note references followed by punctuation, and that 192/193 have no space before the colon."
+    }
+  ],
+  "prior_issue_check": {
+    "issue": "Missing real space before a cue on s584 (cue after colon)",
+    "result": "not_confirmable_from_assigned_images",
+    "detail": "The only s584 image is the 390px one, and none of its rows shows a colon followed by a cue. Each verse is its own block, and the cues ח׳ and קו״ח start their blocks. The manifest has no 1280-s584 image. Every cue I could see in the other images is separated from the text before it by a visible space: s546 'ע״ס א״ב. ח׳', s566 'וכו׳. ע״ס', 'עֲקֵידָה. ח׳', s574/s580 'וכו׳. אַל תָּבוֹא', s596 'ע״ס א״ב כפול. ח׳'. That is consistent with the fix, but it is not direct proof that the reported position is fixed."
+  },
+  "nonblocking_findings": [
+    {
+      "image": "documentary_parallel-note-open.png",
+      "finding": "The note-195 popup is drawn over the title page at the start of the document, partly covering the publisher lines. It is not next to its citation in s555. The text 'נ״א היום' matches the qa summary and fits 'אָיוֹם¹⁹⁵' in s555. The screenshot shows neither the citation nor where the popup sits relative to it, so it doesn't show that the note opens in context."
+    },
+    {
+      "image": "documentary_parallel-1280-s596.png",
+      "position": "Hebrew column y≈405",
+      "finding": "A stray space before the period in 'אֲשֶׁר . נוֹאַלְנוּ'. This is probably in the source text; worth a source check."
+    },
+    {
+      "image": "documentary_parallel-1280-s562.png",
+      "position": "English column y≈152",
+      "finding": "'from the .foe' has a stray period, probably from the source translation. Also 'stretched our my hand' in 1280-s596 at y≈479. Both are outside HTML scope."
+    },
+    {
+      "image": "documentary_parallel-1280-s555.png / documentary_parallel-390-s556.png",
+      "finding": "The English instruction '(The Selichot are now said)' is inside the Hebrew column, with nothing beside it in the English column. It is clearly marked off as an instruction. It looks like faithful reproduction of the source, but please confirm."
+    },
+    {
+      "finding": "In several images the top line is partly hidden under the sticky toolbar (1280-s546, s570, s580, s590; 390-s574, s592, s598). That comes from the scroll position, not from text being clipped by the layout."
+    }
+  ],
+  "checks_passed_in_reviewed_images": {
+    "clipping": "No horizontal clipping. At 390px nothing overflows, matching the qa summary's scrollWidth of 390.",
+    "columns": "At 1280px, English is on the left and Hebrew on the right, with rows aligned at the top and justified text. At 390px the layout is stacked Hebrew then English with rule separators.",
+    "speaker_and_instruction_boundaries": "Speaker cues (ח׳, ק׳, קו״ח, פותחים/סוגרים הארון) are coloured and set apart from the text. Instruction blocks are visually distinct, and the mixed-direction (bidi) Frankfurt instruction in 1280-s596 displays correctly.",
+    "note_citation_order": "Note numbers run in order: 191, 192, 193 (s546), then 194, 195 (s555).",
+    "source_arrow_gutters": "At 1280px the arrows sit in the outer gutters (x≈123 and x≈1141). At 390px they sit at x≈43 and x≈343. None overlap text.",
+    "contents_and_bilingual_heading_landing": "In 390-repetition-heading-landing, 'חֲזָרַת הַתְּפִלָּה לִשְׁלִיחַ צִבּוּר.' and 'Mincha for the Day of Atonement' both land below the toolbar. This matches the qa summary landing data for both widths."
+  },
+  "images_actually_reviewed": [
+    "documentary_parallel-1280-document-start.png",
+    "documentary_parallel-1280-s546.png",
+    "documentary_parallel-1280-s555.png",
+    "documentary_parallel-1280-s562.png",
+    "documentary_parallel-1280-s570.png",
+    "documentary_parallel-1280-s580.png",
+    "documentary_parallel-1280-s590.png",
+    "documentary_parallel-1280-s596.png",
+    "documentary_parallel-1280-s601.png",
+    "documentary_parallel-390-repetition-heading-landing.png",
+    "documentary_parallel-390-s550.png",
+    "documentary_parallel-390-s556.png",
+    "documentary_parallel-390-s566.png",
+    "documentary_parallel-390-s574.png",
+    "documentary_parallel-390-s584.png",
+    "documentary_parallel-390-s592.png",
+    "documentary_parallel-390-s598.png",
+    "documentary_parallel-note-open.png"
+  ],
+  "review_complete": true,
+  "unreadable_images": [],
+  "scope_limitations": [
+    "Only the 18 manifest images were opened. The qa summary lists other screenshots (for example 390/1280 s542, s554, s560, s568, s578, s588, s594, s600, and 1280-s584). Those were not assigned and were not reviewed.",
+    "The PDF and source XML were not reviewed; they are separate deliverables.",
+    "Not checked by me: the true/false/unset Shabbat, Metz and Frankfurt states, the local choices ('abbreviated sequence', 'use hayyom kammah'), the note and reprise links, and the source-arrow URLs. For these I only read qa_summary.json, which reports all routes with failures [], 4 reprise targets present, navigation target present, source_urls_valid true and all_errors []. Except for the single note-open image, no screenshots show these states.",
+    "DOM_delta.json reports 13 changes, all whitespace (span tail '' → ' '), with node count and stylesheet unchanged. It gives node indices only, so I can't match them to visible positions. That is why the s546 blocker can't be traced to them from here.",
+    "I did not compute any hashes. The HTML_sha256 above is copied from the manifest and qa summary, which agree with each other and with DOM_delta 'after_sha256'.",
+    "No files were edited."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/html_review_v12/documentary_parallel/chunk_02/attempt_1/invocation.json",
+    "raw_sha256": "1d02a058f9eb626c6d2ebeffb04876f050d40dc3642f641cf5e5255135405688"
+  }
+}

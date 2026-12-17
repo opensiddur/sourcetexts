@@ -1,0 +1,17 @@
+{
+  "status": "INVALID_HISTORICAL_PROBE_EXPLAINED_LIVE_DOM_RERUN_REQUIRED",
+  "root_cause": "Contents toolbar recreates/removes os-contents on each open. Initial harness kept olddialog before toolbar click, queried and clicked detachedoldanchor, closed removeddialog, leftnewliveContentsmodalopen, and bypassed document-bubbling linksettling. Negativeheadingpositionsandmodal-paintedpopups therefore didnotproveaproductdefect.",
+  "initial_F10_script": {
+    "path": "/tmp/yk-day/next_s660/html_contents_final_v10.mjs",
+    "sha256": "d59d2f733f2f35a7c60360c6c1f4010d67a8f19a33e3a422c6b2702a8eb197c5"
+  },
+  "repaired_F10_script": {
+    "path": "/tmp/yk-day/next_s660/html_contents_final_v10_v2.mjs",
+    "sha256": "5313dc905372d3cb410e17a820454af6629913e4d733a842ef2fabdb072ae53e"
+  },
+  "invalid_attempt": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html-contents_rejected_detached_dialog_attempt",
+  "valid_rerun": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html-contents",
+  "prior_F8_disposition_superseded_in_explanation_only": "F8 fresh-load followup correctly demonstrated goodlandings, but initial diagnosisasmerely850mslayouttimingwasincomplete: staleDOManchorwasactualharnessbug inall-Contentsloop. Preserve allF8reportsandbadshotsashistory; do notuse detached-anchor shotsasvalidlandingapproval. Currentfull88liveanchorredo supersedes testinggap.",
+  "production_changes": "None. Repairedtestonly; actualbookHTML/CSS/JS immutable.",
+  "required_final": "Onlynewlive-DOM report/PNGhashes may support finalContentsapproval; requirefinalPASS andactualdialogclosed."
+}

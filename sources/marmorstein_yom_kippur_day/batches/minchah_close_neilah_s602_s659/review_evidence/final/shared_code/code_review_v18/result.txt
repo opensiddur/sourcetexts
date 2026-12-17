@@ -1,0 +1,40 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of literal-source selection, row repacking, note extent, and grouped validation. Code and tests were inspected without execution.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {"finding": "V17_1", "disposition": "Fixed. The code checks the referenced milestone itself for retention. The regression places an empty chapter milestone immediately before verse 3 in the omitted row and checks both derived endpoints and pure-witness immutability."},
+    {"finding": "V16_1", "disposition": "Remains fixed. The retained-range regression places each verse’s words in its milestone tail."},
+    {"finding": "V15_1", "disposition": "Remains fixed. Wholly omitted prayer-part ranges lose their notes, and partially retained ranges raise an error."},
+    {"finding": "V14_1", "disposition": "Remains fixed for both reported cases. An omitted verse endpoint and discarded words inside a retained range each trigger rejection."},
+    {"finding": "V13_1", "disposition": "Remains fixed. Source-shape validation precedes repacking, including implicit full selection."},
+    {"finding": "V13_2", "disposition": "Remains fixed. The removable-container ID check is scoped to the rebuilt section, preserving the referenced header paragraph."},
+    {"finding": "V13_3", "disposition": "Remains fixed. Both note attributes are rewritten, and grouped validation resolves each endpoint within its witness."}
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 366,
+      "finding": "Omitting the next verse milestone can silently extend a retained note over later words.",
+      "trigger": "Use the three-row fixture and select rows 1 and 3. Start verse 1 before row 1’s words and verse 2 before row 2’s words. Let row 3 continue verse 2 without a new verse milestone. Set the stand-off note’s target to verse 1.",
+      "consequence": "The loss check stops immediately before verse 2, so it passes. Removing row 2 then removes the milestone that ended verse 1. In the derived witness, row 3’s words now fall within verse 1’s extent. The rewritten note target still resolves, so grouped validation accepts the widened note.",
+      "recommendation": "Compare the retained words within the note’s milestone extent before and after pruning. Reject a selection that adds words to that extent, and cover the rows-1-and-3 case alongside the existing rows-1-and-2 success regression."
+    }
+  ]
+}

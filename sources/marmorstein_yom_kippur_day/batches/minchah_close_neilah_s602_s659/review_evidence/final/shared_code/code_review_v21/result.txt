@@ -1,0 +1,52 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of literal-source part selection, row repacking, and grouped validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": "GPT-6",
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {"finding": "V20_1", "disposition": "Fixed for the reported duplicate call. The replacement part preserves the contributing witnesses. The regression checks one rendered row call per language and both replacement witness lists."},
+    {"finding": "V19_1", "disposition": "Remains fixed. Grouped processing checks opening and closing instruction witnesses against both the part and its range before repacking."},
+    {"finding": "V18_1", "disposition": "Remains fixed. Pruning checks the milestone context of each retained text event."},
+    {"finding": "V17_1", "disposition": "Remains fixed. A discarded referenced milestone is detected even when it contains no words."},
+    {"finding": "V16_1", "disposition": "Remains fixed. The retained verse-range regression covers milestone tails and both rewritten endpoints."},
+    {"finding": "V15_1", "disposition": "Remains fixed. Wholly omitted prayer-part ranges lose their notes, and partially retained ranges raise."},
+    {"finding": "V14_1", "disposition": "Remains fixed. Selection checks verse-note endpoints and detects lost words inside their extent."},
+    {"finding": "V13_1", "disposition": "Remains fixed. Source-shape validation runs before repacking for implicit and explicit selection."},
+    {"finding": "V13_2", "disposition": "Remains fixed. Repacking checks references to container IDs in the section being rebuilt."},
+    {"finding": "V13_3", "disposition": "Remains fixed. Both note endpoints are rewritten and validated within their witness."}
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 908,
+      "finding": "An excluded witness can still determine the replacement row target.",
+      "trigger": "Use two unaligned ranges for part A. The first range includes only Hebrew and records the English omission, while its part lists both witnesses. The second range calls A in English. Give A different documentary row numbers in the two witnesses and select A once per language.",
+      "consequence": "Selection and membership correctly count one call per language. The row-target comprehension nevertheless looks up both witnesses for the Hebrew-only range and raises “Parallel witnesses must select the same documentary row”.",
+      "recommendation": "Use the intersection of range and part witnesses for row-target lookup, as the membership pass already does. Cover different documentary row numbers in the regression."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 936,
+      "finding": "Grouped validation can report a false omission when different language-specific source parts map to the same row number.",
+      "trigger": "Give Hebrew row 1 the Hebrew-only part H and English row 1 the English-only part E. Use two unaligned ranges that declare both witnesses. One calls H only in Hebrew and the other calls E only in English. Select each part once. Original validation requires no omission evidence because each part is absent from the other source witness.",
+      "consequence": "Both replacement parts target the shared row 1 identity. The replacement has no omission evidence to copy. At continuation.py line 1313, derived validation finds row 1 in the excluded witness and raises “Service part silently omits printed source words” before rendering.",
+      "recommendation": "Preserve the original per-witness part availability through row replacement so grouped validation can distinguish an absent source part from an omitted printed part. Add a regression with distinct H and E identities that validates the derived recipe and checks one call per language."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of both V12 annotation fixes and their interactions with grouped row derivation and validation. No code or tests were executed.",
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 357,
+      "trigger": "Use implicit full selection with directly marked paragraphs, a printed tei:head inside the source division before the first paragraph, and a standOff note targeting the division URN. Assign documentary row numbers that force repacking.",
+      "consequence": "The repacker checks the children of paragraphs and lines, then removes every child of the division. The heading disappears. The new whole-division check sees every segment identity and retargets the note to the shortened division. Grouped validation resolves the pointer successfully, so the loss goes undetected.",
+      "recommendation": "Before removing section children, verify that the repack accounts for the complete annotated extent. Preserve the heading or reject the repack. Cover implicit selection with a whole-division note and a heading."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 210,
+      "trigger": "In an implicitly selected unit requiring repacking, give the fixture's teiHeader/sourceDesc/p an xml:id and point a standOff note at that ID.",
+      "consequence": "The pure-witness validator accepts the local target. The expanded guard collects container IDs across the entire document and rejects the referenced header paragraph, even though the repacker deep-copies the header and rebuilds only the body division. This blocks a reference the subsequent ID rewrite can preserve.",
+      "recommendation": "Collect IDs and inspect group attributes only on containers the repacker actually removes. Keep whole-document traversal for inbound references to those IDs."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 729,
+      "trigger": "In a fully called unit, target a standOff note at the corresp URN of a retained verse milestone whose identity differs from the division and segment identities.",
+      "consequence": "Pure-witness validation accepts the verse target. The note helper skips it, then row derivation assigns a new corresp to the verse milestone. Grouped validation at continuation.py:1310 rejects the derived note because its original target is absent.",
+      "recommendation": "Use the old-to-new milestone identity mapping to rewrite standOff pointers for retained biblical milestones. Exercise the case through derived-recipe validation."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V12_1",
+      "disposition": "fixed for the reported trigger",
+      "evidence": "documentary_rows.py:385–402 retargets a bare division URN to the copied division's existing or newly allocated xml:id and rejects a partial segment selection. The later ID rewrite updates the division and pointer together. The regression checks unique resolution to that division and unchanged serialized pure-witness bytes. It calls row derivation directly. Finding 1 covers the separate forced-repack case."
+    },
+    {
+      "finding": "V12_2",
+      "disposition": "fixed for the reported trigger",
+      "evidence": "musaf_continuation.py:216–236 checks non-role analysis on an enclosing lg before rebuilding rows, including for implicit full selection. The regression forces repacking and asserts rejection and unchanged pure-witness bytes. Finding 2 identifies an overbroad application of the expanded guard."
+    }
+  ],
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ]
+}

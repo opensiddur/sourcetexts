@@ -1,0 +1,1974 @@
+{
+  "status": "APPROVED_EXACT_COMPILED_SCOPE_AND_SCAN_ATTACHMENT",
+  "patched_file": {
+    "path": "/home/efeins/.codex/worktrees/fix-yk-naming/master/opensiddur/exporter/scan_links.py",
+    "sha256": "7b00bd098b9ed75a943c2b98b0887fb9dd65526d9e8875cc3d1f4de39e72dbb5"
+  },
+  "prepatch_git_file_sha256": "ac7c3d2ad169289460644157edac49dedc3104282863a0b075d538aca76b3de5",
+  "synthetic_inline_link_regression": {
+    "fixture": "<p xmlns=\"http://www.tei-c.org/ns/1.0\" xmlns:p=\"http://jewishliturgy.org/ns/processing\"><p:transclude type=\"external\" p:layout=\"caller\" p:project=\"test\"><seg><pb ed=\"1965\" facs=\"first.jpg\"/><seg><seg>First source page.</seg> <pb ed=\"1965\" facs=\"second.jpg\"/><seg type=\"prayer\"><seg><ref target=\"https://example.org\">First word on new page.</ref> <seg type=\"quotation\"><pb ed=\"1965\" facs=\"second.jpg\"/>Repeated same-page quotation.</seg></seg></seg></seg></seg></p:transclude></p>",
+    "before": [
+      {
+        "offset": 0,
+        "source": "first.jpg",
+        "before_words": "",
+        "following_words": "First source page. First word on new page. Repeated same-page quotatio"
+      },
+      {
+        "offset": 42,
+        "source": "second.jpg",
+        "before_words": "First source page. First word on new page.",
+        "following_words": "Repeated same-page quotation."
+      }
+    ],
+    "after": [
+      {
+        "offset": 0,
+        "source": "first.jpg",
+        "before_words": "",
+        "following_words": "First source page. First word on new page. Repeated same-page quotatio"
+      },
+      {
+        "offset": 18,
+        "source": "second.jpg",
+        "before_words": "First source page.",
+        "following_words": "First word on new page. Repeated same-page quotation."
+      }
+    ]
+  },
+  "native_export_source_profiles": [
+    {
+      "profile": "documentary_hebrew",
+      "mode": "print",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/before/documentary_hebrew/print.xml",
+        "sha256": "9487d2501c2ed058c5252f9e566bca03da2514e6a19f324759f89343aa874d27"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/after/documentary_hebrew/print.xml",
+        "sha256": "a6cc607bc7d17e5d92ff817824bc0016c34257d87e17b4d89b50674324cc5666"
+      },
+      "compiled_text_notes_Names_quotes_and_lexical_page_offsets_exact": true,
+      "source_links_exact_against_baseline": [
+        {
+          "offset": 28,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg",
+          "before_words": "סֵֽדֶר הַזְכָּרַת נְשָׁמוֹת.",
+          "following_words": "יִזְכּוֹר אֱלֹהִים נִשְׁמַת אָבִי מוֹרִי (פלוני בר פלונית) שֶׁהָלַךְ"
+        },
+        {
+          "offset": 1382,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg",
+          "before_words": " נִטְבְּעוּ אוֹ נֶחְנְקוּ עַל קִדּוּשׁ הַשֵּׁם, בַּעֲבוּר שֶׁאֶתֵּן צְדָקָה בְּעַד",
+          "following_words": "הַזְכָּרַת נִשְׁמוֹתֵיהֶם בִּשְׂכַר זֶה תִּהְיֶינָה נַפְשׁוֹתֵיהֶם צְ"
+        },
+        {
+          "offset": 2816,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+          "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+          "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+        }
+      ],
+      "corrected_mark": [
+        [
+          {
+            "offset": 2825,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": "תִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ נֶאֱמַר.",
+            "following_words": "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵ"
+          },
+          {
+            "offset": 2816,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+            "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+          }
+        ]
+      ]
+    },
+    {
+      "profile": "documentary_hebrew",
+      "mode": "electronic",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/before/documentary_hebrew/electronic.xml",
+        "sha256": "de02a764b8790ef9107153d0f3a07162d70e7d60455b298ceea7ba1dbfdf6387"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/after/documentary_hebrew/electronic.xml",
+        "sha256": "bd7623a4a62824390f5fe3ca24289e2dd5ed37c40339ce53849b5dc5479bfc09"
+      },
+      "compiled_text_notes_Names_quotes_and_lexical_page_offsets_exact": true,
+      "source_links_exact_against_baseline": [
+        {
+          "offset": 28,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg",
+          "before_words": "סֵֽדֶר הַזְכָּרַת נְשָׁמוֹת.",
+          "following_words": "יִזְכּוֹר אֱלֹהִים נִשְׁמַת אָבִי מוֹרִי (פלוני בר פלונית) שֶׁהָלַךְ"
+        },
+        {
+          "offset": 1382,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg",
+          "before_words": " נִטְבְּעוּ אוֹ נֶחְנְקוּ עַל קִדּוּשׁ הַשֵּׁם, בַּעֲבוּר שֶׁאֶתֵּן צְדָקָה בְּעַד",
+          "following_words": "הַזְכָּרַת נִשְׁמוֹתֵיהֶם בִּשְׂכַר זֶה תִּהְיֶינָה נַפְשׁוֹתֵיהֶם צְ"
+        },
+        {
+          "offset": 2816,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+          "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+          "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+        }
+      ],
+      "corrected_mark": [
+        [
+          {
+            "offset": 2825,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": "תִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ נֶאֱמַר.",
+            "following_words": "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵ"
+          },
+          {
+            "offset": 2816,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+            "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+          }
+        ]
+      ]
+    },
+    {
+      "profile": "documentary_parallel",
+      "mode": "print",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/before/documentary_parallel/print.xml",
+        "sha256": "d42dcb7de62ea07e02f0531e70ffa884c129c41c22603ab5fd8ae4664c867889"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/after/documentary_parallel/print.xml",
+        "sha256": "71072246a1efcac610e641b9613452696f6ee39bf82909b9c06b16d38574b251"
+      },
+      "compiled_text_notes_Names_quotes_and_lexical_page_offsets_exact": true,
+      "source_links_exact_against_baseline": [
+        {
+          "offset": 58,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg",
+          "before_words": "סֵֽדֶר הַזְכָּרַת נְשָׁמוֹת. Memorial Service for the Dead",
+          "following_words": "יִזְכּוֹר אֱלֹהִים נִשְׁמַת אָבִי מוֹרִי (פלוני בר פלונית) שֶׁהָלַךְ"
+        },
+        {
+          "offset": 384,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg",
+          "before_words": "ֵל וְלֵאָה וְעִם שְׁאָר צַדִּיקִים וְצַדְקָנִיּוֹת שֶׁבְּגַן עֵדֶן וְנֹאמַר אָמֵן:",
+          "following_words": "May God remember the soul of my revered father . . . . . who has gone"
+        },
+        {
+          "offset": 2702,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg",
+          "before_words": " נִטְבְּעוּ אוֹ נֶחְנְקוּ עַל קִדּוּשׁ הַשֵּׁם, בַּעֲבוּר שֶׁאֶתֵּן צְדָקָה בְּעַד",
+          "following_words": "הַזְכָּרַת נִשְׁמוֹתֵיהֶם בִּשְׂכַר זֶה תִּהְיֶינָה נַפְשׁוֹתֵיהֶם צְ"
+        },
+        {
+          "offset": 3236,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg",
+          "before_words": "angled for the sanctification of the Divine Name, wherefore I will make a donation",
+          "following_words": "to charity in memory of their souls. Through this merit may their sou"
+        },
+        {
+          "offset": 5352,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+          "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+          "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+        },
+        {
+          "offset": 6671,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg",
+          "before_words": "ished when the Lord dwells in Zion. And in the holy writings it is written saying:",
+          "following_words": "Why should the nations say where is their God. Let vengeance for the"
+        }
+      ],
+      "corrected_mark": [
+        [
+          {
+            "offset": 5361,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": "תִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ נֶאֱמַר.",
+            "following_words": "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵ"
+          },
+          {
+            "offset": 5352,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+            "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+          }
+        ]
+      ]
+    },
+    {
+      "profile": "documentary_parallel",
+      "mode": "electronic",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/before/documentary_parallel/electronic.xml",
+        "sha256": "08e23fa9a3040857ee8c28633c6399e7f1e59f2117cbe08c5482ad8ee8642d61"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review_patched/after/documentary_parallel/electronic.xml",
+        "sha256": "a5e86df341e168783f4a06e4593e2c25d15e2b1244d537a96f0bc87ca6cb3d33"
+      },
+      "compiled_text_notes_Names_quotes_and_lexical_page_offsets_exact": true,
+      "source_links_exact_against_baseline": [
+        {
+          "offset": 58,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg",
+          "before_words": "סֵֽדֶר הַזְכָּרַת נְשָׁמוֹת. Memorial Service for the Dead",
+          "following_words": "יִזְכּוֹר אֱלֹהִים נִשְׁמַת אָבִי מוֹרִי (פלוני בר פלונית) שֶׁהָלַךְ"
+        },
+        {
+          "offset": 384,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg",
+          "before_words": "ֵל וְלֵאָה וְעִם שְׁאָר צַדִּיקִים וְצַדְקָנִיּוֹת שֶׁבְּגַן עֵדֶן וְנֹאמַר אָמֵן:",
+          "following_words": "May God remember the soul of my revered father . . . . . who has gone"
+        },
+        {
+          "offset": 2702,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg",
+          "before_words": " נִטְבְּעוּ אוֹ נֶחְנְקוּ עַל קִדּוּשׁ הַשֵּׁם, בַּעֲבוּר שֶׁאֶתֵּן צְדָקָה בְּעַד",
+          "following_words": "הַזְכָּרַת נִשְׁמוֹתֵיהֶם בִּשְׂכַר זֶה תִּהְיֶינָה נַפְשׁוֹתֵיהֶם צְ"
+        },
+        {
+          "offset": 3236,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg",
+          "before_words": "angled for the sanctification of the Divine Name, wherefore I will make a donation",
+          "following_words": "to charity in memory of their souls. Through this merit may their sou"
+        },
+        {
+          "offset": 5352,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+          "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+          "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+        },
+        {
+          "offset": 6671,
+          "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg",
+          "before_words": "ished when the Lord dwells in Zion. And in the holy writings it is written saying:",
+          "following_words": "Why should the nations say where is their God. Let vengeance for the"
+        }
+      ],
+      "corrected_mark": [
+        [
+          {
+            "offset": 5361,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": "תִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ נֶאֱמַר.",
+            "following_words": "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵ"
+          },
+          {
+            "offset": 5352,
+            "source": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg",
+            "before_words": " וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן: וּבְכִתְבֵי הַקֹּדֶשׁ",
+            "following_words": "נֶאֱמַר. לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּו"
+          }
+        ]
+      ]
+    }
+  ],
+  "direct_compiler_scopes": [
+    {
+      "name": "0_en_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_canonical.xml",
+        "sha256": "f264e3d628e3a97708aec6685e9a510b3470a49e431b7dd064d46547984e6be2"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_canonical.xml",
+        "sha256": "3714cbacd4b54db46a25ad0735f602de889cede8489c62e54058f530a66832d2"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          608,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          852,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          998,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1168,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1275,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1371,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          608,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "Rejoice, O nations, with His people, for He will avenge the blood of His servants and He will requite His adversaries with vengeance and grant atonement to His land and to His people.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          852,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "whatever I leave unpunished, I will not leave their blood unpunished when the Lord dwells in Zion.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          998,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "Why should the nations say where is their God. Let vengeance for the blood of Thy servants that was shed, be known among the nations before our eyes.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1168,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "He who seeks out bloodshed, will remember them, He does not forget the cry of the humble.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1275,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "He judges among the nations, the land is full of corpses, He smites heads over the great earth.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1371,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "He who once drank from a brook on the wayside (Israel), will then raise his head.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_en_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_occurrence.xml",
+        "sha256": "f2fe4e235b65076dd4b7d7cf34e5fa3888a81219b13418f6227dd96ee270e991"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_occurrence.xml",
+        "sha256": "037146ce86b690d1d977954cfc8d86ff657dbc0662ab86fda4c499c4e8e66a6c"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          608,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          852,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          998,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1168,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1275,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1371,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          608,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "Rejoice, O nations, with His people, for He will avenge the blood of His servants and He will requite His adversaries with vengeance and grant atonement to His land and to His people.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          852,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "whatever I leave unpunished, I will not leave their blood unpunished when the Lord dwells in Zion.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          998,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "Why should the nations say where is their God. Let vengeance for the blood of Thy servants that was shed, be known among the nations before our eyes.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1168,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "He who seeks out bloodshed, will remember them, He does not forget the cry of the humble.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1275,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "He judges among the nations, the land is full of corpses, He smites heads over the great earth.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1371,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "He who once drank from a brook on the wayside (Israel), will then raise his head.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_en_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_row.xml",
+        "sha256": "4d2574b178cf59f5d133972671d4874362954bf9a5a731d84749b332db05c195"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_row.xml",
+        "sha256": "6e55cafd6f1c6fe79820351eae0a92056a07d6706b72748187f07b0ec1f7a96a"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          608,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          852,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ],
+        [
+          998,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1168,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1275,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ],
+        [
+          1371,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          608,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "Rejoice, O nations, with His people, for He will avenge the blood of His servants and He will requite His adversaries with vengeance and grant atonement to His land and to His people.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          852,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "whatever I leave unpunished, I will not leave their blood unpunished when the Lord dwells in Zion.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          998,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "Why should the nations say where is their God. Let vengeance for the blood of Thy servants that was shed, be known among the nations before our eyes.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1168,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "He who seeks out bloodshed, will remember them, He does not forget the cry of the humble.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1275,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "He judges among the nations, the land is full of corpses, He smites heads over the great earth.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          1371,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "He who once drank from a brook on the wayside (Israel), will then raise his head.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_en_verse_1",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_verse_1.xml",
+        "sha256": "79f2abd03f3b4a9b2b767fde09362e47bacdb48534d2523945363da369adb6a0"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_verse_1.xml",
+        "sha256": "cdaa601ed83a8919933c5729b7fd900b7c3c7856b77f3a3bbe76a9d26ef2b4d9"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_en_verse_2",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_verse_2.xml",
+        "sha256": "83e1d747a86392106d7f3acfa14cdffaf23e4b9475ea1c2241875cac2da94da9"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_verse_2.xml",
+        "sha256": "ec772bafc43759f5a3438438cf5497f58be977c3387661e306433ae45869dc90"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_en_verse_3",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_verse_3.xml",
+        "sha256": "0e0ed6bb81400fce535128ac88bdab71b37bf452c50603ee0adf2a89f050b45c"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_verse_3.xml",
+        "sha256": "520773d1acba3f9664af7d35170906bf898bece4c256ba0405e656f242b03a2f"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_en_verse_4",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_en_verse_4.xml",
+        "sha256": "083fa1416e9fc4c39975a9cb8a257cb4c71b5ed1f409ea8961737273db2c8c84"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_en_verse_4.xml",
+        "sha256": "2287ca11ea24ec120f946797bb19fc3c215d9b327a36280a8aa766e891f44c3c"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n702.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_he_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_canonical.xml",
+        "sha256": "ef9ed4d96ef5da602d9a03c10116b172db826d59446516ef6b81231bb0a5bf11"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_canonical.xml",
+        "sha256": "beddeba1c4dba4525eb166f4fe968a13e59277f9122d33af65f91dc6434232ca"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          490,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          647,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          729,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          738,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          860,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          932,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          996,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          490,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "הַרְנִינוּ גוֹיִם עַמּוֹ כִּי דַּם עֲבָדָיו יִקּוֹם. וְנָקָם יָשִׁיב לְצָרָיו וְכִפֶּר אַדְמָתוֹ עַמּוֹ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          647,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          738,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵינֵינוּ נִקְמַת דַּם עֲבָדֶיךָ הַשָּׁפוּךְ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          860,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "כִּי דוֹרֵשׁ דָּמִים אוֹתָם זָכָר לֹא שָׁכַח צַעֲקַת עֲנָוִים:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          932,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "יָדִין בַּגּוֹיִם מָלֵא גְוִיּוֹת מָחַץ רֹאשׁ עַל אֶרֶץ רַבָּה.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          996,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "מִנַּחַל בַּדֶּרֶךְ יִשְׁתֶּה עַל כֵּן יָרִים רֹאשׁ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_he_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_occurrence.xml",
+        "sha256": "967ac14a88857e29f4cd25d220394a8c662ad2daf9b16af02b261c4a6b12186c"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_occurrence.xml",
+        "sha256": "aee83af6671a99e5713fb0b45ad0a8b12df74d72ff45c800c2f9996589221561"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          490,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          647,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          729,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          738,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          860,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          932,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          996,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          490,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "הַרְנִינוּ גוֹיִם עַמּוֹ כִּי דַּם עֲבָדָיו יִקּוֹם. וְנָקָם יָשִׁיב לְצָרָיו וְכִפֶּר אַדְמָתוֹ עַמּוֹ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          647,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          738,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵינֵינוּ נִקְמַת דַּם עֲבָדֶיךָ הַשָּׁפוּךְ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          860,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "כִּי דוֹרֵשׁ דָּמִים אוֹתָם זָכָר לֹא שָׁכַח צַעֲקַת עֲנָוִים:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          932,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "יָדִין בַּגּוֹיִם מָלֵא גְוִיּוֹת מָחַץ רֹאשׁ עַל אֶרֶץ רַבָּה.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          996,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "מִנַּחַל בַּדֶּרֶךְ יִשְׁתֶּה עַל כֵּן יָרִים רֹאשׁ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_he_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_row.xml",
+        "sha256": "7ca06dad0c536710db2c92562623958eca0ddde97542124403c669ecfc21f442"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_row.xml",
+        "sha256": "a98184745840bc854a4372ad3c1e82056a84bcd2be65eda53e04b99576bf3162"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          490,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          647,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ],
+        [
+          729,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          738,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          860,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          932,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ],
+        [
+          996,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ]
+      ],
+      "quotation_extents": [
+        [
+          490,
+          "urn:x-opensiddur:text:bible:deuteronomy/32/43",
+          "הַרְנִינוּ גוֹיִם עַמּוֹ כִּי דַּם עֲבָדָיו יִקּוֹם. וְנָקָם יָשִׁיב לְצָרָיו וְכִפֶּר אַדְמָתוֹ עַמּוֹ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:deuteronomy/32"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          647,
+          "urn:x-opensiddur:text:bible:joel/4/21",
+          "וְנִקֵּיתִי דָּמָם לֹא נִקֵּיתִי. וַיְיָ שֹׁכֵן בְּצִיּוֹן:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:joel/4"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          738,
+          "urn:x-opensiddur:text:bible:psalms/79/10",
+          "לָמָּה יֹאמְרוּ הַגּוֹיִם אַיֵּה אֱלֹהֵיהֶם. יִוָּדַע בַּגּוֹיִם לְעֵינֵינוּ נִקְמַת דַּם עֲבָדֶיךָ הַשָּׁפוּךְ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/79"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          860,
+          "urn:x-opensiddur:text:bible:psalms/9/13",
+          "כִּי דוֹרֵשׁ דָּמִים אוֹתָם זָכָר לֹא שָׁכַח צַעֲקַת עֲנָוִים:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/9"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          932,
+          "urn:x-opensiddur:text:bible:psalms/110/6",
+          "יָדִין בַּגּוֹיִם מָלֵא גְוִיּוֹת מָחַץ רֹאשׁ עַל אֶרֶץ רַבָּה.",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ],
+        [
+          996,
+          "urn:x-opensiddur:text:bible:psalms/110/7",
+          "מִנַּחַל בַּדֶּרֶךְ יִשְׁתֶּה עַל כֵּן יָרִים רֹאשׁ:",
+          [
+            [
+              "chapter",
+              "urn:x-opensiddur:text:bible:psalms/110"
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "verse",
+              null
+            ],
+            [
+              "chapter",
+              null
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "name": "0_he_verse_1",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_verse_1.xml",
+        "sha256": "432ff25c66e22f15af94051b501cd177219b7b7c327ac276f920b12693c9cf82"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_verse_1.xml",
+        "sha256": "af43e4ddd72e9491b315e900e0c42c81cdd105b344b5d4bd34661564bc3dccfb"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_he_verse_2",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_verse_2.xml",
+        "sha256": "e1c60a2b1425785e783f52952c3cb88a25417c78b78829204a7d7ec4bab2a518"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_verse_2.xml",
+        "sha256": "c2da1636e1460ecf667fd99118efa3e925f5982776779e154b5d130ef67be807"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_he_verse_3",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_verse_3.xml",
+        "sha256": "4a5c11509e5ee7d52f956968944a569a3f0c6b91c10a39f55c604218cce85c2c"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_verse_3.xml",
+        "sha256": "822b62832d67e433b0d23f3757061058665373c9e10428fae9dd43cd34bd8698"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "0_he_verse_4",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/0_he_verse_4.xml",
+        "sha256": "f3a3b6293cdb41519b1b956dbee600d768b07fb5dedf93fa596f9a45e235eb04"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/0_he_verse_4.xml",
+        "sha256": "e9c87e0f7f718949ed890538d11b9c3395f7702c379266ac16ec2ec73025a213"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "380",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n701.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_en_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_en_canonical.xml",
+        "sha256": "36e3a015366d1b686c49e1a5bd6c07be83c485e8d907d20ef39ca2827a3f42e9"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_en_canonical.xml",
+        "sha256": "f1f4cdd4dfa6f31b7bf45cc96132bfac1db6215311df6d09960177669a307d67"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_en_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_en_occurrence.xml",
+        "sha256": "6908814ae722b5ef1ca93752418db6960352cce9652a111c4ee75455ceefa9a6"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_en_occurrence.xml",
+        "sha256": "0b68112a33cad9f4f9134d2132f2b28540d15d4c023eb157354a29964ff7348e"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_en_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_en_row.xml",
+        "sha256": "529aabf57ab605efd5fee25eb45292cb2973277a3e789e95546f8badbb939029"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_en_row.xml",
+        "sha256": "ad473cc25dd014f665f2ce6f9ad05438aafe74eeeda39b35bbf16e438baf73e4"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_he_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_he_canonical.xml",
+        "sha256": "94746417ba5233147f6d3101fac4c2c7b55cf2d258c20b683612a2157dd1d8d0"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_he_canonical.xml",
+        "sha256": "5c23caea017672208849e712cd60951b5949b008a20cb669f91b3363528e0275"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_he_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_he_occurrence.xml",
+        "sha256": "ad3ae67b44cac8e4cc7c49d3eab7e4907b1375cd43a4492af1bb95c420bfbbab"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_he_occurrence.xml",
+        "sha256": "ea0c44c1e173f04f3eb6b4c320e856789f7ebe564bf1dbee9839a91e97f03932"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "1_he_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/1_he_row.xml",
+        "sha256": "dd073fbe21360a407fefe9b5f00f6874904fcc4b2f909f5bc82ea4f71fccf839"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/1_he_row.xml",
+        "sha256": "509e7b26a9277290a610d3b9c38aa5299a7f5b8c39308ddab5c6abc4012bcc83"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_en_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_en_canonical.xml",
+        "sha256": "95bb24b64e071b6785f88244d1fdfc158860ba1357983b43885b64e1bfb403a6"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_en_canonical.xml",
+        "sha256": "613a268a4c7d2e1ba2ba06ef8a01a0c5c85315b66dc15c2e33ffa2cceaf69e32"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ],
+        [
+          283,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_en_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_en_occurrence.xml",
+        "sha256": "57a5bc03f25087622b438254ccda0cc2ffac2f163f55b711d02224a1b33010dd"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_en_occurrence.xml",
+        "sha256": "89f7fb7ae813238d2a16ce602cddf526825e05b9c1f404d78a74bed807fc91fc"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ],
+        [
+          283,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_en_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_en_row.xml",
+        "sha256": "5525ccdb4eeef196180213a773479fa37c335c358298fc3b5e9efdf822ce5450"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_en_row.xml",
+        "sha256": "a9d21fb252fcee9dcbec7ba31bc104d272ec87ad6646adb87f77c8d734264d4a"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ],
+        [
+          283,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n700.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_he_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_he_canonical.xml",
+        "sha256": "526113d4b3ef7b8a4035bca07865d87642c73b99c41145c12c2025ae478465fc"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_he_canonical.xml",
+        "sha256": "dd06e0ddc3285821dc74814c3f5a9f446e63ff227af4e3d9fe9942234a386586"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ],
+        [
+          274,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_he_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_he_occurrence.xml",
+        "sha256": "db012d180a3041a39b66fc99f076175c9022ff8ce5595760a8e692f97138cd18"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_he_occurrence.xml",
+        "sha256": "c8c92aff3d9a29857052b9643576c0c82a4a4b1ee9ecdd394e44ec53a87416a1"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ],
+        [
+          274,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "2_he_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/2_he_row.xml",
+        "sha256": "3527f1c57ef9689668e735eb1eaa2c847be891814b35c944b97ea5dae27b90ba"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/2_he_row.xml",
+        "sha256": "e1248a4f1b6d23677400c9fe6c0dbc272ce95c913b7f063bb4cd4ceb789435ee"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ],
+        [
+          274,
+          "379",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n699.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_en_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_en_canonical.xml",
+        "sha256": "d126772f02774763d6d527d283f466bbaab069c153916b0028ea76ca681ff8c5"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_en_canonical.xml",
+        "sha256": "9987e47ace31c63d9236bee7ac099477b42c55322d180e5f1e5b63d3d9c2466f"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_en_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_en_occurrence.xml",
+        "sha256": "adef22dd3a0499e992280079722dd9226c8934c1de4bcabe2e11ac1063e52a2b"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_en_occurrence.xml",
+        "sha256": "db2ac76ac41e7408a9ef0414fae40249a1db8fb19503105aa88dd58f7413e819"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_en_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_en_row.xml",
+        "sha256": "397037e04660f13e85068d54dae4ef9d1264cf8ecd84f2f3d80b9b6264dc62be"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_en_row.xml",
+        "sha256": "61c17b9bd3ce1545f27774328f25b2d8c832e01921a928edfc14c68f946fc46e"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n698.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_he_canonical",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_he_canonical.xml",
+        "sha256": "cc50c36ab665ec118c34d3d773ec085aeedfda5547ac7c40aa7c8ba1d5353b53"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_he_canonical.xml",
+        "sha256": "5ef7b6454e9901cd830ea53507f94eefa59df29292e2bce25a3de137b9d123de"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_he_occurrence",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_he_occurrence.xml",
+        "sha256": "38627c2f62be5aa910cbac80364adde11f193630977afe99abd96b0239092a0c"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_he_occurrence.xml",
+        "sha256": "7afc9ca40a6775da57e4801557d9017db5de59cb8c6f5bff61f567b3ef8ae7a2"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    },
+    {
+      "name": "3_he_row",
+      "before": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/before/ranges/3_he_row.xml",
+        "sha256": "19ce961298f3490d86e4dda43161e2919e86564021c711a7f40a8ee765aed5e0"
+      },
+      "after": {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ownership/memorial_extraction_candidate/independent_review/after/ranges/3_he_row.xml",
+        "sha256": "16b712845812e0b7a333c1648afda0cb204c2b30dfdbcf38acb10a1b394dcc34"
+      },
+      "exact_notes_free_scope": true,
+      "page_offsets": [
+        [
+          0,
+          "378",
+          "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n697.jpg"
+        ]
+      ],
+      "quotation_extents": []
+    }
+  ]
+}

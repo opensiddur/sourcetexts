@@ -1,0 +1,26 @@
+{
+  "status": "approve",
+  "reviewer": {
+    "agent": "/root/source114_final_role",
+    "model": "Runtime model identifier not exposed",
+    "reasoning_effort": "Inherited setting not independently exposed"
+  },
+  "scope": "Only optional heading_alignment_corresp emitter block and new test_paired_heading_range_ends_before_either_opening_preface. Other feature diffs not re-reviewed here. No source/recipe/PDF/HTML acceptance.",
+  "hashes": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "8017753901c80537cec08ee7be5fd1aa8782f15ae9578cbe28239f79eb9f7a7d",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "790f19b3b11a2788b6190e9c8551e87b33939dcefe6e635555f1fb82c72f9438"
+  },
+  "findings": [],
+  "assessment": {
+    "bounded_scope": "Same-unit heading milestone opens immediately before actual tei:head and bare heading milestone closes immediately after. Subsequent caller div, conditional/rubric preface and prayers are all outside heading mapping. No reliance on unknown-unit hierarchy heuristics needed because explicit same-unit terminator is adjacent.",
+    "structural_preservation": "Original group div correspondence remains enclosing all subsequent words/transclusions. No heading-only div or new empty div. Heading wording/resp unchanged; existing API without option has no emitted changes.",
+    "bilingual": "Same configured context identity used for HE/EN headings with both sides independently extracted in test. Source-specific opening preface only in HE is outside mapping.",
+    "test_value": "Synthetic recipe, actual formal validate return tuple asserted (True,[]); real find_end_of_mapping + ExternalCompilerProcessor processing with tails verifies exact heading-only words, head element retained, Opening preface absent. A real transclusion still exists inside original group. Test has no mutable real source dependency."
+  },
+  "independent_execution": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m unittest opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestContinuationService.test_paired_heading_range_ends_before_either_opening_preface -v",
+    "result": "PASS: 1 test, both HE/EN subtests, 0.600seconds, real schema and bounded extraction assertions.",
+    "baseline": "Agent-reported baseline failure exists; not independently rerun here."
+  },
+  "limits": "Actual recipe should configure a unique context URN and bilingual headings; normal registry/provider checks remain required. Final paired rendering must be reviewed after regeneration."
+}

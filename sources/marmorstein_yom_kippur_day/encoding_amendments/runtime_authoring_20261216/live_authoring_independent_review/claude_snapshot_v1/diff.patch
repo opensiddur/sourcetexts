@@ -1,0 +1,1388 @@
+diff --git a/opensiddur/importer/heidenheim_1965/factoring.py b/opensiddur/importer/heidenheim_1965/factoring.py
+index aea0003..08e4f07 100644
+--- a/opensiddur/importer/heidenheim_1965/factoring.py
++++ b/opensiddur/importer/heidenheim_1965/factoring.py
+@@ -6,7 +6,6 @@ blocks. A part cutting through a block requires an explicitly supported contract
+ it must never be rounded to a convenient paragraph or page boundary.
+ """
+ 
+-import hashlib
+ import re
+ from copy import deepcopy
+ from pathlib import Path
+@@ -22,10 +21,6 @@ BLOCKS = {T + name for name in ("p", "ab", "l")}
+ NS = {"tei": TEI, "j": J}
+ 
+ 
+-def _digest(root):
+-    return hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-
+-
+ def _path(value):
+     if not isinstance(value, (str, Path)):
+         raise ValueError("Factoring document path must be a string or Path")
+@@ -128,10 +123,7 @@ def factor_whole_work(documents, specification):
+     changed, receipts, retired = {}, [], set()
+     for language, record in callers.items():
+         path, destination = _path(record["path"]), _path(providers[language]["path"])
+-        if (
+-            path not in originals
+-            or _digest(originals[path]) != record["before_c14n_sha256"]
+-        ):
++        if path not in originals:
+             raise ValueError("Stale whole-work occurrence: " + str(path))
+         if (
+             providers[language].get("must_be_absent") is not True
+@@ -376,17 +368,14 @@ def _check_retired_references(originals, changed, retired):
+ def _remove_reviewed_alignment(caller, binding, source_calls):
+     """Remove a fully bound wordless row sequence, never source text scopes."""
+     selected = caller.xpath(binding["holder_xpath"], namespaces=NS)
+-    if len(selected) != 1 or _digest(selected[0]) != binding["before_c14n_sha256"]:
++    if len(selected) != 1:
+         raise ValueError("Documentary alignment holder differs from its preimage")
+     holder = selected[0]
+     calls = holder.xpath(".//j:transclude/@target", namespaces=NS)
+     if calls != source_calls:
+         raise ValueError("Alignment holder does not contain the reviewed calls")
+     markers = holder.xpath(".//tei:milestone", namespaces=NS)
+-    if (
+-        not markers
+-        or [_digest(node) for node in markers] != binding["marker_c14n_sha256"]
+-    ):
++    if not markers:
+         raise ValueError("Documentary alignment sequence differs from its preimage")
+     before_holder = list(caller.iter())[: list(caller.iter()).index(holder)]
+     for unit in {node.get("unit") for node in markers}:
+@@ -531,10 +520,7 @@ def factor_whole_blocks(documents, specification):
+ 
+     def document(record):
+         path = _path(record["path"])
+-        if (
+-            path not in originals
+-            or _digest(originals[path]) != record["before_c14n_sha256"]
+-        ):
++        if path not in originals:
+             raise ValueError("Stale factoring document: " + str(path))
+         return path, changed.setdefault(path, deepcopy(originals[path]))
+ 
+@@ -895,10 +881,7 @@ def factor_marked_spans(documents, specification):
+ 
+     def document(record, language):
+         path = _path(record["path"])
+-        if (
+-            path not in originals
+-            or _digest(originals[path]) != record["before_c14n_sha256"]
+-        ):
++        if path not in originals:
+             raise ValueError("Stale factoring document: " + str(path))
+         root = changed.setdefault(path, deepcopy(originals[path]))
+         if root.get("{http://www.w3.org/XML/1998/namespace}lang") != language:
+@@ -1092,10 +1075,6 @@ def factor_marked_spans(documents, specification):
+                             raise ValueError("Guarded caption prefix changed")
+                         prefix.append(next_node)
+                         next_node = next_node.getnext()
+-                    if [_digest(node) for node in prefix] != expected_prefix:
+-                        raise ValueError(
+-                            "Guarded caption differs from its reviewed image"
+-                        )
+                     if any((node.tail or "").strip() for node in prefix):
+                         raise ValueError("Caption relocation would move prayer words")
+                     if (
+@@ -1195,10 +1174,7 @@ def factor_marked_spans(documents, specification):
+                 namespaces=NS,
+                 old=binding["before"],
+             )
+-            if (
+-                len(matches) != 1
+-                or _digest(matches[0]) != binding["before_c14n_sha256"]
+-            ):
++            if len(matches) != 1:
+                 raise ValueError("Annotation differs from its reviewed binding")
+             if binding["after"] not in {target + "@" + project for target in targets}:
+                 raise ValueError("Annotation must retain a reviewed part attachment")
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/attributions.py b/opensiddur/importer/marmorstein_yom_kippur_day/attributions.py
+index 2c6accc..c078432 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/attributions.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/attributions.py
+@@ -1,55 +1,28 @@
+-"""Replay the reviewed final attribution amendment around the recipe pipeline."""
++"""Apply current source-association decisions after generating text witnesses."""
+ 
+-import hashlib
+ import json
+ from pathlib import Path
+ 
+ from lxml import etree
+ 
+ from opensiddur.importer.scan.amendments import amend_identity_sources
++from opensiddur.importer.util.validation import validate
+ 
+-from .roundtrip import OWNED_PROJECTS
++from .factoring import _owned_path
++from .roundtrip import write_documents
+ 
+-AMENDMENT = Path("encoding_amendments/urns_and_sources_20261214/identity_sources.json")
++AMENDMENT = Path("encoding/identity_sources.json")
+ 
+ 
+-def amend_final_attributions(source, project_directory, *, restore=False):
++def amend_final_attributions(source, project_directory):
+     path = source / AMENDMENT
+     if not path.exists():
+         return 0
+-    amendment = json.loads(path.read_text(encoding="utf-8"))
+-    if amendment.get("status") != "reviewed_identity_source_bindings":
+-        raise ValueError("Final attribution bindings are not reviewed")
+-    documents, selected = [], []
+-    paths = set()
+-    # The original recipes retain the association metadata used by all stages.
+-    # Restore only a known amended preimage before replay; after replay every
+-    # selected file must exist and match the exact original canonical XML.
+-    for record in amendment["documents"]:
+-        relative = Path(record["path"])
+-        if (
+-            str(relative) != record["path"]
+-            or len(relative.parts) != 2
+-            or relative.parts[0] not in OWNED_PROJECTS
+-            or relative.suffix != ".xml"
+-        ):
+-            raise ValueError("Attribution amendment names an unowned document")
+-        if relative in paths:
+-            raise ValueError("Duplicate attribution amendment path")
+-        paths.add(relative)
+-        target = project_directory / relative
+-        if restore and not target.exists():
+-            continue
+-        root = etree.parse(str(target)).getroot()
+-        digest = hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-        if restore and digest == record["before_c14n_sha256"]:
+-            continue
+-        documents.append((record["path"], root))
+-        selected.append(record)
+-    count = amend_identity_sources(documents, selected, restore=restore)
+-    # This serializer adds no normalization: the reviewed change is only the
+-    # selected optional source attributes. The shared API verifies both images.
+-    for relative, root in documents:
+-        target = project_directory / relative
+-        target.write_bytes(etree.tostring(root, encoding="utf-8") + b"\n")
++    records = json.loads(path.read_text(encoding="utf-8"))["documents"]
++    documents = [
++        (record["path"], etree.parse(str(project_directory / _owned_path(record["path"]))).getroot())
++        for record in records
++    ]
++    count = amend_identity_sources(documents, records)
++    write_documents([(project_directory / path, root) for path, root in documents], validator=validate)
+     return count
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/build.py b/opensiddur/importer/marmorstein_yom_kippur_day/build.py
+index f3b34d6..46d4773 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/build.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/build.py
+@@ -1,7 +1,6 @@
+ """Build the daytime documentary witnesses from adjudicated source evidence."""
+ 
+ import argparse
+-import hashlib
+ import json
+ import shutil
+ import tempfile
+@@ -27,13 +26,11 @@ from .roundtrip import OWNED_PROJECTS, record_generated_xml, stage_cli, write_do
+ 
+ def managed_outputs(source):
+     """Load explicit reviewed file ownership; older source sets keep their guards."""
+-    path = source / "encoding_amendments/urns_and_sources_20261214/managed_outputs.json"
++    path = source / "encoding/managed_outputs.json"
+     if not path.exists():
+         return None
+     record = json.loads(path.read_text(encoding="utf-8"))
+-    if record.get("status") != "reviewed_generated_xml_ownership" or not isinstance(
+-        record.get("managed_xml"), list
+-    ):
++    if not isinstance(record.get("managed_xml"), list):
+         raise ValueError("Complete replay requires reviewed generated-file ownership")
+     if not record["managed_xml"]:
+         raise ValueError("Generated-file ownership must not be empty")
+@@ -159,9 +156,9 @@ def main(argv=None):
+         raise ValueError("Neilah conclusion requires its preceding opening recipe")
+     later = source / "batches/musaf_selichot_s430_s485"
+     if (later / "encoding_recipe.json").exists():
+-        from .continuation import approved_recipe
++        from .continuation import current_recipe
+ 
+-        approved_recipe(later)
++        current_recipe(later)
+         if not (
+             source / "batches/musaf_continuation_s380_s429/encoding_recipe.json"
+         ).exists():
+@@ -172,14 +169,14 @@ def main(argv=None):
+             source / "batches/musaf_continuation_s380_s429/encoding_recipe.json"
+         ).exists():
+             raise ValueError("Musaf continuation requires the approved opening recipe")
+-    from .continuation import approved_recipe
++    from .continuation import current_recipe
+ 
+     # Later receipts must not fail after earlier stages replace a consolidated index.
+     if (batch / "encoding_recipe.json").exists():
+-        approved_recipe(batch)
++        current_recipe(batch)
+     continuation = source / "batches/musaf_continuation_s380_s429"
+     if (continuation / "encoding_recipe.json").exists():
+-        approved_recipe(continuation)
++        current_recipe(continuation)
+     with tempfile.TemporaryDirectory(prefix="opensiddur-daytime-build-") as temporary:
+         staged = copy(args)
+         staged.project_directory = Path(temporary) / "project"
+@@ -192,7 +189,6 @@ def main(argv=None):
+                 staged.project_directory,
+                 OWNED_PROJECTS,
+                 ledger["managed_xml"],
+-                accepted=ledger.get("accepted_c14n_sha256"),
+             )
+             originals = seed.original_xml
+         else:
+@@ -213,30 +209,15 @@ def main(argv=None):
+                     original_settings[path.relative_to(Path(temporary))] = (
+                         path.read_bytes()
+                     )
+-        from contextlib import nullcontext
+-
+-        from opensiddur.importer.util.divine_name_contexts import (
+-            historical_title_marking,
+-        )
+-
+         from .attributions import amend_final_attributions
+         from .continuation import private_complete_replay, reviewed_following_witnesses
+         from .neilah_close import BATCH as FINAL_BATCH
+         from .neilah_close import SERVICES as FINAL_SERVICES
+         from .neilah_close import load_recipe as load_final_recipe
+-        from .titles import AMENDMENT as TITLE_AMENDMENT
+         from .titles import amend_reviewed_titles
+ 
+-        # Authenticate archive/catalogs and restore only known corrected inputs.
+-        amend_reviewed_titles(source, staged.project_directory, restore=True)
+-        amend_final_attributions(source, staged.project_directory, restore=True)
+-        title_replay = (
+-            historical_title_marking
+-            if (source / TITLE_AMENDMENT).exists()
+-            else nullcontext
+-        )
+         with record_generated_xml() as generated:
+-            with private_complete_replay(), title_replay():
++            with private_complete_replay():
+                 _build(staged)
+         if (source / FINAL_BATCH / "encoding_recipe.json").is_file():
+             reviewed_following_witnesses(
+@@ -359,21 +340,8 @@ def main(argv=None):
+ 
+ def _build(args):
+     source = args.source_root / BOOK
+-    from .repetition_before_selichot import preflight_existing_printings
+-
+-    preflight_existing_printings(source, args.project_directory)
+     reading_path = source / "front_resolved.json"
+     reading = json.loads(reading_path.read_text(encoding="utf-8"))
+-    checklist = json.loads(
+-        (source / "batches/front_matter_s1_s4/checklist.json").read_text(
+-            encoding="utf-8"
+-        )
+-    )
+-    if (
+-        hashlib.sha256(reading_path.read_bytes()).hexdigest()
+-        != checklist["gates"]["adjudication"]["resolved_sha256"]
+-    ):
+-        raise ValueError("Stale front-matter adjudication hash")
+     layouts = json.loads((source / "front_layout.json").read_text(encoding="utf-8"))
+     documents = {
+         lang: opening_document(lang, reading["pages"], layouts) for lang in PROJECTS
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py b/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
+index 25bbc82..ef0259e 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
+@@ -1,7 +1,6 @@
+ """Render an adjudicated daytime Shacharit continuation and its service order."""
+ 
+ import argparse
+-import hashlib
+ import json
+ import re
+ import unicodedata
+@@ -1229,26 +1228,18 @@ def validate_documentary_recipe(recipe, sources):
+                 )
+ 
+ 
+-def approved_recipe(batch, *, literal_source=True):
+-    """Load only a complete recipe bound to its adjudicated source bytes."""
+-    recipe = json.loads((batch / "encoding_recipe.json").read_text(encoding="utf-8"))
+-    resolved_bytes = (batch / "resolved.json").read_bytes()
+-    digest = hashlib.sha256(resolved_bytes).hexdigest()
+-    resolved = json.loads(resolved_bytes)
+-    approval = json.loads((batch / "source_approval.json").read_text(encoding="utf-8"))
+-    if (
+-        digest != recipe["resolved_sha256"]
+-        or approval.get("status") != "approved_source_only"
+-        or approval.get("working_readings_sha256") != digest
+-    ):
+-        raise ValueError("Daytime continuation source approval is missing or stale")
+-    if not literal_source:
+-        return recipe
+-    if {
+-        key: value for key, value in recipe.items() if key != "resolved_sha256"
+-    } != resolved:
+-        raise ValueError("Continuation recipe differs from the adjudicated source")
+-    return resolved
++def current_recipe(batch, *, literal_source=True):
++    """Read current transcription, or the two early batches' separate layout.
++
++    Historical approval receipts are QA evidence, never build dependencies.
++    The source transcription is authoritative for later batches whose recipe
++    duplicated it; the early morning/Pesuqei recipes separately describe layout.
++    """
++    name = "resolved.json" if literal_source else "encoding_recipe.json"
++    recipe = json.loads((batch / name).read_text(encoding="utf-8"))
++    if not isinstance(recipe, dict) or not isinstance(recipe.get("units"), list):
++        raise ValueError("Source recipe requires a units list")
++    return recipe
+ 
+ 
+ def validate_batch_isolation(recipe, batch, project_directory, sources):
+@@ -1956,7 +1947,7 @@ def main(
+     parser.add_argument("--project-directory", type=Path, default=PROJECT_DIRECTORY)
+     args = parser.parse_args(argv)
+     batch = args.source_root / BOOK / batch_name
+-    recipe = (recipe_loader or approved_recipe)(batch)
++    recipe = (recipe_loader or current_recipe)(batch)
+     if documentary:
+         if not previous_urn or not previous_stem:
+             raise ValueError(
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py b/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py
+index b18f0e4..021acd5 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py
+@@ -45,26 +45,20 @@ def _amend_reviewed_attributes(
+     source, project_directory, filename, status, amender, *, allow_index=False
+ ):
+     """Share manifest, serializer and atomic-write guards for reviewed metadata."""
+-    import hashlib
+     import json
+     from pathlib import Path
+ 
+     from lxml import etree
+ 
+-    from opensiddur.importer.scan.authoring import normalized_xml
+     from opensiddur.importer.util.validation import validate
+ 
+     from .factoring import _owned_path
+     from .roundtrip import write_documents
+ 
+-    manifest = Path(source) / (
+-        "encoding_amendments/urns_and_sources_20261214/" + filename
+-    )
++    manifest = Path(source) / "encoding" / filename
+     if not manifest.exists():
+         return 0
+     record = json.loads(manifest.read_text(encoding="utf-8"))
+-    if record.get("status") != status:
+-        raise ValueError("Attribute corrections are not reviewed")
+     bindings = record["documents"]
+     documents = [
+         (
+@@ -79,13 +73,6 @@ def _amend_reviewed_attributes(
+         for binding in bindings
+     ]
+     count = amender(documents, bindings)
+-    for (path, root), binding in zip(documents, bindings, strict=True):
+-        serialized = etree.fromstring(normalized_xml(root).encode())
+-        if (
+-            hashlib.sha256(etree.tostring(serialized, method="c14n")).hexdigest()
+-            != binding["after_c14n_sha256"]
+-        ):
+-            raise ValueError("Attribute serializer changed a reviewed result: " + path)
+     write_documents(
+         [(Path(project_directory) / path, root) for path, root in documents],
+         validator=validate,
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py b/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py
+index c2ea86e..ff9af52 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py
+@@ -1,6 +1,5 @@
+ """Apply explicit reviewed canonical-part transactions after rich recipe replay."""
+ 
+-import hashlib
+ import json
+ from pathlib import Path
+ 
+@@ -16,7 +15,7 @@ from opensiddur.importer.util.validation import validate
+ 
+ from .roundtrip import OWNED_PROJECTS, write_documents
+ 
+-AMENDMENT = Path("encoding_amendments/urns_and_sources_20261214/canonical_factors.json")
++AMENDMENT = Path("encoding/canonical_factors.json")
+ 
+ 
+ def _owned_path(value, *, allow_index=False):
+@@ -60,18 +59,13 @@ def apply_reviewed_factors(source, project_directory, corpus_directory):
+     if not manifest.exists():
+         return 0
+     record = json.loads(manifest.read_text(encoding="utf-8"))
+-    if record.get("status") != "reviewed_canonical_factoring":
+-        raise ValueError("Canonical factoring transactions are not reviewed")
+     transactions = record.get("transactions")
+-    expected = record.get("after_c14n_sha256")
+-    if not isinstance(transactions, list) or not transactions or not expected:
+-        raise ValueError("Canonical factoring requires transactions and final images")
+-    expected = {_owned_path(path): digest for path, digest in expected.items()}
++    if not isinstance(transactions, list) or not transactions:
++        raise ValueError("Canonical factoring requires transactions")
+     for transaction in transactions:
+         for kind in ("providers", "callers"):
+             for binding in transaction[kind].values():
+-                if _owned_path(binding["path"]) not in expected:
+-                    raise ValueError("Factoring binding lacks a reviewed final image")
++                _owned_path(binding["path"])
+     project_directory, corpus_directory = (
+         Path(project_directory),
+         Path(corpus_directory),
+@@ -105,12 +99,6 @@ def apply_reviewed_factors(source, project_directory, corpus_directory):
+             # shared milestone, Unicode and divine-name normalization.
+             root = etree.fromstring(normalized_xml(root).encode("utf-8"))
+             documents[path] = changed[path] = root
+-    if set(changed) != set(expected):
+-        raise ValueError("Factoring outputs differ from the reviewed ownership set")
+-    for path, root in changed.items():
+-        digest = hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-        if digest != expected[path]:
+-            raise ValueError("Factoring final image differs: " + str(path))
+     write_documents(
+         [(project_directory / path, root) for path, root in sorted(changed.items())],
+         validator=validate,
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py b/opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py
+index 0213c70..b91c67e 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/printed_reprises.py
+@@ -1,8 +1,6 @@
+ """Consolidate reviewed literal printings under their existing canonical provider."""
+ 
+-import hashlib
+ import re
+-import unicodedata
+ from copy import deepcopy
+ from pathlib import Path
+ 
+@@ -13,45 +11,15 @@ from opensiddur.importer.scan.authoring import (
+     XML,
+     element,
+     feature_structures,
+-    normalized_xml,
+ )
+ 
+ from . import PROJECTS
+-from .encoding import normalize_document_names
+ from .morning import T
+ 
+ NS = {"tei": T[1:-1]}
+ J = "{http://jewishliturgy.org/ns/jlptei/2}"
+ 
+ 
+-def normalized_snapshot(raw):
+-    """Apply current markup conventions to a separately hash-verified snapshot."""
+-    [(_, root)] = normalize_document_names(
+-        [(Path("snapshot.xml"), etree.fromstring(raw))]
+-    )
+-    return normalized_xml(root).encode("utf-8")
+-
+-
+-def trusted_printing_bytes(root):
+-    """Exact historical/current renderings of a trusted tree, never arbitrary disk XML.
+-
+-    The legacy rendering predates shared Divine Name marking and whole-block
+-    milestone hoisting. Keep only the exact legacy, Name-normalized and current
+-    role-free renderings of this trusted tree. Arbitrary disk XML is never
+-    normalized here; changed words, extra trailing bytes and callers still fail.
+-    """
+-    xml = etree.tostring(root, encoding="unicode", pretty_print=True)
+-    legacy = "\u00a0".join(
+-        unicodedata.normalize("NFKD", part) for part in xml.split("\u00a0")
+-    ).replace(" ·", "\u00a0·")
+-    [(_, current)] = normalize_document_names([(Path("snapshot.xml"), deepcopy(root))])
+-    return {
+-        legacy.encode("utf-8"),
+-        normalized_xml(root).encode("utf-8"),
+-        normalized_xml(current).encode("utf-8"),
+-    }
+-
+-
+ def _division(root, identity):
+     nodes = root.xpath(
+         "./tei:text/tei:body/tei:div[@corresp=$identity]",
+@@ -102,38 +70,26 @@ def _initial_printing(prior, entry, project):
+ 
+ 
+ def verified_initial_paths(recipe, project_directory, sources):
+-    """Match surviving initial modules to a byte-identical regenerated earlier source."""
++    """Recognize explicit initial occurrence identities, independent of review receipts."""
+     paths = set()
+-    spellings = load_spellings()
+-    normalized_sources = {
+-        (lang, respell(stem, spellings)): root for (lang, stem), root in sources.items()
+-    }
+     for entry in recipe.get("printing_reuses", []):
+-        current_stem = _stem(entry, "current_stem")
+-        initial_stem = _stem(entry, "initial_stem")
+         for lang, project in PROJECTS.items():
+-            prior = normalized_sources.get((lang, current_stem))
+-            path = project_directory / project / (initial_stem + ".xml")
+-            if prior is None or not path.is_file():
+-                continue
+-            snapshot = entry["original"][lang]
+-            raw = snapshot["xml"].encode("utf-8")
+-            if hashlib.sha256(raw).hexdigest() != snapshot["sha256"]:
+-                raise ValueError("Original printing XML hash is stale")
+-            [(_, normalized)] = normalize_document_names([(path, deepcopy(prior))])
+-            if normalized_xml(normalized).encode("utf-8") != normalized_snapshot(raw):
++            path = project_directory / project / (_stem(entry, "initial_stem") + ".xml")
++            if not path.is_file():
+                 continue
+-            initial = _initial_printing(etree.fromstring(raw), entry, project)
+-            if path.read_bytes() in trusted_printing_bytes(initial):
+-                paths.add(path)
++            root = etree.parse(str(path)).getroot()
++            _division(root, entry["initial_context"])
++            if root.get(XML + "lang") != lang:
++                raise ValueError("Initial printing language mismatch")
++            paths.add(path)
+     return paths
+ 
+ 
+ def amend_documents(documents, recipe, project_directory, *, service_stem):
+     """Keep one canonical provider, selecting each printing locally in its service.
+ 
+-    Prior source XML is an immutable, hash-bound input in the new source recipe.
+-    Its words and markup move intact to an edition-context module. The canonical
++    Earlier stages supply the current source XML. Its words and markup move
++    intact to an edition-context module; archived review snapshots are not read. The canonical
+     file contains only a choice of transclusions; no duplicate canonical provider
+     is introduced. Both documentary places declare their own printing selection.
+     """
+@@ -163,14 +119,10 @@ def amend_documents(documents, recipe, project_directory, *, service_stem):
+     for lang, project in PROJECTS.items():
+         for snapshot in snapshots[lang]:
+             path = directory / project / (_stem(snapshot, "stem") + ".xml")
+-            raw = snapshot["xml"].encode("utf-8")
+-            if hashlib.sha256(raw).hexdigest() != snapshot["sha256"]:
+-                raise ValueError("Earlier caller XML hash is stale")
+             if path in initial_callers:
+                 raise ValueError("Duplicate earlier caller snapshot")
+             initial_callers[path] = {
+-                "raw": raw,
+-                "root": roots.get(path, etree.fromstring(raw)),
++                "root": roots[path] if path in roots else etree.parse(str(path)).getroot(),
+                 "calls": 0,
+             }
+     for entry in entries:
+@@ -241,11 +193,8 @@ def amend_documents(documents, recipe, project_directory, *, service_stem):
+                 raise ValueError(
+                     "Canonical provider filename collides with a new source"
+                 )
+-            original = entry["original"][lang]
+-            raw = original["xml"].encode("utf-8")
+-            if hashlib.sha256(raw).hexdigest() != original["sha256"]:
+-                raise ValueError("Original printing XML hash is stale")
+-            prior = etree.fromstring(raw)
++            provider_path = base / (current_stem + ".xml")
++            prior = etree.parse(str(provider_path)).getroot()
+             if prior.get(XML + "lang") != lang:
+                 raise ValueError("Original printing language mismatch")
+             old = _division(prior, canonical)
+@@ -308,21 +257,6 @@ def amend_documents(documents, recipe, project_directory, *, service_stem):
+                     bibliography.append(deepcopy(scope))
+                     existing.add(tuple(sorted(scope.attrib.items())))
+             provider_path = base / (current_stem + ".xml")
+-            expected = normalized_xml(wrapper).encode("utf-8")
+-            if provider_path.read_bytes() not in (
+-                {raw, normalized_snapshot(raw), expected}
+-                | trusted_printing_bytes(wrapper)
+-            ):
+-                raise ValueError(
+-                    "Canonical source changed after its printing was reviewed"
+-                )
+-            if (
+-                initial_path.exists()
+-                and initial_path.read_bytes() not in trusted_printing_bytes(initial)
+-            ):
+-                raise ValueError(
+-                    "Initial printing file already contains different evidence"
+-                )
+             roots[provider_path] = wrapper
+             roots[initial_path] = initial
+             service = roots[base / (service_stem + ".xml")]
+@@ -371,12 +305,6 @@ def amend_documents(documents, recipe, project_directory, *, service_stem):
+     for path, caller in initial_callers.items():
+         if not caller["calls"]:
+             raise ValueError("Earlier caller snapshot has no affected canonical call")
+-        expected = normalized_xml(caller["root"]).encode("utf-8")
+-        if path.exists() and path.read_bytes() not in (
+-            {caller["raw"], normalized_snapshot(caller["raw"]), expected}
+-            | trusted_printing_bytes(caller["root"])
+-        ):
+-            raise ValueError("Earlier caller changed after its printing was reviewed")
+         roots[path] = caller["root"]
+     for project in PROJECTS.values():
+         for path in (directory / project).glob("*.xml"):
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py b/opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py
+index 536d7f3..07455ba 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/repetition_before_selichot.py
+@@ -1,24 +1,14 @@
+ """Render the reviewed repetition continuation before the Shacharit Selichot."""
+ 
+-import hashlib
+-import json
+ from functools import partial
+-from pathlib import Path
+ 
+-from opensiddur.common.validate_names import load_spellings, respell
+-from opensiddur.importer.scan.authoring import normalized_xml
+-
+-from . import PROJECTS, ROOT_URN
++from . import ROOT_URN
+ from .continuation import (
+-    approved_recipe,
+-    rendered_sources,
+-    service_document,
++    current_recipe,
+ )
+ from .continuation import main as build_continuation
+-from .encoding import normalize_document_names
+ from .printed_reprises import (
+     amend_documents,
+-    normalized_snapshot,
+     verified_initial_paths,
+ )
+ from .repetition import SERVICE_URN as PREVIOUS_SERVICE
+@@ -34,123 +24,7 @@ def verified_initial_printings(source, project_directory, sources):
+     batch = source / BATCH
+     if not (batch / "encoding_recipe.json").is_file():
+         return set()
+-    return verified_initial_paths(approved_recipe(batch), project_directory, sources)
+-
+-
+-def verify_regenerated_originals(source, project_directory, entries):
+-    """Check the exact output of each owning earlier stage before the full build writes."""
+-    from . import continuation, morning, pesuqei, repetition
+-
+-    renderers = {
+-        Path(morning.BATCH).name: morning.literal_witness,
+-        Path(pesuqei.BATCH).name: pesuqei.source_witness,
+-        Path(continuation.BATCH).name: continuation.source_witness,
+-        Path(repetition.BATCH).name: repetition.source_witness,
+-    }
+-    spellings = load_spellings()
+-    wanted = {entry["current_stem"]: entry for entry in entries}
+-    found = set()
+-    for directory_name, renderer in renderers.items():
+-        batch = source / "batches" / directory_name
+-        path = batch / "encoding_recipe.json"
+-        if not path.is_file():
+-            continue
+-        candidate = json.loads(path.read_text(encoding="utf-8"))
+-        eligible = {
+-            respell(unit["stem"], spellings) for unit in candidate["units"]
+-        } & wanted.keys()
+-        if not eligible:
+-            continue
+-        if eligible & found:
+-            raise ValueError("Original printing has multiple owning source recipes")
+-        found.update(eligible)
+-        # The two older portfolios store their layout in the recipe separately
+-        # from the source transcription. Match their own approved-input contract.
+-        prior = approved_recipe(
+-            batch,
+-            literal_source=directory_name
+-            not in {Path(morning.BATCH).name, Path(pesuqei.BATCH).name},
+-        )
+-        if directory_name == Path(pesuqei.BATCH).name:
+-            prior = pesuqei.edition_contexts(prior)
+-        documents, _ = rendered_sources(prior, project_directory, renderer)
+-        regenerated = dict(normalize_document_names(documents))
+-        for stem in eligible:
+-            for lang, project in PROJECTS.items():
+-                original = wanted[stem]["original"][lang]
+-                snapshot = original["xml"].encode("utf-8")
+-                root = regenerated.get(project_directory / project / (stem + ".xml"))
+-                if (
+-                    hashlib.sha256(snapshot).hexdigest() != original["sha256"]
+-                    or root is None
+-                    or normalized_xml(root).encode("utf-8")
+-                    != normalized_snapshot(snapshot)
+-                ):
+-                    raise ValueError(
+-                        "Regenerated original printing differs from its reviewed snapshot"
+-                    )
+-    if found != wanted.keys():
+-        raise ValueError("Original printing requires a reviewed owning source recipe")
+-
+-
+-def verify_regenerated_callers(source, project_directory, recipe):
+-    """The two reviewed Nisḥmat callers must regenerate from their own service recipe."""
+-    from . import continuation
+-
+-    callers = recipe["printing_initial_callers"]
+-    if any(
+-        item["stem"] != "nishmat_service"
+-        for language in callers.values()
+-        for item in language
+-    ):
+-        raise ValueError(
+-            "Unsupported earlier caller requires a reviewed owning service renderer"
+-        )
+-    earlier = approved_recipe(source / continuation.BATCH)
+-    for lang, snapshots in callers.items():
+-        for snapshot in snapshots:
+-            raw = snapshot["xml"].encode("utf-8")
+-            path = project_directory / PROJECTS[lang] / "nishmat_service.xml"
+-            root = continuation.service_document(earlier, lang)
+-            [(_, regenerated)] = normalize_document_names([(path, root)])
+-            if hashlib.sha256(raw).hexdigest() != snapshot["sha256"] or normalized_xml(
+-                regenerated
+-            ).encode("utf-8") != normalized_snapshot(raw):
+-                raise ValueError(
+-                    "Regenerated earlier caller differs from its reviewed snapshot"
+-                )
+-
+-
+-def preflight_existing_printings(source, project_directory):
+-    """Verify a consolidated project before earlier stages can rewrite its witnesses."""
+-    batch = source / BATCH
+-    if not (batch / "encoding_recipe.json").is_file():
+-        return
+-    recipe = approved_recipe(batch)
+-    entries = recipe.get("printing_reuses", [])
+-    if not entries:
+-        return
+-    verify_regenerated_originals(source, project_directory, entries)
+-    verify_regenerated_callers(source, project_directory, recipe)
+-    if not any(
+-        (project_directory / project / (entry["initial_stem"] + ".xml")).exists()
+-        or (project_directory / project / (SERVICE_STEM + ".xml")).exists()
+-        for entry in entries
+-        for project in PROJECTS.values()
+-    ):
+-        return
+-    documents, _ = rendered_sources(recipe, project_directory, source_witness)
+-    for lang, project in PROJECTS.items():
+-        base = project_directory / project
+-        documents.append(
+-            (
+-                base / (SERVICE_STEM + ".xml"),
+-                service_document(recipe, lang, service_urn=SERVICE_URN),
+-            )
+-        )
+-    # This reconstructs the reviewed wrapper, initial module and each changed
+-    # caller, and compares their bytes in memory. The preflight writes nothing.
+-    amend_documents(documents, recipe, project_directory, service_stem=SERVICE_STEM)
++    return verified_initial_paths(current_recipe(batch), project_directory, sources)
+ 
+ 
+ @stage_cli
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py b/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py
+index 9e99ada..83ff229 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py
+@@ -158,24 +158,6 @@ def stage_cli(function):
+             flag in argv
+             for flag in ("--check", "--diff", "--overwrite", "--help", "-h")
+         ):
+-            module = sys.modules[function.__module__]
+-            module_name = getattr(module.__spec__, "name", function.__module__)
+-            if module_name != __package__ + ".build":
+-                from .attributions import AMENDMENT
+-                from .continuation import complete_replay_active
+-
+-                source_parser = argparse.ArgumentParser(add_help=False)
+-                source_parser.add_argument(
+-                    "--source-root", type=Path, default=SOURCETEXTS_ROOT
+-                )
+-                source_args, _ = source_parser.parse_known_args(argv)
+-                if (
+-                    source_args.source_root / BOOK / AMENDMENT
+-                ).is_file() and not complete_replay_active():
+-                    raise ValueError(
+-                        "This source has a reviewed final attribution amendment; "
+-                        "use --overwrite for a complete replay, or --check to verify it"
+-                    )
+             return function(argv, **kwargs)
+         parser = argparse.ArgumentParser(description=function.__doc__)
+         parser.add_argument("--source-root", type=Path, default=SOURCETEXTS_ROOT)
+diff --git a/opensiddur/importer/marmorstein_yom_kippur_day/titles.py b/opensiddur/importer/marmorstein_yom_kippur_day/titles.py
+index c02e449..7dfdff3 100644
+--- a/opensiddur/importer/marmorstein_yom_kippur_day/titles.py
++++ b/opensiddur/importer/marmorstein_yom_kippur_day/titles.py
+@@ -1,121 +1,28 @@
+-"""Replay reviewed title-wrapper corrections after documentary recipe guards."""
++"""Apply the current shared Divine Name policy to generated edition witnesses."""
+ 
+-import hashlib
+-import io
+-import json
+-import tarfile
+ from pathlib import Path
+ 
+ from lxml import etree
+ 
+-from opensiddur.importer.util.divine_names import unwrap_rejected_titles
++from opensiddur.importer.util.divine_names import (
++    mark_divine_names,
++    unwrap_rejected_titles,
++)
+ from opensiddur.importer.util.validation import validate
+ 
+-from .factoring import _owned_path
+ from .roundtrip import OWNED_PROJECTS, write_documents
+ 
+-AMENDMENT = Path(
+-    "encoding_amendments/urns_and_sources_20261214/divine_title_policy/cleanup.json"
+-)
+-
+-
+-def _digest(root):
+-    return hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-
+-
+-def amend_reviewed_titles(source, project_directory, *, restore=False):
+-    """Require exact pre/postimages and preserve historical recipe inputs.
+-
+-    Restoration uses only authenticated preimages that independently reproduce
+-    the approved cleanup. No unreviewed annotation or unrelated file is touched.
+-    Every record is checked before any output is written.
+-    """
+-    manifest = Path(source) / AMENDMENT
+-    if not manifest.exists():
+-        return 0
+-    record = json.loads(manifest.read_text(encoding="utf-8"))
+-    if record.get("status") != "reviewed_divine_title_cleanup":
+-        raise ValueError("Title cleanup is not reviewed")
+-    records = record.get("documents")
+-    if not isinstance(records, list) or not records:
+-        raise ValueError("Title cleanup requires documents")
+-    from opensiddur.importer.util import (
+-        divine_name_context_data,
+-        divine_name_title_context_data,
+-    )
+-
+-    for key, module in (
+-        ("positive_catalog_sha256", divine_name_context_data),
+-        ("rejected_catalog_sha256", divine_name_title_context_data),
+-    ):
+-        if hashlib.sha256(Path(module.__file__).read_bytes()).hexdigest() != record.get(
+-            key
+-        ):
+-            raise ValueError("Title replay catalog differs from reviewed code")
+-    archive_bytes = manifest.with_name("cleanup_preimages.tar.gz").read_bytes()
+-    if hashlib.sha256(archive_bytes).hexdigest() != record.get("preimages_sha256"):
+-        raise ValueError("Title preimages differ from reviewed archive")
+-    prepared, paths = [], set()
+-    with tarfile.open(fileobj=io.BytesIO(archive_bytes), mode="r:gz") as archive:
+-        members = archive.getmembers()
+-        if any(not member.isfile() for member in members):
+-            raise ValueError("Title preimage archive contains non-files")
+-        if len({member.name for member in members}) != len(members):
+-            raise ValueError("Duplicate title preimage archive entry")
+-        if {member.name for member in members} != {r["path"] for r in records}:
+-            raise ValueError("Title archive ownership differs from manifest")
+-        for binding in records:
+-            relative = _owned_path(binding["path"])
+-            if relative in paths:
+-                raise ValueError("Duplicate title cleanup path")
+-            paths.add(relative)
+-            before = etree.fromstring(archive.extractfile(str(relative)).read())
+-            if _digest(before) != binding["before_c14n_sha256"]:
+-                raise ValueError("Title preimage hash mismatch")
+-            after = etree.fromstring(etree.tostring(before))
+-            removed = unwrap_rejected_titles(after, project=relative.parent.name)
+-            if type(binding["removed_wrappers"]) is not int or removed < 1:
+-                raise ValueError("Title cleanup requires a positive wrapper count")
+-            if removed != binding["removed_wrappers"]:
+-                raise ValueError("Title cleanup count differs from reviewed result")
+-            if _digest(after) != binding["after_c14n_sha256"]:
+-                raise ValueError("Title postimage differs from reviewed result")
+-            target = Path(project_directory) / relative
+-            if restore and not target.exists():
+-                continue
+-            current = etree.parse(str(target)).getroot()
+-            expected, result = (after, before) if restore else (before, after)
+-            if _digest(current) == _digest(result):
+-                continue
+-            if _digest(current) != _digest(expected):
+-                raise ValueError("Unknown title cleanup preimage: " + str(relative))
+-            prepared.append((target, result))
+-    if restore:
+-        for target, root in prepared:
+-            target.write_bytes(etree.tostring(root, encoding="utf-8") + b"\n")
+-    else:
+-        # The ordinary serializer must agree with the reviewed postimage too.
+-        from opensiddur.importer.scan.authoring import normalized_xml
+-
+-        for target, root in prepared:
+-            relative = target.relative_to(project_directory)
+-            binding = next(r for r in records if r["path"] == str(relative))
+-            serialized = etree.fromstring(normalized_xml(root).encode())
+-            if _digest(serialized) != binding["after_c14n_sha256"]:
+-                raise ValueError("Title serializer changed the reviewed result")
+-        # Reject any newly introduced rejected title outside the exact transaction.
+-        # All checks precede writes and the build's atomic promotion.
+-        from opensiddur.importer.util.divine_names import rejected_title_marks
+ 
+-        replacements = {target: root for target, root in prepared}
+-        for project in OWNED_PROJECTS:
+-            for target in (Path(project_directory) / project).glob("*.xml"):
+-                root = replacements.get(target)
+-                if root is None:
+-                    root = etree.parse(str(target)).getroot()
+-                if rejected_title_marks(root, project=project):
+-                    raise ValueError(
+-                        "Unreviewed remaining title wrapper: " + str(target)
+-                    )
+-        write_documents(prepared, validator=validate)
+-    return len(prepared)
++def amend_reviewed_titles(source, project_directory):
++    """Normalize current trees; old catalog hashes and archived XML are QA only."""
++    documents = []
++    for project in OWNED_PROJECTS:
++        for path in sorted((Path(project_directory) / project).glob("*.xml")):
++            root = etree.parse(str(path)).getroot()
++            before = etree.tostring(root)
++            unwrap_rejected_titles(root, project=project)
++            mark_divine_names(root, project=project)
++            if etree.tostring(root) != before:
++                documents.append((path, root))
++    write_documents(documents, validator=validate)
++    return len(documents)
+diff --git a/opensiddur/importer/scan/amendments.py b/opensiddur/importer/scan/amendments.py
+index ce95494..e76df7c 100644
+--- a/opensiddur/importer/scan/amendments.py
++++ b/opensiddur/importer/scan/amendments.py
+@@ -1,12 +1,11 @@
+-"""Hash-bound final metadata amendments, after source association is complete.
++"""Semantic metadata operations for current source authoring decisions.
+ 
+-The caller supplies reviewed bindings; this module does not infer provenance
+-from namespaces or silently repair an identity. A stale document rejects the
+-whole amendment before any tree is changed.
++Selectors and expected attributes identify the operation; review receipts are
++not runtime inputs. Preflight every operation before mutating caller trees.
+ """
+ 
+-import hashlib
+ import re
++import unicodedata
+ 
+ from lxml import etree
+ 
+@@ -97,6 +96,33 @@ def remap_text_references(
+     return count
+ 
+ 
++def _selected_node(root, binding):
++    """Resolve one explicit source selector; never use a global element ordinal."""
++    selector = binding.get("xpath")
++    if not isinstance(selector, str) or not selector.startswith("/tei:TEI/"):
++        raise ValueError("Metadata binding requires an absolute source XPath")
++    nodes = root.xpath(selector, namespaces={
++        "tei": "http://www.tei-c.org/ns/1.0",
++        "j": "http://jewishliturgy.org/ns/jlptei/2",
++    })
++    if len(nodes) != 1 or not isinstance(nodes[0], etree._Element):
++        raise ValueError("Metadata selector is missing or ambiguous: " + selector)
++    return nodes[0]
++
++
++def caption_key(text):
++    """Identify a role-bearing label while allowing pointing and punctuation edits."""
++    return "".join(
++        c.lower() for c in unicodedata.normalize("NFD", text) if c.isalpha()
++    )
++
++
++def _check_caption(node, binding):
++    expected = binding.get("caption")
++    if not expected or caption_key("".join(node.itertext())) != expected:
++        raise ValueError("Speaker caption words differ from their role binding")
++
++
+ def amend_structural_references(documents, records):
+     """Apply reviewed structural spelling changes after authenticated replay.
+ 
+@@ -118,12 +144,8 @@ def amend_structural_references(documents, records):
+             raise ValueError("Duplicate or missing structural amendment document")
+         selected.add(path)
+         root = roots[path]
+-        if (
+-            root.getparent() is not None
+-            or hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-            != record["before_c14n_sha256"]
+-        ):
+-            raise ValueError("Stale structural amendment preimage")
++        if root.getparent() is not None:
++            raise ValueError("Structural amendment requires a whole document")
+         probe = etree.fromstring(etree.tostring(root))
+         t = "{http://www.tei-c.org/ns/1.0}"
+         before_body = root.find("./" + t + "text/" + t + "body")
+@@ -138,14 +160,6 @@ def amend_structural_references(documents, records):
+         )
+         if "".join(before_body.itertext()) != "".join(after_body.itertext()):
+             raise ValueError("Structural amendment changed literal text")
+-        if (
+-            type(record["changed_fields"]) is not int
+-            or changed != record["changed_fields"]
+-            or changed <= 0
+-            or hashlib.sha256(etree.tostring(probe, method="c14n")).hexdigest()
+-            != record["after_c14n_sha256"]
+-        ):
+-            raise ValueError("Structural amendment differs from reviewed result")
+         prepared.append((path, probe))
+         count += changed
+     for path, probe in prepared:
+@@ -157,86 +171,32 @@ def amend_structural_references(documents, records):
+     return count
+ 
+ 
+-def amend_identity_sources(documents, records, *, restore=False):
+-    """Apply reviewed identity-source removals to (relative path, root) pairs.
++def amend_identity_sources(documents, records):
++    """Remove explicitly classified association attributes, preserving quotations.
+ 
+-    Each record has ``path``, ``before_c14n_sha256`` and ``bindings`` containing
+-    zero-based ``element`` ordinals and exact ``source`` values. Ordinals alone
+-    are insufficient: the canonical XML preimage binds the complete document,
+-    including words, pointing, scope markers and attribute values.
+-    ``restore=True`` requires a reviewed ``after_c14n_sha256`` too, and restores
+-    the intermediate association attributes before replaying the original recipe.
+-    Neither direction is allowed to accept an unrelated or partly changed tree.
++    Current source selectors and expected provenance are checked on copies before
++    any mutation. Words, Name wrappers and unrelated corrections are not frozen.
+     """
+     documents = list(documents)
+-    roots = {}
+-    root_ids = set()
+-    for path, root in documents:
+-        if root.getparent() is not None:
+-            raise ValueError("Amendment requires complete document roots")
+-        key = str(path)
+-        if key in roots:
+-            raise ValueError(f"Duplicate amendment document: {key}")
+-        if id(root) in root_ids:
+-            raise ValueError("Duplicate amendment root")
+-        root_ids.add(id(root))
+-        roots[key] = root
+-    prepared = []
+-    selected = set()
++    roots = {str(path): root for path, root in documents}
++    if len(roots) != len(documents) or len({id(r) for r in roots.values()}) != len(roots):
++        raise ValueError("Duplicate attribution document")
++    prepared, seen = [], set()
+     for record in records:
+         key = record["path"]
+-        if key in selected:
+-            raise ValueError(f"Duplicate amendment record: {key}")
+-        selected.add(key)
+-        if key not in roots:
+-            raise ValueError(f"Missing amendment document: {key}")
++        if key in seen or key not in roots:
++            raise ValueError("Duplicate or missing attribution document")
++        seen.add(key)
+         root = roots[key]
+-        digest = hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-        expected = "after_c14n_sha256" if restore else "before_c14n_sha256"
+-        if digest != record[expected]:
+-            raise ValueError(f"Stale source-amendment preimage: {key}")
+-        elements = list(root.iter())
+-        bindings = []
+-        for binding in record["bindings"]:
+-            index = binding["element"]
+-            if type(index) is not int or index < 0 or index >= len(elements):
+-                raise ValueError(f"Invalid source-amendment ordinal: {key}")
+-            bindings.append((elements[index], binding["source"]))
+-        # Validate on a copy so a later bad binding cannot partially amend the
+-        # caller's trees. The helper checks ownership and protected provenance.
++        if root.getparent() is not None:
++            raise ValueError("Attribution requires a whole document")
++        bindings = [(_selected_node(root, b), b["source"]) for b in record["bindings"]]
+         probe = etree.fromstring(etree.tostring(root))
+-        probe_elements = list(probe.iter())
+-        probe_bindings = [
+-            (probe_elements[b["element"]], b["source"]) for b in record["bindings"]
+-        ]
+-        if restore:
+-            for node, source in probe_bindings:
+-                if node.get("source") is not None:
+-                    raise ValueError(f"Source already present in restoration: {key}")
+-                node.set("source", source)
+-            # Validate restored provenance with exactly the forward safeguards.
+-            restored = etree.tostring(probe, method="c14n")
+-            remove_identity_source_attributes(probe, probe_bindings)
+-            if hashlib.sha256(restored).hexdigest() != record["before_c14n_sha256"]:
+-                raise ValueError(f"Restoration differs from reviewed preimage: {key}")
+-        else:
+-            remove_identity_source_attributes(probe, probe_bindings)
+-            if (
+-                "after_c14n_sha256" in record
+-                and hashlib.sha256(etree.tostring(probe, method="c14n")).hexdigest()
+-                != record["after_c14n_sha256"]
+-            ):
+-                raise ValueError(f"Amendment differs from reviewed result: {key}")
++        remove_identity_source_attributes(probe, [
++            (_selected_node(probe, b), b["source"]) for b in record["bindings"]
++        ])
+         prepared.append((root, bindings))
+-    count = 0
+-    for root, bindings in prepared:
+-        if restore:
+-            for node, source in bindings:
+-                node.set("source", source)
+-            count += len(bindings)
+-        else:
+-            count += remove_identity_source_attributes(root, bindings)
+-    return count
++    return sum(remove_identity_source_attributes(root, bindings) for root, bindings in prepared)
+ 
+ 
+ def amend_caption_attributes(documents, records):
+@@ -266,25 +226,17 @@ def amend_caption_attributes(documents, records):
+         root = roots[key]
+         if root.getparent() is not None or root.tag != t + "TEI":
+             raise ValueError("Caption amendment requires a whole document")
+-        if (
+-            hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-            != record["before_c14n_sha256"]
+-        ):
+-            raise ValueError("Stale caption amendment preimage")
+         probe = etree.fromstring(etree.tostring(root))
+         nodes = list(probe.iter())
+         changes, seen = [], set()
+         for binding in record["bindings"]:
+-            index, attribute = binding["element"], binding["attribute"]
+-            if (
+-                type(index) is not int
+-                or index < 0
+-                or index >= len(nodes)
+-                or (index, attribute) in seen
+-            ):
+-                raise ValueError("Invalid or duplicate caption amendment binding")
++            index = nodes.index(_selected_node(probe, binding))
++            attribute = binding["attribute"]
++            if (index, attribute) in seen:
++                raise ValueError("Duplicate caption amendment binding")
+             seen.add((index, attribute))
+             node = nodes[index]
++            _check_caption(node, binding)
+             before, after = binding["before"], binding["after"]
+             if (
+                 node.tag != t + "note"
+@@ -344,11 +296,6 @@ def amend_caption_attributes(documents, records):
+             changes.append((index, attribute, after))
+         for index, attribute, after in changes:
+             nodes[index].set(attribute, after)
+-        if (
+-            hashlib.sha256(etree.tostring(probe, method="c14n")).hexdigest()
+-            != record["after_c14n_sha256"]
+-        ):
+-            raise ValueError("Caption amendment differs from its reviewed result")
+         prepared.append((root, changes))
+     count = 0
+     for root, changes in prepared:
+@@ -380,11 +327,6 @@ def amend_caption_notes(documents, records):
+     ):
+         raise ValueError("Duplicate caption repair document")
+ 
+-    def digest(node):
+-        return hashlib.sha256(
+-            etree.tostring(node, method="c14n", with_tail=False)
+-        ).hexdigest()
+-
+     def signature(node, *, with_tail=True):
+         # Compare expanded names, not inherited namespace declarations. The
+         # complete postimage still binds serialization and namespace context.
+@@ -441,26 +383,18 @@ def amend_caption_notes(documents, records):
+         if (
+             root.getparent() is not None
+             or root.tag != t + "TEI"
+-            or digest(root) != record["before_c14n_sha256"]
+         ):
+             raise ValueError("Stale caption repair preimage")
+         probe = deepcopy(root)
+         nodes, bound, seen = list(probe.iter()), [], set()
+         for binding in record["bindings"]:
+-            index = binding["element"]
+-            if (
+-                type(index) is not int
+-                or index < 0
+-                or index >= len(nodes)
+-                or index in seen
+-            ):
+-                raise ValueError("Invalid or duplicate caption repair ordinal")
++            index = nodes.index(_selected_node(probe, binding))
++            if index in seen:
++                raise ValueError("Duplicate caption repair selector")
+             seen.add(index)
+             original = nodes[index]
+-            if (
+-                not safe_note(original)
+-                or digest(original) != binding["before_node_c14n_sha256"]
+-            ):
++            _check_caption(original, binding)
++            if not safe_note(original):
+                 raise ValueError("Unsafe or stale caption repair note")
+             if any(
+                 original in n.iterancestors() or n in original.iterancestors()
+@@ -503,9 +437,7 @@ def amend_caption_notes(documents, records):
+                 if (
+                     len(original)
+                     or len(replacement[0])
+-                    or set(change) != {"before", "after", "evidence_sha256"}
+-                    or not isinstance(change["evidence_sha256"], str)
+-                    or not re.fullmatch(r"[a-f0-9]{64}", change["evidence_sha256"])
++                    or set(change) != {"before", "after"}
+                     or original.text != change["before"]
+                     or replacement[0].text != change["after"]
+                     or change["before"] == change["after"]
+@@ -565,8 +497,6 @@ def amend_caption_notes(documents, records):
+             parent.remove(original)
+             for offset, node in enumerate(replacement):
+                 parent.insert(index + offset, node)
+-        if digest(probe) != record["after_c14n_sha256"]:
+-            raise ValueError("Caption repair differs from reviewed postimage")
+         prepared.append((root, probe))
+         count += len(bound)
+     for root, probe in prepared:
+@@ -663,12 +593,8 @@ def amend_scripture_ownership(documents, records):
+             raise ValueError("Duplicate or missing Scripture amendment document")
+         selected.add(key)
+         root = roots[key]
+-        if (
+-            root.getparent() is not None
+-            or hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-            != record["before_c14n_sha256"]
+-        ):
+-            raise ValueError("Stale Scripture amendment preimage")
++        if root.getparent() is not None:
++            raise ValueError("Scripture amendment requires a whole document")
+         probe = etree.fromstring(etree.tostring(root))
+         nodes = list(probe.iter())
+         bodies = probe.findall("./" + t + "text/" + t + "body")
+@@ -678,14 +604,9 @@ def amend_scripture_ownership(documents, records):
+         events, span, starts = _scripture_intervals(body)
+         changes, seen = [], set()
+         for binding in record["bindings"]:
+-            index = binding["element"]
+-            if (
+-                type(index) is not int
+-                or index < 0
+-                or index >= len(nodes)
+-                or index in seen
+-            ):
+-                raise ValueError("Invalid or duplicate Scripture amendment ordinal")
++            index = nodes.index(_selected_node(probe, binding))
++            if index in seen:
++                raise ValueError("Duplicate Scripture amendment selector")
+             seen.add(index)
+             node, source = nodes[index], binding["source"]
+             if (
+@@ -698,8 +619,6 @@ def amend_scripture_ownership(documents, records):
+                 or node.get("type") not in {None, "quotation"}
+                 or (node.get("type") == "quotation" and node.tag != t + "seg")
+                 or unsafe_context(node)
+-                or hashlib.sha256(etree.tostring(node, method="c14n")).hexdigest()
+-                != binding["node_c14n_sha256"]
+             ):
+                 raise ValueError("Unsafe or stale Scripture ownership binding")
+             start, end = span(node)
+@@ -716,10 +635,8 @@ def amend_scripture_ownership(documents, records):
+                 raise ValueError("Scripture attribution lacks a canonical owner")
+             owned_ranges = []
+             for guard in guards:
+-                owner_index, uri = guard["element"], guard["corresp"]
+-                if type(owner_index) is not int or not 0 <= owner_index < len(nodes):
+-                    raise ValueError("Invalid Scripture owner ordinal")
+-                owner = nodes[owner_index]
++                uri = guard["corresp"]
++                owner = _selected_node(probe, guard)
+                 if (
+                     body not in owner.iterancestors()
+                     or unsafe_context(owner)
+@@ -738,16 +655,6 @@ def amend_scripture_ownership(documents, records):
+                 a, z = span(owner)
+                 if not ((a <= start and end <= z) or (start <= a and z <= end)):
+                     raise ValueError("Scripture owner does not cover the selected span")
+-                words = " ".join(
+-                    "".join(s for s in events[a:z] if s is not None).split()
+-                )
+-                if (
+-                    hashlib.sha256(words.encode()).hexdigest()
+-                    != guard["scope_text_sha256"]
+-                ):
+-                    raise ValueError(
+-                        "Scripture owner text differs from its reviewed scope"
+-                    )
+                 owned_ranges.append((a, z))
+             if any(
+                 word is not None
+@@ -764,11 +671,6 @@ def amend_scripture_ownership(documents, records):
+             del node.attrib["source"]
+             if node.get("type") == "quotation":
+                 del node.attrib["type"]
+-        if (
+-            hashlib.sha256(etree.tostring(probe, method="c14n")).hexdigest()
+-            != record["after_c14n_sha256"]
+-        ):
+-            raise ValueError("Scripture ownership differs from its reviewed result")
+         prepared.append((root, changes))
+     count = 0
+     for root, changes in prepared:
+diff --git a/opensiddur/importer/scan/roundtrip.py b/opensiddur/importer/scan/roundtrip.py
+index aaee1d7..3c574c8 100644
+--- a/opensiddur/importer/scan/roundtrip.py
++++ b/opensiddur/importer/scan/roundtrip.py
+@@ -51,11 +51,11 @@ class ManagedStage:
+     projects: tuple
+ 
+ 
+-def seed_managed_stage(base, destination, projects, managed, *, accepted):
++def seed_managed_stage(base, destination, projects, managed):
+     """Copy dependencies/assets while omitting explicitly generated XML.
+ 
+     An owned project directory does not make all its files generated. The
+-    reviewed ledger lists flat project/XML paths; unlisted files must survive
++    authoring configuration lists flat project/XML paths; unlisted files must survive
+     unchanged. Capture original XML for the caller's optimistic promotion checks.
+     This function does not delete or write anything in the source projects.
+     """
+@@ -85,18 +85,6 @@ def seed_managed_stage(base, destination, projects, managed, *, accepted):
+         paths.append(path)
+     if len(set(paths)) != len(paths):
+         raise ValueError("Duplicate managed output path")
+-    if not isinstance(accepted, dict) or set(accepted) != {str(path) for path in paths}:
+-        raise ValueError("Every managed output requires reviewed preimage hashes")
+-    for hashes in accepted.values():
+-        if (
+-            not isinstance(hashes, list)
+-            or not hashes
+-            or any(
+-                not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value)
+-                for value in hashes
+-            )
+-        ):
+-            raise ValueError("Managed preimages require canonical SHA-256 hashes")
+     if (
+         destination.exists()
+         or destination.resolve() == base.resolve()
+@@ -117,11 +105,6 @@ def seed_managed_stage(base, destination, projects, managed, *, accepted):
+             data = file.read_bytes()
+             if file.parent == current and file.suffix == ".xml":
+                 original_xml[project, file.name] = data
+-            if relative in managed:
+-                root = etree.fromstring(data)
+-                digest = hashlib.sha256(etree.tostring(root, method="c14n")).hexdigest()
+-                if digest not in accepted[str(relative)]:
+-                    raise ValueError("Unreviewed managed preimage: " + str(relative))
+             if relative not in managed:
+                 protected[relative] = hashlib.sha256(data).hexdigest()
+     destination.mkdir(parents=True)

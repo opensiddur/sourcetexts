@@ -1,0 +1,21 @@
+{
+  "status": "accepted",
+  "scope": "Regression visual review of the 7-page expanded closing profile only (After Yom Kippur Maariv — expanded conclusion): Full Kaddish, Veyitten Lekha and Psalm 128, Aleinu, Mourner's Kaddish, and the back matter. Web at 1280 px (3 scroll screenshots and 1 popup), web at 390 px (6 scroll screenshots and 1 popup), and all 7 PDF pages. This does not cover the full expanded daytime book, the restored daytime role captions, the Priests/Congregation split or the *) caller.",
+  "images_read_count": 18,
+  "findings": [
+    "Scroll completeness at 1280 px: screenshots 01, 02 and 03 run from the logo and title to the end of the genizah notice. Each one overlaps the previous one (02 starts again at 'ברוך אתה בעיר', 03 at 'עשה שלום'), and nothing is skipped. The scrollbar is at the bottom in 03.",
+    "Scroll completeness at 390 px: screenshots 01 to 06 run without gaps. 01 ends at the Veyitten heading and 02 starts there. 02 ends inside 'בורא ניב' and 03 starts again at 'כי גדול בקרבך'. 03 ends at the Mourner's Kaddish 'יתברך' line and 04 starts again at 'יהא שמה רבא'. 04, 05 and 06 overlap through the Sources and Software sections. 06 ends at the end of the genizah notice with the scrollbar at the bottom. On narrow screens the Hebrew wraps cleanly with no horizontal overflow.",
+    "Clipping: the only cut-off text is the expected partial line under the sticky Contents/Settings header at the top of each continued screenshot. No Hebrew text, heading, ↗ margin link or footer is cut at a page edge in either the web or the PDF captures.",
+    "Hebrew and right-to-left layout: in all three outputs the Hebrew is right-aligned and justified, the vowel points render, and maqaf-joined words stay intact. Hebrew titles (קדיש שלם, ויתן לך ותהלים קכח, קדיש יתום) appear with English italic subtitles. The bilingual 'On Saturday night' instruction ('במוצאי שבת') renders in the web versions with its ↓ marker, and in the PDF as stacked Hebrew and English in bold.",
+    "↗ margin links: these sit in the left margin next to paragraphs, as expected for existing facsimile links. None overlaps the Hebrew text.",
+    "Popups: at 1280 and 390 px, the note card on the small '1' marker before 'שיר המעלות' shows '1 / קכח' and stays inside the viewport. It covers the nearby text while open, which is normal for a popup. The marker shows a focus outline while the popup is open.",
+    "PDF pages: page 1 is the title page (logo and links at the bottom). Page 2 is blank. Pages 3 and 4 (numbered 1 and 2) hold the full body, with running heads, the Psalm 128 note 'קכח' at the foot of page 4, and a rule closing the body. Pages 5 and 6 hold the metadata (licences, contributors, sources [1]–[3]). Page 7 has the genizah notice at the bottom. Nothing overflows and the link boxes wrap cleanly.",
+    "No obvious regressions: nothing is missing, duplicated, overlapping or broken in the layout in any of the 18 images."
+  ],
+  "limitations": [
+    "Only the candidate images were read. No before/after visual diff was done, so the claims of identical pixels and identical text are taken on trust.",
+    "There was no check of the transcription against the source facsimiles and no check of other profiles, as the brief required.",
+    "Blank PDF page 2 and the mostly empty page 7 look like the intended layout for the title page and genizah notice. Without the before images I can't confirm they existed before this change.",
+    "Some small differences existed between outputs that are probably not regressions; I couldn't check them without the before images. The web footer says 'against printing' where the PDF says 'against making unnecessary printed copies'. The Sources order differs between web and PDF. In PDF page 4 the note marker '1' sits slightly above the right end of the 'שיר המעלות' line."
+  ]
+}

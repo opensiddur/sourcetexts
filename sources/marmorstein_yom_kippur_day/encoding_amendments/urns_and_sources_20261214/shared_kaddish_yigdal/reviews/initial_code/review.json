@@ -1,0 +1,85 @@
+{
+  "status": "APPROVED_BOUNDED_CODE_AND_KADDISH_CANDIDATE",
+  "scope": "Independent read-only current shared code/test review and Kaddish producer exact-two-edit proof. Does not approve final coordinated Yigdal data/registry/source migration, full replay or presentation.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_rosh_hashanah_2/evening.py",
+      "sha256": "5ae9684387290e43da68b099b5cc179f84dccbf3cb5a9ac904e575651cb29bf3"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py",
+      "sha256": "a72352e3e5e2af777d489549bb40e3d29ca1e87303540ed0ab0d22763b3b606e"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/identities.py",
+      "sha256": "09e17016498dc20b33e3c6f1ac85a7ae3c5b359ed131b7ccd64416a0c78741c7"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_rosh_hashanah_2/morning_shared.py",
+      "sha256": "717b8028d2b838b616e0b9918216eb44f5a23b5c1a10eea5d5ef47439b5456c3"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_shared_titqabbal.py",
+      "sha256": "b74dbd08ef0abb01773887a2340e0f251f7605a23bbafdc0d66d690d4820a447"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/scan/test_reference_amendments.py",
+      "sha256": "9318565bf2aa0e21b549c1bf115746c75535b063c07069a570c268a4446dbbfc"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_day_two_morning_shared.py",
+      "sha256": "b5043718e620c905cb6a98ae4a9c634871c0ed1522ce2efc612406b3d296bb75"
+    }
+  ],
+  "patch_sha256": "8976215084ffd9a955f6dffd3fa8f986c8195158c0536d70903533d6119525d7",
+  "findings": [],
+  "analysis": {
+    "kaddish": "Producer still requires one exact canonical source selector and preceding scan page, parses a private tree and deep-copies the selected span. It drops only that copy’s redundant own-source label; original dependency remains unchanged. Shared normalized writer already marks complete Father-in-Heaven epithet as a divine appellation, not a predicate. Bibliographic source ptr, edition statement, licence/credits, scan facs/page and exact petition words retained.",
+    "exact_remapper": "Default exact=False behavior remains the same. exact=True permits explicit reviewed root/child overlap but matches each rule only at whole URI base or @/# continuation. Unknown descendants, combined/extended families and similar incipit suffixes do not match. Whole-rule grammar/chaining checks still preflight before mutation; metadata reference fields/publication idno only.",
+    "identity_table": "Exactly14 explicit mappings: existing yigdal_daniel root and thirteen /1–/13 children to established yigdal equivalents. No broad prefix migration or new identity minted by this table; current registry/source/data coordination remains a separate required gate.",
+    "historical_template": "morning_shared verifies exact raw embedded XML SHA before parsing/normalizing a returned tree. Existing template XML/hash is unchanged; normalization reuses shared metadata reference helper before selectors/scopes are reconstructed. Stale raw bytes fail closed."
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/test_marmorstein_shared_titqabbal.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_day_two_morning_shared.py -q",
+    "status": "PASS",
+    "tests": 13,
+    "subtests": 12,
+    "seconds": 0.26
+  },
+  "independent_probes": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/kaddish_yigdal_code_review_20261215/independent_probes.json",
+    "sha256": "ca65101d1a81d532d8af0d67b0c8368b517c0e5a7d198377526719c63a38b6c5",
+    "exact_known_qualified_fragment_forms": 56,
+    "unknown_boundary_controls": 6,
+    "default_prefix_behavior_preserved": true,
+    "bad_later_rule_refuses_before_mutation": true,
+    "literal_words_unchanged": true,
+    "snapshot_copy_probe": "Actual synthetic shared_documents with authenticated old Yigdal template and new current identity returns remapped metadata while source recipe XML/hash remain byte-exact."
+  },
+  "actual_kaddish_proof": {
+    "files": [
+      {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/kaddish_gap_20261215/before.xml",
+        "sha256": "3a2ba130c31a965a14a68df16dd115e0fd27b6d3047edb5100400bedecc85a54"
+      },
+      {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/kaddish_gap_20261215/after.xml",
+        "sha256": "3ce9263904ec60ce944265ac9b14651c3d2f6b5e8d706063cbdbcc72bba2be19"
+      },
+      {
+        "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/kaddish_gap_20261215/candidate.json",
+        "sha256": "c9752c14db2734422931ce91954a62647023fd9d26282f4ced57d85017bb51e2"
+      }
+    ],
+    "actual_current_producer_normalized_matches_afterC14N": true,
+    "actual_schema_validation": "PASS",
+    "actual_name_checker_findings": 0,
+    "inverse": "Unwrap the one complete Father-in-Heaven Name and restore only copiedseg/@source; C14N exactly equals before.xml. All other XML/text/attrs/scopes/refs preserved.",
+    "original_dependency_unchanged": true
+  },
+  "limits": [
+    "Yigdal complete-work/child scope decisions rely on prior independent source/provider audit; actual coordinated migration must still bind all provider/caller/registry/source rows and old snapshot authorities.",
+    "Required fresh/already-amended full replay and final actual-reference validation remain pending.",
+    "No R/S/P production data edits or commits by reviewer."
+  ]
+}

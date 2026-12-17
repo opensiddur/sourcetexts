@@ -1,0 +1,60 @@
+{
+  "decision": "approve",
+  "blockers": [],
+  "nonblocking_limitations": [
+    "documentary_parallel-1280-note-181 (current): the colon after anchor 181 on 'וַעֲרִירִי' is about 5px closer to the anchor than in the baseline (baseline colon x≈924, current x≈929). That matches the removed space. At this resolution a small gap still seems to remain between the superscript '181' and ':'. In the Hebrew-only 1280 frame the colon looks tighter ('וַעֲרִירִי¹⁴⁹:'). The HTML byte-delta receipt shows the same 2-space removal in both profiles, so the remaining gap is most likely just the superscript's side bearing or a different column width. I can't settle this from 1280×1000 pixels. It looks cosmetic only, and nothing is clipped.",
+    "documentary_hebrew-390-note-149 is byte-identical to its baseline (same hash). In this frame the note-149 popup (x≈143–246) covers the left, line-final end of the anchored 'כרת וערירי' row, so the colon is hidden under the popup. Because of that, this frame neither shows nor contradicts the spacing change. The popup itself ('149 נ״א וַעֲרִירוּת') is fully readable and not clipped.",
+    "documentary_parallel-390-note-181: compared with the baseline, the colon sits about 7px closer to anchor 181 (baseline x≈124, current x≈131). This is consistent with the removed space. The popup partly covers the row above it, which is normal overlay behaviour.",
+    "The large pixel bboxes for parallel-1280-note-161, parallel-1280-note-181 and parallel-1280-reprise come from a different viewport position or row offset (roughly 1–98px vertical shift). The text did not change: in each case the popup text, target row and refrain wording match the baseline when compared side by side. parallel-1280-note-161 shows the target row higher up and the popup over a different English line. The popup text is identical and readable in both frames.",
+    "I did not click anything or operate the browser. The Contents/reprise settling and Settings data (53/54 controls, no console errors, no corrective scrolling) come from browser_interactions.json. The Contents and reprise frames show only the landed state, not an open Contents panel.",
+    "The 1280/390 resolution let me confirm that pointed Hebrew renders with no tofu, no clipping and no collisions. It was not enough to check individual vowels, cantillation, dagesh, meteg or CGJ glyph by glyph. That is out of scope here and is covered by separate reviews.",
+    "html_readable_text_delta.json gives nonwhitespace_token_counts [26,26]. This looks like a local-region count, not a whole-book count. The separate flags fullbook_text_identical_when_whitespace_removed=true and identical_when_whitespace_removed=true are what carry the equivalence claim."
+  ],
+  "exact_images_inspected": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-1280-contents.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-1280-note-129.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-1280-note-149.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-1280-reprise.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-390-contents.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-390-note-129.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-390-note-149.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_hebrew-390-reprise.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-1280-contents.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-1280-note-161.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-1280-note-181.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-1280-reprise.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-390-contents.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-390-note-161.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-390-note-181.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/interaction-documentary_parallel-390-reprise.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/interactions/interaction-documentary_hebrew-1280-note-149.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/interactions/interaction-documentary_parallel-1280-note-161.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/interactions/interaction-documentary_parallel-1280-note-181.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/interactions/interaction-documentary_parallel-1280-reprise.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/interactions/interaction-documentary_parallel-390-note-181.png"
+  ],
+  "failed_images": [],
+  "reports_read": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_delta_manifest.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_comparison_v10.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/browser_interactions.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/html_readable_text_delta.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v9/summary.json"
+  ],
+  "QA_assessment": {
+    "popups": "All 8 note popups are readable and not clipped at both widths. Notes 129 and 161 show 'ע״ס א״ב, כפול ובסוף חתום שמעון חזק.' Notes 149 and 181 show 'נ״א וַעֲרִירוּת'. Each popup sits beside or over the row with its anchor: 'אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ' for 129/161, and the 'כרת וערירי' row for 149/181. Popup widths and positions in browser_interactions.json (for example 102.8px wide, x 581–684 at 1280) match the pixels.",
+    "colon_change": "hebrew-1280-note-149: the baseline shows 'וַעֲרִירִי¹⁴⁹ :' with a visible gap. The current frame shows 'וַעֲרִירִי¹⁴⁹:' with the colon tight, and the only pixel change is the tiny bbox [1008,526,1017,533]. In parallel-1280 and parallel-390 the colon moved toward anchor 181 by about 5px and 7px. hebrew-390 hides the colon under the popup. In every frame the rest of the text matches the baseline.",
+    "contents_landing": "In all 4 Contents frames the sole heading 'סדר.' sits whole just below the toolbar rule, which is consistent with the reported top (50.70–51.03) against the toolbar (50.78). The parallel frames show the heading with an empty English counterpart and ↗ backlinks.",
+    "reprise": "In all 4 reprise frames the full refrain 'וְעַל כֻּלָּם אֱלוֹהַּ סְלִיחוֹת סְלַח־לָנוּ. מְחַל־לָנוּ. כַּפֶּר־לָנוּ:' is the first line below the toolbar. The following text and the colophon (title, contributors, licences, sources, software) render cleanly. The note-149/181 frames show the 'ועל כלם וכו׳' link above the separator rule that leads to that refrain.",
+    "rendering": "No tofu, no clipped glyphs, no overlapping lines and no visible damage to vowel points at the available resolution. The only overlays are the intended popups.",
+    "comparison_consistency": "11 of the 16 frames are byte-identical to their baselines. Of the 5 changed frames, 1 is a tiny colon region. The other 4 come from a different viewport position or row offset (independent virtualized scroll sessions). The text, popup content and target rows in those 4 match their baselines.",
+    "html_delta": "For both profiles the receipt records ' </span> ' → '</span>', identical_when_whitespace_removed=true, and no_lexical_or_pointing_change=true. I took this from the report; I did not recompute it."
+  },
+  "artifact_hashes": {
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/book.html": "4f8b2d7113b3f4e307661ae4ad96cbd33e4bfd0f482f677b1bd69b71b41b00ce",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/book.html": "8e34d2f529e8849a211d8e6dd524aa651b2113086b8873dcb13192731952dc32"
+  },
+  "actual_mode": "model claude-opus-5-5; effort level not exposed to the reviewer",
+  "requested_effort": "medium",
+  "precise_approval_scope": "Visual presentation approval covering only the 16 v10 interaction screenshots (documentary_hebrew and documentary_parallel, 1280 and 390, contents/note/reprise) and the 5 paired baseline frames listed above. These frames were produced from book.html with sha256 4f8b2d71…00ce (Hebrew) and 8e34d2f5…dc32 (parallel). It confirms that popups are readable and unclipped, that the note-149/181 variant text is correct as displayed, that the Contents and reprise targets land below the toolbar, that the full Al Chet refrain displays at the reprise target, and that the colon spacing change is consistent with the receipt. It does not cover PDFs, source-screenshot deltas, source reading, words, pointing or encoding, conditional semantics, or source batch acceptance, and it does not certify browser interactions; those rely on separate trusted reports. Any further change to these HTML bytes invalidates this approval."
+}

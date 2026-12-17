@@ -1,0 +1,93 @@
+{
+  "version": 14,
+  "status": "implementation_and_regressions_frozen_pending_independent_review",
+  "files": [
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "sha256": "8248746c99b44181d3d0513521be1bda8f31dd0f66dccc580fab9da79227fdfd",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py",
+      "sha256": "9e951e1eb8b75e7cb38014100066291abcb293a285d7f35b2ab535620b3890bb",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v13/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "0f1c58938aeb9a88645d771cb22d2d938856e458f26bb7409cf708c1cb3aa1be",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/build.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+      "sha256": "6d9e8e188e293c6b0fcda9799d8a7de80c91fcd78ea19ff4274ceb2148ef5b53",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+      "sha256": "0305fec7d287ab140797b82bb81b24830a4d552178ffd76fe02bdd68e74ca973",
+      "baseline": "HEAD:opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+      "sha256": "b161499e64b139414fb03a924addec605df542dd10c8bbb4d062670e19f33d75",
+      "baseline": "HEAD:opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py",
+      "sha256": "78938c2e2ac8dd771407785a4531ef75ec3499dff134fb52a0c3572c2c0eb155",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+      "sha256": "ec61160ed60e636a4c30d6ed9ca23c80c9b5b49f870209f2905bcecf959aeb17",
+      "baseline": "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_missing_services.py",
+      "sha256": "f6133bfad9ca211cd371f9d48c6796f2c774f2f63da3c25c2859a64c73339d10",
+      "baseline": "/dev/null"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+      "sha256": "a3be3a156414b77bdaea018ba9023cdee8eaec0adc828006de8ffcd6032b47b5",
+      "baseline": "HEAD:opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py",
+      "sha256": "31c7223c31b39e6d43459a26c5722e9d7c02f2569e0f5e6c08b04d1da34289e4",
+      "baseline": "HEAD:opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py"
+    }
+  ],
+  "contract": [
+    "Prune only truly empty structural divs bottom-up after all caller/role/heading placement. Preserve note/head/page/facs and conditional/declaration boundaries.",
+    "Grouped services omit absent language counterparts and remove only exact owned calls/providers verified identity+no semantic content. Real existing content refuses cleanup.",
+    "Infer obsolete copied XML in atomic build and readonly replay; all candidates/deletions checked before promotion, index deletion forbidden.",
+    "Navigation suffix enclosed with prefix/reference in optional clause.",
+    "Per-reference he/en language wraps differing literal label inside ref with foreign, preserving unchanged old references."
+  ],
+  "tests": {
+    "final_daytime_family": {
+      "log": "tests_v14_final.log",
+      "result": "330 passed, 417 subtests passed in 53.90s"
+    },
+    "targeted_missing_services_and_chain": {
+      "log": "tests_v14_second.log",
+      "result": "34 passed, 37 subtests passed"
+    },
+    "lint_format": {
+      "log": "ruff_v14.log",
+      "result": "PASS; 11 files formatted"
+    },
+    "whitespace": "git diff --check PASS",
+    "historical_failed_attempts": [
+      "tests_v14_initial.log",
+      "tests_v14_all_daytime.log",
+      "tests_v14_language.log"
+    ],
+    "supersession": "Historical failures are preserved; final full family rerun covers every final V14 snapshot and passes."
+  },
+  "limitations": [
+    "All-source-empty service_document intermediate is intentionally not published/schema-validated; grouped builder suppresses that witness.",
+    "No real projects or raw source text altered by V14 code tasks."
+  ]
+}

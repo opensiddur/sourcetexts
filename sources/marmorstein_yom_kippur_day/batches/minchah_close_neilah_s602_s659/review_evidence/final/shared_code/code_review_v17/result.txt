@@ -1,0 +1,56 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of literal-source selection, row repacking, and grouped validation. No edits, code execution, test execution, or network access.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {
+      "finding": "V16_1",
+      "disposition": "Fixed for the reported fixture. The regression at partial_documentary_rows.py:264 places each verse's words in its milestone tail and checks both rewritten endpoints and pure-witness immutability. An adjacent milestone still triggers the same failure."
+    },
+    {
+      "finding": "V15_1",
+      "disposition": "Remains fixed. documentary_rows.py:490–495 drops wholly omitted prayer-part ranges and rejects partially retained ranges."
+    },
+    {
+      "finding": "V14_1",
+      "disposition": "Remains fixed for both reported cases. The omitted end row and omitted interior row each contain discarded text inside the checked range."
+    },
+    {
+      "finding": "V13_1",
+      "disposition": "Remains fixed. musaf_continuation.py:206 validates source shape before repacking, including implicit full selection."
+    },
+    {
+      "finding": "V13_2",
+      "disposition": "Remains fixed. Repacking collects removable container IDs within the rebuilt section, so a reference to a header paragraph survives."
+    },
+    {
+      "finding": "V13_3",
+      "disposition": "Remains fixed. Retained verse identities are rewritten in both note attributes, and grouped validation checks each endpoint against the same witness."
+    }
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 370,
+      "trigger": "Use the new rows-1-and-2 success fixture. At the start of omitted row 3's prayer segment, place an empty chapter milestone immediately before the verse 3 milestone. This chapter-then-verse order also appears in selichot_opening.py:262–269.",
+      "consequence": "Line 362 sets the end of verse 2's extent to the event immediately before verse 3 starts. That event is now the chapter milestone's end event. Lines 370–376 treat that omitted milestone as a lost endpoint and raise before grouped validation, although both referenced verse markers and every word of verses 1 and 2 survive.",
+      "recommendation": "Check retention of the nodes named by target and targetEnd directly. Use the computed event interval to detect discarded text. Extend the success regression with adjacent chapter and verse milestones in row 3 and retain its assertions for both rewritten endpoints."
+    }
+  ]
+}

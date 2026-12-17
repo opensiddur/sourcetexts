@@ -1,0 +1,88 @@
+{
+  "status": "CONFIDENT_LITERAL_CAPTION_READING",
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_models": [
+    "claude-opus-5-5"
+  ],
+  "answer": {
+    "transcription": "קו״ח",
+    "role_if_confident": null,
+    "likely_role_not_confident": "קהל וחזן (congregation and cantor, said together)",
+    "confidence": {
+      "transcription": "high",
+      "role": "moderate"
+    },
+    "visible_evidence": [
+      "Rightmost letter is a ק: a flat top bar curving down on the right, with a separate long stroke on the left that drops below the baseline. That rules out ה, whose stroke stays on the baseline.",
+      "The second letter is a single tall upright stroke with a small head at the top, reaching the baseline. That is a ו. It is not a ר, because there is no wide horizontal top, and not a י, because it is too long.",
+      "Two short slanted ticks above the line, between the second and third letters, form gershayim (״). This marks the caption as an abbreviation.",
+      "Leftmost letter is a ח: two full-height legs joined by a closed flat top. It is not a ה, because the left leg is attached, and not a ת, because there is no foot on the left leg.",
+      "In the context image the caption is clearly smaller than, and separate from, the large body text טְמוּנָה לְיֵשַׁע בְּכָל, and it sits right before the first word."
+    ],
+    "uncertainty": "The letters themselves are clear. The uncertainty is about what the abbreviation stands for. קו״ח is usually read as 'קהל וחזן', but the image doesn't show the expansion, and this book's own key for its abbreviations isn't visible. So the role is a strong conventional inference, not something the caption itself confirms. A small chance remains that the second letter is a damaged or narrow different letter, but its shape fits ו best."
+  },
+  "role_disposition": "Literal high-confidence קו״ח matches shared congregation-and-reader abbreviation expressly defined by current scan guide/user; role identity uses that existing convention, not a fresh expansion inferred from prayer words. Reader honestly withheld image-only expansion confidence.",
+  "isolation": "Fresh process with only Read and two crop filenames; no XML/proposed letters or other opinions provided; neutral prompt and complete actual trace preserved.",
+  "read_calls": [
+    {
+      "type": "tool_use",
+      "id": "toolu_01GgMjKP7RK4SnvBUhx8yand",
+      "name": "Read",
+      "input": {
+        "file_path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/caption_context.png"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01L779niRrfn6qHBZAD9KfNy",
+      "name": "Read",
+      "input": {
+        "file_path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/caption_detail.png"
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "read_results": [
+    {
+      "tool_use_id": "toolu_01GgMjKP7RK4SnvBUhx8yand",
+      "is_error": false,
+      "image_result": true
+    },
+    {
+      "tool_use_id": "toolu_01L779niRrfn6qHBZAD9KfNy",
+      "is_error": false,
+      "image_result": true
+    }
+  ],
+  "image_source": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s590.jpg",
+  "crop_boxes": {
+    "caption_context.png": [
+      760,
+      1350,
+      1250,
+      1450
+    ],
+    "caption_detail.png": [
+      1155,
+      1365,
+      1237,
+      1417
+    ]
+  },
+  "preflight": "Both actual crops natively viewed before sending; whole small caption visible, context retained.",
+  "hashes": {
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s590.jpg": "b69dc5b9141030c0cf6cda69bb1373b2f3707982fa53cb2526a2e41c835c5b62",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/caption_context.png": "f7c8ed896e20357054e8dce83c5b2148d23ee4cc496cae489e33ed64ee6ce02e",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/caption_detail.png": "c8e5c8d550c891b0488e39ee7c5c6227b4d3ba5bd9fec5ba7e41147b0694c52d",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/neutral_prompt.txt": "cec6518da319ea58a63730e9beeaf077b439f3fdfd5d59b1080fa4496ff7d1e1",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/review.stream.jsonl": "81efad4a6fd2ca81a8224022cfa19ede47ba48d609362fe0020ee23b2f07faa2",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/roles/caption_s590_reader/launch.json": "9b86cc3fa3b934d223ab327c4fd5df651ccab7340890d1f950e1d5f343391865"
+  },
+  "source_metadata_correction_proposal": "Current unexpanded XML קר״ח conflicts with confident image קו״ח. Correct documentary caption letters with explicit adjudication and preserve prior evidence; restore shared instruction:role/reader_and_congregation only after exact guarded source amendment. No production change by reviewer."
+}

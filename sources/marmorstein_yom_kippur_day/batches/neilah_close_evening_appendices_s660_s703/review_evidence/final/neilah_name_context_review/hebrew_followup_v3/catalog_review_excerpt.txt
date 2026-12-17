@@ -1,0 +1,81 @@
+### Frozen /tmp/yk-day/next_s660/neilah_name_context_review/frozen_v3/opensiddur/importer/util/divine_name_context_data.py, lines1–35, fullfileSHA256d222b8f0b23b2821952c9febd6cf6dcfb9a10729b9acf084d6dfaa972992f679
+1: """Reviewed, bounded God-name contexts supplementing the shared vocabulary.
+2: 
+3: Preserve vowels in matching: identical consonants can denote a verb or a human.
+4: Rows: language, preceding context, name, following context, type, left/right block edge, left/right letter join.
+5: Evidence: daytime mahzor source convention amendment, 2026-12-09.
+6: New contexts require semantic review; bare offices never imply God automatically.
+7: """
+8: 
+9: # Edition-specific positive readings use the same bounded row format. They must
+10: # not become decisions for other translations or Scripture witnesses.
+11: EDITION_CONTEXT_NAMES = {
+12:     "prayerbook_for_the_day_of_atonement-heidenheim-1965-he": (
+13:         # Reviewed Neilah direct invocations, including whole epithet acronyms.
+14:         # Exact points and petition context keep bare offices out of this rule.
+15:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "בַּטֵּל מַחְשְׁבוֹת", None, True, False, False, False),
+16:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "כַּלֵּה כָּל־צַר", None, True, False, False, False),
+17:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "מְחֵה וְהַעֲבֵר", None, True, False, False, False),
+18:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "קְרַע", None, True, False, False, False),
+19:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "מְחוֹק בְּרַחֲמֶֽיךָ", None, True, False, False, False),
+20:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "חָתְמֵֽנוּ בְּסֵֽפֶר", None, True, False, False, False),
+21:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "הָרֵם קֶרֶן", None, True, False, False, False),
+22:         ("he", "", "אָבִֽינוּ מַלְכֵּֽנוּ", "חָנֵּנוּ וַעֲנֵֽנוּ", None, True, False, False, False),
+23:         ("he", "", "אָ״מַ", "כַּלֵּה דֶּֽבֶר", None, True, False, False, False),
+24:         ("he", "", "אָ׳מַ", "עֲשֵׂה לְמַֽעַן בָּאֵי", None, True, False, False, False),
+25:         (
+26:             "he",
+27:             "ָּה וּבְתַחֲנוּנִים. לְחַלּוֹת וּלְחַנֵּן פְּנֵי",
+28:             "מֶלֶךְ",
+29:             "מָלֵא רַחֲמִים מוֹחֵל וְסוֹלֵחַ לַעֲוֹנִים:",
+30:             None,
+31:             False,
+32:             False,
+33:             False,
+34:             False,
+35:         ),
+
+### Frozen /tmp/yk-day/next_s660/neilah_name_context_review/frozen_v3/opensiddur/importer/util/divine_name_context_data.py, lines840–882, fullfileSHA256d222b8f0b23b2821952c9febd6cf6dcfb9a10729b9acf084d6dfaa972992f679
+840:         ("he", "אֵל", "מֶלֶךְ", ", יוֹשֵׁב עַל כִּסֵּא רַחֲמִים:", None, False, False, False, False),
+841:         ("he", "אֵל", "מֶלֶךְ", "יוֹשֵׁב וכו׳.", None, False, False, False, False),
+842:         ("he", "אֵל", "מֶלֶךְ", "וכו׳.", None, False, False, False, False),
+843:         ("he", "", "אל", "מלך יושב וכו׳.", None, False, False, False, False),
+844:         ("he", "אל", "מלך", "יושב וכו׳.", None, False, False, False, False),
+845:     ),
+846:     "prayerbook_for_the_day_of_atonement-marmorstein-1965-en": (
+847:         # Direct divine address in the daytime Neilah witness (scans677/679).
+848:         # Bound to the petition prefix, so a later sic/corr or the seal formula
+849:         # does not hide the already nominal compound Name. Other editions do not
+850:         # inherit these positive readings.
+851:         (
+852:             "en",
+853:             "",
+854:             "Our Father, our King",
+855:             ", restore us in complete ",
+856:             None,
+857:             True,
+858:             False,
+859:             False,
+860:             False,
+861:         ),
+862:         (
+863:             "en",
+864:             "",
+865:             "Our Father, our King",
+866:             ", seal us in the book of ",
+867:             None,
+868:             True,
+869:             False,
+870:             False,
+871:             False,
+872:         ),
+873:         (
+874:             "en",
+875:             "book of life for Thy sake, O living God. O King,",
+876:             "helper",
+877:             "and saviour and shield, blessed art Thou O Lord,",
+878:             None,
+879:             False,
+880:             False,
+881:             False,
+882:             False,

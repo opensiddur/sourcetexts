@@ -1,0 +1,5 @@
+# Divine-name title policy
+
+The user clarified the current rule: mark every name of God, its abbreviations and substitutes, and epithets standing as names or forms of address (such as HaMakom). Never mark pronouns, other gods or merely descriptive/predicative titles. Thus “You are our King” and “we have no King but You” leave King unmarked; in “the Lord is King”, only Lord is marked. Direct invocations such as “Our Father, our King, restore us…” retain their marking.
+
+An independent bounded catalog review identifies143exactpositiveentries for removal. The shared marker catalog and instructions are corrected, with167tests and64subtests passing, including negative title cases and existing invocation cases. No source wording or generated XML changes in this checkpoint. Removing positive catalog rules does not unwrap an existing XML annotation; the current projects and remaining legacy title cases require a separately reviewed correction/regeneration transaction before they can be accepted under this rule. The held bulk legacy-name candidate is not activated.

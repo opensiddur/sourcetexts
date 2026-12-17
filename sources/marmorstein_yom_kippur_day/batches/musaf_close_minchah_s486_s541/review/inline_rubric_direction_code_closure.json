@@ -1,0 +1,91 @@
+{
+  "status": "PASS_INDEPENDENT_FOCUSED_EXPORTER_CODE_CLOSURE",
+  "scope": "Approve reviewed shared HTML counter-direction rubric fix at exact current4file hashes. This is code/test closure only, not C20 or finalC21 PDF/HTML visual acceptance.",
+  "worktree": "/home/efeins/.codex/worktrees/fix-inline-rubric-direction/master",
+  "files_sha256": {
+    "opensiddur/exporter/html/html.xslt": "054fef87c813d34c52d6b323e7b74addf008a223c0e921fa6589644569cdff4f",
+    "opensiddur/exporter/html/assets/reader.css": "eb65ae3bf2339644be99091c713b4f1ab684f8628c1f0b08ec125fa83f3b8839",
+    "opensiddur/tests/exporter/test_html_rubric_direction.py": "45b25fe6fd5048a0536816f0482aad41758c1707cab1ea6e328fcf7eb10da116",
+    "opensiddur/tests/exporter/test_html_book.py": "dd0af234a00141284ef99c38dd71d7a09f530a7ddc82eb54384a22f8fe8c5e4d"
+  },
+  "prior_changes_required_report": {
+    "path": "/tmp/yk-day/musaf_close_s486_next/inline_rubric_direction_independent_code_review.json",
+    "sha256": "c75634085dbbb890809d7e586c5b2f4db9a831a8b978cf04bb235028f356ce94"
+  },
+  "closed_issue": {
+    "id": "RUBRIC_INHERITS_POETRY_HANG",
+    "fix": "Counter-direction block resets text-indent:0 and constrains max-inline-size:100%.",
+    "before": {
+      "parent": {
+        "left": 16,
+        "right": 316,
+        "top": 0,
+        "bottom": 72
+      },
+      "rubric": {
+        "left": 16,
+        "right": 292,
+        "top": 0,
+        "bottom": 48
+      },
+      "firstWord": {
+        "left": -8,
+        "right": 35.53125,
+        "top": 3,
+        "bottom": 20
+      },
+      "indent": "-24px"
+    },
+    "after": {
+      "parent": {
+        "left": 16,
+        "right": 316,
+        "top": 0,
+        "bottom": 72
+      },
+      "rubric": {
+        "left": 16,
+        "right": 292,
+        "top": 0,
+        "bottom": 48
+      },
+      "firstWord": {
+        "left": 16,
+        "right": 59.53125,
+        "top": 3,
+        "bottom": 20
+      },
+      "indent": "0px"
+    },
+    "fresh_independent_execution": "Actual local headless Chrome390 using current stylesheet and actual tei:lg/tei:l rendered fixture; first English word now starts16px equal to rubric box16px, instead of-8px. No production edits.",
+    "after_metrics_sha256": "b2bda602f8d31f8d2a4aac0b66b97f366bd8b7da19d6e246937ffe6e5cd9cfda"
+  },
+  "code_findings": [
+    "Nearest XML language boundary with script-aware f:is-rtl remains correct; no broad RTL-ancestor selector that would affect English parallel column.",
+    "Both ordinary and conditional-rubric templates keep phrasing span, text/inline descendants/lang/dir/ID/scope classes; add presentation class only when note explicit direction differs.",
+    "New actual Chrome test covers all4 p/l ×390/1280 cases and checks first glyph containment, top-to-bottom rubric/prayer order and viewport overflow. Same-direction and script-subtag tests preserved."
+  ],
+  "reported_focused_suite": {
+    "log": "/tmp/yk-day/musaf_close_s486_next/inline_rubric_fix_tests.log",
+    "sha256": "9317b9103630c31991bbffb2923667eac762a054220ca29f73b85fdb7e2a1836",
+    "result": "207tests+241subtestsPASS (root-run log inspected; own separate Chrome probe freshly executed)"
+  },
+  "C21_internal_reprise_TeX_check": {
+    "file": "/tmp/yk-day/musaf_close_s486_next/final_presentation_v21/exports/documentary_hebrew/book.tex",
+    "sha256": "df111fca69827695a5e6e194db9d5f31f92f0e09b95fbfb60d4ccba7db51f3b6",
+    "hyperref_label": "os-page-de84bd1dd7d9419d3fa4",
+    "definitions": 1,
+    "uses": 1,
+    "source_lines": [
+      11388,
+      11410
+    ],
+    "observed": "New HE TeX uses internal hyperref for ועלכלםוכו׳ with exactly1 definition at the printed refrain; prior unresolved refrain_47 URI is absent. PDF destination click and actual HTML link still require final artifacts."
+  },
+  "remaining": [
+    "Commit/push separate fix PR and carry exact code into main digitization worktree.",
+    "Regenerate final HTML; inspect actual s506/s522/s524 at390/1280 and paired-English controls.",
+    "Complete final independent PDF/HTML review after C21 source-link fix; no acceptance is conferred on superseded C20."
+  ],
+  "production_modified_by_reviewer": false
+}

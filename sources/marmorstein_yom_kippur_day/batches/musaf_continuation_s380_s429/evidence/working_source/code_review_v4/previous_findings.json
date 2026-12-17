@@ -1,0 +1,95 @@
+{
+  "status": "changes_required",
+  "summary": "The stage is fail-closed in most places: the approval gate, provider identity, idempotent opening append, staged preflight and output ownership checks all look right. Two code issues need fixing before approval. First, documentary_views can silently drop source content (page breaks, anchors, or text attached after an element) that sits outside the slice it copies for each part. Second, the source heading page marker uses one facsimile for both languages and is not tied to the heading it describes. There is also no end-to-end test of musaf_continuation.main. The 38 passing tests exercise helpers in isolation; tests.log shows only musaf_opening example outputs, and no musaf_continuation_service.xml is generated.",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "high",
+      "area": "documentary_views / source fidelity",
+      "location": "musaf_continuation.py:149-209",
+      "issue": "Each piece copies only children[start:end], from a part's prayer-part marker up to the next prayer-part milestone. The only check is container.text (line 165). Everything else in the container is thrown away without any check: (a) child elements before the first selected marker, including text attached after them (e.g. <p><pb/>words<milestone .../>); (b) anything between a part's closing prayer-part milestone and the next marker; (c) the closing milestone itself and anything after it, such as stanza closers that musaf_opening.bound_stanza_words appends at the container's end (musaf_opening.py:157-158). The pipeline can place a <tei:pb> between a closing milestone and the next marker: repetition.part_source_pages (repetition.py:24-39) removes such a pb only when an identical pb follows the marker. Any other such pb would be lost from the documentary row view, which is what the service transcludes. That gives wrong page attribution, and a pb or anchor with following text would lose words. The docstring claim that all selected source children move together is therefore not enforced.",
+      "recommendation": "Add a coverage check for each source container. Every child and every piece of attached text outside the copied slices must be either a bare prayer-part or stanza milestone with no attached text, or the code must raise. Alternatively, assign gap nodes to the adjacent piece explicitly. Also check that the concatenated text of each container equals the concatenated text of its pieces. Add tests with a leading <pb/>+text, a pb between parts, and a stanza closer at the end of the container."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "area": "source heading page marker",
+      "location": "musaf_continuation.py:96-114; continuation.py:586-606",
+      "issue": "(a) source_heading_evidence holds one facs/printed_page per order item, but it is applied to every language that has a heading. In this bilingual facing-page book the Hebrew and English headings are usually on different scan leaves, so one language would get the wrong pb and head/@facs. (b) The base service renders a group <head> only from the first item of each group. The new loop looks up the group's head for any item that has evidence, so evidence on a later item is attached to the first item's head. (c) Two items in one group that both carry evidence each insert a pb, giving duplicate pbs, and the second facs overwrites the first. (d) The code never checks that the head text equals item['heading'][lang], or that the heading is not also credited as editorial via heading_resp. (e) facs is taken as a raw string instead of being derived from scan via page_image_url(IDENTIFIER, ...) like every other page event, so a malformed or wrong-book URL would pass.",
+      "recommendation": "Store the evidence per language, e.g. {lang: {scan, printed_page}}, and derive facs from scan. Accept it only on the item that creates the group (first occurrence), and reject a group that already has a pb. Verify the head text and reject heading_resp together with source evidence."
+    },
+    {
+      "id": "F3",
+      "severity": "medium",
+      "area": "documentary_views row construction",
+      "location": "musaf_continuation.py:198-209",
+      "issue": "Pieces that share a documentary_row are merged into one destination built from the first piece's tag and attributes, even if they come from different source containers. A <p> piece and an <l> piece could be merged under one tag, and a second paragraph's attributes would be dropped, all without an error. The feature is meant to split responsive paragraphs, but merging is not limited.",
+      "recommendation": "Require every piece in a row to come from the same source container, or at least the same tag and attributes. Otherwise raise."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "area": "test quality",
+      "location": "test_marmorstein_yom_kippur_day_musaf_continuation.py; tests.log",
+      "issue": "The test file has 13 of the 38 tests. No test runs musaf_continuation.main end to end with a synthetic approved batch. Untested paths: the rejection of canonical_wrappers/projections, the missing-opening-provider check, how documentary_views connects to the real renderer and to schema validation by write_documents, the ordering of service corrections against amended isolation, normalize_document_names, and validate_output_ownership (duplicate destination, unknown project, ownership mismatch). The heading test does not cover multi-item groups, a language without a heading, printed_page None, or the pb's ed/facs. The documentary_views tests do not cover the gaps in F1/F3 and do not run validate_documentary_recipe or schema validation on the view output. test_standalone_opening_rebuild calls preserve_approved_continuation directly, so the musaf_opening.main integration is not tested.",
+      "recommendation": "Add a synthetic end-to-end test of musaf_continuation.main, modelled on the musaf_example tests already in tests.log, that checks written outputs and file scope. Add negative tests for validate_output_ownership and the F1-F3 cases."
+    },
+    {
+      "id": "F5",
+      "severity": "low",
+      "area": "explicit Divine Name markup",
+      "location": "musaf_continuation.py:43-84",
+      "issue": "(a) additional_divine_names keys for languages that are not rendered (e.g. a typo such as 'eng') are silently ignored, with no check against unit['languages']. (b) Candidate text inside tei:note, expan, corr/sic or j:read/j:written within the quotation is not excluded, unlike attach_citation_anchors (continuation.py:131-135), so a name could be marked inside an editorial expansion or correction. (c) The letter/mark neighbour check rejects legitimately prefixed names (e.g. וַאדֹנָי). This fails closed with an error but gives no supported way to mark them. (d) printed is NFKD-normalized but the source text is not. That is safe because a mismatch raises, but it depends on the in-memory text being NFKD.",
+      "recommendation": "Reject unknown language keys and unexpected entry fields. Skip note, expan, corr and sic content the same way attach_citation_anchors does. Document how prefixed names should be handled."
+    },
+    {
+      "id": "F6",
+      "severity": "low",
+      "area": "recipe controls / recoverability",
+      "location": "musaf_continuation.py:239-257; build.py:183-185",
+      "issue": "Once the opening file contains the continuation link, any opening rebuild needs both the continuation recipe (approved_recipe raises FileNotFoundError if it was removed) and its provider. There is no supported way to withdraw a continuation without hand-editing the generated opening. preserve_approved_continuation also checks only the provider's identity, not that it matches the current approved recipe. The full staged build covers that, but a standalone opening rebuild does not.",
+      "recommendation": "Raise a clear error naming the missing receipt, and document that withdrawal requires a full build path."
+    },
+    {
+      "id": "F7",
+      "severity": "low",
+      "area": "documentary_row consistency",
+      "location": "musaf_continuation.py:128-139",
+      "issue": "documentary_row is checked within each language independently. Whether it is present, and how it is numbered, is not checked across a unit's languages. Most mismatches are caught later by documentary_rows ('Parallel witnesses must select the same documentary row'), but the error does not point to the cause in the recipe.",
+      "recommendation": "Require that either every language of a unit has documentary_row or none does, and that corresponding parts have the same row numbering."
+    }
+  ],
+  "verified_ok": [
+    "approved_recipe enforces status approved_source_only, the resolved.json hash and literal recipe/resolved equality. build.main preflights the continuation receipt before staging and rejects an orphan continuation that has no opening recipe.",
+    "Promotion only happens after the whole staged build succeeds. The continuation does not write index.xml; it writes only pure sources, *_service_rows, musaf_continuation_service and the appended musaf_opening_service.",
+    "append_to_opening is non-mutating and idempotent, and it rejects a link that is not last, is duplicated, has the wrong type, the wrong language or the wrong root.",
+    "check_service_provider binds language, section corresp and publication idno. validate_output_ownership protects existing structural files and source files by comparing idno/corresp.",
+    "documentary_views deep-copies the inputs. Pure source documents and recipe paragraph numbers are unchanged, units without documentary_row keep their original root, and outer declare/conditional scopes are rejected.",
+    "_insert_at semantics are correct for the text and tail cases. Divine Name matching is limited to exactly one quotation scope and one whole-word match, and skips existing j:divineName.",
+    "title_resp applies only when there is exactly one titleStmt/title (witness_header produces one).",
+    "There is no circular-import hazard: musaf_opening imports musaf_continuation lazily inside main."
+  ],
+  "limitations": [
+    "Static review only: no tests or builds were run and no real batch data was inspected.",
+    "Source readings, recipe contents and final PDF/HTML rendering are outside scope, as instructed.",
+    "rosh_hashanah_1.build.unit_document and words() were not read. Whether real sources contain content outside the slices in F1 (leading or between-part pb/anchors) is inferred from repetition.part_source_pages and musaf_opening.bound_stanza_words, not confirmed against generated XML.",
+    "The other 25 tests in the 38-test run were not available to review, apart from their outputs in tests.log.",
+    "Schema validity of the restructured view documents was not checked against the JLPTEI schema."
+  ],
+  "reviewed_inputs": [
+    "code_review_v3/musaf_continuation.py",
+    "code_review_v3/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+    "code_review_v3/build.py",
+    "code_review_v3/musaf_opening.py",
+    "code_review_v3/SCAN_DIGITIZATION_INSTRUCTIONS.md (sections on inventory, headings/page provenance and Divine Name boundaries)",
+    "code_review_v3/tests.log",
+    "code_review_v3/prompt.txt, run.py (result.json and stderr.txt were empty)",
+    "worktree marmorstein_yom_kippur_day/continuation.py (approved_recipe, validate_documentary_recipe, validate_batch_isolation, validate_amended_batch_isolation, rendered_sources, service_document, source_witness, attach_citation_anchors)",
+    "worktree marmorstein_yom_kippur_day/documentary_rows.py",
+    "worktree marmorstein_yom_kippur_day/shacharit_close.py (structured_fragment, source_witness, service_document)",
+    "worktree marmorstein_yom_kippur_day/repetition.py (part_source_pages, stanza_boundaries, printed_occurrences, source_witness)",
+    "worktree marmorstein_yom_kippur_day/pesuqei.py (source_witness)",
+    "worktree marmorstein_yom_kippur_day/morning.py (witness_header, literal_witness)",
+    "worktree opensiddur/importer/scan/authoring.py (element, _insert_at, apply_corrections, write_documents, normalized_xml)"
+  ]
+}

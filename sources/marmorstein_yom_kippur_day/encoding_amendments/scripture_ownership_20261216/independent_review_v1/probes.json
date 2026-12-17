@@ -1,0 +1,22 @@
+[
+  {
+    "case": "different_filename_provider",
+    "accepted": false,
+    "error": "A Scripture identity already has an edition provider: edition-he/established_jonah.xml"
+  },
+  {
+    "case": "outside_transclusion",
+    "accepted": true,
+    "provider_body": "<tei:body xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:div corresp=\"urn:x-opensiddur:text:bible:jonah\"><tei:p><tei:milestone unit=\"chapter\" corresp=\"urn:x-opensiddur:text:bible:jonah/1\"/><tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/1\"/><tei:pb facs=\"scan1\"/><tei:seg>Word1 <j:divineName>Name</j:divineName>.</tei:seg><tei:milestone unit=\"verse\"/> <tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/2\"/><tei:pb facs=\"scan2\"/><tei:seg>Word2 <j:divineName>Name</j:divineName>.</tei:seg><tei:milestone unit=\"verse\"/><tei:milestone unit=\"chapter\"/> </tei:p><tei:p><j:transclude target=\"urn:x-opensiddur:text:prayer:unrelated\" type=\"external\"/></tei:p></tei:div></tei:body>"
+  },
+  {
+    "case": "outside_nonBible_marker",
+    "accepted": true,
+    "provider_body": "<tei:body xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:div corresp=\"urn:x-opensiddur:text:bible:jonah\"><tei:p><tei:milestone unit=\"chapter\" corresp=\"urn:x-opensiddur:text:bible:jonah/1\"/><tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/1\"/><tei:pb facs=\"scan1\"/><tei:seg>Word1 <j:divineName>Name</j:divineName>.</tei:seg><tei:milestone unit=\"verse\"/> <tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/2\"/><tei:pb facs=\"scan2\"/><tei:seg>Word2 <j:divineName>Name</j:divineName>.</tei:seg><tei:milestone unit=\"verse\"/><tei:milestone unit=\"chapter\"/> </tei:p><tei:milestone unit=\"prayer\" corresp=\"urn:x-opensiddur:text:prayer:unrelated\"/></tei:div></tei:body>"
+  },
+  {
+    "case": "empty_literal_verses",
+    "accepted": true,
+    "provider_body": "<tei:body xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:div corresp=\"urn:x-opensiddur:text:bible:jonah\"><tei:p><tei:milestone unit=\"chapter\" corresp=\"urn:x-opensiddur:text:bible:jonah/1\"/><tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/1\"/><tei:pb facs=\"scan1\"/><tei:seg/><tei:milestone unit=\"verse\"/> <tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:jonah/1/2\"/><tei:pb facs=\"scan2\"/><tei:seg/><tei:milestone unit=\"verse\"/><tei:milestone unit=\"chapter\"/> </tei:p></tei:div></tei:body>"
+  }
+]

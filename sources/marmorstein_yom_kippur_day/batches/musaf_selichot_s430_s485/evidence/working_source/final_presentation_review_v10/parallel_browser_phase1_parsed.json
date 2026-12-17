@@ -1,0 +1,49 @@
+{
+  "decision": "browser_subset_approve",
+  "scope": "Phase 1 only: visual review of the 12 assigned documentary_parallel browser frames (baseline and current, scans 483/484/485, widths 1280 and 390) after the v10 change that removes the space before the colon following note 181. This is not a PDF review and not approval of the full profile. It does not cover the documentary_hebrew frames, the source text, pointing, encoding, conditional semantics, or accepting/promoting anything. Approval from v7/v9 was not carried over: every current frame was judged from its own pixels.",
+  "blockers": [],
+  "nonblocking_limitations": [
+    "1280-s483 (current): the line 'וַעֲרִירִי ... כָּרֵת' now ends with note 181 immediately followed by ':', with no gap. In the baseline there was a visible space ('וַעֲרִירִי¹⁸¹ :'). The colon is still on the same line and still attached to the note marker. The report's change box [922,858,931,865] matches exactly that spot. Nothing else in the frame differs to the eye: the 15 על חטא / ועל חטא lines, both ועל כלם refrains, the ש״ח list and both Frankfurt rubrics are in the same places.",
+    "1280-s484 (current): the same fix is visible at the top, 'וַעֲרִירִי¹⁸¹:' at y≈247, matching change box [922,245,931,252]. Below it nothing moved. The two Frankfurt Yiddish rubrics are in place. The alternate order of six lines ends with the blue 'ועל כלם וכו׳' link. The rule and the full refrain ועל כלם follow, then the וְעַל חֲטָאִים שֶׁאָנוּ חַיָּבִים עֲלֵיהֶם paragraph and the closing paragraphs through לְכַפָּרַת פָּשַׁע. Source arrows ↗ are present. Nothing is clipped or overlapping, and no words are lost.",
+    "1280-s485 and 390-s485: baseline and current have the same file hash. Visually, the regional rubrics, the link, the refrain and the closing text are complete, and the colophon is visible (title, Open Siddur / opensiddur-processor 0.9.0.dev0, Contributors). At both widths the frame cuts off at or just after the Licences heading. That was already true in v9 and was covered there by the full colophon view.",
+    "390-s483: baseline and current have the same file hash. The ועל כרת וערירי line falls below this frame, so the fixed colon does not appear in it. It does show that nothing reflowed above that point.",
+    "390-s484: the only line that changed is the first one, ועל חטאים ש״ח עליהם כרת וערירי, and it is half hidden under the sticky Contents/Settings toolbar in BOTH baseline and current. That comes from where the screenshot was scrolled to, not from the change. The change box [123,51,132,57] is only 10×7 px, and at that size, partly covered, I cannot clearly confirm by eye that the colon is closed up at 390. The 1280 frames show it clearly and the text-delta receipt supports it. All lines below are unchanged: the rubrics wrap onto two lines, the link 'ועל כלם וכו׳' wraps cleanly, and the refrain and paragraphs follow. A 390 crop with the line fully visible would close this, but I am not blocking on it.",
+    "At this resolution I could not check pointing glyph by glyph. I saw no tofu, no clipped vowel points and no colliding lines in any frame. The text-delta receipt says no letters or pointing changed.",
+    "I could not recompute file hashes with read-only image tools. The artifact and image hashes below are the ones in the manifest. Where they also appear in pixel_comparison_browser.json, the two files agree. The image results I received match what the manifest says: three image pairs share a hash and three differ.",
+    "I did not operate the browser. 'Geometry delta 0.0', 'all178 trusted clicks and source URLs verified' and 'all hittests pass' are what the receipt reports, not something I saw. The pixel summary (8 small changed regions, 170 identical images) comes from the receipt's changed_images list. I checked only the 4 changed and 2 unchanged parallel entries that belong to my assigned frames.",
+    "html_readable_text_delta.json says both profiles have the same whitespace-free text, and the only change is ' </span> ' → '</span>'. The print.xml and electronic.xml hashes for documentary_parallel differ from v9. I am noting that for Phase 2; the PDF is not reviewed here."
+  ],
+  "exact_images_inspected": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-1280-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-1280-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-1280-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-1280-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-1280-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-1280-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-390-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-390-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-390-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-390-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_parallel-390-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_parallel-390-s485.png"
+  ],
+  "failed_images": [],
+  "reports_read": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/parallel_browser_phase1_manifest.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_browser.json (partial: lines 1-749, 1340-1381, 1950-2029, 2120-2209, 4560-4633: the parallel s483-485 entries, part of the changed_images list, the start and end of the geometry section, and the summary flags)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/html_readable_text_delta.json",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v9/summary.json"
+  ],
+  "artifact_hashes": {
+    "source": "manifest-supplied, not independently recomputed",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/book.html": "8e34d2f529e8849a211d8e6dd524aa651b2113086b8873dcb13192731952dc32",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/print.xml": "ce9a4afee3628ca42ddf42485830fb011e0e42c4f311fd653b872660dbeb8fa6",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/electronic.xml": "0955922c624e55515c634cf82f7c32d53082f1fcc57a8f13174d608c1e889dd6",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/book.pdf": "PENDING — not supplied; needed for Phase 2 FULL closure"
+  },
+  "phase2_requirements": [
+    "Final PDF pixel proof for documentary_parallel, including the before/after affected page (the v9 p.397 'וַעֲרִירִי¹⁷⁹ :' location or its new equivalent) and enlarged crops",
+    "All 4 artifact hashes, including book.pdf",
+    "Optional: a 390 crop where the ועל ... כרת וערירי line is fully visible, not under the toolbar"
+  ]
+}

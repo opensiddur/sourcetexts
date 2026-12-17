@@ -1,0 +1,74 @@
+**Decision: changes required.** The alignment change itself checks out. One undocumented change to a canonical identity blocks approval.
+
+**What holds up**
+- Each English paragraph is still one `<tei:p>` in the reusable XML. The two row halves join back to exactly the original text, with no words or punctuation lost or duplicated. I counted the character offsets for all three cuts by hand.
+- In both languages the Hebrew and English rows pair clause for clause. Both service files call the units in the same order, at the same positions.
+- The Bible quotations cover exactly the words printed. Exodus 34:6, 34:7 and 34:9 are only partial verses, but they use local identifiers, so none of them claims to be the whole verse. Each verse and chapter scope is closed right after its quoted words.
+- The s666 repeat cue keeps its exact printed wording, which matches the enlarged image, as the link text. In the actual XML it points to the displayed opening row of Zekhor Berit, not to a bare page number.
+
+**The blocker:** the English Kaddish preverses lost their canonical prayer identity (`urn:x-opensiddur:text:prayer:kaddish/selichot_preface`) and became two plain Bible quotations. The amendment record does not mention this. The changed-paths list only reports that the English arrays got longer, which hides every change inside the existing entry. That includes this one and the new English quotation markup in the Thirteen Attributes. The change may well be right, since the Hebrew never carried that identity. But it needs to be recorded and checked against the registry.
+
+```json
+{
+  "decision": "changes_required",
+  "blockers": [
+    "Undocumented canonical-identity change in neilah_conclusion_kaddish_preverses/en. The before recipe had en[0] source=urn:x-opensiddur:text:prayer:kaddish/selichot_preface, source_type=prayer, covering all of s679-b21 0-160. The after recipe and the frozen XML (marmorstein .../neilah_conclusion_kaddish_preverses.xml:40-42) have no prayer wrapper: both clauses are now only quotation segs (numbers/14/17, psalms/25/6). parallel_clause_alignment_f4.json records only the cut and 'source_words_identical'. all_recipe_changed_paths.json reports only '/units/40/languages/en [length]', which hides changes inside en[0] (text, chars, source, source_type). The same coarse inventory also hides the newly added English Exodus 34:6/34:7 quotation spans in thirteen_attributes en[0] and the text/chars truncation in zekhar_avot en[0]. Required: add an explicit amendment record for these per-field changes. The coordinator's registry check must then decide whether prayer:kaddish/selichot_preface is a registered canonical identity. If it is, apply it the same way in both languages (an outer prayer seg wrapping both quotations inside the single English p and around the Hebrew pair). If it is not, record why it was dropped. The '11 differences accounted for' claim is only true at array-length granularity."
+  ],
+  "checks": [
+    {
+      "check": "English reusable files keep one logical p per source paragraph",
+      "evidence": "marmorstein thirteen_attributes.xml:40-44, zekhar_avot.xml:40-43 and kaddish_preverses.xml:40-42 each have exactly one <tei:p>, with prayer-part part_1/part_2 milestones inside the p (correct for units that end or start mid-block). The before recipe was en paragraph 1 / documentary_row 1. The after recipe has two en entries, both paragraph:1, with documentary_row 1 and 2."
+    },
+    {
+      "check": "Exact word and character coverage across the split; no loss or duplication",
+      "evidence": "Counted by hand. s661-b7: [0,200]+[200,274]=274; intrinsic spans 0-98 ('...kindness and truth, ') and 98-200 ('He retains ... purifies. '). s665-b12: raw [0,82]+[82,230]=230; logical 80 = raw 82 minus the 'patri-\\n' hyphen and break (layout_whitespace_normalized). s679-b21: [0,66]+[66,160]=160. Row-file text concatenated (en rows_1+2) is identical to the pure-file text in all three units. Compared with s661.jpg, s665.jpg, s679.jpg, the words, case and punctuation are unchanged, including the printed 'Thou has said'."
+    },
+    {
+      "check": "Two complete clauses align with the corresponding Hebrew rows",
+      "evidence": "thirteen_attributes: he row_1 = Exod 34:6-7 portion (with חו״ק), en row_1 = 'The Lord ... purifies.'; he row_2 = וסלחת... = Exod 34:9, en row_2 = 'Therefore forgive ... inheritance.'. zekhar_avot: row_1 זכר־לנו... ↔ 'Remember ... spoken:'; row_2 Lev 26:42 ↔ 'I will remember ... the land.'. kaddish_preverses: row_1 Num 14:17 ↔ 'And now ... said.'; row_2 Ps 25:6 ↔ 'Remember Thy mercies ... eternity.'. The cut points are real clause and verse boundaries; neither row ends mid-word or mid-sentence."
+    },
+    {
+      "check": "Service callers and sequence",
+      "evidence": "Both neilah_conclusion_service.xml files: thirteen_attributes (he:53-59 / en:53-59) and zekhar_avot (he:140-146 / en:140-146) each have alignment row_1 and row_2 milestones plus two edition-qualified row transclusions in one service_occurrences div, at the same position (after bemotzaei/hamavdil, before malakhei/zekhor). kaddish_preverses: he:826-832 / en:558-564, between avinu row_38 and kaddish row_1. The alignment_corresp URNs match the after recipe. No row is duplicated or omitted."
+    },
+    {
+      "check": "Bible quotation extents, local scopes and terminators; no false complete witness",
+      "evidence": "Exod 34:6 (יי יי ... ואמת / 'The Lord ... truth,') and 34:7 (נצר ... ונקה / 'He retains ... purifies.') are partial verses. Exod 34:9 (וסלחת ... ונחלתנו / 'Therefore ... inheritance.') is the verse's final clause. Lev 26:42, Num 14:17 and Ps 25:6 are complete as printed. Every chapter/verse milestone uses an occurrence-local corresp (.../en|he/part_N/quotation/chapter|verse, or rows/.../quotation_N in row files). The chapter carries only @source attribution; seg/@source carries the verse attribution. No canonical bible:* corresp is claimed. Each scope ends with an empty verse milestone and then an empty chapter milestone right after the quoted words, so no adjacent text is consumed. No printed verse numbers are emitted (@n absent). English matches the Hebrew extent and Divine Name markup (Lord/God ↔ יי/אל; Lord ↔ אדני/יי)."
+    },
+    {
+      "check": "Paratext, speaker cues, conditions; no spoken-role @ana",
+      "evidence": "חו״ק (s660-b7) is a description note in he thirteen_attributes row_1. ק׳ (s664-b12) is in he zekhar_avot row_1. s678-b20 has no cue (s678-b21 חזן belongs to the Kaddish). The English Hebrew linkage cues ה׳/זכר־לנו/ועתה (s661-b6, s665-b11, s679-b20) are correctly left out of the English prayer text. No @ana appears in any of the 14 files. The service conditionals (metz=false at _0 and _11, motzaei-shabbat _13, frankfurt gates _20-_49, _121-_126) are unchanged, and none of the three units sits inside a changed gate. The s664-b14 attribution שהמ״ח... is kept in zekhor row_1."
+    },
+    {
+      "check": "s666 named repeat cue",
+      "evidence": "Enlarged crop s666_repeat_cue.png shows 'זְכוֹר בְּרִית וכו׳.' with no page number, printed after שְׁמֶֽךָ: on the same line (s666-b5 bbox y269-319, matching b4 line 2). Frozen XML he neilah_conclusion_zekhor_service_rows.xml:55 has <tei:note type=\"instruction\"><tei:ref target=\"urn:...rows/neilah_conclusion_zekhor/row_1@prayerbook_for_the_day_of_atonement-heidenheim-1965-he\">זְכוֹר בְּרִית וכו׳.</tei:ref></tei:note>, right after שְׁמֶֽךָ: in row_2. It is a named text reference with the exact printed label; it is not a type=page ref or optional-page-reference. The target is the edition-qualified displayed row that the he service actually transcludes (service.xml:149). That row contains the full refrain the cue abbreviates (זכור ברית אברהם... למען שמך:). Note: the after recipe says reference=occurrences/zekhor/he/part_1 (pure-source first line only). The emitted XML remaps this to the displayed row_1, which is the better landing. I am approving based on the XML, not the recipe assertion. Whether it becomes an internal PDF/HTML destination is not reviewed here."
+    },
+    {
+      "check": "Changed-path inventory",
+      "evidence": "11 paths: order/1, /14, /111 ranges length (row splits); order/16 page_navigation→reference (cue); units/1, /14, /40 he[1].documentary_row (1→2) and en length (1→2). This matches the three units plus the cue at the level it reports, but array-length entries hide changes inside elements (see blocker)."
+    },
+    {
+      "check": "Apparent canonical identity duplication or mismatch (for coordinator registry audit)",
+      "evidence": "(a) BLOCKER-related: kaddish_preverses en dropped prayer:kaddish/selichot_preface (he never had it). (b) Existed before this amendment, not changed by it: en thirteen_attributes outer seg @source='urn:x-opensiddur:text:siddur:yom_kippur/daytime/neilah/conclusion/occurrences/thirteen_attributes' (the local occurrence URN itself), while he uses prayer:vayaavor. This is an apparent parallel or self-referential identity for the same text and should be reconciled to the canonical identity. (c) Each documentary row has two local context families: occurrences/<unit>/alignment/row_N (service milestones) and rows/<stem>/row_N (row-file divs). These are local contexts, not canonical duplicates, but both families should be registered once with their parents. (d) zekhar_avot uses prayer:zekhor_lanu_berit_avot the same way in both languages; I found no duplication there."
+    },
+    {
+      "check": "Findings outside the amendment's scope (non-blocking, for follow-up)",
+      "evidence": "1) s679 candidate suggested_corrections has sic 'has' / corr 'hast'. The XML keeps literal 'has' with no tei:choice; this is unchanged by the amendment and should be decided explicitly. 2) He kaddish_preverses uses U+05C3 '׃', while the edition convention (spec line 587) normalizes the two-dot verse ending to ASCII ':' (thirteen_attributes and zekhar_avot use ':'). 3) He thirteen_attributes encodes one printed paragraph (s660-b8; וסלחת continues on the same line as ונקה) as two <tei:p>. This existed before the amendment, but it is the reverse of the one-logical-paragraph principle applied to the English. 4) The pure files have a double inter-element space at the split ('spoken: </seg> <milestone'), the same pattern as the Hebrew; it is harmless."
+    }
+  ],
+  "source_images_actually_read": [
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s661.jpg",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s665.jpg",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s679.jpg",
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/f4_claude/s666_repeat_cue.png"
+  ],
+  "limits": [
+    "No code was run: no resolver/compiler extraction, schema/Schematron validation, reference-database or registry check. Coverage and offset checks were done by hand against the recipes and XML.",
+    "Hebrew-side readings (s660, s664, s666, s678) were checked against the resolved candidate JSON and the s666 crop only. The full Hebrew page images were not supplied or viewed.",
+    "The registry and the 42 local contexts were not inspected. Identity findings are 'apparent', from source and recipe attributes only.",
+    "In addition to the required list, I read he neilah_conclusion_zekhor.xml and neilah_conclusion_zekhor_service_rows.xml to verify the s666 cue's emitted target. English zekhor files were not read.",
+    "No PDF/HTML layout, row geometry, hyphenation, link-destination or mobile review was done or implied. Approval of any rendered artifact is not inferred.",
+    "The before-amendment frozen XML was not available. Before-state claims rely on before_selected_recipe.json."
+  ]
+}
+```

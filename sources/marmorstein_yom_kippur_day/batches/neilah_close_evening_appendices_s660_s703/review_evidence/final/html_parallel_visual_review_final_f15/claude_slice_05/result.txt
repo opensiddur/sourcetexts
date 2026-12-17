@@ -1,0 +1,156 @@
+```json
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-psalm145.png",
+      "issue": "In the mobile documentary Hebrew view, the Psalm 145 citation caller ⁸⁹ wraps onto a line by itself and is separated from the word it belongs to. The caller does sit in the right poetry line: in the 1280 view it is inline after the colon. But at 390px it looks like a bare marker row, which the F15 caller requirement forbids. The likely cause is a line-break opportunity between the verse-final colon or word and the caller. This must be checked in the DOM, without guessing.",
+      "evidence": "The first verse line 'תְּהִלָּה לְדָוִד. אֲרוֹמִמְךָ אֱלוֹהַי הַמֶּלֶךְ וַאֲבָרְכָה שִׁמְךָ לְעוֹלָם וָעֶד:' fills the 390px line at y≈562. The orange superscript '89' sits alone at the left edge on the next line (x≈46, y≈580), with nothing else on that line. Below it is a normal gap, then 'בְּכָל־יוֹם אֲבָרְכֶךָּ' at y≈605. The same orphaned wrap shows in documentary_hebrew-390-repaired-note-89.png: '89' is alone at x≈46, y≈522, below 'וָעֶד:' at y≈510, and the open popup reads '89 / קמה'. For comparison, documentary_hebrew-1280-psalm145.png and documentary_hebrew-1280-repaired-note-89.png show 'וָעֶד:⁸⁹' attached on one line. The other mobile callers in this slice stay attached to their verse ends: ⁸⁶ after 'עַמִּי:', ⁹⁰ after 'וָעֹז:', ⁹¹ after 'בָהּ:' and ⁷⁸ after 'וַעֲרִירִי'."
+    }
+  ],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-haftarah-first-verse.png",
+      "observed_content": "The end of the Torah reading (מפטיר, 'וּבֶעָשׂוֹר לַחֹדֶשׁ…'), the rubrics מי שברך / ומגביהין וגוללין with וזאת התורה, and the blessing before the Haftarah. The heading 'הפטרה לשחרית של יום כפור.' is followed by its first verse 'וְאָמַר סֹלּוּ־סֹלּוּ פַּנּוּ־דֶרֶךְ הָרִימוּ מִכְשׁוֹל מִדֶּרֶךְ עַמִּי:' with caller ⁸⁶ inline at the verse end. Caller ⁸⁷ is inline after 'בּוֹרֵא נִיב (נוב)'. Gutter ↗ arrows appear only at some lines. The toolbar is clear of the text.",
+      "assessment": "Pass. Caller 86 is inside the first verse's poetry line, with no bare caller row."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-note78-colon.png",
+      "observed_content": "The Al Chet sequence. The Frankfurt Yiddish rubric 'אין פפד״מ אונד מעהרערן געמיינדען ווירד דאז היער אונטענשטעהענדע געבעטעט.' is followed by the ש״ח lines, which end with 'וְעַל חֲטָאִים ש״ח עֲלֵיהֶם כָּרֵת וַעֲרִירִי⁷⁸:'. The caller sits after the word, with the colon attached and no artificial space. Then come the second rubric with ↓, the alternate order, the blue reprise link 'וְעַל כֻּלָּם וכו׳.', a divider, and the continuation. החרוז לבדך … and caller ⁷⁹ appear at the bottom.",
+      "assessment": "Pass. The colon join and caller attachment are correct, and the conditional rubric order is intact."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-psalm145.png",
+      "observed_content": "The concluding Haftarah blessings, followed by the English rubric 'On the Sabbath the following paragraphs are inserted before אשרי page →. ↓'. Hebrew runs inline inside the left-to-right English rubric. Then come both יְקוּם פֻּרְקָן paragraphs, מִי שֶׁבֵּרַךְ, הַנּוֹתֵן תְּשׁוּעָה, a divider, אַשְׁרֵי יוֹשְׁבֵי בֵיתֶךָ, and 'תְּהִלָּה לְדָוִד… לְעוֹלָם וָעֶד:⁸⁹' with the caller inline. The Psalm 145 verses continue below.",
+      "assessment": "Pass. At desktop width the caller is in the first lexical line of Psalm 145, at this local printing."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-psalm24.png",
+      "observed_content": "The English labels 'Reader:' and 'Congregation:' are on the left, opposite יְהַלְלוּ and הוֹדוֹ. 'On the Sabbath: ↓' governs Psalm 29, which opens 'מִזְמוֹר לְדָוִד… כָּבוֹד וָעֹז:⁹⁰'. A divider follows, then 'On weekdays: ↓' governs Psalm 24, which opens 'לְדָוִד מִזְמוֹר… וְיֹשְׁבֵי בָהּ:⁹¹'. Next is 'When the scroll of the Torah is returned to the Holy Ark:' with וּבְנֻחֹה, then the heading 'תְּפִלָּה לִשְׁלִיחַ צִבּוּר.' and its prayer text.",
+      "assessment": "Pass. The conditional routing labels are present, and callers 90 and 91 sit inline in their first verses."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-psalm29.png",
+      "observed_content": "The end of Psalm 145 through 'וַאֲנַחְנוּ נְבָרֵךְ יָהּ…הַלְלוּיָהּ:', then Reader/Congregation, 'On the Sabbath: ↓' with Psalm 29 (caller ⁹⁰ inline after 'וָעֹז:'), a divider, and 'On weekdays: ↓' with Psalm 24 (caller ⁹¹ inline). The top line is partly cut by the viewport edge.",
+      "assessment": "Pass. Caller 90 sits in Psalm 29's first verse line. I did not read the partly cut top line."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-repaired-note-78.png",
+      "observed_content": "The same Al Chet region. A popup reads '78 / נ״א וַעֲרִירוּת', above caller ⁷⁸ on the line 'כָּרֵת וַעֲרִירִי⁷⁸:'. The popup is a small bounded box and does not hide the caller line.",
+      "assessment": "Pass. The variant caption matches what an apparatus note for the printed נ״א should say, and the popup is readable."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-repaired-note-86.png",
+      "observed_content": "The Haftarah opening with a popup reading '86 / בישעיה סמן נ״ז פסוק י״ד.'. The popup sits over the heading area, and caller ⁸⁶ is visible inline after 'עַמִּי:' on the first verse line.",
+      "assessment": "Pass. The citation for Isaiah 57:14 matches the first verse, and the popup is bounded."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-repaired-note-89.png",
+      "observed_content": "The Sabbath insertions, אַשְׁרֵי, and 'תְּהִלָּה לְדָוִד… וָעֶד:⁸⁹' with the caller inline. The popup reads '89 / קמה' and sits over the divider area.",
+      "assessment": "Pass at desktop width. The numeric Psalm 145 caption matches the edition's convention."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-repaired-note-90.png",
+      "observed_content": "Psalm 145 ends, followed by Reader/Congregation and 'On the Sabbath: ↓'. The popup reads '90 / כ״ט.', and caller ⁹⁰ is inline after 'מִזְמוֹר לְדָוִד… כָּבוֹד וָעֹז:'.",
+      "assessment": "Pass. The Psalm 29 caption is correct and the caller sits in the first verse."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-repaired-note-91.png",
+      "observed_content": "The Psalm 29 block, then 'On weekdays: ↓'. The popup reads '91 / כ״ד.' over the divider, and caller ⁹¹ is inline after 'וְיֹשְׁבֵי בָהּ:'. Below are the Torah-return rubric and the heading 'תְּפִלָּה לִשְׁלִיחַ צִבּוּר.'.",
+      "assessment": "Pass. The Psalm 24 caption is correct and the caller sits in the first verse."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-1280-torah-first-verse.png",
+      "observed_content": "English rubrics in the Hebrew witness (carrying the scroll, 'The Torah scroll is laid on the reading desk…', 'The congregation responds:', 'Cong.', and others) sit on the left, opposite their Hebrew blessings. The Hebrew rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…' is followed by the first verse 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה אַחֲרֵי מוֹת…' as ordinary text. Aliyah markers [ (בשבת ב.) ↓ ], [ לוי. ↓ ], [ ישראל. ↓ ] and others appear. No caller row is present.",
+      "assessment": "Pass. No bare marker row. Note 109 is from the parallel profile and does not appear in this Hebrew profile."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-haftarah-first-verse.png",
+      "observed_content": "Mobile view of the end of the Torah reading, מי שברך, the Haftarah blessing, and the heading 'הפטרה לשחרית של יום כפור.'. The first verse 'וְאָמַר סֹלּוּ־סֹלּוּ… עַמִּי:⁸⁶' has the caller inline. The following verses wrap cleanly, with ⁸⁷ after (נוב). Toolbar buttons do not overlap the text, and there is no horizontal overflow.",
+      "assessment": "Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-note78-colon.png",
+      "observed_content": "Mobile Al Chet. The Yiddish rubric wraps over two lines and stays bounded. 'וְעַל חֲטָאִים ש״ח עֲלֵיהֶם כָּרֵת וַעֲרִירִי⁷⁸:' is on one line. The second rubric wraps with ↓, followed by the reprise link 'וְעַל כֻּלָּם וכו׳.', a divider, and the prose paragraph.",
+      "assessment": "Pass. The colon and caller are attached, with no overflow."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-psalm145.png",
+      "observed_content": "Mobile מִי שֶׁבֵּרַךְ and הַנּוֹתֵן תְּשׁוּעָה, a divider, and אַשְׁרֵי. 'תְּהִלָּה לְדָוִד… לְעוֹלָם וָעֶד:' fills its line, and caller '89' wraps alone onto the next line at the left edge (y≈580). Psalm 145 continues below.",
+      "assessment": "Fail. The caller wraps onto its own line (see blocker)."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-psalm24.png",
+      "observed_content": "Mobile view. Reader:, Congregation:, 'On the Sabbath: ↓' with Psalm 29 ('…וָעֹז:⁹⁰' inline), a short divider, 'On weekdays: ↓' with Psalm 24 ('…בָהּ:⁹¹' inline), and the Torah-return rubric wrapped over two lines followed by וּבְנֻחֹה. The 'Reader:' label is partly under the toolbar edge at the top.",
+      "assessment": "Pass. Each English rubric comes before its Hebrew text on mobile."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-psalm29.png",
+      "observed_content": "Mobile end of Psalm 145 through הַלְלוּיָהּ, then Reader/Congregation, Sabbath Psalm 29 with caller ⁹⁰ inline at the end of the first line, and the weekday Psalm 24 opening with ⁹¹ inline.",
+      "assessment": "Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-repaired-note-78.png",
+      "observed_content": "The mobile Al Chet region with a popup reading '78 / נ״א וַעֲרִירוּת'. The popup is bounded at x≈172–278 and covers some line ends, as an overlay should.",
+      "assessment": "Pass. The popup is readable and within the viewport."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-repaired-note-86.png",
+      "observed_content": "The mobile Haftarah opening with the popup '86 / בישעיה סמן נ״ז פסוק י״ד.' over the heading. The caller superscript ⁸⁶ is visible beside the first verse line 'וְאָמַר סֹלּוּ־סֹלּ…'.",
+      "assessment": "Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-repaired-note-89.png",
+      "observed_content": "Mobile אַשְׁרֵי and 'תְּהִלָּה לְדָוִד… לְעוֹלָם וָעֶד:'. The popup '89 / קמה' sits at the center top. Caller '89' is again alone on the following line at the left edge (y≈522).",
+      "assessment": "Fail. This independently confirms that the mobile caller wraps away from its verse. The caption is correct."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-repaired-note-90.png",
+      "observed_content": "Mobile Psalm 145 end, Reader/Congregation, and a popup '90 / כ״ט.' beside 'On the Sabbath: ↓'. Caller ⁹⁰ is at the end of the 'מִזְמוֹר לְדָוִד…וָעֹז:' line.",
+      "assessment": "Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-repaired-note-91.png",
+      "observed_content": "Mobile Psalm 29 and the popup '91 / כ״ד.' near the divider and 'On weekdays: ↓'. Caller ⁹¹ is at the end of the 'לְדָוִד מִזְמוֹר…בָהּ:' line. The Torah-return rubric and וּבְנֻחֹה follow.",
+      "assessment": "Pass."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_hebrew-390-torah-first-verse.png",
+      "observed_content": "Mobile English rubrics (The congregation responds:, the long 'Before reading from the Torah…', Cong., 'He then repeats this and continues:', and 'Then the reading of the Torah begins…'). Each comes before its Hebrew blessing. The Hebrew rubric וקוראים בס״ת א׳ בפ׳ אחרי מות… is followed by 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה…' and the aliyah markers [ (בשבת ב.) ↓ ] and [ לוי. ↓ ].",
+      "assessment": "Pass. Reading order is correct, there is no bare row, and the maqaf joins have no spaces."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-haftarah-first-verse.png",
+      "observed_content": "Parallel view, with Hebrew on the right and English on the left. Rows: 'After the reading, the Torah scroll is lifted…' opposite ומגביהין וגוללין; 'This is the Torah…' opposite וזאת התורה; 'Blessing before the Haphtorah:' opposite its Hebrew rubric and blessing; and 'Haphtarah.' opposite 'הפטרה לשחרית של יום כפור.'. The first verse row pairs 'He said: Make level, clear a way… My people.¹¹²' with 'וְאָמַר סֹלּוּ־סֹלּוּ… עַמִּי:¹¹¹'. Both callers are inline. Later rows include ¹¹³ after (נוב). The verse rows stay aligned.",
+      "assessment": "Pass. The bilingual clauses align and callers 111 and 112 sit inline in the first verse of each column."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v15/qa/html-repairs/documentary_parallel-1280-note78-colon.png",
+      "observed_content": "Parallel Al Chet with each English line opposite its Hebrew. The Frankfurt rubric '(In Frankfurt a. M. and several communities the order below the line is followed).' is opposite the Yiddish. 'And for the sins … extermination and childlessness' is opposite 'כָּרֵת וַעֲרִירִי¹⁰¹:', with the caller after the word and the colon attached. The second rubric '(In Frankfurt a. M. and several congregations the following order is said:) ↓' is followed by the rows down to 'blows of chastisement.¹⁰²' and the Hebrew 'וְעַל כֻּלָּם וכו׳.' link. Paired dividers come before 'And for all these, O God of forgiveness…'.",
+      "assessment": "Pass. The bilingual pairing, colon join and conditional rubrics are correct."
+    }
+  ],
+  "checks": [
+    "Read all 4 required non-image inputs. The scan guide was read in full (lines 1–1191) across two reads.",
+    "Read all 24 assigned PNGs at native size.",
+    "Note 78 colon variant: caller after וַעֲרִירִי, colon attached, at both Hebrew widths and in the parallel profile (shown there as 101). Popup reads נ״א וַעֲרִירוּת. No artificial space.",
+    "The Haftarah first-verse callers (Hebrew 86; parallel 111/112) are inline at both widths, with the caption 'בישעיה סמן נ״ז פסוק י״ד.'.",
+    "Psalm 145 (89, קמה), Psalm 29 (90, כ״ט.) and Psalm 24 (91, כ״ד.) callers all point to the local printing directly after אַשְׁרֵי and the Sabbath/weekday conditionals, not an earlier printing.",
+    "Caller 89 at 390px wraps alone onto its own line. This is the only caller detachment found.",
+    "Conditional routing labels ('On the Sabbath: ↓' and 'On weekdays: ↓', the Frankfurt rubrics, and the Sabbath insertion rubric with its page → link) appear in source order.",
+    "English rubrics in the Hebrew witness are left-to-right, with inline Hebrew (אשרי) correctly right-to-left.",
+    "Maqaf joins (פַּנּוּ־דֶרֶךְ, אֶל־מֹשֶׁה, כָּל־בָּשָׂר, and others) show no artificial spaces in any image checked.",
+    "Mobile: no horizontal overflow, popups stay inside the viewport, and the Contents/Settings toolbar does not collide with the text beyond normal scroll-edge clipping.",
+    "Gutter ↗ arrows appear only at intermittent lines, consistent with marking page changes only.",
+    "The machine audit (PASS_ZERO_ORPHANS: 180/215/1) was not used in place of the visual check. Caller 89 is not a DOM orphan, but it is visually detached at 390px."
+  ],
+  "limits": [
+    "This slice contains no parallel 390 images and no parallel Psalm 145/29/24 or first-Torah (note 109) images, so this slice does not verify the parallel repairs for notes 109 and 115–120.",
+    "There are no Contents-dialog, expanded-route, Kaddish/Aleinu or documentary-sic screenshots in this slice, so I did not check those items here.",
+    "I could not inspect the DOM. The cause of the 89 wrap (a break opportunity before the caller) is inferred from the images only.",
+    "Lines partly cut at the viewport edge (the top lines under the toolbar) were not read or judged.",
+    "I cannot zoom into the images, so I did not review fine pointing or cantillation marks.",
+    "This is not a PDF, whole-batch or full-HTML approval."
+  ]
+}
+```

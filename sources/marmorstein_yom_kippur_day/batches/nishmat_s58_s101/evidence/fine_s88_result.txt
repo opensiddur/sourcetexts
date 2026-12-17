@@ -1,0 +1,109 @@
+```json
+{
+  "scan": 88,
+  "reader_model": "claude-opus-5-5 (Opus 5.5)",
+  "reader_effort_actual": "Single pass. I read the full page once and each of the four enlarged bands once. I did no pixel-level zooming beyond the bands provided, and ran no OCR. The harness does not tell me my effort setting, so I can't state it.",
+  "inspected_images": [
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/source.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/band_1.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/band_2.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/band_3.png",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/band_4.png"
+  ],
+  "inspected_json": [
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/candidate.json",
+    "/tmp/yk-day/nishmat_s58_s101/fine_s88/blind_response.json"
+  ],
+  "complete_all_word_marks_review": false,
+  "complete_all_word_marks_review_note": "I checked every word, the consonants, maqaf, punctuation and parenthesis boundaries against the bands. I checked vowels and dagesh where the band resolution allowed. I could not reliably check every meteg, every rafe/dagesh in a begadkefat letter after a vowel, or the vowels in the small-type parentheticals. So I don't claim a complete all-marks review.",
+  "coverage_first_last": {
+    "running_head_not_in_candidate": "46  תְּפִלַּת שַׁחֲרִית לְיוֹם כִּפּוּר  46 (running head, out of scope)",
+    "first_body_line": "אַתָּה בְחַרְתָּנוּ מִכָּל הָעַמִּים. אָהַבְתָּ אוֹתָנוּ וְרָצִיתָ בָּנוּ.",
+    "last_body_line": "בִּישׁוּעָתֶךָ. (וְהַנְחִילֵנוּ יְיָ אֱלֹהֵינוּ בְּאַהֲבָה וּבְרָצוֹן שַׁבַּת קָדְשֶׁךָ",
+    "note": "The page has 24 body lines and they all map to candidate parts. The last parenthetical has no closing parenthesis and carries over to the next scan. The task note says the candidate starts at אדני שפתי, but nothing from that point appears on this scan. Scan 88 begins with אתה בחרתנו."
+  },
+  "corrections": [
+    {
+      "key": "attah_vechartanu",
+      "part_index": 0,
+      "source_text_exact": "אַתָּה בְחַרְתָּֽנוּ מִכָּל־הָעַמִּים. אָהַֽבְתָּ אוֹתָֽנוּ. וְרָצִֽיתָ בָּֽנוּ. וְרוֹמַמְתָּֽנוּ מִכָּל־הַלְּשׁוֹנוֹת.",
+      "replacement_full_part": "אַתָּה בְחַרְתָּֽנוּ מִכָּל הָעַמִּים. אָהַֽבְתָּ אוֹתָֽנוּ וְרָצִֽיתָ בָּֽנוּ. וְרוֹמַמְתָּֽנוּ מִכָּל הַלְּשׁוֹנוֹת. וְקִדַּשְׁתָּֽנוּ בְּמִצְוֹתֶֽיךָ. וְקֵרַבְתָּֽנוּ מַלְכֵּֽנוּ לַעֲבוֹדָתֶֽךָ. וְשִׁמְךָ הַגָּדוֹל וְהַקָּדוֹשׁ עָלֵֽינוּ קָרָֽאתָ:",
+      "reason": "The page prints מכל העמים and מכל הלשונות with a word space, not a maqaf. There is no period after אותנו: line 1 reads אוֹתָנוּ וְרָצִיתָ בָּנוּ. with a single period at the end. This looks like maqaf and punctuation carried over from another printing.",
+      "confidence": "high (maqaf); high (period)",
+      "image_evidence": "band_1 lines 1–2: clear spaces between מכל and the next word, with no maqaf stroke at the top line. Compare the clear maqafs in ותתן־לנו and את־יום on line 4. Line 1 has only two periods, after העמים and after בנו."
+    },
+    {
+      "key": "vatiten_lanu",
+      "part_index": 1,
+      "source_text_exact": "הַשַּׁבָּת הַזֶּה לִקְדֻשָּׁה וְלִמְנוּחָה וְאֶת־יוֹם",
+      "replacement_full_part": "הַשַּׁבָּת הַזֶּה לִקְדֻשָּׁה וְלִמְנוּחָה וְאֶת יוֹם",
+      "reason": "In the small-type parenthetical, the page shows a space between ואת and יום, with no visible maqaf.",
+      "confidence": "medium (small type)",
+      "image_evidence": "band_1 last line / band_2 first line: 'וְאֶת יוֹם)' just before הכפרים, with a gap and no top-line stroke."
+    },
+    {
+      "key": "vatiten_lanu",
+      "part_index": 2,
+      "source_text_exact": "אֶת־כָּל־עֲוֹנֹתֵֽינוּ",
+      "replacement_full_part": "הַכִּפֻּרִים הַזֶּה לִמְחִילָה וְלִסְלִיחָה וּלְכַפָּרָה וְלִמְחָל־בּוֹ אֶת־כָּל־עֲוֹנוֹתֵֽינוּ",
+      "reason": "The page spells the word plene, עונותינו, with a holam-vav after the nun. The candidate has the defective spelling עֲוֹנֹתֵֽינוּ.",
+      "confidence": "medium-high",
+      "image_evidence": "band_2 line 2: the letter sequence ע-ו-נ-ו-ת-י-נ-ו appears before (בְּאַהֲבָה)."
+    },
+    {
+      "key": "yaaleh_veyavo",
+      "part_index": 0,
+      "source_text_exact": "לִפְלֵיטָה … זָכְרֵֽנוּ יְיָ אֱלֹהֵֽינוּ בּוֹ לְטוֹבָה. וּפָקְדֵֽנוּ בוֹ לִבְרָכָה. וְהוֹשִׁיעֵֽנוּ בוֹ לְחַיִּים. … וְהוֹשִׁיעֵֽנוּ כִּי אֵלֶֽיךָ עֵינֵֽינוּ כִּי אֵל",
+      "replacement_full_part": "אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ. יַעֲלֶה וְיָבֹא וְיַגִּֽיעַ וְיֵרָאֶה וְיֵרָצֶה וְיִשָּׁמַע וְיִפָּקֵד וְיִזָּכֵר זִכְרֹנֵֽנוּ וּפִקְדֹּנֵֽנוּ וְזִכְרוֹן אֲבוֹתֵֽינוּ. וְזִכְרוֹן מָשִׁיחַ בֶּן־דָּוִד עַבְדֶּֽךָ. וְזִכְרוֹן יְרוּשָׁלַֽיִם עִיר קָדְשֶֽׁךָ. וְזִכְרוֹן כָּל־עַמְּךָ בֵּית יִשְׂרָאֵל לְפָנֶֽיךָ. לִפְלֵטָה וּלְטוֹבָה וּלְחֵן וּלְחֶֽסֶד וּלְרַחֲמִים וּלְחַיִּים וּלְשָׁלוֹם בְּיוֹם הַכִּפֻּרִים הַזֶּה. זָכְרֵֽנוּ יְיָ אֱלֹהֵֽינוּ בּוֹ לְטוֹבָה וּפָקְדֵֽנוּ בוֹ לִבְרָכָה וְהוֹשִׁיעֵֽנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחָנֵּֽנוּ וְרַחֵם עָלֵֽינוּ וְהוֹשִׁיעֵֽנוּ. כִּי אֵלֶֽיךָ עֵינֵֽינוּ. כִּי אֵל מֶֽלֶךְ חַנּוּן וְרַחוּם אָֽתָּה:",
+      "reason": "(a) The page prints לפלטה without a yod. (b) There are no periods after לטובה or לברכה on the tightly set line 13. (c) There are periods after והושיענו and after עינינו on line 15, and the candidate leaves them out. (d) Jerusalem: the page appears to show a yod between the lamed and the final mem (ירושלים, plene). If so, this is not the two-vowels-under-lamed form, and the candidate's ַ͏ִ encoding with no yod would be wrong. This is the least certain item; see uncertainties. Note that the page does print וּלְחֵן with the shuruk vav, as the candidate has. The blind reading's לְחֵן is wrong.",
+      "confidence": "high for (a), (b), (c); medium-low for (d)",
+      "image_evidence": "band_2 line 8: ל-פ-ל-ט-ה, with no yod between lamed and tet. band_3 line 2: 'בּוֹ לְטוֹבָה וּפָקְדֵנוּ בוֹ לִבְרָכָה וְהוֹשִׁיעֵנוּ', with no dots between these words. band_3 line 4: 'וְהוֹשִׁיעֵנוּ. כִּי אֵלֶיךָ עֵינֵינוּ. כִּי אֵל', with periods clearly visible. band_2 line 6: the Jerusalem word, where a glyph between lamed and final mem seems to be present."
+    },
+    {
+      "key": "mechal",
+      "part_index": 6,
+      "source_text_exact": "לֹא אֶזְכֹּר:",
+      "replacement_full_part": "אָנֹכִי אָנֹכִי הוּא מֹחֶה פְשָׁעֶֽיךָ לְמַעֲנִי וְחַטֹּאתֶֽיךָ לֹא־אֶזְכֹּר:",
+      "reason": "The page prints a maqaf in לא־אזכר.",
+      "confidence": "high",
+      "image_evidence": "band_3 last line / band_4 line 1: 'וְחַטֹּאתֶיךָ לֹא־אֶזְכֹּר:', with a clear top-line stroke between א and א."
+    },
+    {
+      "key": "qaddeshenu",
+      "part_index": 0,
+      "source_text_exact": "רְצֵה בִמְנוּחָתֵֽנוּ:",
+      "replacement_full_part": "אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ רְצֵה בִמְנוּחָתֵֽנוּ",
+      "reason": "The parenthetical closes with ')' directly after במנוחתנו, with no colon. The colon belongs to תטהרו: before the parenthesis, and that colon is already in mechal part 10. Also see the uncertainty about whether the first word is printed with ק.",
+      "confidence": "high (colon)",
+      "image_evidence": "band_4 line 5: 'תִּטְהָרוּ: (אֱלֹ…ינוּ וֵאלֹהֵי אֲבוֹתֵינוּ רְצֵה בִמְנוּחָתֵנוּ) קַדְּשֵׁנוּ'."
+    },
+    {
+      "key": "qaddeshenu",
+      "part_index": 1,
+      "source_text_exact": "קַדְּשֵֽׁנוּ בְּמִצְוֹתֶֽיךָ. וְתֵן חֶלְקֵֽנוּ בְּתוֹרָתֶֽךָ שַׂבְּעֵֽנוּ",
+      "replacement_full_part": "קַדְּשֵֽׁנוּ בְּמִצְוֹתֶֽיךָ וְתֵן חֶלְקֵֽנוּ בְּתוֹרָתֶֽךָ. שַׂבְּעֵֽנוּ מִטּוּבֶֽךָ וְשַׂמְּחֵֽנוּ בִּישׁוּעָתֶֽךָ.",
+      "reason": "The period is in the wrong place. The page has no period after במצותיך and has one after בתורתך.",
+      "confidence": "high",
+      "image_evidence": "band_4 line 6: 'בְּמִצְוֹתֶיךָ וְתֵן חֶלְקֵנוּ בְּתוֹרָתֶךָ. שַׂבְּעֵנוּ', with the dot after בתורתך only."
+    }
+  ],
+  "source_rubrics_exact": [],
+  "source_rubrics_note": "No rubric, instruction line, German label in Hebrew script, or translation appears on this scan. The only non-liturgical text is the running head and the page number 46 at both corners. The Shabbat parentheticals are in smaller type and are recorded as conditional parts.",
+  "uncertainties": [
+    "The parenthesis marks are not encoded. Candidate parts with condition holiday-aggregate/shabbat (vatiten_lanu 1 and 3, mechal 1, qaddeshenu 0 and 2) drop the printed '(' and ')'. mechal 3 keeps them. If the convention requires printed parentheses in the text, these parts need them, and qaddeshenu 2 should get only an opening '(' because it closes on the next scan. I have not entered this as a correction because it is a convention question.",
+    "Small-type divine name: in the qaddeshenu 0 parenthetical (band_4 line 5) and in the qaddeshenu 2 parenthetical after יְיָ (band_4 last line), the letter after אֱלֹ may be ק (אֱלֹקֵינוּ) rather than ה. At band resolution its left leg seems to extend below the baseline. The blind reader flagged the same thing (U4). I can't settle it, so I have not corrected it.",
+    "In the qaddeshenu 0 parenthetical, the mark under the vav of ואלהי looks like a single stroke, which would be patah (וַאלֹהֵי), not tsere. In small type it may be a smeared tsere. Unresolved.",
+    "Jerusalem (yaaleh_veyavo): it is unclear whether a yod is printed between lamed and mem. If there is no yod, the candidate's patah+meteg+CGJ+hiriq encoding has to be checked against whether a meteg is actually printed under the lamed. I could not see one clearly.",
+    "vatiten_lanu 2 (וְקֵרַבְתָּֽנוּ, attah_vechartanu): at the end of line 2 the vav of נוּ is distorted into a colon-like shape. I read it as a damaged וּ, not a different word. The blind reader recorded it as נ followed by a colon.",
+    "Rafe vs dagesh, not verifiable: בְחַרְתָּֽנוּ (a dot inside the bet is possible); פְשָׁעֶֽיךָ in mechal 6 (the pe may carry a dagesh); בִמְנוּחָתֵֽנוּ. I have not changed them, but a higher-resolution check is needed.",
+    "Metegs: the printing uses visible meteg strokes, for example in אוֹתָֽנוּ, בָּֽנוּ and אָֽתָּה. I could not confirm or rule out every candidate meteg, especially in מָשִׁיחַ (where one may be printed), the tight line 13, and all small-type parentheticals.",
+    "וְאֶת in vatiten_lanu 1: the vowel under the aleph may be segol or tsere at that size."
+  ],
+  "potential_omissions": [
+    "No body text is missing from the candidate. All 24 lines are mapped.",
+    "Only the running head 'תְּפִלַּת שַׁחֲרִית לְיוֹם כִּפּוּר' and the page number 46 are absent, which I assume is out of scope.",
+    "qaddeshenu 2 continues on the next scan, after קָדְשֶֽׁךָ. Its open parenthesis has to be carried over in the next batch."
+  ],
+  "accepted": false
+}
+```

@@ -1,0 +1,152 @@
+```json
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "image": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s430.png",
+      "issue": "Possible bidi parenthesis mirroring in the English-with-Hebrew rubric before the Selichot. This needs a tight crop or a DOM/copy-text check before anyone changes code.",
+      "evidence": "At native 390px, the brown rubric just above the Yiddish line 'אין מאנכען געמיינדען…' looks like '(Here follow the (סליחות', with an opening-style parenthesis on each side and no visible closing parenthesis. That fits a closing ')' being kept inside an RTL-isolated Hebrew span and mirrored. The comparable desktop rubric at s697/s700 ('The following is inserted in the קדיש דרבנן (after study of the Torah):') shows correct parenthesis direction. I cannot enlarge the image beyond native size, so this reading is not certain. I am reporting it as a blocker only so it gets checked."
+    }
+  ],
+  "image_observations": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s686.png",
+      "observed_content": "Desktop 1280. Shema (note marker 175, then 176, 177 on the paragraphs), the brown rubric 'יש לצרף אלהיכם לאמת.', אמת ואמונה, מלכותך ראו בניך, ונאמר כי פדה, השכיבנו, ברוך יי לעולם אמן ואמן, יראו עינינו, the rubric 'הש״ץ אומר חצי קדיש. ↓', a separator rule, אדני שפתי, then the Amidah blessings from Avot through רפאנו and the start of ברך עלינו at the bottom edge. Gutter arrows ↗ on the left at page changes.",
+      "assessment": "RTL paragraphs are right-aligned and the toolbar does not overlap anything. Maqaf joins such as על־לבבך, בכל־לבבך and את־כל־מצות show no stray spaces. The line clipped at the bottom is ordinary viewport cut-off. No defect seen."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s687.png",
+      "observed_content": "Scrolled view from אמת ואמונה through the Amidah. Includes ברוך יי לעולם, יראו עינינו, the Chatzi Kaddish rubric, אדני שפתי, Avot, Gevurot, Kedushat Hashem, אתה חונן with the bracketed [בָּהֶם], then השיבנו through שמע קולנו and the start of רצה.",
+      "assessment": "Paragraph order is continuous. The bracket in אתה חונן is kept, and maqaf compounds (מחל־לנו, כל־מכותינו, את־צמח) are joined. No overflow. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s688.png",
+      "observed_content": "From ברוך יי לעולם through the rest of the weekday Amidah: Avot through שים שלום/שלום רב (מודים, ועל כלם, וכל החיים), with the start of אלהי נצור at the bottom.",
+      "assessment": "Each blessing is its own paragraph with its closing ברוך line, and gutter arrows sit in the left margin clear of the text. No defect seen."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s689.png",
+      "observed_content": "Chatzi Kaddish rubric and Amidah through אלהי נצור and יהי רצון. After that, a blue left-aligned line of named navigation links 'קדיש שלם, עלינו, קדיש יתום.', the English brown rubric 'At the close of the Sabbath the following is said before עלינו: ↓', and the start of ויתן לך.",
+      "assessment": "The closing navigation uses named labels for Full Kaddish, Aleinu and Mourner's Kaddish, not bare page numbers. The English rubric is LTR with the Hebrew link label inline. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s690.png",
+      "observed_content": "From אתה חונן through the end of the Amidah, the קדיש שלם/עלינו/קדיש יתום link line, the Motzaei Shabbat English rubric, then ויתן לך paragraphs (ברוך אתה בעיר…, ישראל נושע…) cut off at the bottom.",
+      "assessment": "The conditional rubric comes directly before its governed passage. Maqaf continuations at line ends (e.g. 'ויתן־לך את־' and 'עד־') stay attached to the following line without a space. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s691.png",
+      "observed_content": "Continues: the ויתן לך paragraphs, בורא ניב שפתים, a separator, then שיר המעלות אשרי כל ירא with note marker 178, עלינו, על כן נקוה, and the start of the brown Hebrew Havdalah rule 'במוצאי י״כ מבדילים על הכוס…'.",
+      "assessment": "Note 178 attaches to the Psalm 128 opening and Aleinu follows in order. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s692.png",
+      "observed_content": "The rest of the Amidah, the link line, the Motzaei Shabbat block, Psalm 128 (note 178), Aleinu, על כן, the brown Hebrew Havdalah rule, and the start of the English paragraph 'At the end of the Day of Atonement Havdalah is recited over wine…'.",
+      "assessment": "The English paragraph belonging to the Hebrew witness is LTR and justified, so the direction is correct. The bottom clip is viewport cut-off. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s693.png",
+      "observed_content": "The full English Havdalah/Sukkah/New Moon paragraph ending 'At the termination of the Day of Atonement the blessing on the New Moon is recited.', then the centered heading 'בִּרְכַּת הַלְּבָנָה.' and the start of הללויה הללו את־יהוה.",
+      "assessment": "The heading is centered with space above it, and the English paragraph is complete with nothing missing. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s694.png",
+      "observed_content": "The Motzaei Shabbat block, Psalm 128, Aleinu, the Havdalah rules (Hebrew and English), the Kiddush Levanah heading, הללויה, כי אראה, ברוך … אשר במאמרו, the brown 'ג״פ' and ברוך יוצרך.",
+      "assessment": "Lunar blessing material is Hebrew only, with no invented English counterpart. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s695.png",
+      "observed_content": "Kiddush Levanah continued: ג״פ cues, 'ורוקד כנגד הלבנה ואומר ג״פ. (ויזהר שלא יכרע…)', כשם שאני רוקד, תפל עליהם, דוד מלך ישראל, 'ושואל לחברו ג״פ' / שלום עליכם / 'וחברו משיב ג״פ' / עליכם שלום.",
+      "assessment": "Each role/repeat cue sits on its own line directly before the words it governs, in source order. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s697.png",
+      "observed_content": "End of Kiddush Levanah (סמן טוב, קול דודי, תנא דבי רבי ישמעאל, מי זאת, ויהי רצון). Then Psalm 121 with note 179, Psalm 150 with note 180, the rubric 'ויש שכתבו שנכון ג״כ לומר מזמור ס״ז…', the heading 'קדיש.', ועתה יגדל־נא, יתגדל, the English 'The following is inserted in the קדיש דרבנן (after study of the Torah):', על ישראל, the blue self-reprise link 'יהא שלמא רבא וכו׳.', יהא שלמא, the heading 'סֵדֶר הַזְכָּרַת נְשָׁמוֹת.', and the memorial texts.",
+      "assessment": "Notes 179 and 180 are in order. The English instruction is LTR with the Hebrew label isolated correctly, and its parenthesis direction is correct. Bracketed variants [ולכון] and [וארעא] are kept. Full Kaddish structure is in place with the study insertion before Yehe Shelama. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s698.png",
+      "observed_content": "From the end of Psalm 150 through the Kaddish heading, the study insertion and the יהא שלמא רבא וכו׳ link, then the memorial headings: בעבור נשמת האב, האם, אב ואם הזקנים, 'המומתים על קידוש הש״י', יי מה אדם, 'החזן אומר מכתם (תהלים טז)…', and אב הרחמים ending 'על כן ירים ראש:'.",
+      "assessment": "Memorial paragraphs are complete and the gutter arrows are placed clear of the text. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s700.png",
+      "observed_content": "Kaddish insertion rubric, the יהא שלמא רבא וכו׳ link, the full memorial section through אב הרחמים, then the back matter: 'Prayerbook for the Day of Atonement', the build line 'opensiddur-processor 0.10.0.dev0', and Contributors (Markup editor: Codex; Transcriptionist: Codex).",
+      "assessment": "The memorial text ends cleanly before the back matter, with no overlap. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-1280-s702.png",
+      "observed_content": "The heading סדר הזכרת נשמות at the top below the toolbar, all memorial paragraphs, then Contributors, Licences (Creative Commons Zero link), and Sources (Heidenheim and Marmorstein, Prayerbook for the Day of Atonement, Basle, Victor Goldschmidt, 1965, internet_archive id cut off at the right/bottom).",
+      "assessment": "The heading sits fully below the toolbar. The Sources line is cut by the viewport bottom, not lost. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-moon-heading-landing.png",
+      "observed_content": "Mobile 390 Contents landing. The heading 'בִּרְכַּת הַלְּבָנָה.' is right at the top, just below the Contents/Settings toolbar rule. It is followed by הללויה, כי אראה, ברוך אתה …, the ג״פ cues, ורוקד כנגד הלבנה, כשם שאני רוקד, תפל עליהם, דוד מלך, the שלום עליכם exchange, סמן טוב, קול דודי, תנא, מי זאת, ויהי רצון.",
+      "assessment": "The heading is fully visible below the toolbar and not clipped. Text wraps inside the 390 width with no horizontal overflow. Maqaf wrap 'כל־' / 'אויבי' at a line end has no inserted space. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s272.png",
+      "observed_content": "The ועל חטאים list (חטאת, קרבן עולה ויורד…). Yiddish Frankfurt rubrics 'אין פפד״מ אונד מעהרערן געמיינדען…' (two of them), the second with a ↓ arrow. Note 78 after 'כרת וערירי'. The blue named reprise 'ועל כלם וכו׳.', a separator, ועל כלם אלוה סליחות. Then ועל מצות עשה, ואתה רחום, ודוד עבדך, the rubric 'החזן לבדך אין אומרים בפפד״מ.', and the bracketed role '[ חו״ק ↓ ]' with לבדך נקראת, note 79 on אלהינו ואלהי אבותינו, and ח׳ / ק׳ role cues.",
+      "assessment": "The repeat cue is a named label, not a bare number. Role labels sit with their responses. Maqaf joins (סלח־לנו, מחל־לנו, כפר־לנו, יש־בה) have no artificial spaces. There may be a small gap between note 78 and the colon, which may be documentary spacing; not counted as a defect. Otherwise no defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s280.png",
+      "observed_content": "Responsive ח׳/ק׳ lines (יום ידרשוך, היום מכל חטאתינו, כתוב בתורתך, היום לשעתנו), 'קו״ח בעבור כבוד שמך', 'חזן' note 84 on אהללך בקול רם, קהל מי אל כמוך. Then the Yiddish Shabbat condition 'אם שבת ווירד דיעזעז ניכט געבעטעט…' and the alternating '[ חזן ↓ ]' / '[ קהל ↓ ]' מי אל כמוך litany.",
+      "assessment": "Role labels are attached and each response follows its call in order. The conditional caption comes before its scope. No overflow. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s288.png",
+      "observed_content": "Priestly blessing interpolations: key-word labels (יאר, יי, פניו, אליך, ויחנך, ישא, וישם, לך, שלום) each followed by its verse. Includes the blue citation link 'רבש״ע.', and the brown 'בשעה שהכהנים… רק יאמר זה:' with יהי רצון.",
+      "assessment": "Each word label precedes its verse in correct order, and maqaf forms (אל־יד, עד־עולם, את־שמי) are joined. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s296.png",
+      "observed_content": "The end of the Avinu Malkenu litany, 'סוגרים הארון.', ועתה יגדל־נא, 'חזן.', and Full Kaddish: יתגדל, יהא שמה רבא, then 'יתברך … לעלא ולעלא מן־כל־ברכתא ושירתא…'. After that, ק׳ קבל ברחמים, תתקבל (Titqabbal), ק׳ יהי שם, יהא שלמא, ק׳ עזרי, עשה שלום, and the start of the English 'Before the scroll of the Torah is taken out of the Ark, some congregations say the'.",
+      "assessment": "The required check passes: מן־כל־ברכתא shows as one maqaf-linked unit with no space, and Titqabbal is present. The English is justified LTR and cut off at the viewport bottom. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s304.png",
+      "observed_content": "Torah service: ונאמר לפני, אב הרחמים, English rubrics ('The Torah scroll is laid on the reading desk…', 'The congregation responds:', 'Before reading from the Torah…', 'Cong.', 'He then repeats this and continues:', 'Then the reading of the Torah begins…'). Hebrew blessings ברכו / ברוך יי המבורך / אשר בחר־בנו. Then the Hebrew rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…', Leviticus 16 (וידבר יהוה, ויאמר יהוה, בזאת יבא), and '[ (בשבת ב.) ↓ ]'.",
+      "assessment": "English instructions are LTR and Hebrew blocks RTL, interleaved in correct order. Text wraps inside 390px. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s312.png",
+      "observed_content": "Maftir (ומנחתם, עשרון, שעיר־עזים), the brown rubric 'מי שברך. ומגביהין וגוללין…', וזאת התורה, the pre-Haftarah blessing rubric and blessing, the heading 'הפטרה לשחרית של יום כפור.', then Isaiah 57–58 with notes 86 and 87 and the '(ניב)' variant.",
+      "assessment": "The heading sits within the column with clear space. Maqaf joins (סלו־סלו, פנו־דרך, ואת־דכא) have no artificial spaces. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s328.png",
+      "observed_content": "Musaf Chatzi Kaddish beginning 'חזן יתגדל…', יהא שמה רבא, 'יתברך … מן־כל־ברכתא ושירתא', אדני שפתי, Avot with זכרנו לחיים, Gevurot with מי כמוך אב הרחמים, and Kedushat Hashem with ובכן תן פחדך / ובכן תן כבוד / ובכן צדיקים, ותמלוך, קדוש אתה.",
+      "assessment": "מן־כל־ברכתא is again joined. Inserted High Holiday paragraphs are in order. No overflow. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s344.png",
+      "observed_content": "The ועל חטאים list with note 94 after 'כרת וערירי', the two Yiddish Frankfurt rubrics followed by a standalone ↓, the ועל חטאים שאנו חייבים list, the blue named reprise 'ועל כלם וכו׳.', a separator, ועל כלם, ועל חטאים…ארבע מיתות, על מצות עשה…, אלהי עד שלא נוצרתי, אלהי נצור, יהי רצון.",
+      "assessment": "The repeat cue keeps its printed words. Maqaf continuations at line ends ('כל־' / 'ישראל') are joined with no space. No defect."
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v10/qa/html/documentary_hebrew-390-s430.png",
+      "observed_content": "Selichot opening: כי תביאנו, note 128 on אלהינו ואלהי אבותינו, alphabetical ח׳/ק׳ responsive lines (אפל אלמנה … בקול שבטים), כבתוב על יד נביאך. Then the brown English/Hebrew rubric apparently reading '(Here follow the (סליחות', the Yiddish rubric 'אין מאנכען געמיינדען…', אל מלך יושב, the Thirteen Attributes (ויעבר, יהוה יהוה…), סלח־לנו, the rubric 'אין פיעלען געמיינדען ווערדען נור פאלגענדע סליחות געזאגט:', and איך אשא ראש.",
+      "assessment": "Role cues and order are correct. However, the parenthesis direction in the mixed-direction rubric appears wrong; see the blocker."
+    }
+  ],
+  "checks": [
+    "Read all 25 required paths: input_facts.json, scan_guide_frozen.md (all 1176 lines across two reads), 14 desktop 1280 PNGs and 10 mobile 390 PNGs, each at native size.",
+    "Maqaf reflow: מן־כל־ברכתא shows joined in s296 (the required source-296 Full Kaddish check) and in s328. Line-end maqaf continuations show no inserted space in s272, s280, s288, s304, s312, s344, s430, the moon landing shot, and the desktop shots I sampled.",
+    "Named navigation: the closing line 'קדיש שלם, עלינו, קדיש יתום.' (s689–s694), the self-reprise 'יהא שלמא רבא וכו׳.' (s697/s698/s700), and the reprises 'ועל כלם וכו׳.' (s272, s344) and 'רבש״ע.' (s288) all show printed wording, not bare page numbers. I could only check what is displayed; landing destinations were not visible in these shots.",
+    "Ordinary notes: 175–177 (Shema), 178 Psalm 128, 179 Psalm 121, 180 Psalm 150 appear in source order with the correct captions. 78/79, 84, 86/87, 94 and 128 are placed next to their words.",
+    "Direction: English instructions belonging to the Hebrew witness (Motzaei Shabbat, Havdalah, Kaddish d'Rabbanan, Torah service) are LTR with RTL Hebrew labels inline. The one apparent exception is in s430.",
+    "Hebrew-only material: Kiddush Levanah and the closing Kaddish show no invented English counterpart.",
+    "Headings below toolbar: in the moon heading landing and s702, the headings sit fully below the toolbar rule.",
+    "Mobile: none of the 390 shots shows horizontal overflow or text/gutter-arrow collisions."
+  ],
+  "limits": [
+    "This slice contains only documentary_hebrew HTML screenshots. No documentary_parallel or expanded-route images were assigned, so bilingual clause pairing (660/661, 664/665, 678/679), the 666 named repeat landing, the parallel popup notes 213–215, and the minyan/Saturday true/false/unset routing could not be checked visually here.",
+    "Contents landings: the only Contents landing assigned was the Hebrew-only moon heading. Bilingual heading pairs below the toolbar were not in this slice.",
+    "The documentary-print checks (repentence/has/Israel's, the doubled maqaf on source 689) are not visible in these images; I am not claiming them.",
+    "Images can only be viewed at native resolution. The s430 parenthesis reading, and the possible space between note 78 and its colon in s272, need enlarged crops or a DOM text check to confirm.",
+    "Partial lines at the top and bottom of each image are treated as viewport clipping, not lost words.",
+    "No PDF review and no whole-batch or full 703-page HTML acceptance is implied."
+  ]
+}
+```

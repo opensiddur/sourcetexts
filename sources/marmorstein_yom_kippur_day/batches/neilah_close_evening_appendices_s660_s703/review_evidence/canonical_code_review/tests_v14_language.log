@@ -1,0 +1,96 @@
+..                                                                [100%]
+=================================== FAILURES ===================================
+_ TestMultipleSourceReferences.test_hebrew_link_caption_inside_english_rubric_retains_direction (value=['he']) _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_continuation.TestMultipleSourceReferences testMethod=test_hebrew_link_caption_inside_english_rubric_retains_direction>
+
+    def test_hebrew_link_caption_inside_english_rubric_retains_direction(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            source_instruction,
+        )
+        from opensiddur.tests.exporter.test_reledmac_xslt import _transform
+    
+        instruction = {
+            "text": "Read שלום.",
+            "language": "en",
+            "witnesses": ["en"],
+            "references": [
+                {
+                    "text": "שלום",
+                    "target": "urn:x-opensiddur:text:prayer:synthetic",
+                    "language": "he",
+                }
+            ],
+        }
+        parent = etree.Element(T + "div")
+        source_instruction(parent, instruction, "en")
+        foreign = parent.find(".//" + T + "ref/" + T + "foreign")
+        self.assertEqual(
+            "he", foreign.get("{http://www.w3.org/XML/1998/namespace}lang")
+        )
+        self.assertEqual("שלום", "".join(foreign.itertext()))
+        self.assertEqual("Read שלום.", "".join(parent.itertext()))
+        tex = _transform(etree.tostring(parent, encoding="unicode"))
+        self.assertIn(r"\texthebrew", tex)
+        for value in ("bad", "", None, ["he"]):
+            instruction["references"][0]["language"] = value
+            with self.subTest(value=value), self.assertRaises(ValueError):
+>               source_instruction(etree.Element(T + "div"), instruction, "en")
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py:1685: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def source_instruction(parent, instruction, lang):
+        if lang not in instruction["witnesses"]:
+            return
+        note = element(parent, "note", type=instruction.get("type", "instruction"))
+        note.set(XML + "lang", instruction["language"])
+        if instruction.get("facs"):
+            note.set("facs", instruction["facs"])
+        if "references" in instruction:
+            if any(
+                key in instruction
+                for key in (
+                    "reference",
+                    "reference_occurrence",
+                    "page_navigation",
+                    "source_pages",
+                    "abbreviations",
+                    "numbers",
+                    "uncertain_characters",
+                    "language_spans",
+                )
+            ):
+                raise ValueError(
+                    "Multiple source references cannot overlap rubric interpretations"
+                )
+            references = instruction["references"]
+            if not isinstance(references, list) or not references:
+                raise ValueError(
+                    "Multiple source references require a nonempty ordered list"
+                )
+            remaining = instruction["text"]
+            selected = []
+            for reference in references:
+                if (
+                    not isinstance(reference, dict)
+                    or not {"text", "target"}
+                    <= set(reference)
+                    <= {"text", "target", "language"}
+                    or not isinstance(reference["text"], str)
+                    or not reference["text"]
+                    or not isinstance(reference["target"], str)
+                    or not reference["target"]
+                    or (
+                        "language" in reference
+>                       and reference["language"] not in {"he", "en"}
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                    )
+                    or remaining.count(reference["text"]) != 1
+                ):
+E               TypeError: unhashable type: 'list'
+
+opensiddur/importer/marmorstein_yom_kippur_day/continuation.py:330: TypeError
+=========================== short test summary info ============================
+SUBFAILED(value=['he']) opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py::TestMultipleSourceReferences::test_hebrew_link_caption_inside_english_rubric_retains_direction
+1 failed, 2 passed, 49 deselected, 6 subtests passed in 1.02s

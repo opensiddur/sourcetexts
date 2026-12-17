@@ -1,0 +1,53 @@
+```json
+{
+  "decision": "approve",
+  "summary": "The one remaining blocker, NESTED-BLOCK-INSIDE-ENCLOSED-INLINE, is fixed. In the current divine_name_contexts.py (aea1bd…), _validate_interval (lines 209-215) and wrap_interval (lines 226-232) check every child that is enclosed or starts inside the interval, using `any(node.tag in BLOCKS for node in child.iter())`. child.iter() includes the child itself and all its descendants, so a note, rdg, lem, j:option, p, l, ab or head at any depth inside an enclosed seg, hi or old divineName is now refused. mark_context_names (lines 285-292) validates every collected interval before it wraps anything, so a refusal leaves the tree unchanged. The requested regression, test_nested_block_in_enclosed_acrostic_refuses (test file lines 231-237), uses the exact example from my earlier report, expects ValueError('unrelated block') and asserts the bytes are unchanged. The fixes I verified in the previous closure are still in place in the current code. The hash-bound receipt, the Hebrew and English final acceptance reports and the King crossing adjudication all name the same code, data and test hashes as the manifest.",
+  "blockers": [],
+  "verified": [
+    "NESTED-BLOCK-INSIDE-ENCLOSED-INLINE is closed. The check now looks at all descendants of enclosed children, not only the direct children of the smallest container. The descent step (lines 205-208 and 222-225) only moves into a child that holds the whole interval. a and b come from block_view raw_positions, which leave out the text of nested blocks, so the interval can never sit entirely inside a nested block and the descent can never land there. Wrapping in reverse order adds no characters, so the earlier validation against the original tree still holds. Non-overlapping kept intervals cannot create new containers for each other.",
+    "Empty elements at the edge: an empty block element at exactly a or b is not treated as enclosed and stays outside the name. An empty block strictly inside (a < lo < b) raises. Empty milestones that are not blocks (lb, pb) strictly inside are moved into the name and keep their order. itertext equality is still asserted after each wrap.",
+    "Earlier fixes are still in place: preflight across all collected matches; refusal when the same interval has two types (lines 173-179); attribute-preservation refusal both in context_matches (lines 168-171) and in wrap_interval (lines 235-238); the joined_left/right word-join flags with a grapheme-base joined_letter that skips combining marks and CGJ; refusal of an extra trailing point (lines 131-134, now unit-tested in test_pointed_word_join_and_extra_point_are_excluded); outermost text/standOff scope with root fallback; skipping of declarations and metadata (tested for teiHeader, fs, fLib, fvLib, j:condition, j:declare, ref, title, bibl, num, idno, code); no nested names (an old name that is typeless or has the same type and no other attributes is stripped; crossing an old name raises); the general marker runs first, so contexts can only enlarge its marks; option, rdg and lem are separate contexts; the language gate is en* for English rows and excludes yi/lad for Hebrew rows.",
+    "Evidence is bound to the current hashes. final_code_test_receipt.json records divine_names.py d1adb0…, divine_name_contexts.py aea1bd…, divine_name_context_data.py 57b021… and test_divine_name_contexts.py c09fd8…, matching the manifest, and gives the command and its output: 721 passed, 522 subtests. context_hebrew_final_acceptance.json and context_english_final_acceptance.json both cite code aea1bd…, d1adb0… and data 57b021…. The English report records 614/614 positives and 145/145 negatives exact, all 645 files with body text and all document text unchanged, non-name markup unchanged and 0 nested names. Its hashes include english_royal_crossing_adjudication.json.",
+    "The King crossing adjudication is consistent with the mechanism. The decision moved from 'strong and mighty King' [428,450) to the core 'King' [446,450), because the full phrase crosses two seg elements and a page break. Refusing the crossing and narrowing the decision to a core inside one seg is the outcome the guidelines ask for (SCAN 629-631: 'reject a crossing … rather than silently discarding markup'). Both decision files are hash-bound, the earlier versions are kept, and no production edits were made. The English catalog row at data line 10 (bare 'King', with about 48 characters of exact context on each side) shows that King appears only as a bounded context row, not as a global regex.",
+    "The guidelines agree with the implementation. JLPTEI-3.md 804-864: prefixes outside, suffixes inside, circumlocution type for substitutes, no marks inside tei:num or tei:title, no part-word marks except the explicit yah of הללויה. SCAN 599-635: bounded-context catalog, exact vowels, no inference from bare King, Father or Redeemer, preserve attributes, reject crossings, and a zero checker result is not semantic acceptance.",
+    "Sampled catalog rows. Hebrew: מַלְכֵּֽנוּ and מֶֽלֶךְ מַלְכֵי הַמְּלָכִים with suffix inside; לְ|יוֹצֵר and לְ|עַתִּיק יוֹמִין with joined_left=True and the prefix outside; הַמֶּֽלֶךְ after הָאֵל; נוֹרָא. English: the King, Father, Master, Helper and 'our Glory' rows. All carry exact pointed context and nine-field join flags."
+  ],
+  "nonblocking_limitations": [
+    "Preflight protects only the context stage. mark_divine_names applies the general marks and normalize_marks before mark_context_names runs, so an exception there leaves a tree the general pass has already changed. --write and mark_divine_names_in_text are safe because the exception stops the write, but an importer that catches the exception and keeps using the tree would hold a partly marked tree. Document this, or run the context preflight on a copy first.",
+    "check() raises ValueError on catalog crossings or conflicts instead of reporting a finding. This fails loudly, which is acceptable, but it stops the whole checker run.",
+    "The before and after contexts are matched with endswith/startswith on folded text and are not word-bounded at their outer edge. Windows of about 48 characters make a false match unlikely. Future rows with short contexts would weaken this protection.",
+    "When a shorter candidate is enclosed by a longer one with a different type, the shorter is dropped silently. Only conflicts on the identical interval raise.",
+    "Idempotence for Hebrew rows with joined_right=True, given normalize_marks._part_of_word, is not covered by a unit test. The corpus-level probe reports a stable outcome, and none of the rows I sampled have joined_right=True.",
+    "Zero-class format characters other than CGJ, such as ZWJ and ZWNJ, are not specially handled.",
+    "Test-name and coverage nits: test_no_crossing_unrelated_inline_container actually tests an enclosed seg and expects 1 match, so its name is misleading. There is still no regression for a block nested inside an enclosed old j:divineName or hi. The same any-descendant code path covers that case.",
+    "Semantic items from the earlier sample (EN 'refuge' as a predicate metaphor; HE מַחְסִּי after יְהֹוָה, see data line 7114; HE אֲדוֹנִי with hiriq after יְיָ, provenance row 2; כרחום) belong to the separate semantic audit. I did not adjudicate them here.",
+    "The catalog is finite: 1283 exact positives (669 HE, 614 EN), 370 exclusions and 1138 deduplicated rules. Future batches need explicit independent semantic review and new context rows. A checker result of zero is not proof, because check() uses the same matcher. This code approval is not semantic completion of future material, and it is not PDF approval."
+  ],
+  "actual_model": "claude-opus-5-5",
+  "effort": "medium",
+  "files_read": [
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_claude_review_final/manifest.json (full)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_claude_review_closure/result.txt (full)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/final_code_test_receipt.json (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_contexts.py (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py (sampled: lines 1-60 EN, 7100-7159 HE)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md (lines 800-864)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md (lines 595-650)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/english_royal_crossing_adjudication.json (full)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_hebrew_final_acceptance.json (lines 1-40; file is 995 KB)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_english_final_acceptance.json (lines 1-64; file is 646 KB)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_provenance.json (lines 1-30)"
+  ],
+  "files_not_reread": "divine_names.py has the same hash (d1adb0…) as the version I read in full in the previous closure review, so I did not reread it.",
+  "manifest_hashes": {
+    "note": "Copied from the manifest. I had no shell, so I did not recompute them. They match final_code_test_receipt.json and the code and data hashes cited in both final acceptance reports.",
+    "schema/JLPTEI-3.md": "4ee6b5612180edcd0910e5048f6d3dfab3e76c11b4fd13b4987ae739781d9fe2",
+    "opensiddur/importer/util/divine_name_contexts.py": "aea1bd50bca63fac2af428e2de8b33b3f4c3b1455dfb556ae3c9ec73588d3813",
+    "opensiddur/importer/util/divine_name_context_data.py": "57b021de8dc2516348c388353b749c6e0d42d8e620b17bcfafb78ba74663000b",
+    "opensiddur/importer/util/divine_names.py": "d1adb0fd2df05d13efad9658276e5b3395c5b759dc869840cbab602314f69a7a",
+    "opensiddur/tests/importer/util/test_divine_name_contexts.py": "c09fd8923945d65b25792108df6c91af2ecb824671823087e0ce476598998151",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "eccb7de85ba3eb0bc7c5d22cbdca5335b14dd298b0a19e0d37816f6fd8a540f5"
+  }
+}
+```

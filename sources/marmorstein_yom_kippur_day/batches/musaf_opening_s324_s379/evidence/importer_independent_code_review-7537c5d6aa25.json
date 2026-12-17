@@ -1,0 +1,69 @@
+{
+  "status": "changes_requested",
+  "scope": "Independent read-only importer code review. Source, encoding recipe, generated base and exports are outside this decision.",
+  "reviewer": "GPT-6.2 Astra, medium",
+  "input_hashes": {
+    "build.py": "e6cbd1fea06c58fbb53ffd8a0f315f98441f57684ca15c0aa33327ee4e839244",
+    "manifest.json": "cf211d36eb1eaad5c68487fb47730071900416f0c69d367e911caeeb1b756420",
+    "musaf_opening.py": "90e78cb04d184bbc6b3040fab48669b4c880ae13040dd58472915fe916e5ea7e",
+    "shacharit_close.py": "cc0a38758078a95c438194f9e6f342a55f611612034762724537332f139d26b0",
+    "test_marmorstein_yom_kippur_day_musaf_opening.py": "cf542a5cfba4e0827d9448779f2262233c0cac95c66d8e7f64316f37da6d6c8c",
+    "test_result.txt": "86dda0064fff1549c79d3f5f3d711ad679e6da051ce343b7599a7be4783a0258",
+    "tracked_diff.patch": "b982663e7619f29ec157d0e39a8063e22b4bc7ad4a82e69dbbae4ac096a71e9a"
+  },
+  "dependency_hashes": {
+    "marmorstein_yom_kippur_day/continuation.py": "4c5045e2a3b35eb19b5d66a7bbc9b51087be0d504a0b439162427d0ce21634c2",
+    "marmorstein_yom_kippur_day/morning.py": "c8b8cc8029f332d6bf378e345d04473c6812f8aaec72eb720ea15c44efac5a67",
+    "marmorstein_yom_kippur_day/repetition_before_selichot.py": "d7d37fb1e3b6e489ce33ed875a5f97adda28a13aabced8f929e530f466041d6e",
+    "marmorstein_yom_kippur_eve/build.py": "9ffa64629adc5d8c1bb08bfa356ba1ab0c01038849c970c3dc809d884f09a68b",
+    "scan/authoring.py": "f35761eaf9ab5f4654244b05e84d6fba01124b505a3a2e25034c70b5c4124769"
+  },
+  "verification": {
+    "frozen_copies": "All four manifest-listed copies and their live counterparts matched their recorded SHA-256 before synthetic execution.",
+    "prior_suite": "Frozen report records 53 tests and 45 subtests passing. The new tests exercise two helpers, without standalone main or book entry-point isolation.",
+    "synthetic_checks": [
+      "Confirmed misplaced Musaf accepted by append_to_index.",
+      "Confirmed earlier structural filename collision is accepted by validate_batch_isolation.",
+      "Confirmed conditional Musaf after-junction is rendered inside the condition."
+    ],
+    "source_approval": "approved_recipe checks resolved bytes against both stored digests, literal recipe equality and approved_source_only before standalone rendering.",
+    "shared_default": "The default service URN remains the Shacharit URN. Existing independent equivalence report covers 204 affected production documents with no byte differences."
+  },
+  "findings": [
+    {
+      "id": "destination-ownership",
+      "priority": "P1",
+      "location": "musaf_opening.py:65–84; continuation.py:879–978,996; scan/authoring.py:359",
+      "problem": "A Musaf source unit can overwrite an existing accepted structural file. Earlier unit stems are reserved, but earlier structural service/index filenames are absent from that reservation, and validate_batch_isolation skips every on-disk file whose stem the new sources claim. In an isolated fixture the check accepted a new source with stem shacharit_close_torah_service even though that path held an existing document. The accepted close service has exactly that filename. A source stem equal to index or musaf_opening_service also produces duplicate destinations that write_documents writes successively. Check the final normalized destinations, including structural outputs, against prior ownership before any write.",
+      "required_regression": "Use a temporary project holding the actual structural filenames. An approved synthetic unit colliding with an earlier service, the index or the batch service must fail before writing either language. Rebuild a legitimate existing Musaf output twice and compare bytes."
+    },
+    {
+      "id": "incomplete-predecessor",
+      "priority": "P1",
+      "location": "musaf_opening.py:46–49,74–79",
+      "problem": "The index pointer used as proof of a completed Shacharit is installed by morning.py in the first morning installment, long before scans 262–323. A project ending at that installment (or missing morning.xml entirely) satisfies the current guard. The new test explicitly accepts an index-only fixture. Check the actual morning service for its expected final closing/Torah call and the target provider in each language.",
+      "required_regression": "Run standalone against an early morning index and against a completed index with one close provider missing. Both must fail without writes. Accept the real completed fixture."
+    },
+    {
+      "id": "stale-approval-full-build",
+      "priority": "P1",
+      "location": "build.py:168–195,273–281; musaf_opening.py:60",
+      "problem": "The supported book build rewrites both indexes from front matter and runs all earlier stages before validating the Musaf receipt. On an existing consolidated edition a stale or missing Musaf approval fails only after the original indexes including their Musaf link have been replaced by Shacharit-only indexes. The same late failure can happen during Musaf preflight/rendering. Standalone correctly checks the receipt before writing. Preflight pending Musaf input before the first book write or stage/commit the complete output.",
+      "required_regression": "Run the book entry point on an existing consolidated temporary edition with a stale Musaf digest. Verify both original indexes and the entire output tree are unchanged after the rejection."
+    },
+    {
+      "id": "wrong-existing-order",
+      "priority": "P2",
+      "location": "musaf_opening.py:39–49",
+      "problem": "The early return for one existing Musaf skips its predecessor check. A fixture containing Musaf then Shacharit was accepted unchanged, as is a lone Musaf. Check the order and external target on the idempotent path.",
+      "required_regression": "Reject reversed order, absent Shacharit, and a duplicate predecessor. Accept the correct adjacent sequence unchanged on rerun."
+    },
+    {
+      "id": "wrong-junction-scope",
+      "priority": "P1",
+      "location": "shacharit_close.py:448–474; continuation.py:563–568",
+      "problem": "Base rendering derives the opening conditional ID from the supplied service URN. Junction lookup still hardcodes daytime_close_and_torah_. In a synthetic Musaf conditional occurrence with an after-junction, the renderer produced conditional, div[p,note], endConditional. The note is hidden when the optional row is suppressed. A branch-adjacent instruction should follow endConditional. Before-junctions suffer the corresponding placement error.",
+      "required_regression": "Render Musaf before/after junction rubrics adjacent to conditional items and assert sibling order relative to the matched start/end marker in both languages; retain the same Shacharit positions."
+    }
+  ]
+}

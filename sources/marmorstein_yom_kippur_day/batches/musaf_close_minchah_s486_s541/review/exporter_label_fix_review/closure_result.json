@@ -1,0 +1,45 @@
+{
+  "decision": "approve",
+  "scope": "E1/E2 closure for isolated exporter change at f1817694e5a64b79bd47afbd12d0afa288af3e5e",
+  "actual_model": "GPT-6.2 Astra (per parent dispatch)",
+  "effort": "medium (per parent dispatch)",
+  "reviewed_code_sha256": {
+    "/home/efeins/.codex/worktrees/conditional-rubric-keep/master/opensiddur/exporter/compiler.py": "2bbda6f568717118436e0d0218083b82695c10f841473174551f18fd43e18eae",
+    "/home/efeins/.codex/worktrees/conditional-rubric-keep/master/opensiddur/tests/exporter/test_electronic_unavailable_text.py": "1949e1ba32a9e24f06f1132d9bd3620e7400892f7bf2927c6bef537f4336fd2d"
+  },
+  "verified": [
+    "The new guard retains empty-range ancestors when an inner remaining conditional opener has direct TEI note text, including inline descendants. For blank or marker-only ranges, existing pruning continues. No new markers or texts are inserted; previously decided/removed gates cannot reappear.",
+    "Independently reran the actual test file: 23 passed and 7 subtests. Its added real compiler regression keeps both nested pairs in electronic output, verifies outer=false governs the inner note in prepared HTML features, and verifies print outer=false suppresses it. Independent nested smoke probes for depths 1 through 3 with blank, whitespace-only and foreign-word labels all passed (9 scenarios), including exact opener counts and zero pairing errors. git diff --check passed.",
+    "TestLabelOnlyScopes is now defined before the unittest.main() guard. Exactly the same two tracked files comprise the change.",
+    "All twelve previously compared full-book artifact hashes remain identical to the prior review. Reapplying the revised cleanup directly to both profiles’ four fixed XML artifacts leaves their serializations byte-identical with no pairing problems. The original review checked n503 literal order and each complete scan-link URL sequence."
+  ],
+  "regression_logs": {
+    "/tmp/yk-day/musaf_close_s486_next/exporter_label_fix_tests3.log": {
+      "sha256": "251f97ea37238a9adf973499b8fc5871c520e01b773e7ea22cbe1555d5bdfc9a",
+      "result": "23 passed, 7 subtests passed in 0.35s"
+    },
+    "/tmp/yk-day/musaf_close_s486_next/exporter_label_fix_regressions_private_db2.log": {
+      "sha256": "fc8d0d4284d37841f99da9a64dc0831255925a105081835967e959f12972751f",
+      "result": "307 passed, 67 subtests passed in 1.55s"
+    }
+  },
+  "prior_review_sha256": "bd00240195c186de8a9045f4a19027c014294523e2b573876dc00221cb97a992",
+  "artifact_hashes": {
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_hebrew/print.xml": "624b840b187d57b9a5b2389dab5046b1cedc7202be2e31bde9ce57e70b1c7dec",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_hebrew/print.xml": "e6accd1d8ee8e6e300088fde422eca1f0ca01abe718e4c903e9695262c064ff2",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_hebrew/electronic.xml": "cab5187ce878a76d9fd53331aea515e83844b7564d559ddbe57eb32aff29afe8",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_hebrew/electronic.xml": "b7dfd4228dea1e8fd2c42db7dcc50035769ad179310d070df7803c3a83144e47",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_hebrew/book.html": "52b963059c9ba2b53eb122866c436e545213cd1e3980f9b4a66220ccc926bbcc",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_hebrew/book.html": "69646d8caa522e01d97866f8affc8c44861d0079f167ec1daca6d5e3f8e8adf2",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_parallel/print.xml": "036a5b75815c2577609ebb3253318084e8d3a70736297d94cb4fad08955cc5d0",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_parallel/print.xml": "56afc1a113ff29db1647f273bbeaac37277bdea491fd956fe651fd3b1ea39a1c",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_parallel/electronic.xml": "aa3c0decab74b21f3989c45afbb3c387085d77d22855a606f6f76f437da2b369",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_parallel/electronic.xml": "35d5b489fa54c8ef263eb835958779c17ec74b79eeb7074d5722bb48f33810b7",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports/documentary_parallel/book.html": "f7438becfa4d492355059f48a9c6cedf86bfab3a846d304ae330727dd97dad3c",
+    "/tmp/yk-day/musaf_close_s486_next/presentation_layout_draft/exports_label_fix/documentary_parallel/book.html": "3971a56fd7954ebde7651b0e5448b525f84404c5c50f395723eb0cb3bb8f226a"
+  },
+  "findings": [],
+  "limitations": [
+    "Previously generated full-book exports used the original single-level guard. This follow-up checks their hashes and cleanup idempotence and independently tests the new nested behavior; it does not claim a fresh full-book build from revised code, PDF review or final source acceptance."
+  ]
+}

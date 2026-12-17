@@ -1,0 +1,52 @@
+{
+  "status": "changes_required",
+  "model": "GPT-6.2 Astra",
+  "reasoning_effort": "medium",
+  "scope": "Frozen V2 shared normalization and canonical projection code and changed tests only.",
+  "method": "SHA-256 verified all four baseline, candidate and isolated runtime files. Read the patch, both changed functions, inline text helper, nearby distinct-paragraph, private resolver, half-verse, and poetry controls, and supplied prior findings and independent reproductions. Executed synthetic isolated-runtime projection and root-tail checks.",
+  "manifest_sha256": "d9c98b278455d755ffea6be7c12288d974d71bc13edae9aa6577b7621cb9aed0",
+  "files": [
+    {
+      "path": "opensiddur/importer/scan/authoring.py",
+      "baseline_sha256": "1b89a23d8456ff91d96d19e6e4fab08f391c5189a726f99a3bc5a8319371f566",
+      "candidate_sha256": "5f3e57c2e27333987609add572690df8520de234ed1948d8fdb9097140bc1255"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "baseline_sha256": "ed1dc39fdd18688ab3db9f2523c359a416e8140d8d4fd7e0d3bce7617dea7207",
+      "candidate_sha256": "377f57052970e9c2ed6636c180fa0868d696bb5e41e24b250486bee057789462"
+    },
+    {
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "baseline_sha256": "51f6d4b1bc8a744e864a2019542997557271ae07679358d6ba1a55c5d7ad051e",
+      "candidate_sha256": "958720246521786a2fd8122cb51c90d136b8597b218dad251f15d8ed5dbecec1"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "baseline_sha256": "14e47f3de008950a2349ff1917f9912ec32cc1a6c65bcb628f1a7ff0e153c4ac",
+      "candidate_sha256": "095ff5e6cb43503733369ccb613d93aff382a3bf4aa96fb2e5515a673f9f17bb"
+    }
+  ],
+  "prior_findings": "The narrow F1 and F2 repros are closed. The walker joins newline-containing whitespace across fields. New resolver test uses a private ReferenceDatabase and checks extent. Existing half-verse and poetry controls use distinct source blocks. Some F3 combinations still lack permanent tests.",
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "line": 397,
+      "issue": "Maqaf and leading-page detection read note/metadata text as enclosing prayer words, disagreeing with the downstream walker. This can concatenate independent words and annotate a page in the wrong stream.",
+      "reproduction": "Executed same-p projections with each snippet in a separate quotation: [כל<note>annotation־</note>] + [<pb/>ארץ] drops the needed separator and sets break=no. [כל־<note>annotation</note>] + [<pb/>\\nארץ] leaves the true pb without break=no. [כל־] + [<note><pb/>annotation</note><pb/>ארץ] sets break=no on the note pb instead of the main pb.",
+      "requested_fix": "Use a common stream-aware traversal for the preceding word and the leading main-text pb, excluding note bodies and fs metadata and respecting reading boundaries. Add synthetic regression cases."
+    },
+    {
+      "id": "R2",
+      "severity": "low",
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 173,
+      "issue": "Appending root.tail directly drops escaping and loses the baseline final newline whenever root.tail is non-None.",
+      "reproduction": "With etree.Element(\"p\") and tail \"foo & bar\", baseline pretty serialization returns \"<p/>foo &amp; bar\\n\"; normalized_xml returns \"<p/>foo & bar\". With tail \"\\n\", baseline has two trailing LFs and V2 only one. Executed both.",
+      "requested_fix": "Reattach the saved tail on the reformatted tree and let lxml serialize it, then restore the serializer final newline. Cover non-None tails."
+    }
+  ],
+  "test_limitations": "Supplied tests.log reports 66 passed. I did not execute that suite. I ran synthetic examples only, without database or real source/export data. No code or production files changed."
+}

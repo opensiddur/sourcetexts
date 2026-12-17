@@ -1,0 +1,59 @@
+{
+  "status": "APPROVED_INDEPENDENT_SHARED_WRITER_WHITESPACE_EQUIVALENCE_REVIEW",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/manifest.json",
+    "sha256": "669fc1717524a2fb5c551e5ee8fbd86d6bc985b1d3b044b1b48a3c09c55c851d",
+    "scope": "Onlyauthoring.py+test_authoring.py, samealreadyreviewed4pathamendmentfamily; original6708baseline,currentV4R,finalV5hashesbound"
+  },
+  "reviewer": {
+    "actual_model": "claude-opus-5-5",
+    "effort": "medium",
+    "receipt": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/receipt.json",
+    "receipt_sha256": "4bc1eed7e8903cd7175b5663f8d426b4ac52d8842359aa9039408d585c7520fa",
+    "report": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/findings.json",
+    "report_sha256": "a528b66077bbf0d765355837380b6634cd8c567bd003224a1caee50af60e3119"
+  },
+  "tests": {
+    "path": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/tests.log",
+    "sha256": "5cd07d82c2d072a8528157552afb8bef04bbc429bbd50b04c99dac4651fd50ac",
+    "result": "74PASS executedonprivateRuntimeF13 withRpyprojectconfig; mixeddirectandactualwritebothdirections, safeindent/xml:space/NBSP/unknowncontrols"
+  },
+  "counterfactual": {
+    "path": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/actual_writer_counterfactual_v4.json",
+    "sha256": "9be807eb53db748b523380985f54cfc4b8b7ddc136a76117b59843ec6e81824b",
+    "result": "ExactoldV4_canonical monkeypatchactualwrite test =>28assertionfailures,0errors; currentV5 passes"
+  },
+  "actual_previous_noop_case": {
+    "path": "/tmp/yk-day/next_s660/shared_writer_equivalence_review_v5_r2/actual_noop_closure.json",
+    "sha256": "ed865a739ebdf7e530cdafd75d3df7b7051ca34a4b919992e3990e6921793c5b",
+    "result": "_same nowFalse actualoldnote78vsreviewednormalizedexpected; readonlynotproductionwrite"
+  },
+  "candidate_runtime_hashes_still_exact": true,
+  "production_R_changed_by_reviewer": false,
+  "blocking_findings": [],
+  "nonblocking_notes": [
+    {
+      "id": "N1",
+      "severity": "info",
+      "blocking": false,
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 716,
+      "issue": "The _canonical docstring says it ignores 'only known structural-container indentation'. It also strips whitespace in the TEI metadata containers (teiHeader, fileDesc, titleStmt, respStmt and the others). The public docstrings for refuse_changes and write_documents describe this correctly ('known TEI element-only containers'). Only this private docstring is narrower than what the code does.",
+      "proposed_minimal_fix": "Optional: 'ignoring only indentation in known TEI element-only (metadata and structural) containers'."
+    },
+    {
+      "id": "N2",
+      "severity": "info",
+      "blocking": false,
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "line": 824,
+      "issue": "The writer-level inline-space test only exercises overwrite=True. The overwrite=False path (refuse_changes) calls the same _same, which the direct mixed-content tests already cover in both directions. So this isn't a gap in protection. It's just that no test checks it through the whole writer.",
+      "proposed_minimal_fix": "None required."
+    }
+  ],
+  "limits": [
+    "DoesnotapproveactualwholebookXMLorPDFHTML; finalwrittenreplay+exportsseparate.",
+    "Unknown/mixedcontext indentation deliberatelypreserved; morewrites/refusals saferthansilentspace loss.",
+    "OriginalV5productionlogicapprovalwithT1fixturefindingretained; finalr2testcounterfactualclosesit."
+  ]
+}

@@ -1,0 +1,420 @@
+"""Review guards and range semantics for responsive daytime source witnesses."""
+
+import hashlib
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import MagicMock
+
+from lxml import etree
+
+from opensiddur.exporter.external_compiler import ExternalCompilerProcessor
+from opensiddur.exporter.linear import LinearData
+from opensiddur.exporter.refdb import find_end_of_mapping
+from opensiddur.importer.marmorstein_yom_kippur_day import BOOK, PROJECTS, ROOT_URN
+from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+    BATCH,
+    main,
+    source_witness,
+)
+
+T = "{http://www.tei-c.org/ns/1.0}"
+N = {"tei": T[1:-1]}
+
+
+class TestContinuationApproval(unittest.TestCase):
+    def test_matching_digest_cannot_authorize_changed_words_or_directions(self):
+        resolved = {"units": [], "order": [], "corrections": []}
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            batch = root / BOOK / BATCH
+            batch.mkdir(parents=True)
+            raw = json.dumps(resolved).encode()
+            digest = hashlib.sha256(raw).hexdigest()
+            (batch / "resolved.json").write_bytes(raw)
+            (batch / "source_approval.json").write_text(
+                json.dumps(
+                    {
+                        "status": "approved_source_only",
+                        "working_readings_sha256": digest,
+                    }
+                ),
+                encoding="utf-8",
+            )
+            for changed in resolved:
+                with self.subTest(changed=changed):
+                    recipe = {
+                        **resolved,
+                        "resolved_sha256": digest,
+                        changed: [{"text": "unreviewed"}],
+                    }
+                    (batch / "encoding_recipe.json").write_text(
+                        json.dumps(recipe), encoding="utf-8"
+                    )
+                    output = root / "project"
+                    with self.assertRaisesRegex(
+                        ValueError, "differs from the adjudicated source"
+                    ):
+                        main(
+                            [
+                                "--source-root",
+                                str(root),
+                                "--project-directory",
+                                str(output),
+                            ]
+                        )
+                    self.assertFalse(output.exists())
+
+
+class TestResponsiveSourceRanges(unittest.TestCase):
+    def test_recurring_response_and_reader_have_independent_complete_ranges(self):
+        urn = "urn:x-opensiddur:text:poem:synthetic_response"
+        unit = {
+            "stem": "synthetic_response",
+            "urn": urn,
+            "responsive": True,
+            "response_source": "urn:x-opensiddur:text:prayer:synthetic_refrain",
+            "title": {"he": "Example"},
+            "languages": {
+                "he": [
+                    {
+                        "corresp": urn + "/" + str(i),
+                        "response_corresp": ROOT_URN
+                        + "/shacharit/responsive_occurrences/synthetic_response/response_"
+                        + str(i),
+                        "responsive_parts": {"reader": word, "congregation": "תגובה."},
+                        "fragments": [
+                            {
+                                "scan": "s" + str(20 + i),
+                                "printed_page": "1",
+                                "text": word + " תגובה.",
+                            }
+                        ],
+                    }
+                    for i, word in enumerate(("ראשון.", "שני."), 1)
+                ]
+            },
+        }
+        source = source_witness(unit, "he")
+        contexts = [
+            ROOT_URN
+            + "/shacharit/responsive_occurrences/synthetic_response/response_"
+            + str(i)
+            for i in (1, 2)
+        ]
+        mappings = [
+            (urn + "/1", "ראשון."),
+            (contexts[0], "תגובה."),
+            (urn + "/2", "שני."),
+            (contexts[1], "תגובה."),
+        ]
+        self.assertFalse(source.xpath("//tei:text//tei:note", namespaces=N))
+        with tempfile.TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            directory = base / PROJECTS["he"]
+            directory.mkdir()
+            (directory / "poem.xml").write_bytes(
+                etree.tostring(source, encoding="UTF-8")
+            )
+            for identity, expected in mappings:
+                with self.subTest(identity=identity):
+                    (marker,) = source.xpath(
+                        "//tei:milestone[@corresp=$identity]",
+                        identity=identity,
+                        namespaces=N,
+                    )
+                    end, include_tail = find_end_of_mapping(marker)
+                    state = LinearData()
+                    state.xml_cache.base_path = base
+                    processor = ExternalCompilerProcessor(
+                        PROJECTS["he"],
+                        "poem.xml",
+                        source.getroottree().getpath(marker),
+                        end,
+                        include_tail_after_end=include_tail,
+                        linear_data=state,
+                        reference_database=MagicMock(),
+                    )
+                    result = processor.process()
+                    actual = " ".join(
+                        "".join(node.itertext()).strip() for node in result
+                    ).strip()
+                    self.assertEqual(expected, actual)
+        self.assertEqual(2, len(set(source.xpath("//tei:pb/@facs", namespaces=N))))
+        self.assertEqual(2, len(set(contexts)))
+
+
+class TestContinuationService(unittest.TestCase):
+    def recipe(self):
+        urn = "urn:x-opensiddur:text:poem:example"
+        return {
+            "title": {"he": "Example", "en": "Example"},
+            "units": [
+                {"stem": "example", "urn": urn, "languages": {"he": [], "en": []}}
+            ],
+            "order": [
+                {
+                    "key": "example",
+                    "conditions": [
+                        {
+                            "type": "opensiddur:holiday-aggregate",
+                            "features": {"shabbat": True},
+                        }
+                    ],
+                    "marked": True,
+                    "poetry_wrapper": ["he"],
+                    "continuous_prose": ["en"],
+                    "instructions": [
+                        {
+                            "witnesses": ["he"],
+                            "language": "he",
+                            "text": "הוראה",
+                            "before_target": urn + "/intro",
+                        }
+                    ],
+                    "ranges": [
+                        {"target": urn + "/intro", "witnesses": ["he", "en"]},
+                        {"target": urn + "/mercy", "witnesses": ["he"]},
+                        {
+                            "target": urn + "/light",
+                            "witnesses": ["he", "en"],
+                            "parts": [
+                                {
+                                    "target": urn + "/call",
+                                    "role": "urn:x-opensiddur:instruction:role/reader",
+                                },
+                                {
+                                    "target": urn + "/response",
+                                    "role": "urn:x-opensiddur:instruction:role/congregation",
+                                },
+                            ],
+                            "instructions_after": [
+                                {"witnesses": ["he"], "language": "he", "text": "סיום"}
+                            ],
+                        },
+                    ],
+                    "instructions_after": [
+                        {"witnesses": ["en"], "language": "en", "text": "After"}
+                    ],
+                }
+            ],
+        }
+
+    def test_partial_translation_and_role_ranges_keep_scoped_directions(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+        from opensiddur.importer.util.validation import validate
+
+        ns = {**N, "j": "http://jewishliturgy.org/ns/jlptei/2"}
+        for lang in ("he", "en"):
+            with self.subTest(lang=lang):
+                root = service_document(self.recipe(), lang)
+                targets = root.xpath("//j:transclude/@target", namespaces=ns)
+                self.assertEqual(4 if lang == "he" else 3, len(targets))
+                self.assertEqual(
+                    lang == "he", any("/mercy@" in target for target in targets)
+                )
+                (opener,) = root.xpath('//j:conditional[@type="marked"]', namespaces=ns)
+                (closer,) = root.xpath("//j:endConditional", namespaces=ns)
+                self.assertEqual(
+                    "#" + opener.get("{http://www.w3.org/XML/1998/namespace}id"),
+                    closer.get("target"),
+                )
+                self.assertEqual(
+                    2, len(root.xpath("//tei:seg[@ana]/j:transclude", namespaces=ns))
+                )
+                notes = root.xpath("//tei:text//tei:note/text()", namespaces=ns)
+                self.assertEqual(
+                    ["הוראה", "סיום"] if lang == "he" else ["After"], notes
+                )
+                ok, errors = validate(etree.tostring(root, encoding="unicode"))
+                self.assertTrue(ok, errors)
+
+    def test_an_untranslated_item_does_not_create_empty_line_or_paragraph(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+
+        recipe = self.recipe()
+        recipe["units"][0]["languages"].pop("en")
+        root = service_document(recipe, "en")
+        self.assertFalse(
+            root.xpath("//tei:text//tei:p|//tei:text//tei:lg", namespaces=N)
+        )
+        self.assertEqual(
+            ["After"], root.xpath("//tei:text//tei:note/text()", namespaces=N)
+        )
+
+    def test_unsafe_layout_and_missing_direction_destinations_fail_loudly(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+
+        for extra in ({"prose_range": True}, {"poetry_wrapper": ["en"]}):
+            with self.subTest(extra=extra):
+                recipe = self.recipe()
+                recipe["order"][0].update(extra)
+                with self.assertRaisesRegex(ValueError, "Conflicting"):
+                    service_document(recipe, "en")
+        recipe = self.recipe()
+        recipe["order"][0]["instructions"][0]["before_target"] = (
+            "urn:x-opensiddur:text:poem:example/absent"
+        )
+        with self.assertRaisesRegex(ValueError, "before_target"):
+            service_document(recipe, "he")
+
+    def test_groups_cannot_reorder_the_approved_sequence_or_drop_headings(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            service_document,
+        )
+
+        recipe = self.recipe()
+        recipe["order"] = [
+            {"key": "example", "group": name} for name in ("a", "b", "a")
+        ]
+        with self.assertRaisesRegex(ValueError, "contiguous"):
+            service_document(recipe, "he")
+        recipe["order"] = [
+            {"key": "example", "group": "a"},
+            {"key": "example", "group": "a", "heading": {"he": "Late"}},
+        ]
+        with self.assertRaisesRegex(ValueError, "first item"):
+            service_document(recipe, "he")
+
+
+class TestResponsiveTranslationGaps(unittest.TestCase):
+    def test_missing_middle_english_stanza_does_not_shift_response_identities(self):
+        urn = "urn:x-opensiddur:text:poem:example"
+        unit = {
+            "stem": "example",
+            "urn": urn,
+            "title": {"he": "Example", "en": "Example"},
+            "responsive": True,
+            "response_source": "urn:x-opensiddur:text:prayer:example_response",
+            "languages": {},
+        }
+        for lang, numbers in (("he", (1, 2, 3)), ("en", (1, 3))):
+            unit["languages"][lang] = [
+                {
+                    "corresp": urn + "/" + str(i),
+                    "response_corresp": ROOT_URN + "/response_" + str(i),
+                    "responsive_parts": {
+                        "reader": "call" + str(i),
+                        "congregation": "response",
+                    },
+                    "fragments": [
+                        {"scan": "s1", "text": "call" + str(i) + " response"}
+                    ],
+                }
+                for i in numbers
+            ]
+        for lang, expected in (("he", [1, 2, 3]), ("en", [1, 3])):
+            root = source_witness(unit, lang)
+            responses = root.xpath(
+                "//tei:milestone[starts-with(@corresp,$prefix)]/@corresp",
+                prefix=ROOT_URN + "/response_",
+                namespaces=N,
+            )
+            self.assertEqual(
+                [ROOT_URN + "/response_" + str(i) for i in expected], responses
+            )
+        unit["languages"]["en"][0]["fragments"][0]["text"] = "different approved words"
+        with self.assertRaisesRegex(ValueError, "reproduce the source"):
+            source_witness(unit, "en")
+
+    def test_printed_abbreviation_and_variant_note_keep_distinct_reading_layers(self):
+        from opensiddur.importer.util.validation import validate
+
+        urn = "urn:x-opensiddur:text:poem:example"
+        unit = {
+            "stem": "example",
+            "urn": urn,
+            "title": {"he": "Example"},
+            "responsive": True,
+            "response_source": "urn:x-opensiddur:text:prayer:example_response",
+            "citations": {"he": [{"target": urn + "/1", "text": "(נ״א אחר)"}]},
+            "languages": {
+                "he": [
+                    {
+                        "corresp": urn + "/1",
+                        "response_corresp": ROOT_URN + "/response_1",
+                        "responsive_parts": {"reader": "דבור", "congregation": "ר״ש"},
+                        "abbreviation": {"printed": "ר״ש", "expansion": "תגובה שלמה"},
+                        "fragments": [{"scan": "s1", "text": "דבור ר״ש"}],
+                    }
+                ]
+            },
+        }
+        root = source_witness(unit, "he")
+        self.assertEqual(["ר״ש"], root.xpath("//tei:abbr/text()", namespaces=N))
+        self.assertEqual(["תגובה שלמה"], root.xpath("//tei:expan/text()", namespaces=N))
+        self.assertFalse(root.xpath("//tei:text//tei:note", namespaces=N))
+        self.assertEqual(
+            ["נ״א אחר"], root.xpath("//tei:standOff//tei:seg/text()", namespaces=N)
+        )
+        ok, errors = validate(etree.tostring(root, encoding="unicode"))
+        self.assertTrue(ok, errors)
+
+
+class TestContinuationAppendAndApproval(unittest.TestCase):
+    def test_append_requires_exactly_one_shacharit_and_cannot_repeat(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.continuation import (
+            append_sequence,
+        )
+
+        for count in (0, 2):
+            root = etree.Element(T + "TEI")
+            for _i in range(count):
+                etree.SubElement(root, T + "div").set(
+                    "{http://www.w3.org/XML/1998/namespace}id", "morning_blessings"
+                )
+            with self.assertRaisesRegex(ValueError, "unique"):
+                append_sequence(root, "he")
+        root = etree.Element(T + "TEI")
+        etree.SubElement(root, T + "div").set(
+            "{http://www.w3.org/XML/1998/namespace}id", "morning_blessings"
+        )
+        once = append_sequence(root, "he")
+        with self.assertRaisesRegex(ValueError, "already appended"):
+            append_sequence(once, "he")
+        self.assertEqual(0, len(root.xpath('//*[local-name()="transclude"]')))
+
+    def test_each_stale_or_unapproved_source_case_leaves_output_untouched(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            batch = root / BOOK / BATCH
+            batch.mkdir(parents=True)
+            raw = b'{"units":[],"order":[],"corrections":[]}'
+            digest = hashlib.sha256(raw).hexdigest()
+            (batch / "resolved.json").write_bytes(raw)
+            for recipe_hash, approval_hash, status in (
+                ("bad", digest, "approved_source_only"),
+                (digest, "bad", "approved_source_only"),
+                (digest, digest, "pending"),
+            ):
+                with self.subTest(
+                    recipe_hash=recipe_hash, approval_hash=approval_hash, status=status
+                ):
+                    (batch / "encoding_recipe.json").write_text(
+                        json.dumps({"resolved_sha256": recipe_hash}), encoding="utf-8"
+                    )
+                    (batch / "source_approval.json").write_text(
+                        json.dumps(
+                            {"status": status, "working_readings_sha256": approval_hash}
+                        ),
+                        encoding="utf-8",
+                    )
+                    with self.assertRaisesRegex(
+                        ValueError, "approval is missing or stale"
+                    ):
+                        main(
+                            [
+                                "--source-root",
+                                str(root),
+                                "--project-directory",
+                                str(root / "output"),
+                            ]
+                        )
+                    self.assertFalse((root / "output").exists())

@@ -1,0 +1,140 @@
+I've reconciled scan 590, but questions remain open, so the status is `reconciled_with_questions`. The two readers disagree on about 30 words, and many of those can't be settled from these images.
+
+The main limits:
+- **No enlargement.** The five band images are crops at the same pixel scale as the full page. Separating tsere from segol, qubbutz from sheva or qamats, a dagesh, a mappiq, or a shin from a sin dot is often not possible. Each such mark is listed as an open question rather than guessed.
+- **Approximate coordinates.** All `source_xyxy` values are estimated from a full page of about 1414×2000 pixels, with padding for marks above and below the letters. Tight crops should be made from them generously.
+- **Block mapping.** I kept the primary reader's IDs `s590-b1`, `s590-b2` and `s590-b3`. I split one block out:
+  - The small-type `אֵל מֶלֶךְ יוֹשֵׁב וכו׳.` at the end of line 19 moves from `s590-b2` into its own cue block, `s590-b2a`. This matches the second reader's `s590_b5`.
+  - The two small inline labels, `חי זקול` and `קר״ח`, stay inside the physical lines of `s590-b2`. The second reader's separate blocks for them, `s590_b3` and `s590_b4`, are merged back in.
+  - The second reader's `s590_b6` (the verses) maps to `s590-b3`.
+
+```json
+{
+  "scan": 590,
+  "printed_page": "304",
+  "language": "he",
+  "blocks": [
+    {
+      "id": "s590-b1",
+      "kind": "running_head",
+      "language": "he",
+      "text": "304 סְלִיחוֹת לְמִנְחָה שֶׁל יוֹם כִּפּוּר 304",
+      "source_xyxy": [190, 100, 1235, 150],
+      "continuation_from_previous": false,
+      "continues_next": false,
+      "remarks": "Running head kept separate from the body. The page number 304 is printed at both outer corners; primary omitted the numerals. The holam on יוֹם is faint at source scale."
+    },
+    {
+      "id": "s590-b2",
+      "kind": "verse",
+      "language": "he",
+      "text": "וּנְתָחִים. צְרֵדֵי מְנָחוֹת כַּמָּה עֶשְׂרֹנֵי מֹחִים. צַדְקָנִיּוֹת\nקִנֵּיהֶם הֵמָּה עוֹלְלֵי טִפֻּחִים: קַיִץ לַמִּזְבֵּחַ הֵם בְּנֵי בֵי רַב.\nקָרְבַּן הָעָם לְכַפֵּר תַּלְמִיד עִם צוֹרַב. רַחַשׁ מֻרְבָּךְ זֶה\nמֵאָז לֹא נִקְרַב. רֵיחַ נִיחֹחַ מִנְחַת יְהוּדָה תֶּעֱרַב:\nשָׁרְתֵי כְּהֻנָּה כָּשְׁרוּ נָשִׁים כַּאֲנָשִׁים. שְׁחִיטָה זְרִיקָה\nוְקַבָּלָה מַקְרִיבִים וּמַגִּישִׁים. תִּקְרֶבֶת מִנְחָה טְהוֹרָה\nנַפְשׁוֹת הַקְּדוֹשִׁים. תְּנוּפַת חָזֶה וְשׁוֹק וּלְחָיֵי הָרָאשִׁים:\nדְּמָעוֹת מִפֶּה וּמִפֶּה נוֹבְעִים וּמְקַלְּחִים. וְשׁוֹחֲטִים\nוְנִשְׁחָטִים אֵלּוּ עַל אֵלּוּ גֹּנְחִים. דְּמֵי אָבוֹת וּבָנִים נוֹגְעִים\nוְטוֹפְחִים. בִּרְכַּת הַזֶּבַח שְׁמַע יִשְׂרָאֵל צוֹרְחִים: יִרְאֶה\nיֵרָאֶה פְּעֻלַּת בָּנוֹת בּוֹטְחוֹת. בְּחֹם הַיּוֹם עֲרֻמּוֹת\nלַשֶּׁמֶשׁ נִשְׁטָחוֹת. יָפָה בַּנָּשִׁים מְבֻקָּעוֹת כֶּרֶס וּמְפֻלָּחוֹת.\nמִבֵּין רַגְלֶיהָ שִׁלְיָה וָלָד מַפְרִיחוֹת: שָׁמוֹעַ הֲנִשְׁמַע אוֹ\nאִם נִרְאָה. לְהַאֲמִין מִי יַאֲמִין גְּדוֹלָה פְּלִיאָה. מוֹלִיכִים\nבְּנֵיהֶם לַטֶּבַח כַּלְחֻפָּה נָאָה. הַעַל אֵלֶּה תִתְאַפַּק רָם\nגָּאֹה גָּאָה: חי זקול קֶדֶם נִשְׁעַנְנוּ וַתַּעֲמֹד עֲקֵדַת הַר מֹר.\nקר״ח טְמוּנָה לְיֵשַׁע בְּכָל דֹּר וָדֹר לִשְׁמֹר. נִתּוֹסְפוּ אֵלֶּה\nוְכָאֵלֶּה עַד בִּלְתִּי לֵאמֹר. חַי זִכְוּוּךְ קַיָּם תִּשְׁמָר־לָנוּ\nוְצָרוֹתֵינוּ תִּגְמוֹר:",
+      "source_xyxy": [190, 180, 1235, 1630],
+      "continuation_from_previous": true,
+      "continues_next": false,
+      "remarks": "19 physical lines, kept as printed. The block continues a stanza from the previous page: line 1 opens mid-stanza with וּנְתָחִים. The small-type inline marks 'חי זקול' (line 16, before קֶדֶם) and 'קר״ח' (line 17, right edge before טְמוּנָה) are printed in reduced type. They are kept in place in their physical lines. The second reader's separate blocks s590_b3/s590_b4 are merged here. Split mapping: the trailing small-type cue on line 19, which primary had inside this block, moved to s590-b2a. Many vowel and dagesh readings in this block rest on native-scale inspection only and are listed in uncertainties."
+    },
+    {
+      "id": "s590-b2a",
+      "kind": "instruction_cue",
+      "language": "he",
+      "text": "אֵל מֶלֶךְ יוֹשֵׁב וכו׳.",
+      "source_xyxy": [575, 1570, 995, 1625],
+      "continuation_from_previous": false,
+      "continues_next": false,
+      "remarks": "Split from primary s590-b2 (end of physical line 19) because it is printed in smaller type as a cue. It equals the second reader's s590_b5. It shares physical line 19 with 'וְצָרוֹתֵינוּ תִּגְמוֹר:'."
+    },
+    {
+      "id": "s590-b3",
+      "kind": "quotation",
+      "language": "he",
+      "text": "טוֹב יְיָ לַכֹּל וְרַחֲמָיו עַל כָּל מַעֲשָׂיו: טוֹב יְיָ לְקֹוָו לְנֶפֶשׁ\nתִּדְרְשֶׁנּוּ: טוֹב וְיָחִיל וְדוּמָם לִתְשׁוּעַת יְיָ: טוֹב\nלַחֲסוֹת בַּיְיָ מִבְּטֹחַ בָּאָדָם: טוֹב לַחֲסוֹת בַּיְיָ מִבְּטֹחַ\nבִּנְדִיבִים: טוֹב וְיָשָׁר יְיָ עַל כֵּן יוֹרֶה חַטָּאִים בַּדָּרֶךְ:\nטוֹב יְיָ לְמָעוֹז בְּיוֹם צָרָה וְיֹדֵעַ חוֹסֵי בוֹ: כִּי הוּא יָדַע",
+      "source_xyxy": [190, 1645, 1235, 1995],
+      "continuation_from_previous": false,
+      "continues_next": true,
+      "remarks": "The first line is indented. The paragraph runs past the bottom of the page and ends at a page break with no hyphen. No citation is printed. This is the second reader's s590_b6. The Divine Name is printed as the double-yod abbreviation, with no holam added."
+    }
+  ],
+  "differences": [
+    {"primary_block_id": "s590-b1", "primary": "סְלִיחוֹת לְמִנְחָה שֶׁל יוֹם כִּפּוּר", "independent": "304 סְלִיחוֹת לְמִנְחָה שֶׁל יוֹם כִּפּוּר 304", "accepted": "304 סְלִיחוֹת לְמִנְחָה שֶׁל יוֹם כִּפּוּר 304", "source_evidence": "band1/source: the numeral 304 is printed at both the left and right corners of the head line", "confidence": "high"},
+    {"primary_block_id": "s590-b2", "primary": "צִמְדֵי", "independent": "צְרֵדֵי", "accepted": "צְרֵדֵי (provisional)", "source_evidence": "line 1: the second and third glyphs look like two narrow open-bottom letters (ר, ד), with no closed mem base visible. The vowel under צ is not resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "צִדְקָנִיּוֹת", "independent": "צַדְקָנִיּוֹת", "accepted": "צַדְקָנִיּוֹת", "source_evidence": "line 1 left end: a horizontal stroke (patah), not a single dot, under צ", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "קֵיץ", "independent": "קַיִץ", "accepted": "קַיִץ (provisional)", "source_evidence": "line 2: a mark under ק plus a dot under the yod are visible. The forms are not fully resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "לְמִזְבֵּחַ", "independent": "לַמִּזְבֵּחַ", "accepted": "לַמִּזְבֵּחַ (provisional)", "source_evidence": "line 2: a horizontal stroke under ל is visible. The dagesh in מ is not resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "בֵי", "independent": "בֵּי", "accepted": "בֵי (provisional)", "source_evidence": "line 2: no dagesh distinguishable in ב at native scale", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "צוֹרֵב", "independent": "צוֹרַב", "accepted": "צוֹרַב", "source_evidence": "line 3: a single horizontal stroke under ר", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "רֶחֶשׁ", "independent": "רַחַשׁ", "accepted": "רַחַשׁ", "source_evidence": "line 3: horizontal strokes under ר and ח, with no three-dot segol pattern", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "שָׁרְתֵי", "independent": "שָׂרְתֵי", "accepted": "שָׁרְתֵי (provisional)", "source_evidence": "line 5 right edge: the dot position on the shin/sin is not resolvable at native scale", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "כְהֻנָּה", "independent": "כְּהֻנָּה", "accepted": "כְּהֻנָּה (provisional)", "source_evidence": "line 5: a possible dot in כ; not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "וּזְרִיקָה", "independent": "זְרִיקָה", "accepted": "זְרִיקָה", "source_evidence": "line 5 left end: the word starts with ז. No vav precedes it.", "confidence": "high"},
+    {"primary_block_id": "s590-b2", "primary": "תִּקְרֹבֶת", "independent": "תִּקְרֶבֶת", "accepted": "תִּקְרֶבֶת (provisional)", "source_evidence": "line 6: no holam dot seen above ר/ב. The sublinear mark under ר is not resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "וָשׁוֹק", "independent": "וְשׁוֹק", "accepted": "וְשׁוֹק (provisional)", "source_evidence": "line 7: the mark under the vav looks like vertical dots rather than a T-shaped qamats", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "מִפֹּה וּמִפֹּה", "independent": "מִפֶּה וּמִפֶּה", "accepted": "מִפֶּה וּמִפֶּה", "source_evidence": "line 8: no holam above פ. A sublinear vowel is under פ in both words.", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "נֶאֱנָחִים", "independent": "גֹּנְחִים", "accepted": "גֹּנְחִים", "source_evidence": "line 9: a five-letter word ג-נ-ח-י-ם with no aleph. The dagesh in ג is not resolved.", "confidence": "high"},
+    {"primary_block_id": "s590-b2", "primary": "וּמְטֻפָחִים", "independent": "וְטוֹפְחִים", "accepted": "וְטוֹפְחִים", "source_evidence": "line 10 right edge: the letters are ו-ט-ו-פ-ח-י-ם, with no mem", "confidence": "high"},
+    {"primary_block_id": "s590-b2", "primary": "יִרְאָה (line 11 first word)", "independent": "יֵרָאֶה", "accepted": "יֵרָאֶה (provisional)", "source_evidence": "line 11: vowels under the first yod, ר and א are not fully resolved. A qamats-like mark under ר and a segol-like mark under א are visible.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "עֲרֻמוֹת", "independent": "עֲרֻמּוֹת", "accepted": "עֲרֻמּוֹת (provisional)", "source_evidence": "line 11: the dagesh in מ is not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "מְבֻקָּעוֹת כְּרֵס וּמְפֻלָּחוֹת", "independent": "מְבַקְּעוֹת כֶּרֶס וּמְפַלְּחוֹת", "accepted": "מְבֻקָּעוֹת כֶּרֶס וּמְפֻלָּחוֹת (provisional)", "source_evidence": "line 12: qamats-like marks under ק and ל. The forms under ב, פ, כ and ר are not resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "שָׁמֹעַ", "independent": "שָׁמוֹעַ", "accepted": "שָׁמוֹעַ", "source_evidence": "line 13: a holam-vav letter is printed between מ and ע", "confidence": "high"},
+    {"primary_block_id": "s590-b2", "primary": "לַטֶּבַח", "independent": "לָטֶבַח", "accepted": "לַטֶּבַח (provisional)", "source_evidence": "line 15: the vowel under ל and the dagesh in ט are not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "גָּאֹה גָּאָה:", "independent": "גֵּאֶה נָאָה:", "accepted": "גָּאֹה גָּאָה: (provisional)", "source_evidence": "line 16 right: the first letter of the second word (ג vs נ) and the vowels of the first word are not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "ח׳ זקול", "independent": "חי זקול", "accepted": "חי זקול (provisional)", "source_evidence": "line 16 small type: the mark after ח (yod vs geresh) is not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "וְהַעֲמֵד", "independent": "וַתַּעֲמֹד", "accepted": "וַתַּעֲמֹד", "source_evidence": "line 16: the second letter is ת (closed right foot), not ה. A dot above מ suggests holam. Vowels under ו/ת are not fully resolved.", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "קו״ח", "independent": "קר״ח", "accepted": "קר״ח (provisional)", "source_evidence": "line 17 right margin small type: the second letter (ו vs ר) is not resolved", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "דּוֹר", "independent": "דֹּר", "accepted": "דֹּר", "source_evidence": "line 17: a two-letter word ד-ר, the same width as the following וָדֹר. The dagesh is not resolved.", "confidence": "medium"},
+    {"primary_block_id": "s590-b2", "primary": "זְכוּתָךְ", "independent": "זִכְוּוּךְ", "accepted": "זִכְוּוּךְ (provisional)", "source_evidence": "line 18: no ת visible. The letter count and vowels are unresolved at native scale.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "קוּם", "independent": "קַיָּם", "accepted": "קַיָּם (provisional)", "source_evidence": "line 18: sublinear marks under both ק and the second letter. Yod vs vav is not resolved.", "confidence": "low"},
+    {"primary_block_id": "s590-b2", "primary": "תִגְמֹר: אֵל מֶלֶךְ יוֹשֵׁב וכו׳. (one block)", "independent": "תִּגְמוֹר: / separate cue block", "accepted": "תִּגְמוֹר: in s590-b2; cue moved to s590-b2a", "source_evidence": "line 19: a four-letter word ת-ג-מ-ו-ר with a vav; the dagesh in ת is not resolved. The cue is in smaller type.", "confidence": "medium"},
+    {"primary_block_id": "s590-b3", "primary": "בַּיְיָ (×2)", "independent": "בַּייָ (×2)", "accepted": "בַּיְיָ (provisional)", "source_evidence": "line 22: whether a sheva sits under the first yod is not resolved in either occurrence", "confidence": "low"}
+  ],
+  "uncertainties": [
+    {"id": "u1", "word": "צְרֵדֵי", "context": "וּנְתָחִים. ___ מְנָחוֹת", "question": "What are the consonants of the second and third letters, and what vowel (if any) is under צ?", "source_xyxy": [985, 175, 1095, 250], "reason": "native-scale glyph shapes only"},
+    {"id": "u2", "word": "עוֹלְלֵי", "context": "הֵמָּה ___ טִפֻּחִים", "question": "What vowel mark is under the first lamed?", "source_xyxy": [930, 255, 1040, 330], "reason": "small sublinear mark"},
+    {"id": "u3", "word": "טִפֻּחִים", "context": "עוֹלְלֵי ___: קַיִץ", "question": "What vowel is under פ, and is there a dagesh in פ?", "source_xyxy": [800, 255, 935, 330], "reason": "small sublinear mark"},
+    {"id": "u4", "word": "קַיִץ לַמִּזְבֵּחַ", "context": "טִפֻּחִים: ___ הֵם", "question": "What vowels are under ק, the yod and ל, and is there a dagesh in מ?", "source_xyxy": [550, 255, 795, 330], "reason": "vowel shapes unresolved"},
+    {"id": "u5", "word": "בֵי", "context": "בְּנֵי ___ רַב.", "question": "Is there a dagesh in ב?", "source_xyxy": [285, 255, 355, 330], "reason": "dot size below resolution"},
+    {"id": "u6", "word": "צוֹרַב / רַחַשׁ", "context": "עִם ___. ___ מֻרְבָּךְ", "question": "What vowels are under ר of the first word and under ר and ח of the second?", "source_xyxy": [440, 335, 660, 410], "reason": "patah/segol/tsere distinction at native scale"},
+    {"id": "u7", "word": "שָׁרְתֵי", "context": "___ כְּהֻנָּה כָּשְׁרוּ", "question": "Is the dot on the first letter at the right (shin) or the left (sin)?", "source_xyxy": [1110, 485, 1235, 565], "reason": "dot position unresolved"},
+    {"id": "u8", "word": "כְּהֻנָּה", "context": "שָׁרְתֵי ___ כָּשְׁרוּ", "question": "Is there a dagesh in כ?", "source_xyxy": [995, 485, 1110, 565], "reason": "dot size below resolution"},
+    {"id": "u9", "word": "תִּקְרֶבֶת", "context": "וּמַגִּישִׁים. ___ מִנְחָה", "question": "What vowel is on or under ר, and is any supralinear dot present?", "source_xyxy": [465, 565, 600, 640], "reason": "vowel unresolved"},
+    {"id": "u10", "word": "וְשׁוֹק", "context": "חָזֶה ___ וּלְחָיֵי", "question": "What vowel is under the initial vav?", "source_xyxy": [555, 640, 645, 720], "reason": "sheva/qamats unresolved"},
+    {"id": "u11", "word": "מִפֶּה וּמִפֶּה", "context": "דְּמָעוֹת ___ נוֹבְעִים", "question": "What vowel is under פ in each word?", "source_xyxy": [865, 720, 1070, 795], "reason": "vowel unresolved"},
+    {"id": "u12", "word": "גֹּנְחִים", "context": "אֵלּוּ ___. דְּמֵי", "question": "Is there a dagesh in ג?", "source_xyxy": [595, 795, 705, 875], "reason": "dot size below resolution"},
+    {"id": "u13", "word": "יֵרָאֶה", "context": "יִרְאֶה / ___ פְּעֻלַּת", "question": "What vowels are under the first yod, ר and א?", "source_xyxy": [1140, 950, 1235, 1025], "reason": "vowel shapes unresolved"},
+    {"id": "u14", "word": "עֲרֻמּוֹת", "context": "הַיּוֹם ___", "question": "Is there a dagesh in מ?", "source_xyxy": [190, 950, 295, 1025], "reason": "dot size below resolution"},
+    {"id": "u15", "word": "מְבֻקָּעוֹת כֶּרֶס וּמְפֻלָּחוֹת", "context": "בַּנָּשִׁים ___.", "question": "What vowels and dagesh marks are under or in ב, ק, כ, ר, פ and ל?", "source_xyxy": [190, 1025, 595, 1105], "reason": "multiple fine marks unresolved"},
+    {"id": "u16", "word": "רַגְלֶיהָ", "context": "מִבֵּין ___ שִׁלְיָה", "question": "Is a mappiq present in the final ה?", "source_xyxy": [975, 1105, 1105, 1180], "reason": "dot size below resolution"},
+    {"id": "u17", "word": "לַטֶּבַח כַּלְחֻפָּה", "context": "בְּנֵיהֶם ___ נָאָה", "question": "What vowels are under ל of the first word and כ of the second, and is there a dagesh in ט and in כ?", "source_xyxy": [855, 1255, 1105, 1335], "reason": "vowel and dagesh unresolved"},
+    {"id": "u18", "word": "גָּאֹה גָּאָה", "context": "רָם / ___: חי זקול", "question": "What is the first letter of the second word, and what vowels are on both words?", "source_xyxy": [1035, 1330, 1235, 1405], "reason": "letter and vowel shapes unresolved"},
+    {"id": "u19", "word": "חי זקול", "context": "גָּאֹה גָּאָה: ___ קֶדֶם", "question": "What exact letters are printed in this small-type mark, and is the mark after ח a letter or a geresh?", "source_xyxy": [875, 1335, 1020, 1375], "reason": "reduced type size"},
+    {"id": "u20", "word": "וַתַּעֲמֹד", "context": "נִשְׁעַנְנוּ ___ עֲקֵדַת", "question": "What vowels are under ו and ת, is there a dagesh in ת, and what vowel is on מ?", "source_xyxy": [515, 1330, 650, 1405], "reason": "fine marks unresolved"},
+    {"id": "u21", "word": "קר״ח", "context": "right edge of line 17 before טְמוּנָה", "question": "What is the second letter of this small-type mark?", "source_xyxy": [1185, 1415, 1240, 1460], "reason": "reduced type size"},
+    {"id": "u22", "word": "דֹּר", "context": "בְּכָל ___ וָדֹר", "question": "Is there a dagesh in ד?", "source_xyxy": [785, 1410, 845, 1480], "reason": "dot size below resolution"},
+    {"id": "u23", "word": "זִכְוּוּךְ", "context": "חַי ___ קַיָּם", "question": "How many letters does this word have, which letters are they, and what vowels are printed?", "source_xyxy": [570, 1485, 690, 1560], "reason": "letters and marks unresolved"},
+    {"id": "u24", "word": "קַיָּם", "context": "זִכְוּוּךְ ___ תִּשְׁמָר־לָנוּ", "question": "Is the second letter yod or vav, and what vowels are under ק and the second letter?", "source_xyxy": [475, 1485, 575, 1560], "reason": "letter and vowel unresolved"},
+    {"id": "u25", "word": "תִּגְמוֹר", "context": "וְצָרוֹתֵינוּ ___:", "question": "Is there a dagesh in the first ת?", "source_xyxy": [995, 1565, 1095, 1630], "reason": "dot size below resolution"},
+    {"id": "u26", "word": "וכו׳.", "context": "אֵל מֶלֶךְ יוֹשֵׁב ___", "question": "What punctuation follows וכו, and how many marks are there?", "source_xyxy": [575, 1570, 640, 1615], "reason": "reduced type size"},
+    {"id": "u27", "word": "לְקֹוָו", "context": "טוֹב יְיָ ___ לְנֶפֶשׁ", "question": "Where are the holam and qamats placed on the two vavs?", "source_xyxy": [295, 1645, 390, 1715], "reason": "supralinear/sublinear marks unresolved"},
+    {"id": "u28", "word": "בַּיְיָ", "context": "לַחֲסוֹת ___ מִבְּטֹחַ (two occurrences, line 22)", "question": "Is a sheva printed under the first yod in each occurrence?", "source_xyxy": [285, 1795, 1035, 1870], "reason": "small sublinear mark"},
+    {"id": "u29", "word": "יוֹם", "context": "running head שֶׁל ___ כִּפּוּר", "question": "Is a holam printed on the vav?", "source_xyxy": [560, 100, 620, 150], "reason": "faint mark"}
+  ],
+  "fine_marks_reviewed": {
+    "all_six_source_images_read": true,
+    "consonants": "Compared every word. Consonant differences resolved from the image: זְרִיקָה (no vav), גֹּנְחִים, וְטוֹפְחִים, שָׁמוֹעַ, וַתַּעֲמֹד, דֹּר, תִּגְמוֹר. Unresolved: צרדי, the second word of line 16, the small-type labels, זכווך, קים.",
+    "vowels": "Reviewed per word. Many tsere/segol/patah/qamats/qubbutz distinctions are unresolved at native scale; see u2–u20, u24, u27.",
+    "accents": "No cantillation is printed on this page.",
+    "dagesh_mappiq": "Dagesh in בי, כהנה, גנחים, ערמות, לטבח, כלחפה, דר and תגמור is unresolved. The mappiq in רגליה is unresolved.",
+    "meteg": "No meteg identified at native scale.",
+    "rafe": "No rafe identified.",
+    "punctuation": "Periods and sof-pasuq colons checked line by line. The maqaf in תִּשְׁמָר־לָנוּ is visible. The final punctuation of וכו׳ is unresolved.",
+    "omissions_repetitions": "No omitted or repeated lines. 19 body lines + 1 cue + 5 verse lines + running head. Bottom line ends with יָדַע and continues to the next page."
+  },
+  "source_limitations": [
+    "The band images are crops at the same pixel scale as source.jpg, not enlargements. Fine vowels and dagesh/mappiq/shin-sin dots cannot be resolved reliably.",
+    "Coordinates are approximate, estimated on a full page of about 1414×2000 pixels. They are padded to include supralinear and sublinear marks.",
+    "Small-type inline labels (lines 16–17) and the cue (line 19) are at reduced size and are especially hard to read.",
+    "No apparatus, footnote, margin note, citation, role caption, German rubric or English cue is printed on this page."
+  ],
+  "status": "reconciled_with_questions"
+}
+```

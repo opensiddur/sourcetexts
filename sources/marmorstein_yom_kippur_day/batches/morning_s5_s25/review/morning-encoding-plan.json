@@ -1,0 +1,181 @@
+{
+  "status": "independent_encoding_plan_review_only_not_XML_or_batch_acceptance",
+  "reviewer": "/root/daytime_morning_encoding_plan_review",
+  "actual_model": "Inherited collaboration model; exact model/effort not exposed by runtime",
+  "scope": {
+    "scans": [
+      5,
+      25
+    ],
+    "boundary": "Complete initial tallit, synagogue-entry, morning blessings, offerings, Mishnah and middot; scan26 opens Barukh Sheamar"
+  },
+  "inputs_sha256": {
+    "/tmp/yk-day/primary-morning/readings.json": "c90c55eb58014e2ae2826ef1718c4c0ff6e2aa6a274e0c3256b0488fa2991b75",
+    "/tmp/yk-day/morning-adjudication/resolved.json": "2327e6f27cefde83acc8d30c503647ac31112fadc1f704e549cf3d7c88d71641",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_rosh_hashanah_2/batches/morning_s25_s45/morning_units.json": "917aa07d0ab6d606a7bea4659197904fb513d58523a2c4801dc0e4759202837a",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_rosh_hashanah_2/batches/morning_s25_s45/shared_printings.json": "6e20cf636ddafdb3c27526a13c3adb05ba718790ff1c91ec5bd80d2ec2b0cb6a",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-sources/master/sources/marmorstein_rosh_hashanah_2/batches/morning_s25_s45/morning_order.json": "455cc3b756f579ad33a14af9a170f660594a9c25d0810275711139dc8670e568",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "6b23f3df694e8cdeaa0d394c3939f2e58a1abeded1e0b73a0b4866114aeeac35",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SIDDUR_URN_SCHEME.md": "b343b448438b1d6e7e6bdc8bdae82371a766d7b753ad107323c4d4db6ea784d9",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md": "701aae2fd7c82aa2d2f4b59eeb9fd71ca026e3f48696486c5b13dc642d40780e"
+  },
+  "images_inspected": [
+    {
+      "scan": 10,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s10.jpg",
+      "sha256": "940aef900cafee957529eba1d01d762020ef4eaf7b621f53d22eb9247b5df2cd",
+      "scope": "Full source image for order/conditions, not a new fine-mark approval"
+    },
+    {
+      "scan": 18,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s18.jpg",
+      "sha256": "cc82cd6e7101c77d0d25a10657ead826d05ed4ca6fe05b09fd722137e2bccab0",
+      "scope": "Full source image for order/conditions, not a new fine-mark approval"
+    },
+    {
+      "scan": 23,
+      "path": "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s23.jpg",
+      "sha256": "19ba81d985bb2e6d7ab2d8218c550ced05979659e0bded4c248fc4828f01390b",
+      "scope": "Full source image for order/conditions, not a new fine-mark approval"
+    }
+  ],
+  "conclusion": "The accepted RH2 structural interpretations are a useful encoding recipe, but a standalone daytime witness must be rebuilt from current resolved literal readings and its own bibliography/provenance. Do not mechanically rename the RH2 shared-printing XML or its condition declarations.",
+  "safe_reuse": [
+    "Use shared unit_document renderer with explicit projects, Archive identifier and volume-specific document_factory; no mutation of RH2 module globals.",
+    "Reuse the 55 literal-unit recipe boundaries, milestone semantics, partial-verse scopes, citations and source-only duplicate boundary after matching every target fragment. Replace only literal source readings from current resolved data, not semantic boundary metadata.",
+    "Use morning_order documentary_order and expanded_order as a reviewed order template only after remapping instructions from current target documentary_instructions. Preserve local source order and both source-supported German-rite placement rules.",
+    "Keep all canonical prayer/poem/Bible identities from the registry and accepted recipe. Normalize file/URN spellings with naming helpers only; never normalize prayer words. Current raw primary stem/URN spelling can predate accepted canonical renames."
+  ],
+  "required_changes": [
+    {
+      "priority": 1,
+      "topic": "Volume ownership",
+      "action": "Set each header to prayerbook_for_the_day_of_atonement-*; source record68922 and Archive mahzor-lyom-kipur-jenny-marmorstein-1965. Use daytime index#daytime_source_bibl. Replace every RH2/RH1 bibliography pointer, document title and edition description. Never credit prior volume as the textual witness merely because layouts match."
+    },
+    {
+      "priority": 1,
+      "topic": "Target scans",
+      "action": "Every current fragment and local instruction already carries target s5–s25. Preserve those one-based identities and independent printed labels; use zero-based Archive leaf URLs. Rebuild page-map language/facing evidence from actual target scans; no blind offset replacement in generated XML. Before/after metadata check must show all out-of-batch rows unchanged."
+    },
+    {
+      "priority": 1,
+      "topic": "Book contexts",
+      "action": "Replace contextual siddur:rosh_hashanah/... and rosh_hashanah/day_two/... identities with reviewed/registered siddur:yom_kippur/daytime/... structural occurrence identities. Canonical prayer, poem and Bible URNs stay unchanged. In raw working data especially review morning_entrance_verses, morning_before_prayer, morning_mah_tovu, morning_shema_yisrael, morning_barukh_shem, qorbanot_barukh_shem and repeated Psalm17:6."
+    },
+    {
+      "priority": 1,
+      "topic": "No night printing in this volume",
+      "action": "Discard shared_printings.night_callers entirely. Do not import embedded night templates, night-only citations, second_night routes, night-page provenance, RH1 Yigdal source pointer, TRANSLATION/BARUKH_TRANSLATION gates or second_day_*_printing feature names without a new target need. Those existed to disambiguate RH2 evening/morning, not to authorize donor source text here."
+    },
+    {
+      "priority": 1,
+      "topic": "Seven shared-provider cases",
+      "action": "Create own daytime literal/context witnesses and one canonical provider per identity. Reuse existing generic algorithms where possible, with explicit edition configuration. Review the exact provider/occurrence graph before export; copying raw reuse directives can self-transclude or select a nonexistent earlier witness."
+    },
+    {
+      "priority": 1,
+      "topic": "Yigdal English",
+      "action": "Target scan9 prints will, not prior RH2 wiil. Remove both prior morning_yigdal_wiil_* correction entries; no sic/corr here. Current text must win over the prior template."
+    },
+    {
+      "priority": 1,
+      "topic": "Real source typo and duplication",
+      "action": "Target scan19 visibly prints Thou has made: retain sic has / corr hast. Target scan15 has two complete consecutive women-blessing paragraphs versus one Hebrew paragraph. Preserve the second English paragraph outside the canonical prayer-part scope, as prior recipe does. Documentary printed-error mode may retain it, but expanded canonical transclusion must recite only the first paragraph even when errors=printed."
+    },
+    {
+      "priority": 1,
+      "topic": "Legitimate sin variant",
+      "action": "Keep target laasoq sin form as ordinary source words; do not restore rejected correction to ayin/samekh/other familiar wording."
+    },
+    {
+      "priority": 1,
+      "topic": "Source attribution",
+      "action": "Use current scan6 Ibn Gabirol attribution/metre and scan22 תפלה ר׳ נחוניא בן הקנה. Do not substitute a spelled-out רבי or prior incomplete attribution. Put attribution in source/context metadata or documentary description, outside reusable prayer words as appropriate."
+    },
+    {
+      "priority": 1,
+      "topic": "Textual translation gaps",
+      "action": "Scans20–25 have no printed English counterpart. Do not create English modules, empty counterparts or donor translations. English instructions embedded on Hebrew scans5/6/10/14/18 remain in the Hebrew witness, not the facing English prayer column."
+    },
+    {
+      "priority": 2,
+      "topic": "Headings",
+      "action": "Distinguish running heads from actual body headings. Reuse tallit/preliminaries/blessings structural grouping and paired discrete heading ranges. Keep unpaired tallit ending before paired Prayers begins; prior morning_prayers_service wrapper solves that alignment transition."
+    }
+  ],
+  "shared_cases": [
+    {
+      "unit": "morning_entrance_verses",
+      "canonical_scope": [
+        "psalms/5/8",
+        "psalms/55/15/b"
+      ],
+      "requirements": "Structural anthology must not masquerade as whole Psalms55:15. Half-verse unit terminates correctly. Keep unique target scans6/7. Canonical Scripture provider shared with later identical quoted words only through reviewed print/provenance choices."
+    },
+    {
+      "unit": "morning_before_prayer",
+      "requirements": "Preserve two physical/printed paragraphs, including Psalm39:13/shimah split s6→8 and its matching English span7→9. Psalm17:6 is repeated later: distinct occurrence identity for alignment; same canonical identity once in provider. Expanded calls must still repeat the verse at both positions."
+    },
+    {
+      "unit": "morning_mah_tovu",
+      "requirements": "One prayer:mah_tovu provider with established mah_tovu and varani parts. Source quotations inside composite retain source semantics and contextual quotation chapter/verse scopes where canonical Scripture is already provided elsewhere; adapted Psalm95:6 is not exact source text. Remove raw reuse.he to an earlier same-project provider unless actual library is created."
+    },
+    {
+      "unit": "yigdal",
+      "requirements": "Own target source words and scans8/9, complete13 parts. No RH1 Hebrew donor transclusion or old night printing bibliography."
+    },
+    {
+      "unit": "morning_shema_yisrael",
+      "requirements": "Target scans18/19 are only Deuteronomy6:4, not whole chapter6. Prayer:shema/shema_yisrael and Bible6:4 can be exposed with exact scope; choose canonical provider graph now so later full-Shema printing can be added without duplicate ambiguous mappings or alignment collisions."
+    },
+    {
+      "unit": [
+        "morning_barukh_shem",
+        "qorbanot_barukh_shem"
+      ],
+      "requirements": "Two identical Hebrew wordings occur at scans18 and22, but only the first has English scan19. Both occurrences need their own page provenance. Canonical prayer:shema/barukh_shem exists once; local printing selection/provenance must not fill missing English in the qorbanot occurrence. Declare choices locally, close them, and verify resolved witness. Avoid copying RH2 translation switches wholesale."
+    }
+  ],
+  "conditions_and_recitation": [
+    {
+      "condition": "opensiddur:rite/german",
+      "image_evidence": "Scan10 source rubric says Elohai Neshamah p5 follows Asher Yatzar in most German communities; scan18 source rubric inserts Torah benedictions p4 here after Attah Hu Bashamayim.",
+      "expanded_rule": "Non-German: Torah blessings + Numbers6:24–26 + Ellu Devarim between Asher Yatzar and Elohai Neshamah. German: all five units move together to after Attah Hu Bashamayim; Elohai Neshamah directly follows Asher Yatzar. Two mutually exclusive groups; one recitation per decided route. Unknown rite retains clearly labeled alternatives."
+    },
+    {
+      "condition": "opensiddur:holiday-aggregate/shabbat",
+      "image_evidence": "Scan23 German rubric controls Numbers28:9–10 only. The following Zevachim heading and Mishnah text begin a separate section.",
+      "expanded_rule": "On known Shabbat include verses without unknown-selection delimiters/rubric; known weekday omit both verses and conditional label; never omit Eizehu Meqoman. Keep label within conditional note."
+    },
+    {
+      "condition": "opensiddur:person/gender",
+      "expanded_rule": "Keep male and female alternatives based on source women-direction. Source duplicate English women blessing is documentary, not second recitation."
+    },
+    {
+      "volume_context": "Yom Kippur daytime shacharit",
+      "expanded_rule": "Do not retain RH2 numeric rosh-hashana=2 gate, false calendar declarations or second_day route name. Any published standalone expanded morning-preparation route must declare its limited extent and use new structural root under existing expanded maḥzor. Do not claim complete Shacharit from5–25 alone."
+    }
+  ],
+  "bible_and_citations": [
+    "Use chapter and verse milestones independently of printed paragraphs and source pb; retain same-unit terminators before rubrics or another unit sequence.",
+    "Expose only actual excerpts: Numbers6:24–26, Leviticus6:3–4, Numbers28:1ff as actually printed, Numbers28:9–10 Shabbat offering, half-verses and partial Psalm39:13. Do not index anthology roots as whole chapters.",
+    "Citation notes retain documentary numbers in evidence but generated refs use colon chapter:verse, no redundant parentheses. Keep their source anchors; distinguish citation-only heading from recited words.",
+    "Preserve each independent subrange opening facsimile inside the selectable range, and actual Hebrew/English pb positions across splits. Ancestor facs is insufficient for extraction.",
+    "Qorbanot Vearvah remains existing prayer:qorbanot/vearvah with bounded Malachi3:4 source quotation. Context-only quote URNs are appropriate if another provider owns canonical verse; do not create new prayer identity from placement."
+  ],
+  "acceptance_blockers": [
+    "Source resolved.json remains SOURCE ADJUDICATION IN PROGRESS; failed/incomplete blind fine-mark reads cannot grant source acceptance. Bind source approval to the eventual final hash.",
+    "No generated daytime morning XML was supplied for this plan audit; actual correspondence scope, provider resolution, alignment, source-note placement and settings need independent XML review after implementation.",
+    "No current morning PDF/HTML was supplied; all applicable profiles need frozen builds plus independent final presentation review, including real page-reference links, marginal source links, no invented English20–25, German/non-German and Shabbat/weekday/unknown branches.",
+    "Need verify all source-only metadata/attributions/citations and Hebrew cues are accounted for exactly once; raw units alone do not include every heading/rubric.",
+    "Run schema, feature, naming, registry and refdb checks; inspect every emitted j:divineName token and every reusable range opening/endpoint. Review all new book-context and printing-condition registry entries."
+  ],
+  "recommended_implementation_order": [
+    "Freeze final source adjudication and its own target page inventory corrections.",
+    "Build55 literal documents from prior reviewed encoding boundaries + current target words/header/facs; retain canonical scopes and corrections that target evidence supports.",
+    "Build7 shared cases as own daytime literal/context witnesses and minimal canonical libraries, without any imported night words or callers.",
+    "Build documentary spine from actual order and source local directions; bind paired heading/service boundary after tallit.",
+    "If publishing expanded preparation now, build single bilingual canonical-transclusion spine with locally scoped rite/gender/Shabbat selectors and explicit limited-coverage title.",
+    "Independently review source-to-XML differences/provider graph, then compile/refdb/schema and all profile/branch checks, freeze outputs and complete final visual review."
+  ]
+}

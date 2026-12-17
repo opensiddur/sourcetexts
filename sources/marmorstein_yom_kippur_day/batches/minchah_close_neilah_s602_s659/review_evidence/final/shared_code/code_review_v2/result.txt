@@ -1,0 +1,86 @@
+{
+  "status": "changes_required",
+  "scope": "Independent static code review of the grouped documentary pipeline, output ownership, canonical projections, individual stage rebuilds, recipe errors, source-root propagation, build dispatch, and synthetic regression tests.",
+  "files_read": [
+    "AGENTS.md",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+    "schema/JLPTEI-3.md",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/__init__.py",
+    "previous_review.json",
+    "focused_tests.log",
+    "changes.diff",
+    "manifest.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": "Codex based on GPT-6. The exact deployment identifier was not exposed.",
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1375,
+      "trigger": "Rerun minchah_repetition.main when the existing Hebrew repetition service contains a conclusion call with the English qualifier or no qualifier. The preservation callback searches for the exact Hebrew-qualified target and returns the freshly generated root before append_service can inspect the malformed call.",
+      "consequence": "The rebuild silently removes the conclusion call and can leave its provider unreachable. The same early return affects preservation of repetition during a standalone Musaf/Minchah rebuild.",
+      "recommendation": "Detect candidate calls by the URN before '@'. If a candidate exists, validate the existing call with the shared structural guard before rebuilding. Add a stage-main regression for each malformed qualifier and assert that all project bytes survive the failure."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1122,
+      "trigger": "Rerun musaf_close_minchah.main with a correctly qualified Neilah call immediately before Minchah in index.xml. The existing-destination branch examines only siblings after Minchah and accepts the empty suffix. It also accepts Neilah, Minchah, Neilah because the suffix contains exactly one Neilah.",
+      "consequence": "The individual rebuild succeeds with Neilah out of order or recited twice. The current duplicate subtest duplicates the configured following target, not the call in the XML.",
+      "recommendation": "Collect all occurrences of the configured following URNs in the section. Require every retained occurrence to occupy its unique declared position after the destination. Test both malformed index sequences through the Musaf/Minchah stage."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1021,
+      "trigger": "Give a canonical projection a recipe stem whose spelling changes during document-name normalization. The grouped pipeline runs amended isolation after normalization, but selects documents by comparing the output path stem to the raw recipe stems. The earlier isolation pass receives only literal sources.",
+      "consequence": "The amended check omits the renamed projection. A different file providing the same canonical verse can escape the cross-file collision check. The synthetic fixture uses a stem whose spelling stays the same.",
+      "recommendation": "Identify amended providers before renaming or normalize the recipe stems with the same rules used for output paths. Cover a respelled projection stem and an existing provider of its verse in a stage-main test."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1218,
+      "trigger": "A grouped order item containing a valid service but no key reaches item['key'] and raises KeyError. An array-valued key raises TypeError during membership testing. Likewise, service_titles set to null raises TypeError at line 1201.",
+      "consequence": "Malformed grouped input still escapes the loader's labelled ValueError contract. The new missing-service and missing-stem subtests do not exercise these shapes.",
+      "recommendation": "Check the title mappings and require string service and key values before lookup. Assert the batch label and field name in loader tests."
+    },
+    {
+      "severity": "low",
+      "file": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+      "line": 447,
+      "trigger": "A service could gain a call to the projected verse by its canonical identity, urn:x-opensiddur:text:bible:psalms/145/1, with or without an edition qualifier. That target passes the test's substring check for 'synthetic_projection'. A call from a generated row also falls outside the two service files inspected.",
+      "consequence": "The test exercises stage.main and verifies projection creation and collision rejection, but it can pass when the service recites the projection a second time.",
+      "recommendation": "Assert the expected ordered calls in both services and their reachable row documents, comparing target identities before '@'. Include the canonical verse and projection context among the identities that must never be called."
+    }
+  ],
+  "previous_findings_disposition": {
+    "edition": "Fixed inside append_service for the originally reported wrong-suffix and unqualified targets. The preservation callback still bypasses that check, and the existing-destination branch misses misplaced following calls.",
+    "integration": "Fixed for the requested valid-chain and missing-provider scenarios. The synthetic test invokes all three actual stage mains, reruns each against consolidated XML, compares every project XML file byte for byte, then removes the Hebrew conclusion provider and checks that repetition fails before writing.",
+    "source_root": "Fixed for preservation. continuation.main passes args.source_root explicitly, documentary_continuation_documents requires it when a callback is configured, and the callback uses it to locate the later recipe.",
+    "projections": "Partially fixed. A two-piece projection and foreign-provider collision now run through stage.main. The non-recitation assertion misses canonical verse calls, and amended isolation still has a raw-versus-normalized stem mismatch.",
+    "data_errors": "Fixed for the two original examples. Missing service and missing unit stem now raise labelled ValueError exceptions. Missing order keys and malformed field types remain uncovered.",
+    "dispatch": "Fixed. The new test invokes build._build, records the two stage calls, and asserts repetition then Neilah with identical CLI arguments. The historical Musaf dispatch test was renamed.",
+    "dead_code": "Fixed. The redundant Musaf/Minchah ownership wrapper and unused preserve_neilah callback are absent. The grouped pipeline constructs the structural ownership map and passes it to the shared destination check.",
+    "equivalence": "Unverified. The grouped path still applies tighten_variant_punctuation to Musaf/Minchah. resolutions.json describes the final exact-code replay as future work, and focused_tests.log contains only synthetic test counts."
+  },
+  "limitations": [
+    "Read-only inspection of the listed snapshots. No project code or tests were executed, no files were modified, and no network access was used. The supplied log reports 29 passed and 23 subtests passed.",
+    "The guidance documents, changes.diff, build.py, continuation.py, musaf_continuation.py, and selichot_opening.py received targeted partial reads. Inspection covered the relevant dispatch, grouping, preservation, isolation, projection, and provider-check paths.",
+    "The underlying implementations of normalize_document_names, validate_destinations, the row renderer, punctuation cleanup, and the shared XML writer are outside the listed files. The normalized-stem finding concerns the visible selection predicate when an output stem changes. The exact spelling table and real batch inputs were not inspected.",
+    "The synthetic stage tests replace schema validation with a successful stub. The dispatch test replaces the two dispatched mains with recorders. Review scope was code only."
+  ]
+}

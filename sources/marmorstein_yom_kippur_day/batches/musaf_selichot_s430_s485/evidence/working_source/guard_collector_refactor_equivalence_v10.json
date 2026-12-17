@@ -1,0 +1,31 @@
+{
+  "status": "APPROVED_EXPLICIT_CODE_DATA_EQUIVALENCE_NOT_FROZEN_CODE_GUARD_EXECUTION",
+  "timing_evidence": "Parent explicitly reports applying final Ruff explicit-collector-parameter refactor while full guard v10 process was active. The process may already have imported the earlier function. Do not claim the entire guard executed frozen final-code bytes.",
+  "former_importable_module_sha256": "541cc6f9c4b09b9813dc9ad1e1be4972aa4cd5ccf817cd64bf0e2ffd5e6fce05",
+  "final_module_sha256": "b6a327445a48c432a33ec0ac8284ab8b994ade75389af9ccd16112da0c3d6123",
+  "independent_exact_reverse_reconstruction": "Only change current visit(node, output)/output.append/visit(child,output)/visit(container,events) back to former visit(node)/events.append/visit(child)/visit(container). Reconstructed complete module SHA exactly matches prior approved541cc6 hash. No other byte change is needed.",
+  "behavior_equivalence": "Explicitly passing the same event list down recursion replaces the immediately consumed closure capture. Event order, mutated tree slots, choice/conditional barriers, outputs and exceptions remain the same.",
+  "actual_guard_evidence": {
+    "guard_receipt_sha256": "0bb84350557701109dd25798bbbdd5f790660387192abbd0166aeecbc24e08c7",
+    "observed": "All1724 generated XML hashes exactly match final staged candidate;1472 prior files unchanged,2 approved appends,250 new. The exact two-file/two-space delta is verified independently."
+  },
+  "final_code_review_evidence": {
+    "closure_receipt_sha256": "67150eb70522d9ac14a3129e69ac054eae1cb3de8b1d929788888477a023f3f5",
+    "native_v9_XML_projection_files": 250,
+    "exact_changed_files": [
+      "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main.xml",
+      "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main_service_rows.xml"
+    ],
+    "focused_tests": {
+      "exit_code": 0,
+      "output": ".................                                               [100%]\n17 passed, 9 subtests passed in 0.19s\n"
+    }
+  },
+  "full_tests": {
+    "log": "/tmp/yk-day/musaf_s430_next/full_importer_tests_v10.log",
+    "sha256": "aa50b546dfcba6f2001c56c2d9afde8fd1aa7309edc197fe831ed29c361cc579",
+    "observed_tail": "..................................... [ 19%]\n................................................................................. [ 62%]\n.......................................................................                                  [100%]\n189 passed, 210 subtests passed in 15.89s\n"
+  },
+  "acceptance_basis": "Carry guarded data equivalence forward through independently reviewed behavior-neutral collector refactor and all250 final-code projection, rather than claim a fresh full guard was executed exclusively on the final module hash.",
+  "production_modified_by_reviewer": false
+}

@@ -1,0 +1,51 @@
+{
+  "status": "APPROVED_BOUNDED_SHARED_MANAGED_STAGE_CODE_AND_CANDIDATE_OWNERSHIP",
+  "reviewer": "Independent Codex ci_regression_review agent",
+  "frozen_file_sha256": {
+    "opensiddur/importer/scan/roundtrip.py": "7767c4e4d031b0ee76b03c7733d083dbfff29e96e3204cdc071f2096c03d4db4",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "bd6072c07dc7177143275ef2195c7ce3c28132d5d026ff0692361ff7408edec2",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "ac3ca68b852bf811a7ccdc803f51932c82ff828784f0838bf88f533a7b4507e0",
+    "opensiddur/tests/importer/scan/test_managed_stage.py": "bf741f5bdd875b1ae4e5ce7804060dbbd5d0836b359ebf15019b4d43f78ccecf",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py": "423fd880473e60cde012051df3782d758f1575345556ef2ca111c8e8015fd486"
+  },
+  "findings": [],
+  "closed_finding": {
+    "MS1": "Actual stage XML inventory now compared with exact managed + protected existing XML. Original direct extra-unrecorded XML repro now ValueError; regression included."
+  },
+  "candidate_ledger_sha256": "5575a24326af277cc7a23bbe4bf52ea5c6d11bf7e993e4313c21758c0cb976f7",
+  "ownership_audit": {
+    "exact_prior_fresh_generated_paths": 3024,
+    "accepted_hash_entries": 3024,
+    "one_hash_per_entry": true,
+    "all3024_current_actual_C14Ns_match": true,
+    "unrelated_expanded_XML_protected": 7,
+    "shared_expanded_index_unmanaged": true,
+    "candidate_status_not_activated": "candidate_generated_xml_ownership"
+  },
+  "fail_closed_review": [
+    "Canonical flat project/XML paths, distinct owned project names, duplicate managed paths, exact acceptedhash keyset and SHAshape validated before stagecreation.",
+    "Every existing managed preimage must match acceptedC14N before any private copy.",
+    "Unlisted files copied/protectedexactbytes, managedXML omitted onlyinprivate stage; no inputprojectwrites.",
+    "Surviving validating-writer receipts must equal exactledger, and actual XML inventory must independently equal managed+protected.",
+    "Private copy originalbytes retained for existing optimistic liveproject promotion checks; unknown managed edits fail early; outputpromotions remain after all stages succeed.",
+    "ContextVar restoredin finally and nestedcapturesforwardouter ownership; exceptions propagate instead of publishingpartialset.",
+    "Absentledger retains original copy-all staging/sourceguards. No new sourcehashrelaxation or inversebody rewrite.",
+    "Only reviewed_generated_xml_ownership status enables ledgerpath; currentcandidate remains refused byproductionloader."
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/scan/test_managed_stage.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py -q",
+    "observed_result": "18passed,23subtestspassed in0.25s",
+    "direct_MS1_reproduction": "PASS: extra unrecorded actual XML rejected",
+    "ruff": "All5reviewedfiles PASS",
+    "ruff_log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "remaining_gates": [
+    "Required full private fresh managed-ledger generator replay and validating-writer inventory agreement before any live ledger activation.",
+    "Candidate ownership ledger status remains candidate until separately reviewed installed-data amendment.",
+    "No blanket approval of rendered canonical factoring or new provider identity changes."
+  ],
+  "limits": [
+    "No reviewer live code/data edits or database/compiler calls.",
+    "Race review covers existing optimistic promotion checks, not filesystemtransaction against arbitrary external concurrentwrites after finalpreflight."
+  ]
+}

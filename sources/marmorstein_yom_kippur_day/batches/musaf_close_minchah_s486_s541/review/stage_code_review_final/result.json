@@ -1,0 +1,50 @@
+{
+  "decision": "changes_required",
+  "blockers": [
+    {
+      "id": "B6",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py:191-201 (flag set only at musaf_close_minchah.py:196-197)",
+      "trigger": "A unit in ANY batch processed by documentary_views (musaf_continuation.main:548, musaf_selichot.main:240, and the new stage) that has documentary_mixed_rows unset, every part's documentary_row == part.get('paragraph', 1), and lang absent from documentary_poetry, whether or not the unit has documentary_preserve_source_rows.",
+      "problem": "The brief says the new stage opts in only its selected units through documentary_preserve_source_rows, and that older units without the flag keep the old rendering. In the frozen code the flag is written in musaf_close_minchah.py:197 and read nowhere. It isn't in documentary_views, documentary_rows.py, units.py, continuation.py, shacharit_close.py, musaf_selichot.py, or the tests, and musaf_opening isn't on documentary_views' call path. The skip at musaf_continuation.py:193-201 is unconditional. For the older Musaf continuation and Selichot batches, a matching unit is no longer repacked. Repacking used to: rebuild the section as one div wrapper holding only the claimed p/l pieces; drop container xml:ids; run the scope-split check (203-210) and the claim-every-child check (297-309). Now the original source view goes to documentary_rows unchanged, keeping section-level children (heads, unit notes, lg wrappers, container xml:ids renamed documentary_row_*). Those older *_service_rows.xml files can therefore change bytes, and the scope and claim checks are skipped for them. No test covers this: in the synthetic stage test (rows == paragraph == 1) the flag has no effect on the result, so the test proves nothing about it.",
+      "fix": "Gate the skip on the flag: add `unit.get('documentary_preserve_source_rows') is True and` to the condition at musaf_continuation.py:193. Optionally reject a non-bool value. Add two synthetic tests on documentary_views with the same unit (rows == paragraphs, not mixed): (a) without the flag the result equals the old repacked structure (section/div wrapper, p without xml:id); (b) with the flag the source tree comes back unchanged (same object or byte-identical). Then rerun the full-rebuild byte comparison for musaf_continuation and musaf_selichot outputs."
+    }
+  ],
+  "verified": [
+    "B5 closed. In shacharit_close.source_witness:227-251, every anchor-after id from all substitutions in the language is collected before anything is deferred, and the citation target swap happens after that. A missing, non-string, empty or duplicate id raises ValueError('Deferred source anchor ids must be nonempty and unique'), so the old KeyError and the silent overwrite of deferred_targets are both gone. Each deferred id needs exactly one segment containing its placeholder, and that segment must have a corresp. After all placeholders are restored (271-276), each id must match exactly one //*[@xml:id] and that element must be tei:anchor. That catches collisions with generated ids anywhere in the finished document (conditionals <stem>_<lang>_<si>_<fi>_<n>, <stem>_condition, <stem>_segment_*, _optional_*, choice xml_id). The old per-fragment check in structured_fragment:111-118 is kept but harmless, since it only searches the detached seg.",
+    "B5 regressions exist and match the triggers. test_anchor_ids_must_be_unique_across_all_fragments_even_without_notes uses the same id in two parts with no citation, and it raises in the pre-check. test_anchor_id_cannot_collide_with_a_generated_conditional uses id = stem_he_0_0_1, which equals the shabbat conditional's generated prefix_index. The local check misses it because the anchor is rendered before the conditional, and the post-restoration check raises. The positive tests are still there: acrostic anchor, a Divine Name with the anchor as next sibling, and the full renderer restoring the target.",
+    "citation_punctuation on the final root now runs only when deferred_targets is non-empty (shacharit_close.py:405), so unannotated older units get no new punctuation pass. That closes the earlier limitation about line 390.",
+    "units.py source_container: defaults to 'l' if poetry[lang] else 'p', so segment_poetry == default_poetry and unannotated units behave as before (test_unannotated_older_units_keep_their_existing_poetry_default). Values other than p/l, including None, raise. A continuing paragraph that changes container raises. A prose→poetry switch opens a new lg, and poetry→prose resets line_group.",
+    "units.py source_paragraph_type: only on p, only matching (open|closed)-[123], and None or other values raise. It's set when the paragraph opens. A later segment of the same paragraph with a different explicit type raises. No S/P letter is emitted into the text (the test checks 'ס' is absent).",
+    "documentary_views repack: each part's slice ends at the next prayer-part marker that has a corresp. Overlap raises, and any p/l child that wasn't claimed (or has stray text) raises. A leading region before the first part is allowed only if it is empty pb or stanza markers with no text, and it is then carried with the first part rather than dropped. The section type is removed from the copied attributes and put back only on the piece that ends its source container (end == len(children)), as test_parashah_ending_appears_only_on_last_documentary_fragment checks: [None, closed-1, open-1].",
+    "Mixed rows: each row gets its own div[@type='documentary-row']. Each change of source container makes a new p, or an l inside a shared lg. Original p/l tags are kept, with no coercion between prose and verse. Non-contiguous members raise. documentary_rows:117-128 requires exactly one documentary-row ancestor, uses it as the row container, wraps it in div[@corresp=row], and finds content from the marker in the exact p/l. test_mixed_documentary_row_preserves_verse_and_prose_blocks checks [lg, p] in holder 1 and that the source tree is unchanged.",
+    "Half-verse rewrite (documentary_rows:197-209): verse contexts are recorded in document order, and a half-verse with n in {a, b} becomes verse_context + '/' + n. A half-verse whose verse is missing or comes later raises. Tested.",
+    "The xml:id remap in documentary_rows:213-230 is now safe for anchor-after ids, because B5 guarantees one element per id in each source.",
+    "Notes, nested blocks, names and quotations move as whole deep-copied children with their part. Outer j:declare/j:conditional scopes that aren't inside a seg make repacking raise instead of splitting.",
+    "The B1-B4 ownership, append and allowlist code in musaf_close_minchah.py is unchanged from the closure review: literal captions only on the new documents, check_service_provider on new and existing files, all ownership checks before write_documents, and the explicit top-level recipe allowlist."
+  ],
+  "nonblocking_limitations": [
+    "Carrying a leading empty pb with the first part (musaf_continuation.py:234-255) and the extra claim checks are also unconditional for older batches. If an accepted older unit had a pb before its first marker that used to be dropped, its row output changes (and the result is more correct). Make sure the planned full-rebuild byte comparison covers musaf_continuation and musaf_selichot rows.",
+    "Non-mixed merge: if a row keeps going after a piece that ended a typed paragraph, the next piece fails the attribute comparison (destination now has a type, the new attributes don't) and raises the generic 'Merged documentary row containers must have matching structure'. The failure is loud, but the message doesn't say a paragraph ending fell inside a row.",
+    "units.py: a continuing segment that leaves out source_paragraph_type inherits the first segment's type silently. Only an explicit conflict raises, so the check is one-sided.",
+    "The mixed and repack paths drop the container's xml:id. A note or ref aimed at a p/l xml:id would lose its target. Nothing in the frozen code generates such ids on containers, but there is no guard.",
+    "The claim check uses //tei:text//tei:p|tei:l. A p nested inside an in-text note would be counted as an unclaimed container and raise. That's a loud failure, and none appears in the 290 validated requests.",
+    "Carried over: an anchor-after citation that also has source_placement isn't rejected. Running musaf_selichot on its own drops the new conclusion call (no preserve hook). Splitting a shared-marker Name with an anchor-after inside an acrostic fragment isn't rejected.",
+    "Not read this pass: build.py, encoding.py, roundtrip.py, repetition.py, musaf_opening.py, specs/SCAN_DIGITIZATION_INSTRUCTIONS.md, schema/JLPTEI-3.md. candidate_validation.json (344 KB) was only checked by name, not by content. The 34-pass result is taken from tests.log; I didn't run the tests or recompute the manifest hashes. No PDF, HTML or source-approval claims were reviewed."
+  ],
+  "files_read": [
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_final/manifest.json",
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_closure/result.json",
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_final/tests.log",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/musaf_selichot.py",
+    "snapshot/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "snapshot/opensiddur/importer/heidenheim_1965/units.py",
+    "snapshot/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+    "snapshot/opensiddur/tests/importer/test_heidenheim_mixed_containers.py"
+  ],
+  "actual_model": "claude-opus-5-5",
+  "effort": "medium"
+}

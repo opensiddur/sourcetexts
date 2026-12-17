@@ -1,0 +1,115 @@
+{
+  "status": "changes_required",
+  "scope": "Independent static follow-up review of the five previous findings, partial documentary selection, grouped stage integration, pure-provider isolation, service ordering and replay guards. All five previously reported cases are addressed in the grouped path. The shared implementation still has source-preservation and replay defects.",
+  "files_read": [
+    "AGENTS.md",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+    "schema/JLPTEI-3.md",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/__init__.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "manifest.json",
+    "previous_review.json",
+    "previous_resolutions.json",
+    "changes.diff"
+  ],
+  "actual_model_if_exposed": "Codex based on GPT-6. The exact deployment identifier was not exposed, so GPT6.2Astra could not be confirmed.",
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 140,
+      "trigger": "On the preserved-source-row path, select row 2 of three rows. Put a j:conditional opener in row 1 and its matching j:endConditional in row 3, enclosing row 2. Both the end marker and its target are in discarded containers, so the reference check accepts their removal.",
+      "consequence": "The selected words become unconditional. A j:declare spanning the same rows likewise loses its effect. The current tests cover a split pair and a pair wholly inside one retained row, but neither exercises a retained row between two discarded endpoints.",
+      "recommendation": "Compare the active conditions and declarations at each retained span before and after selection. Preserve their effective scope in each callable row or reject the selection before writing. Add the three-row case for both marker pairs."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 315,
+      "trigger": "Request partial selection on a unit that undergoes documentary row repacking. Give a source paragraph a nonblank tail, or place a tei:pb directly in the section before a selected paragraph. The coverage check at lines 298–304 examines paragraph and line text and children. The rebuild then removes every section child and reconstructs the rows from copied children of paragraphs and lines.",
+      "consequence": "The paragraph tail or sibling page marker disappears before partial selection sees the tree. Even the new discarded-tail check cannot detect this loss. A standalone printed note in the same sibling position is lost by the same route.",
+      "recommendation": "Account for section-level nodes and container tails before clearing the section. Carry each into its evidenced position or reject an ambiguous placement. Exercise the grouped entry point with repacking enabled and inspect the selected row's words, note and page marker."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 86,
+      "trigger": "Use an explicit whole-provider call with a complete part selection on the path that preserves source paragraphs. Put a printed heading, instruction or opening page marker directly in the source division before the first paragraph. Whole-call expansion enumerates segment paragraphs, and the generated service calls only their row wrappers.",
+      "consequence": "The sibling remains visible in the derived XML file but falls outside every transcluded row. A complete selection therefore omits material from the original whole-provider call. Counting records or checking the entire derived tree will miss the omission.",
+      "recommendation": "Before expanding a whole call, verify that the ordered row targets cover its complete source content and opening page context. Assign outside material to a row only when its scope is clear. Test the content reachable through the generated service targets."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 371,
+      "trigger": "In one service, let an ordinary unit A contain an edition-qualified repeat reference to part B/1. Give unit B an explicit selection containing only B/2. The targets map contains every B segment, while chosen is taken from A and is null.",
+      "consequence": "A's reference is rewritten to B's documentary row 1, which was never emitted. The original destination still exists in the pure B provider. The same source-unit test is used for part instructions at lines 305 and 322.",
+      "recommendation": "Resolve references against the retained destination rows across the service. Keep the pure-provider destination when its row was omitted. Cover both retained and omitted cross-unit destinations for source references and instruction references."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1022,
+      "trigger": "Use a respelled projection stem in the non-documentary continuation path with a document amender. That caller validates amended isolation before normalizing document paths, while the helper now compares raw path.stem to a set of respelled stems. For example, legacy_projection is absent from a set containing normalized_projection.",
+      "consequence": "The grouped-stage fix works after normalization but regresses the pre-normalization caller. A projection introduced by the amender can escape the canonical collision check and coexist with a foreign provider of its verse.",
+      "recommendation": "Normalize both operands of the membership check, or use one consistent normalization point for all callers. Add a collision regression through the pre-normalization amender path alongside the grouped-stage test."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 87,
+      "trigger": "Expand a complete bilingual whole call where the first witness has rows 1 and 3 and the second has rows 1, 2 and 3. Dictionary insertion order produces rows 1, 3, 2 because row 2 is first encountered in the second witness.",
+      "consequence": "The exact-call-order check rejects the second witness even though the two source orders admit the common sequence 1, 2, 3. Acceptance depends on which language is visited first.",
+      "recommendation": "Merge the row sequences in an order that preserves each witness's source order, rejecting incompatible orders. Add the asymmetric middle-row fixture with both language iteration orders."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1132,
+      "trigger": "Rerun a stage with an existing final j:transclude that has the expected edition-qualified target and external type, but also has a targetEnd. The current guard checks the start target, type and position, then accepts the ranged call as a whole-service call.",
+      "consequence": "A predecessor update can retain a different transclusion range. A preservation callback can accept that same input and regenerate it as a whole-service call, silently changing its scope on replay.",
+      "recommendation": "Require retained structural calls, including allowed following calls, to have whole-service scope. Add a stage-main case with targetEnd and assert rejection before any project bytes change."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "Preservation bypass for wrong or missing edition qualifier",
+      "disposition": "Fixed for the reported cases. The callback detects the URN before '@' and validates the existing call through append_service. The repetition-main regression supplies both malformed qualifiers and checks project bytes on failure."
+    },
+    {
+      "finding": "Misplaced or duplicated Neilah call",
+      "disposition": "Fixed. The guard compares all matching following calls in the section with the actual suffix after Minchah. The regression moves Neilah before Minchah and separately inserts a duplicate there."
+    },
+    {
+      "finding": "Respelled projection skipped by grouped amended isolation",
+      "disposition": "Fixed in the reported grouped path. The new stage test uses a respelled output and a foreign verse provider. The pre-normalization caller regression is reported separately above."
+    },
+    {
+      "finding": "Malformed grouped fields escape the labelled ValueError contract",
+      "disposition": "Fixed for the reported shapes. Title mappings and service/key types are checked before lookup. The loader test includes a missing key, array-valued key and service, null titles, and a null per-service title."
+    },
+    {
+      "finding": "Projection non-recitation assertion misses canonical and row calls",
+      "disposition": "Fixed for the fixture. The test asserts exact ordered edition-qualified calls in both services and checks generated row transclusions against both the verse and projection-context identities after stripping the qualifier."
+    }
+  ],
+  "limitations": [
+    "Read-only static inspection of the listed snapshots, with targeted reads of the larger files. No project code, tests, schema validation, build or replay was executed. No edits or network access occurred.",
+    "The partial-selection renderer deep-copies the recipe and source root before pruning. The synthetic test asserts input equality. The source-loss findings concern the derived rendition or its callable rows. The grouped pipeline separately applies punctuation cleanup to rendered pure sources before copying them.",
+    "The replay harness rebuilds in a temporary tree and compares recorded outputs. The synthetic three-stage test asserts byte equality and stubs schema validation. Neither a test result nor exact-code full-replay equivalence was verified in this review.",
+    "The findings identify concrete input shapes from the code. Their occurrence in the edition's source recipes was not assessed. Source/page and presentation acceptance are outside scope."
+  ]
+}

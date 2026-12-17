@@ -1,0 +1,94 @@
+{
+  "status": "changes_requested",
+  "review_kind": "independent encoding, coverage, alignment, order and guideline review of source authoring recipe; not final XML/export approval",
+  "reviewer": {
+    "model": "GPT-6.2 Astra",
+    "effort": "medium",
+    "method": "in-product independent agent; exact source span coverage, source plans, draft authoring logic and registry scope inspection"
+  },
+  "input_sha256": {
+    "source_pages_resolved.json": "264ae75224fe7d419d405de1337c1470d247ce42ae02291002e98ff7cc22fe46",
+    "recipe_draft.json": "d6cb9a8be08bf8680433114ab2141bf46135f41899846eb9451096acec0ce4cd",
+    "source_derivation_ledger.json": "7918db90375b21d7c936588f6a390a326759f165fb405d5878e2a943ca57f5d2",
+    "alignment_front_plan.json": "9dbf20dabbcf4cc18888f28f3be47ee591c1236c09675e90e9f7b1c08633faff",
+    "alignment_back_plan.json": "69cb0ef3215e191f22001bab88f6d17634dfbf10b8e363c7b0b5e04dea93154e",
+    "scripture_plan.json": "62799c8246a10cca6c9543ebb361f3bcbd973ba101591a3e2cfd2020d5a67be6",
+    "human_adjudications.json": "b0a97af2fb024b1db44ff67776661e472fc5bb8bc7f2c2e68d6a46a9d42e37f6"
+  },
+  "guidelines": [
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+    "specs/MARMORSTEIN_YOM_KIPPUR_DAY.md"
+  ],
+  "verified": [
+    "Latest human answers122,11,12,13a–e are present in source and not open.",
+    "All1330 ledger raw spans exactly match current adjudicated source. No overlapping nonwhitespace source spans in ledger.",
+    "Misod optional full of compassion is shared across languages; Uvekhen connector and bnei are Hebrew-only optional words; English angels remains intact.",
+    "Maaseh body preserves established canonical stanza numbers2,3,4,5,6,9, with untranslated Hebrew-only alternate stanza1 in apparatus and no invented7/8 or English1.",
+    "Haadderet canonical root excludes its source-specific preface, ark directions and music/bowing instruction.",
+    "Source-only printed reprises retain different punctuation and original scan identities via per-printing choices; ledger must explicitly count these separate source occurrences.",
+    "Exactly5 full-verse occurrences provide canonical verse correspondences; other quotations stay bounded context, avoiding duplicate prior Psalm146:10.",
+    "Two proposed sic/corr pairs are linguistically appropriate: source Flevate to Elevate, and printed shin-dot nasati to sin-dot; source image presence should remain bound in correction evidence."
+  ],
+  "findings": [
+    {
+      "id": "A1",
+      "severity": "blocking",
+      "problem": "Avot/Gevurot part_base ignored row.part, generating duplicate numeric inner/outer identities and moving initial service calls to later source positions.",
+      "evidence": "repetition_avot/1/part_1 is used for scans102 and104; Gevurot/1,/2 also reused106/110; order beginsMisod instead of Avot.",
+      "required": "Honor named row.part whenever part_base supplied, keep each prayer part unique, verify service positions102/104/106/110.",
+      "closure": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A2",
+      "severity": "blocking",
+      "problem": "Six Moreh refrain cues and closing Akh cue lie outside planned row spans; fragments_from_span cannot see them.",
+      "evidence": "ledger repeat_cues empty; uncovered source114/116 contains six(אנא סלח.)/(אנא רחום.);122_b20 contains אך וכו׳.",
+      "required": "Add explicit place instructions at exact source occurrences and account for all uncovered offsets. Documentary links retain wording; do not assume expanded extent.",
+      "closure": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A3",
+      "severity": "blocking",
+      "problem": "Scripture inclusion checks text substring in same source block rather than actual occurrence coordinates.",
+      "evidence": "Every repeated קדוש הוא fragment in138_8 receives each same-block quote92–99, producing up to8 duplicate quote definitions per actual occurrence.",
+      "required": "Match exact source chars or intersection with fragment source_span. One quote definition per actual source occurrence; verify unique contextual IDs.",
+      "closure": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A4",
+      "severity": "blocking",
+      "problem": "Quote32 Isaiah64:7 crosses two role fragments and is absent; Hebrew-only variant quotes134/142 are absent from body fragment quotation list.",
+      "required": "Bound quote portions within actual fragments without absorbing non-biblical refrain; annotate apparatus variants and include them in quote coverage accounting.",
+      "closure": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A5",
+      "severity": "major",
+      "problem": "Multiple external instructions attached to one target are reversed by insert(0,note).",
+      "evidence": "102-b4 direction should precede102-b5 attribution;136-b4 attribution precedes136-b5 music/bowing.",
+      "required": "Accumulate source-ordered external notes, then prepend as one ordered list before in-text role labels.",
+      "closure": "resolved in refreshed recipe"
+    },
+    {
+      "id": "A6",
+      "severity": "major",
+      "problem": "Literal ז׳ role-like siglum remains in recited text.",
+      "evidence": "last Moreh response in114-b2 starts ז׳ כבוד מלכותך; ROLE_RE only removes known ק׳/ח׳.",
+      "required": "Check enlarged source using dedicated neutral reader; preserve actual siglum appropriately as role instruction, with typo encoding only if supported. Do not recite siglum as prayer text.",
+      "closure": "pending source adjudication by user; neutral dedicated reader inconclusive"
+    },
+    {
+      "id": "A7",
+      "severity": "major",
+      "problem": "Coverage ledger alone omits full reprise116/117 and whole variant blocks128/134/142.",
+      "required": "Add explicit ledger rows for printed_occurrences and apparatus blocks. Do not label partial ledger proof every source block accounted for.",
+      "closure": "resolved in refreshed recipe"
+    }
+  ],
+  "limitations": [
+    "Draft recipe only; no generated XML range extraction or rendered PDF/HTML inspected by this review.",
+    "Recipe is mutable; approval requires fresh hashes and findings closure.",
+    "Apparatus quotation and other parent changes may have landed after frozen input hash and require amendment."
+  ],
+  "superseded_by": "recipe_independent_audit_refresh.json"
+}

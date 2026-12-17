@@ -1,0 +1,147 @@
+{
+  "stem": "yom_kippur_conclusion_maariv",
+  "urn": "urn:x-opensiddur:text:siddur:machzor_expanded/yom_kippur/conclusion/maariv",
+  "title": {
+    "he": "ערבית למוצאי יום הכיפורים — סדר הסיום",
+    "en": "After Yom Kippur Maariv — expanded conclusion"
+  },
+  "dependencies": [
+    {
+      "project": "hasiddur_hashalem-birnbaum-1949-he",
+      "source": "/hasiddur_hashalem-birnbaum-1949-he/index#project_source_bibl",
+      "reason": "Calendar-responsive ordinary Kaddish core parts absent from the Yom Kippur source project; selected after the fast rather than its unconditional Ten Days wording."
+    },
+    {
+      "project": "prayerbook_for_the_new_year-heidenheim-1965-he",
+      "source": "/prayerbook_for_the_new_year-heidenheim-1965-he/index#project_source_bibl",
+      "reason": "Compatible Hebrew fallback for shared prayers not supplied by this volume; the current Yom Kippur project remains first priority."
+    }
+  ],
+  "order": [
+    {
+      "section": "full_kaddish",
+      "conditions": [
+        {
+          "type": "opensiddur:quorum",
+          "features": {
+            "minyan": true
+          }
+        }
+      ],
+      "order": [
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yitgaddal"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yehe_shemeh"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yitbarakh"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/titqabbal/text"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom"
+          }
+        }
+      ],
+      "heads": {
+        "he": "קדיש שלם",
+        "en": "Full Kaddish"
+      }
+    },
+    {
+      "section": "shabbat_addition",
+      "conditions": [
+        {
+          "type": "opensiddur:holiday-aggregate",
+          "features": {
+            "motzaei-shabbat": true
+          }
+        }
+      ],
+      "condition_rubrics": {
+        "he": "במוצאי שבת",
+        "en": "On Saturday night"
+      },
+      "order": [
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:siddur:shabbat/conclusion/veyitten_lekha"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:bible:psalms/128"
+          }
+        }
+      ],
+      "heads": {
+        "he": "ויתן לך ותהלים קכח",
+        "en": "Veyitten Lekha and Psalm 128"
+      }
+    },
+    {
+      "reference": {
+        "target": "urn:x-opensiddur:text:siddur:chol/shacharit/conclusion/aleinu"
+      }
+    },
+    {
+      "section": "mourners_kaddish",
+      "conditions": [
+        {
+          "type": "opensiddur:quorum",
+          "features": {
+            "minyan": true
+          }
+        }
+      ],
+      "order": [
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yitgaddal"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yehe_shemeh"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yitbarakh"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama"
+          }
+        },
+        {
+          "reference": {
+            "target": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom"
+          }
+        }
+      ],
+      "heads": {
+        "he": "קדיש יתום",
+        "en": "Mourner’s Kaddish"
+      }
+    }
+  ]
+}

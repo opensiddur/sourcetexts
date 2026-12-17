@@ -1,0 +1,139 @@
+{
+  "reviewer": "independent GPT-6.2 Astra medium",
+  "status": "approved to reuse the exact previously approved Hebrew and parallel PDFs and visual review for these printed documentary profiles",
+  "scope": "Printed sic profile only. Corrected-reading presentation, if later selected, requires separate verification.",
+  "basis": "270 original XML files remain byte-identical. For the remaining four XML files, replacing the one exact new choice with its printed sic reproduces the previous file bytes. Hebrew HTML and TeX are byte-identical. In the full parallel files, removing exactly the two transparent wrappers reproduces every earlier byte. Each TeX argument contains the same printed glyphs, lies between spaces and ends with a lowercase letter; the single macro definition is a plain TeX group. The HTML adds unstyled inline spans.",
+  "files_changed": [
+    [
+      "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_umippenei_chataenu.xml",
+      "rebulid"
+    ],
+    [
+      "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_tavo.xml",
+      ".come"
+    ],
+    [
+      "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_umippenei_chataenu_service_rows.xml",
+      "rebulid"
+    ],
+    [
+      "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/silent_musaf_tavo_service_rows.xml",
+      ".come"
+    ]
+  ],
+  "source_recipe_sha256": "f62608905842e2668b3695917108fd78d3ad78d2f42260eba486519031288ae9",
+  "complete_presentation_input_hashes": {
+    "documentary_hebrew": {
+      "tex": {
+        "before": "ff1af66251dc15ec43e988902b7f639debb052e35d2247d7342d8a2df3768bde",
+        "after": "ff1af66251dc15ec43e988902b7f639debb052e35d2247d7342d8a2df3768bde"
+      },
+      "html": {
+        "before": "eab3d79617f1358cbb9e6cde6bfee0b008a67d9cd4dae7dcb1074a86594a29e5",
+        "after": "eab3d79617f1358cbb9e6cde6bfee0b008a67d9cd4dae7dcb1074a86594a29e5"
+      },
+      "previously_approved_pdf": "4dc7a90b93701efe6f83ed6024230cd3ad7388124755baa0baa15df01133bf93"
+    },
+    "documentary_parallel": {
+      "tex": {
+        "before": "b5a42ed323bf2cb5028c9434f819a17d8913470109b36f058143e3a8e345e7cd",
+        "after": "67936ff18d54b4e940f4c797e9db5fb2d5e5fca36742d7aa6c255002e660ce30"
+      },
+      "html": {
+        "before": "aa5ca0e327d87ea8c49c2090ead87e00fc8e7425118556315f41a8e625953a99",
+        "after": "8911234dd7bbceef923e7150e322247539459a7d7afe8a755198e1d35bbeace9"
+      },
+      "previously_approved_pdf": "5c917370917a872fa06a165a66ae53b2038fb97275f15a761d808f4cad240c13"
+    }
+  },
+  "tex_pixel_probe": {
+    "setup": "Both original/corrected full preambles plus the exact two complete source parallel pairs, including Hebrew, English and paragraph settings. Two-pass LuaHBTeX; rendered both resulting pages at 144 dpi and compared raster SHA-256. The original printed spellings occur in extracted text.",
+    "renderer": "LuaHBTeX 1.22.0, TeX Live 2025/Debian + pdftoppm",
+    "affected_page_sha256_before_after": {
+      "1": [
+        "500bc3139f0892d9c6115b4cb47144f8349de4f4fe8cfde3e7a83d09ef61678e",
+        "500bc3139f0892d9c6115b4cb47144f8349de4f4fe8cfde3e7a83d09ef61678e"
+      ],
+      "2": [
+        "921b82433d0a4b2d34fff3398dc5b8bdfedab068c27bd083db1e8e9e2fb000e3",
+        "921b82433d0a4b2d34fff3398dc5b8bdfedab068c27bd083db1e8e9e2fb000e3"
+      ]
+    }
+  },
+  "browser_probe": {
+    "setup": "Full parallel HTML files in local headless Chrome, each of the two actual visible words at 1280- and 390-pixel viewport widths, 880-pixel viewport height. Font readiness, word range geometry, full document height and complete scrolled viewport screenshot checked.",
+    "independent_capture_comparisons": {
+      "1280-rebulid": {
+        "word_box_before": [
+          507.015625,
+          334.828125,
+          42.15625,
+          17
+        ],
+        "word_box_after": [
+          507,
+          334.828125,
+          42.15625,
+          17
+        ],
+        "viewport_png_equal": false
+      },
+      "1280-.come": {
+        "word_box_before": [
+          254.609375,
+          335.171875,
+          35.03125,
+          17
+        ],
+        "word_box_after": [
+          254.625,
+          335.171875,
+          35.015625,
+          17
+        ],
+        "viewport_png_equal": false
+      },
+      "390-rebulid": {
+        "word_box_before": [
+          252.046875,
+          334.75,
+          42.15625,
+          17
+        ],
+        "word_box_after": [
+          252.03125,
+          334.75,
+          42.15625,
+          17
+        ],
+        "viewport_png_equal": true
+      },
+      "390-.come": {
+        "word_box_before": [
+          169.28125,
+          334.609375,
+          35.03125,
+          17
+        ],
+        "word_box_after": [
+          169.28125,
+          334.609375,
+          35.015625,
+          17
+        ],
+        "viewport_png_equal": true
+      }
+    },
+    "interpretation": "Printed HTML words and legibility preserved. Font and line layout stay equivalent; neutral inline spans can shift range or glyph-edge rasterization by 1/64 CSS pixel. Full HTML screenshot pixel equality is not claimed. Separate eight-capture review measured 199/105 changed desktop pixels and 97/0 changed mobile pixels."
+  },
+  "qualification": "The reusable artifacts are the existing PDFs with the recorded SHA-256. A fresh full-book PDF binary was not generated or asserted to have the same serialization. The two real pair renderings and complete-input comparison establish printed visual equivalence.",
+  "evidence_sha256": {
+    "/tmp/yk-day/musaf_s324_next/final_correction_xml_delta.json": "751ad550c15e1475ff4740edb29a447e5641a1f0cc6005dabb5ff9001e773e69",
+    "/tmp/yk-day/musaf_s324_next/corrected_rebuild_equivalence.json": "216ae64220de4ea34c3c43fe0f00201f42905df85cedb1d980ce1008f51fb649",
+    "/tmp/yk-day/musaf_s324_next/final_printing_error_review.json": "74de1b58433a7dbf7e63814a8e68385b1f54a810ede16864c7cf7e7ce2370704",
+    "/tmp/yk-day/musaf_s324_next/corrected_final_validation.json": "30d7f1d84661975bc293583b009385a0c5e9c8010ab6e0a2db53d342bdca97fa",
+    "/home/efeins/.codex/visualizations/2026/11/08/01a1bd21-7b3c-7f01-87c4-2a96842e88bc/musaf_s324_working_cache/independent_source_324_341/last_choice_presentation/browser_results.json": "2aaaca714e3da978fb9dcd8be5c9dc4b90f301fc500a8160721d14bbcc212051",
+    "/home/efeins/.codex/visualizations/2026/11/08/01a1bd21-7b3c-7f01-87c4-2a96842e88bc/musaf_s324_working_cache/independent_source_324_341/last_choice_presentation/browsers.mjs": "d663f7cf3ead03c3fbc6f71d6dd87a3fb749baeb71125dd9fa5f4144b1a30051",
+    "/tmp/yk-day/musaf_s324_next/final_correction_html_delta_review.json": "44d1f8746da5b4f25d2d5cc2aadd635b6cbd795dbab261de39e6dccb3665de90"
+  }
+}

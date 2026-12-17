@@ -1,0 +1,40 @@
+{
+  "status": "approved_ci_harness_review",
+  "scope": "CI-only Chrome CLI invocation stabilization; geometry fixture and assertions unchanged",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed",
+    "reasoning_setting": "Inherited setting not separately exposed"
+  },
+  "files_sha256": {
+    "opensiddur/tests/exporter/test_html_poetry_layout.py": "f3cea9a365c4f80a93d4785ee4e86ceabd99262cbd16b0128bb13bf0c0a191c9",
+    "opensiddur/exporter/html/assets/reader.css": "cc4d6aaa73ce20f36fa78c66f797cb25db4026910679b2bd2d14354419a5d81b"
+  },
+  "ci_failure_log": {
+    "path": "/tmp/yk-day/pr366_ci_failure.log",
+    "sha256": "02e37a3a09eaea8cd4ed9e5c754151d0ebfa976f120238556b47be070604aa23",
+    "observed": "5775tests ran; sole error was subprocess.TimeoutExpired after30s in this Chrome CLI test. Geometry assertions did not report a mismatch."
+  },
+  "findings": [],
+  "boundedness": [
+    "Outer subprocess timeout is90seconds; any process exceeding it still raises TimeoutExpired and fails the test. There is no retry loop or exception suppression.",
+    "Chrome receives its own10-second capture timeout and1-second virtual-time budget. The local fixture contains inline synchronous CSS and metrics JavaScript, so getBoundingClientRect forces actual layout before metrics are serialized.",
+    "Disabling proxy, extensions, component updates and background networking removes unrelated startup work; the local file fixture and actual renderer geometry remain exercised.",
+    "Each run still uses a unique temporary Chrome profile and cleans it through TemporaryDirectory."
+  ],
+  "no_false_pass_review": [
+    "subprocess check=True remains enabled; browser nonzero exit is an error.",
+    "A missing metrics element, invalid JSON or missing metric key still fails rather than skipping or accepting a timeout page.",
+    "All six geometry assertions are unchanged: direct/wrapped/single-paragraph labels align; standalone poem lines, multiple source paragraphs and standalone prose blocks stay separate.",
+    "skipUnless behavior is unchanged and only covers an absent Chrome binary, not a startup timeout or failed geometry."
+  ],
+  "independent_execution": {
+    "fixed_css": "New harness ran actual local headless Chrome and passed geometry in0.28seconds.",
+    "known_broken_css": "Removed only the single-paragraph inline rules in a temporary CSS copy; the same new harness failed as expected with prose-label147 vsresponse171,24px difference.",
+    "result": "Pass remains sensitive to the real regression, not a false positive."
+  },
+  "limits": [
+    "This review approves the bounded test-harness change; it does not assert the remote CI rerun has passed.",
+    "No primary source transcription or new batch scan image was read for this CI task. Independent source-reading eligibility for the next batch is preserved."
+  ]
+}

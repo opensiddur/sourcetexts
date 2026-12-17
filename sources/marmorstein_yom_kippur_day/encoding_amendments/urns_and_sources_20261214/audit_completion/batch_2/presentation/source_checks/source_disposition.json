@@ -1,0 +1,70 @@
+{
+  "status": "SOURCE_READING_FLAGS_RESOLVED_NO_NEW_AMENDMENT_REQUIRED",
+  "model": "Independent Codex agent native full source-image review",
+  "evidence": {
+    "s323.jpg": {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s323.jpg",
+      "sha256": "0c2e9de7cc4a227f0a87d1c72dd1571f4a9889fc7389a16be0540ed0fa7cea04"
+    },
+    "s27.jpg": {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s27.jpg",
+      "sha256": "dd95eb610a2dab1bd79e093a042d4cc3edf871503a04c6ebb9f0752ac186ea6b"
+    },
+    "s29.jpg": {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s29.jpg",
+      "sha256": "64689b3df63fbc3f38064f48689fedc102c81a68cda5b85f8ff06462f18f793d"
+    },
+    "s300.jpg": {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/source_checks/s300.jpg",
+      "sha256": "b2840dfd749663315172b8d428a4c57281904a196f189f4c14f285c1f5e9329c"
+    }
+  },
+  "findings": [
+    {
+      "id": "PS29_EN7",
+      "source_scan": 323,
+      "archive_leaf": 322,
+      "disposition": "Source has no English translation for Psalm29:7. Preserve actual gap; source jumps from youngunicorns (v6) to wilderness/Kadesh(v8), no supplied translation."
+    },
+    {
+      "id": "PAREN23",
+      "source_scan": 300,
+      "archive_leaf": 299,
+      "disposition": "Printed open parenthesis before החזן אומר בקול רם closes after Echad on following line, spanning entire Shema+Echad unit. An isolated Shema-caption excerpt does not include closing line. Preserve all caption punctuation; not a transcription omission."
+    },
+    {
+      "id": "CONVENANT15_17",
+      "source_scans": [
+        27,
+        29
+      ],
+      "archive_leaves": [
+        26,
+        28
+      ],
+      "disposition": "Both scans clearly print convenant. Both frozen candidate and currentP ALREADY preserve it in tei:sic and correct covenant in tei:corr. Documentary settings errors:printed intentionally display sic; user requirement already satisfied.",
+      "source_project_file": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/chronicles_1_16_8_to_36.xml",
+      "source_project_sha256": "b509790c130ee80c7aca2664c330d313955c69ce2ea9bbe3b02e8e25525b6c5b",
+      "actual_xml_occurrences": [
+        {
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:choice[1]/tei:sic",
+          "text": "convenant",
+          "tail": null
+        },
+        {
+          "xpath": "/tei:TEI/tei:text/tei:body/tei:div/tei:p/tei:choice[2]/tei:sic",
+          "text": "convenant",
+          "tail": null
+        }
+      ],
+      "candidate_sha256": "8d673d90caf41f8f8127edc3b5c8b09d2fa5de8f9a311469ee27afc1ef758826",
+      "exact_existing_choices": [
+        "<tei:choice xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:sic>convenant</tei:sic><tei:corr>covenant</tei:corr></tei:choice>, the word which He has commanded for thousands of generations, ",
+        "<tei:choice xmlns:tei=\"http://www.tei-c.org/ns/1.0\" xmlns:j=\"http://jewishliturgy.org/ns/jlptei/2\"><tei:sic>convenant</tei:sic><tei:corr>covenant</tei:corr></tei:choice>, "
+      ],
+      "prior_provisional_queue": "Withdrawn: native rendered text alone cannot establish absence of sic/corr. Existing markup was checked and already correct."
+    }
+  ],
+  "production_edits": false,
+  "scope_limit": "Bounded metadata presentation review, not new whole-volume transcription acceptance."
+}

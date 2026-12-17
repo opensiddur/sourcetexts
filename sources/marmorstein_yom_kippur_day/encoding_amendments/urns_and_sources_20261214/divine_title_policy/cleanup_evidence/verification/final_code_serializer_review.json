@@ -1,0 +1,95 @@
+{
+  "status": "APPROVED_BOUNDED_FINAL_CODE_AND_160_SERIALIZATIONS",
+  "scope": "Independent read-only final current code/catalog + actual candidate inverse/serialization review. Not full-book replay, schema/coldcache acceptance, publication or final presentation acceptance.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py",
+      "sha256": "65b18ec527bcee4be2ff7e024963682a8508f3c52d9351a57f8f9eb0f8b3f4e5"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "6499a27adb961239232cb2cd9c74f8d153327ebb09edd68f02c8c51c3847cca2"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py",
+      "sha256": "da7205b5767350a6f554c209bb23b8eea56a9b949bd6e4a6165bba22f2d831df"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_title_context_data.py",
+      "sha256": "a693955ff7df01ccf4e9059b2e5f7459f05f5548dcb22336ebcad0e6a9ba39d0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/titles.py",
+      "sha256": "7f200f1530e729a7c1a9eed50913f18a2ffac99822ff6abb53b31966d96351db"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "b124633450a52c668c8f443895c76f9d3a06fdce27895e87fa34bc1245fea7c0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "a373a4b422279d641ff930749885517311a5a29bc9226c5545133adb4c16fab4"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_titles.py",
+      "sha256": "20185c25b8792020632019280a253262866fdc6080949d542ea8da7659372632"
+    }
+  ],
+  "candidate_inventory": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v5/inventory.json",
+    "sha256": "757c5d05283126b2605f09f601968a07b1bf57cac2101a3da5d1bbaa03fd178f",
+    "status": "PRIVATE_CANDIDATE_NOT_ACTIVATED"
+  },
+  "catalogs": {
+    "historical_originals": 159,
+    "current_negatives": 165,
+    "historical_exact_composition": "Scoped multiset EXACT reviewed143 original positives +2 reviewed invertedFather original positives +12 noKingcompound original positives +2 causalcompound original positives.",
+    "negative_extension_only": 6,
+    "history_separation": "Historical trie extends only original159, never six negative-only shortened/whole-extent extensions. Historical mode omits current title_exclusions; normal mode preserves original separation/current false default."
+  },
+  "code_review": {
+    "findings": [],
+    "all_matches": "Only explicit negative discovery opts into all_matches=True. The consumer requires an exact whole-wrapper interval; nested broader/shorter decisions no longer suppress another explicitly exact wrapper. Partial/larger/link-bearing wrappers still fail before mutation. Default positive longest/noncrossing selection remains unchanged.",
+    "negative_precedence": "title_exclusions reuses exact bounded negative matcher and merges intervals into existing contextual exclusions in both marking and checking. Current negative contexts therefore win over competing contextual positives without broad automatic wrapper stripping.",
+    "history_isolation": "Two mode-keyed tries and ContextVar token/finally reset remain; explicit restore/apply authentication reviewed previously. No ordinary authoring path enables historical mode.",
+    "no_blanket_override": "This is bounded contextual negative precedence, not authorization to erase all semantic titles or alter general vocabulary outside reviewed contexts."
+  },
+  "independent_probes": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v5/independent_serializer_inverse_proof.json",
+      "sha256": "9faed387aacc75a94ae56bda4616e82b96ed84dd1e868f236b74a4bad9d66700"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v5/independent_precedence_probe.json",
+      "sha256": "18596d3362502050bc056c269aee2c96e1e0bc8691600beab9fa1598c22f88e3"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v5/independent_exact_wrapper_probe.json",
+      "sha256": "df61ff3204b73dd5ad5ec9f76a970c4b73b33e4126f715ac0dc148ca2e7917ab"
+    }
+  ],
+  "actual_data_proof": {
+    "files": 160,
+    "removed_wrappers": 274,
+    "active_preimages_exact": true,
+    "candidate_postimages_exact": true,
+    "source_word_text_exact": true,
+    "only_shared_reviewed_wrapper_removals": true,
+    "normalized_xml_exact_all160": true,
+    "remaining_rejected_marks": 0,
+    "method": "For each bound activeP preimage, actual shared unwrap yields exact candidateC14N/count and preserves entire text. Actual normalized_xml of candidate gives identical bound postC14N. All generated XML stays private; reviewer writes only cache evidence."
+  },
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py opensiddur/tests/importer/util/test_divine_name_contexts.py opensiddur/tests/importer/util/test_divine_names.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_titles.py -q",
+    "status": "PASS",
+    "tests": 182,
+    "subtests": 56,
+    "seconds": 0.79
+  },
+  "remaining_gates": [
+    "Whole fresh and already-amended authenticated pipeline replay, original attribution/factor receipts, exact managed ownership and current-policy full generated-set checks still required.",
+    "Final independent complete actual-data/schema/scope audit and presentation disposition are separate.",
+    "Broader semantic audit beyond the reviewed165 negative contexts remains explicitly incomplete."
+  ],
+  "reviewer_edits": false
+}
