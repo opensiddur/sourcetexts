@@ -3578,18 +3578,17 @@
                 "page_start": true
               }
             ],
-            "corresp": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan"
+            "corresp": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan",
+            "instructions": [
+              {
+                "language": "he",
+                "text": "מודים דרבנן.",
+                "type": "description"
+              }
+            ]
           }
         ]
       },
-      "instructions": [
-        {
-          "language": "he",
-          "text": "מודים דרבנן.",
-          "type": "description",
-          "source_script": "rashi"
-        }
-      ],
       "canonical_home": {
         "file": "amidah_modim_derabbanan_parts",
         "urn": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan",
@@ -3599,9 +3598,10 @@
         },
         "map_root": false,
         "omit_publication_urn": false,
-        "context_urn": "urn:x-opensiddur:text:siddur:rosh_hashanah/minchah/modim_derabbanan",
-        "context": "literal"
-      }
+        "instructions_in_context": true
+      },
+      "in_place": true,
+      "printing": "chol/minchah"
     },
     {
       "stem": "amidah_shalom_rav",
@@ -36898,7 +36898,6 @@
     },
     {
       "stem": "repetition_modim_derabbanan",
-      "urn": "urn:x-opensiddur:text:siddur:rosh_hashanah/shacharit/repetition/hodaah/modim_derabbanan",
       "title": {
         "he": "מודים דרבנן",
         "en": "מודים דרבנן"
@@ -36915,9 +36914,7 @@
                 "page_start": true
               }
             ],
-            "end_reference": true,
-            "corresp": "urn:x-opensiddur:text:siddur:rosh_hashanah/shacharit/repetition/hodaah/modim_derabbanan/text",
-            "source": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan"
+            "canonical": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan"
           }
         ]
       },
@@ -36929,6 +36926,21 @@
           "witnesses": [
             "he"
           ]
+        }
+      ],
+      "in_place": true,
+      "printing": "rosh_hashanah/shacharit/repetition/hodaah",
+      "wording_selection": [
+        {
+          "type": "opensiddur:variant",
+          "features": {
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_minchah_printing": true,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_kohanim_appendix_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_minchah_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_shacharit_repetition_printing": true,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_musaf_repetition_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_kohanim_appendix_printing": false
+          }
         }
       ]
     },
@@ -69362,11 +69374,12 @@
         {
           "type": "opensiddur:variant",
           "features": {
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/earlier": true,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/kohanim_appendix": false,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/earlier": false,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/kohanim_appendix": false,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/musaf_repetition": true
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_minchah_printing": true,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_kohanim_appendix_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_minchah_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_shacharit_repetition_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_musaf_repetition_printing": true,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_kohanim_appendix_printing": false
           }
         }
       ]
@@ -89162,11 +89175,12 @@
         {
           "type": "opensiddur:variant",
           "features": {
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/earlier": false,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/kohanim_appendix": true,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/earlier": false,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/kohanim_appendix": true,
-            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/musaf_repetition": false
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_minchah_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_kohanim_appendix_printing": true,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_minchah_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_shacharit_repetition_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_musaf_repetition_printing": false,
+            "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_kohanim_appendix_printing": true
           }
         }
       ],
@@ -108527,7 +108541,7 @@
       ]
     },
     {
-      "id": "closing_modim_derabbanan_1",
+      "id": "first_day_modim_derabbanan_0_he",
       "host": "amidah_modim_derabbanan",
       "lang": "he",
       "identity": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan",
@@ -108535,17 +108549,17 @@
       "readings": [
         {
           "text": "מוֹדִים אֲנַחְנוּ לָךְ שָׁאַתָּה הוּא יְיָ אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ אֱלֹהֵי כָל בָּשָׂר יוֹצְרֵנוּ יוֹצֵר בְּרֵאשִׁית בְּרָכוֹת וְהוֹדָאוֹת לְשִׁמְךָ הַגָּדוֹל וְהַקָּדוֹשׁ עַל שֶׁהֶחֱיִיתָנוּ וְקִיַּמְתָּנוּ כֵּן תְּחַיֵּנוּ",
-          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/earlier"
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_minchah_printing"
         },
         {
           "text": "מוֹדִים אֲנַֽחְנוּ לָךְ שָׁאַתָּה הוּא יְיָ אֱלֹהֵֽינוּ וֵאלֹהֵי אֲבוֹתֵֽינוּ אֱלֹהֵי כָל־בָּשָׂר יוֹצְרֵֽנוּ יוֹצֵר בְּרֵאשִׁית בְּרָכוֹת וְהוֹדָאוֹת לְשִׁמְךָ הַגָּדוֹל וְהַקָּדוֹשׁ עַל שֶׁהֶחֱיִיתָֽנוּ וְקִיַּמְתָּֽנוּ כֵּן תְּחַיֵּֽנוּ",
-          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_1/kohanim_appendix"
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/he/first_day_kohanim_appendix_printing"
         }
       ],
       "fragment": 0
     },
     {
-      "id": "closing_modim_derabbanan_2",
+      "id": "first_day_modim_derabbanan_1_he",
       "host": "amidah_modim_derabbanan",
       "lang": "he",
       "identity": "urn:x-opensiddur:text:prayer:amidah/hodaah/modim_derabbanan",
@@ -108553,15 +108567,19 @@
       "readings": [
         {
           "text": "וּתְקַיְּמֵנוּ וְתֶאֱסוֹף גָּלֻיּוֹתֵינוּ לְחַצְרֹת קָדְשֶׁךָ לִשְׁמֹר חֻקֶּיךָ וְלַעֲשׂוֹת רְצֹנֶךָ וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם עַל שֶׁאֲנַחְנוּ מוֹדִים לָךְ. בָּרוּךְ אֵל הַהוֹדָאוֹת:",
-          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/earlier"
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_minchah_printing"
         },
         {
-          "text": "וּתְקַיְּמֵֽנוּ וְתֶאֱסוֹף גָּלֻיּוֹתֵֽינוּ לְחַצְרֹת קָדְשֶֽׁךָ לִשְׁמֹר חֻקֶּֽיךָ וְלַעֲשׂוֹת רְצוֹנֶֽךָ וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם עַל שֶׁאֲנַֽחְנוּ מוֹדִים לָךְ. בָּרוּךְ אֵל הַהוֹדָאוֹת:",
-          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/kohanim_appendix"
+          "text": "וּתְקַיְּמֵנוּ וְתֶאֱסוֹף גָּלֻיּוֹתֵינוּ לְחַצְרוֹת קָדְשֶׁךָ לִשְׁמֹר חֻקֶּיךָ וְלַעֲשׂוֹת רְצוֹנֶךָ וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם עַל שֶׁאֲנַחְנוּ מוֹדִים לָךְ. בָּרוּךְ אֵל הַהוֹדָאוֹת:",
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_shacharit_repetition_printing"
         },
         {
           "text": "וּתְקַיְּמֵנוּ וְתֶאֱסוֹף גָּלֻיּוֹתֵינוּ לְחַצְרוֹת קָדְשֶׁךָ לִשְׁמֹר חֻקֶּיךָ וְלַעֲשׂוֹת רְצֹנֶךָ וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם עַל שֶׁאֲנַחְנוּ מוֹדִים לָךְ. בָּרוּךְ אֵל הַהוֹדָאוֹת:",
-          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/heidenheim_1965_printing_2/musaf_repetition"
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_musaf_repetition_printing"
+        },
+        {
+          "text": "וּתְקַיְּמֵֽנוּ וְתֶאֱסוֹף גָּלֻיּוֹתֵֽינוּ לְחַצְרֹת קָדְשֶֽׁךָ לִשְׁמֹר חֻקֶּֽיךָ וְלַעֲשׂוֹת רְצוֹנֶֽךָ וּלְעָבְדְּךָ בְּלֵבָב שָׁלֵם עַל שֶׁאֲנַֽחְנוּ מוֹדִים לָךְ. בָּרוּךְ אֵל הַהוֹדָאוֹת:",
+          "corresp": "urn:x-opensiddur:condition:prayer:amidah/hodaah/modim_derabbanan/utqayyemenu/he/first_day_kohanim_appendix_printing"
         }
       ],
       "fragment": 1
