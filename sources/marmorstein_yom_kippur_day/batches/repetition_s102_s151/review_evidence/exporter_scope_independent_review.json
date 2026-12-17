@@ -1,0 +1,45 @@
+{
+  "status": "approved_code_review",
+  "scope": "Separate generic exporter fix: semantic stanza and prayer-part milestone containment",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed to this child",
+    "reasoning_setting": "Inherited parent setting; not separately exposed"
+  },
+  "worktree": "/home/efeins/.codex/worktrees/fix-prayer-milestone-scopes/master",
+  "files_sha256": {
+    "opensiddur/exporter/refdb.py": "933cbe7cbe06ead7a789b06d39c9b402cb71e8be8e167de46e79485297f382a4",
+    "opensiddur/tests/exporter/test_refdb.py": "c44ba137e3c36408b078b17cbaf2f8033602d010abc28053bb588c4f2e114d68",
+    "schema/JLPTEI-3.md": "873d939ed1e12b0b059b34ab2b71b4832cebeae56558df16bf041fedb38de9f9"
+  },
+  "findings": [],
+  "closed_test_nit": {
+    "problem": "Existing unknown-unit fallback test used stanza, which is now registered.",
+    "resolution": "Test now uses custom-stanza and custom-section, so different unknown units genuinely exercise the depth fallback."
+  },
+  "semantic_review": [
+    "Stanza explicitly contains prayer-part. Neither is semantically closed merely by known chapter/verse milestones nested in its words.",
+    "Known next same-unit milestones still close their scopes; a named next stanza closes prayer-part through its registered container relation.",
+    "Exact same-unit bare terminators and outer text/div container bounds are unchanged.",
+    "Unknown/unit-less milestones continue through the existing URN-depth fallback, now tested with truly unregistered names.",
+    "Documentation describes the same containment behavior as the code; change is limited to the two liturgical units and does not alter unrelated registered containment sets."
+  ],
+  "verification": {
+    "focused_tests": {
+      "command": ".venv/bin/python -m unittest opensiddur.tests.exporter.test_refdb.TestMilestoneScoping opensiddur.tests.exporter.test_refdb.TestUnitTerminatingMilestone opensiddur.tests.exporter.test_refdb.TestFindEndOfMapping -q",
+      "tests": 38,
+      "result": "passed independently"
+    },
+    "existing_daytime_mapping_comparison": {
+      "milestones": 1536,
+      "changed": 2,
+      "record": "scope_existing_projects_comparison.json",
+      "interpretation": "Only canonical prayer:lefikhakh HE/EN endpoints change: each now ends at the following same-unit /ashreinu marker rather than absorbing that separate part. This follows documented same-unit semantics. The documentary service calls the encompassing edition-context division, whose full extent is unchanged."
+    },
+    "parent_reported_full_batch_trial": "1323 performance parts and162 outer stanzas match exact source words with registered semantic units; this parent trial was not independently rerun in this small review."
+  },
+  "limitations": [
+    "Full exporter-suite execution remains owned by parent and was still running when this focused review completed.",
+    "This is independent code approval for the separate fix, not approval of source transcription or final book PDF/HTML."
+  ]
+}

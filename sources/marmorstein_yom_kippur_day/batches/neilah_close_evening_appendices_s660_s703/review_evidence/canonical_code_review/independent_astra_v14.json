@@ -1,0 +1,54 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "id": "V14-1",
+      "severity": "high",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1524,
+      "issue": "The obsolete provider guard only inspects the body for visible words or source context. A schema-valid identity-matching provider with an empty body paragraph and anchor, and real commentary in a standoff note targeting that anchor, is classified empty and queued for deletion. Words in front or back are also ignored. Confirmed with witness_header, actual RNG+Schematron and the production service_has_content predicate.",
+      "fix": "Use a dedicated strict empty-provider deletion predicate, allowing the known former empty scaffold while protecting standoff apparatus, front/back, and addressable nonpadding material. Test preservation on a schema-valid provider with a standoff note and body anchor."
+    },
+    {
+      "id": "V14-2",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1568,
+      "issue": "Earlier standalone stage infers required following services from surviving calls or nonempty files. When a final service loses both, its expected position disappears. Reproduced with the complete TestNeilahConclusion.build_chain: remove the Hebrew memorial provider and final index call, retain other final calls, then musaf_close_minchah.main returns 0. A surviving call is separately treated as evidence of availability without checking provider existence.",
+      "fix": "When later material is installed, derive the required per-witness sequence from the later reviewed recipe, then validate every retained call and its identity-matching nonempty provider. Preserve the pre-conclusion checkpoint and intentionally absent English translations. Cover a missing pair as well as a dangling call."
+    },
+    {
+      "id": "V14-3",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 723,
+      "issue": "Pruning also removes the outer identity division. In the existing supported all-parts-omitted fixture, validate now reports tei:body incomplete. The old schema assertion was removed. The nongrouped/default continuation.main and documentary_continuation_documents callers still emit and link all languages; they are not covered by the new grouped suppression.",
+      "fix": "Retain a schema-valid outer identity division for shared-renderer clients while pruning empty nested occurrence divisions, or update every unconditional publication path to omit the absent counterpart and call. Restore the schema regression."
+    }
+  ],
+  "scope": "Reviewed frozen V14 production and test changes, ownership guards, staged deletion and roundtrip pipeline, grouped and nongrouped publication paths, foreign link label and optional suffix. No defect identified in the two narrow inline formatting changes. Existing tests pass on frozen snapshot but do not cover the three demonstrated cases.",
+  "evidence": "Reproduced stale-tail acceptance in a temporary complete synthetic stage chain; used the actual validator for the deletion and empty-body fixtures. No user repository data or reference database modified.",
+  "files_read_and_verified": {
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "8248746c99b44181d3d0513521be1bda8f31dd0f66dccc580fab9da79227fdfd",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "9e951e1eb8b75e7cb38014100066291abcb293a285d7f35b2ab535620b3890bb",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "0f1c58938aeb9a88645d771cb22d2d938856e458f26bb7409cf708c1cb3aa1be",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "6d9e8e188e293c6b0fcda9799d8a7de80c91fcd78ea19ff4274ceb2148ef5b53",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py": "0305fec7d287ab140797b82bb81b24830a4d552178ffd76fe02bdd68e74ca973",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py": "b161499e64b139414fb03a924addec605df542dd10c8bbb4d062670e19f33d75",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py": "78938c2e2ac8dd771407785a4531ef75ec3499dff134fb52a0c3572c2c0eb155",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "ec61160ed60e636a4c30d6ed9ca23c80c9b5b49f870209f2905bcecf959aeb17",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_missing_services.py": "f6133bfad9ca211cd371f9d48c6796f2c774f2f63da3c25c2859a64c73339d10",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py": "a3be3a156414b77bdaea018ba9023cdee8eaec0adc828006de8ffcd6032b47b5",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v14/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py": "31c7223c31b39e6d43459a26c5722e9d7c02f2569e0f5e6c08b04d1da34289e4",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v14.json": "12f6ac8f7be0dfabe933487ed0fb27449a4ac17fb12f95ca992c90e4a3a8c048",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v14_specific.patch": "9e2ddb475a82e7c3daa8db62e57715605f7681dfcee2c1b90b4206f4f401691d",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v14_final.log": "7f6fea118b7e5766da9ad46a8cfc2208076f93c69905134864248e8df8ab5f82",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v14.log": "142abde9164fcfda4928c8ed8dda57e3547315a390b1f463cb6c1f3fe7fda969",
+    "opensiddur/importer/scan/authoring.py": "1b89a23d8456ff91d96d19e6e4fab08f391c5189a726f99a3bc5a8319371f566",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py": "4263f5270e007b1989f23fab287c6fd88e24aded8eae04fe0ddff95e82f5d4b4"
+  },
+  "reviewer": "Independent continuing Codex reviewer; Astra medium requested. Runtime does not expose model or effort independently.",
+  "limits": [
+    "Code review only; no full-volume source/XML/PDF/HTML approval."
+  ]
+}

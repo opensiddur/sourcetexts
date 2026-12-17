@@ -1,0 +1,50 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "severity": "medium",
+      "block": "s382_b5/b6, s382_b7/b8, s384_b1/b2, s384_b3/b4 (contrast s414_b4/b5, s414_b16/b17)",
+      "evidence": "On s382 and s384 each printed column header exists twice. It is a block of its own (kind 'speaker', text 'חזן' or 'קהל', printed_roles []), and it is also a printed_roles entry on the next block (placement 'column-header', literal_chars null). role_policy says labels absent from text are 'preserved as structured source paratext' and inline labels are 'emitted once'. Read that way, an encoder emits paratext from the binding and also renders the speaker block, so each label appears twice. On s414 the same column-header bindings have no matching speaker blocks, so the two pages are encoded differently. The 'emit once' rule this review is meant to confirm is therefore not guaranteed for these 8 bindings.",
+      "required_change": "Pick one representation. Either (a) add a field such as literal_block: 's382_b5' to each column-header binding and state in role_policy that the binding points to that block and adds no second label, or (b) drop the four speaker blocks so the binding alone carries the label, as on s414. Then confirm whether s414 prints the חזן/קהל headers as separate lines, and make it match whichever choice is made."
+    },
+    {
+      "severity": "low",
+      "block": "s402_b1",
+      "evidence": "performance_continuation {role: congregation, basis: continues s400_b4 …} is the only inherited-voice field anywhere in the source layer. role_policy says 'Semantic voice inheritance belongs to the final service and is independently reviewed.' The inheritance itself is right: s400_b4 opens with ק׳, check_1 shows no cue among עליו פרשו זו מסך, and check_3 shows ח׳ פָּגַשׁ. It matches the s404 pattern (ק׳ צָעַד … ח׳ צָלַח). The problem is that the field sits awkwardly against the stated policy.",
+      "required_change": "Either mark this field as a source-level continuity note that is not authoritative voice metadata, or add a one-line exception to role_policy. No change to the voice itself."
+    },
+    {
+      "severity": "low",
+      "block": "s384_b4",
+      "evidence": "The קהל column-header binding has before_word_chars [0,2], which covers only 'וְ' of the token 'וְ״מַ'. Tokenization breaks at the gershayim. Everywhere else before_word_chars spans the whole first word.",
+      "required_change": "Recompute it as [0,5] (the whole token 'וְ״מַ'), or document that the anchor is only the start offset."
+    },
+    {
+      "severity": "low",
+      "block": "source_role_bindings s402_b2 (also s398_b3, s400_b4, s402_b3/b4, s404_b1–b5)",
+      "evidence": "In the bindings these entries still cite 'printed_role_inventory_independent.json', which earlier conflicted on s402_b2 (speaker_if_printed ק׳). The ledger correctly cites s402_roles.png and the other per-page crops, and s400_b2's binding already cites its crop. Several ledger evidence paths are absolute /tmp/yk-day/... paths, which may disappear.",
+      "required_change": "Point the restored-role bindings at their crop evidence, matching the ledger. Store the evidence paths relative to the project, or by hash, rather than under /tmp."
+    }
+  ],
+  "human_decisions_verified": [
+    "1: s394_b6 reads 'פֿאָלגענדעז' with final ז; the ledger confirms the existing literal reading.",
+    "2: s396_b1 reads 'כַּֽעַס וְחֵמָה'. The ledger cites human #2 and the English s397_b1 'anger and wrath'; the Hebrew was not taken from the translation alone.",
+    "3: s410_b1 reads 'פַּזִּים'. The stale stanza span is no longer a current field.",
+    "4: The s380 running_head reads 'מוּסָף לְיוֹם כִּפּוּר'. The ledger keeps it as a qualified human reading ('looks like qamatz').",
+    "5: s394_b6 reads exactly 'הוא אֱלֹהֵֽינוּ אז״וו'. The ledger records אֵלֹקֵינו → אֱלֹהֵֽינוּ.",
+    "6: s394_b8 reads 'החזן חוזר בקול רם הוא אלהינו וכו׳.'",
+    "7: s428_b4 reads 'ע״ס א״ב משולש.' (before: מסוכל).",
+    "8: s416_b10 reads 'חַי בּוֹ שָׁכָן'."
+  ],
+  "remaining_source_questions": [],
+  "limitations": [
+    "Scope: only this source-adjudication layer. No code, generated TEI, canonical consolidation, compiled alignment or PDF/HTML.",
+    "Image checks (all agree with the current source): check_2 prints the full word חזן before מַזִּים (s400_b2) and ק׳ before נִלְוִים (s400_b4). check_3 prints ח׳ before פָּגַשׁ and חו״ק before וְכַךְ. check_1 shows 'כנם הצופה. עליו פרשו זו מסך' with no role abbreviation. check_4 shows a dot above the vav in בְּטוֹב (holam, not shuruq). check_5 shows sof pasuq after פִּיךָ.",
+    "Counts: I counted 256 printed_roles across the pages, matching the bindings file; the entries I spot-checked are identical. I confirmed 50 leaves (s380–s429). I did not count all 616 blocks independently.",
+    "Earlier findings closed: the stale stanza spans, uncertainties, fine-mark entries and resolution strings for s394, s396 and s410 are no longer current fields. The s400_b4 ח׳ rejection has a supersession ledger entry. Each restored-role ledger entry now cites its own crop. role_policy states that structured roles are authoritative.",
+    "Pointing beyond the five checked words was not re-verified; only five crops were provided. s382_b1 יְרוּשָׁלַֽ͏ִם follows the patah + meteg + CGJ + hiriq convention, but no crop shows whether the source prints patah or qamatz. s418_b2 יְרוּשָׁלַיִם (printed yod) correctly does not use the CGJ form.",
+    "s380–s413 mark sof pasuq with ASCII ':' while s414–s429 use U+05C3 '׃'. This comes from the frozen primaries and is an encoding-normalization matter, not a source error.",
+    "The ע״ס audit's policy and zero current hits are accepted as reported. Every caption in the current source reads ע״ס, and the genuine ע״פ correction at s398_b2 is a single occurrence. I could not re-run the cross-repository search.",
+    "Signed variant sigla (נ״א at s380_b19, s382_b2, s394_b1, s418_b14, s420_b1, s422_b14) remain literal source text, pending apparatus encoding."
+  ]
+}

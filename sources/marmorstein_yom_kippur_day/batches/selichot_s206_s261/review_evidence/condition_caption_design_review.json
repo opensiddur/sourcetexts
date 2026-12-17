@@ -1,0 +1,142 @@
+{
+  "status": "approve_tested_minimal_bookdata_design_pending_corrected17caption_render",
+  "scope": "Independent design/encoding review; no production, source or frozen candidate edits. Actual schema+private parallel compile experiment plus actual13-wrapper TeX inspection. No final PDF geometry approval.",
+  "bindings": [
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/condition_caption_design/probe.py",
+      "sha256": "0573a31545619c06ec83104e0d571486fda748765dd0ee6c869426acf338f5ab"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/condition_caption_design/report.json",
+      "sha256": "abca9c9ddf11f47435086586abf812948f4e5b1f2e3b0db859b68aee3e3cbb35"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/condition_caption_design/actual_probe_rows.json",
+      "sha256": "335c4d697bd63c8d512be36354c676676cb956fde42796a46e537c5f58c4331b"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/condition_caption_design/actual_probe.tex",
+      "sha256": "c660ceb42984b5352558262f5d5a77bb29da6149b3f27f11ef8e8c12074789e1"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/condition_caption_design/actual_probe_tex_rows.json",
+      "sha256": "4d73a4926ea6071d025a6d8e6a0395f15e78d38a8fbe54de1d721ca2db35ddfc"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/review_candidate_F/release_review/documentary_parallel_presentation_astra.json",
+      "sha256": "2b55736bd6507f77552df50448d25a758d76d505a61181da368f56f0291a3fb6"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md",
+      "sha256": "873d939ed1e12b0b059b34ab2b71b4832cebeae56558df16bf041fedb38de9f9"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/jlptei.odd.xml",
+      "sha256": "688bac1dd3d6a7eb8a1f43c057a1d5249a610659de45a27d0496d22b4874e016"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/compiler.py",
+      "sha256": "54e8edae6018494f120431e23d24c2e9f15a2c4079c6f8c6bef8b1fd6e16bbf9"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/external_compiler.py",
+      "sha256": "066a9f98d8e0616da011dd846920142a2e479f69c74be844afe03b9944d29a17"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/tex/reledmac.xslt",
+      "sha256": "f00c180e6f8f1ecae1de8e05c5dfb5009cae99ce4971e2f1a013335d4668421a"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur-projects/project/hasiddur_hashalem-birnbaum-1949-he/chol_shacharit_tachanun.xml",
+      "sha256": "447fe65af1be76ed075bbc7cc80fc72214c80ed846b9053649186eac64fecc7a"
+    }
+  ],
+  "recommended_design": {
+    "pattern": "A bounded, shared tei:div/@corresp around ONLY the existing j:conditional opener; preserve that opener’s first-child instruction note and feature test. Explicit j:endConditional stays in its original position after the complete governed caller sequence.",
+    "example": "<tei:div corresp=\"SERVICE/condition_caption/N\"><j:conditional xml:id=\"scope_N\"><tei:note type=\"instruction\" xml:lang=\"he\">…existing exact caption…</tei:note><tei:fs type=\"…\">…existing condition…</tei:fs></j:conditional></tei:div>\n<!-- unchanged existing spoken/source callers and their shared row milestones -->\n<j:endConditional target=\"#scope_N\"/>",
+    "bilingual_key": "Same SERVICE/condition_caption/N in corresponding HE/EN source scopes. This is a documentary alignment context, not a new canonical prayer or new spoken row identity.",
+    "placement": "At existing scope start immediately before governed caller; retain Hebrew-only reprise cues at their original separate documentary positions. Do not drag those cues into caption counterpart row.",
+    "no_note_reclassification_of_correct_conditions": "Keep first-child note type=instruction. Do not copy/move it outside j:conditional and do not convert it to commentary/explanation or put it into tei:p/l merely to force a line."
+  },
+  "required_four_label_classification_correction": {
+    "recipe_order_indices": [
+      50,
+      52,
+      54,
+      56
+    ],
+    "observed": "Pointed HE Sabbath labels occur in ranges[0].parts[0].instructions as type=explanation; the EN counterpart is already condition_labels. Existing string test against literal שבת misses the pointing.",
+    "minimal_change": "Classify using pointing-insensitive inspection of the existing label while preserving exact printed label text/marks. Move each of these four existing HE labels into its already-governing j:conditional first-child instruction note; remove its former part-level duplicate. Do not add words or captions.",
+    "result_expected": "17bilingual scope-caption contexts:9full order, Hinneh+5Sarei Sabbath,2Frankfurt. Current actual probe has13because four labels are not yet repaired."
+  },
+  "normative_and_implementation_evidence": {
+    "JLPTEI-3.md:932-938": "When-read instruction belongs in own controlling j:conditional note and prints only when undecided; descriptions belong inside governed text.",
+    "jlptei.odd.xml:474-490": "Conditional notes must have type instruction. Schema permits div around opener; markers must remain explicitly paired.",
+    "jlptei.odd.xml:596-603": "Closer must not sit within a hierarchy that began after its opener and continues beyond closure. Recommended caption div begins before opener and closes before governed callers; explicit closer remains outside those callers.",
+    "Birnbaum chol_shacharit_tachanun.xml:67ff": "Existing edition keeps controlling Taḥanun instruction as first-child note in j:conditional with an explicit end marker across whole governed passage. Preserves semantic model; added shared caption context supplies bilingual row boundary only.",
+    "compiler.py:_handle_conditional_element": "Undefined keeps copied opener/note; true strips opener/note; false skips governed content until explicit matching closer. Closing caption div is not a conditional closer.",
+    "external_compiler.py:_alignment_boundaries": "Shared structural div corresp yields explicit start/end alignment keys; note inside conditional travels with scope marker and is recognized as body content for counterpart pairing.",
+    "reledmac.xslt:f:stream-leaves and j:conditional emit": "Conditional note is emitted as its instruction macro; shared bounded caption row keeps each language in same reledpar pairing rather than adjacent unpaired blocks."
+  },
+  "tested_three_states": [
+    {
+      "setting": true,
+      "schema_valid_HE_EN": true,
+      "caption_rows": [],
+      "inside_kept": true,
+      "after_kept": true,
+      "scope_markers_balanced": true,
+      "empty_caption_row_absent_when_decided": true,
+      "settings_stack_restored": true
+    },
+    {
+      "setting": false,
+      "schema_valid_HE_EN": true,
+      "caption_rows": [],
+      "inside_kept": false,
+      "after_kept": true,
+      "scope_markers_balanced": true,
+      "empty_caption_row_absent_when_decided": true,
+      "settings_stack_restored": true
+    },
+    {
+      "setting": null,
+      "schema_valid_HE_EN": true,
+      "caption_rows": [
+        {
+          "captions": [
+            "בשבת",
+            "On Sabbath."
+          ],
+          "roles": [
+            "primary",
+            "parallel"
+          ]
+        }
+      ],
+      "inside_kept": true,
+      "after_kept": true,
+      "scope_markers_balanced": true,
+      "empty_caption_row_absent_when_decided": false,
+      "settings_stack_restored": true
+    }
+  ],
+  "first_child_note_semantics_tested": true,
+  "three_state_results": "Schema valid in HE+EN. Unknown: exactly one paired caption row with both first-child instruction notes, balanced condition markers and governed INSIDE words. True: caption/note and conditional markers vanish, no empty caption row, INSIDE survives. False: INSIDE disappears, following AFTER survives. Settings stacks restore. Thus caption wrapper end does not terminate active condition scope.",
+  "actual13wrapper_results": {
+    "compiled_parallel": "13caption contexts each occur in one paired primary+parallel row; zero conditional pairing problems. Actual files and hashes in actual_probe_rows.json.",
+    "generated_TeX": "All9full-order caption blocks,2already-bilingual Sabbath blocks and2Frankfurt blocks have2instruction macros and exactly1pstart/pend per language; no apparatus marks in these caption rows. One residual stray Sabbath block has1instructionmacro/4pstarts, matching still-misclassified HE labels.",
+    "limit": "This validates existing bilingual scope-caption wrappers. It does not claim corrected17caption PDF baselines are already visually accepted."
+  },
+  "why_prefer_div_over_milestone_only": "Bounded structural row has a shared closing boundary, is pruned when known/empty, and requires no invented milestone unit or path-depth reference-scope behavior. A milestone-only approach would need separately proven boundaries and is unnecessary here.",
+  "spoken_alignment_preservation": "Existing483spokenpart IDs/order/transcludes and prayer-part/stanza milestones remain untouched. New caption alignment context is paratext only. Do not introduce placeholder English for Hebrew-only reprises.",
+  "root_source_caption_anchor_fix": "Compatible but separate: source apparatus anchors belong immediately before first source call inside existing paired part after its shared milestones; notes remain standoff. Do not conflate source apparatus anchors with condition-caption instruction notes.",
+  "exporter_change": "None justified by this evidence. The data lacks shared caption boundary and four labels have wrong function classification; existing compiler/exporter honors corrected semantic data.",
+  "required_final_validation": [
+    "Rebuild with four exact HE label moves and17shared caption contexts. Validate schema,17raw context identities once per edition, and conditional marker pairing.",
+    "Recheck81tri-state routes or targeted equivalent against fixed snapshot: governed spoken words unchanged, known true/false labels suppressed, unknown captions retained, unrelated following text survives.",
+    "Verify all483spoken pairs remain paired and allHebrew-only cue positions/absentEnglish preserved.",
+    "Inspect final parallel PDF: all17HE/EN captions must share actual row/rule baseline; no detached number-only source-caption rows and no caption sharing unrelated cue line.",
+    "No final release/PDF acceptance from XML/TeX structure alone."
+  ]
+}

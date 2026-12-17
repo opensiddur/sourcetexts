@@ -1,0 +1,57 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of literal-source selection, row repacking, and grouped validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {
+      "finding": "V15_1",
+      "disposition": "fixed",
+      "evidence": "documentary_rows.py:388 delegates ranges with two declared prayer-part endpoints to the source-order check at lines 464–478. It drops wholly omitted ranges, rejects partially retained ranges, and reanchors fully retained ranges. The regression at test_marmorstein_yom_kippur_day_partial_documentary_rows.py:252 checks the row-3-only rendition and compares the pure witness byte for byte."
+    },
+    {
+      "finding": "V14_1",
+      "disposition": "fixed for both reported omission cases",
+      "evidence": "Biblical ranges still pass through the extent check at documentary_rows.py:392–403. It catches an omitted end verse and an omitted interior row. Grouped validation checks both rewritten endpoints in the same witness."
+    },
+    {
+      "finding": "V13_1",
+      "disposition": "remains fixed",
+      "evidence": "musaf_continuation.py:206 validates source shape before rebuilding rows, including under implicit full selection."
+    },
+    {
+      "finding": "V13_2",
+      "disposition": "remains fixed",
+      "evidence": "musaf_continuation.py:210 collects container IDs within the section being rebuilt. A referenced header paragraph survives the copy."
+    },
+    {
+      "finding": "V13_3",
+      "disposition": "remains fixed",
+      "evidence": "documentary_rows.py records each retained verse's replacement identity and rewrites matching target and targetEnd tokens before grouped validation."
+    }
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 355,
+      "trigger": "Use the three-row biblical-range fixture from test_marmorstein_yom_kippur_day_partial_documentary_rows.py:218. Select rows 1 and 2, give the note verse 1 as target and verse 2 as targetEnd, and keep verse 3's opening milestone as the first child of row 3's prayer segment.",
+      "consequence": "All words of verses 1 and 2 survive. However, reference_extent ends verse 2 one element before the verse 3 milestone in preorder traversal. That interval includes the discarded row 3 paragraph, its prayer-part marker, and its opening page break. The check at line 398 raises on the paragraph and stops grouped document generation for this valid selection.",
+      "recommendation": "Distinguish an omitted continuation of the end verse from the structural prefix leading into the next verse. Add the rows-1-and-2 success case alongside the existing omitted-end and omitted-interior rejection cases, and verify that both rewritten verse endpoints resolve in the derived witness."
+    }
+  ]
+}

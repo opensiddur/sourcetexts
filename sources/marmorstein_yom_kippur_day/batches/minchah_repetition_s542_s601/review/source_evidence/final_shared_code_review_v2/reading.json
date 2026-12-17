@@ -1,0 +1,121 @@
+{
+  "decision": "approve",
+  "summary": "F1, F2 and F3 from the v1 review are fixed in the code and catalog data, and I checked each fix against the patch and the current file. F1: bound_bibliography now walks pieces[0] in document order. It takes the first tei:pb/@n only if no non-whitespace text comes before it; otherwise it raises. Because the walk stops at the first pb, labels[0] always equals that opening page, so a later page change can no longer silently become the start page. The synthetic case (pb 10 outside the seg, pb 11 inside the second seg) now raises 'opening page' instead of recording 11–11. The positive case with a pb inside the seg still records 10–11. F2: the one broad heidenheim-he Qadosh row (after='יוֹשֵׁב תְּהִלּוֹת יִשְׂרָאֵל') is replaced by one whose after-context is that same text plus ' אֵל נָא:'. Since the new context only adds to the old one, the rows under the final catalog can only match a subset of the occurrences that were semantically inventoried. Each of the 5 nominal paragraphs listed contains 'יִשְׂרָאֵל אֵל נָא:'. Each of the 5 predicate witnesses (2 in this batch, 3 earlier) has 'יִשְׂרָאֵל:' instead, so they no longer match. The fix needs no per-file code. F3: the data module diff against HEAD is now in the packet. EDITION_CONTEXT_NAMES is keyed by exactly the two Day of Atonement projects, and the only changes to CONTEXT_NAMES are the two Glory rows, moving 'our' from the name into the before-context. The global Glory inventory covers 1304 candidate files across the whole project tree, including the other Marmorstein volumes. Only three DayIV-en files match, so no other edition is affected. The YAML change is one project-scoped exclusion ('להרגם בכח *ולאל*') with a stated reason. Remaining items do not block approval. They are mainly regeneration conditions for the separate output gate, plus small code nits.",
+  "prior_findings_status": {
+    "F1": {
+      "status": "resolved",
+      "evidence": "selichot_opening.py:189-226 (current file); test_bibliography_rejects_later_page_as_the_opening_page and test_one_language_projection_retains_lines_and_exact_resolved_extent in test_marmorstein_yom_kippur_day_selichot.py (patch lines 2454-2590). Walk semantics checked: the start event of pieces[0] tests its .text; child end events test .tail; the tail of pieces[0] itself is ignored; nested leading wrappers with no text are passed through; a pb without @n raises."
+    },
+    "F2": {
+      "status": "resolved for code and catalog data (see N1 for the regeneration condition)",
+      "evidence": "patch lines 777-787 (narrowed row); prefix_name_semantic_scope_v9.json: Qadosh_full_paragraphs_and_counterparts (10 occurrences: 5 KEEP_NOMINAL, 5 REMOVE_PREDICATE), exact_catalog_change, actual_current_narrowed_successor_verified (old broad row absent from every owner, not global, catalog sha 0b8b7e54…), scope_note (82 prefix intervals = 78 net additions + 1 extension + 3 Glory narrowings; 79 kept, 3 removed by the narrowing)."
+    },
+    "F3": {
+      "status": "resolved",
+      "evidence": "final_changes.patch: diff of divine_name_context_data.py (EDITION_CONTEXT_NAMES added; the two global Glory rows edited) and of divine_names_editions.yaml; prefix report: project_keys_exact=true, 176_rows_NFKD_normalized=true, global_Glory_dependency_inventory (other_projects_affected=[], parse_errors=[])."
+    },
+    "F4": {
+      "status": "open, low, non-blocking (unchanged)",
+      "note": "The ownership check still covers only the fields the name interval touches, not the before/after context."
+    },
+    "F5": {
+      "status": "addressed",
+      "note": "shared_stage_equivalence.json: the earlier stage, rebuilt with the shared helpers, changes no existing XML (changed_by_shared_earlier_stage=[]); the only changes are the two intended minchah_service.xml appends."
+    },
+    "F6": {
+      "status": "open, low, non-blocking (unchanged)"
+    },
+    "F7": {
+      "status": "not re-verified, low, non-blocking",
+      "note": "I didn't trace a consumer of title_resp in musaf_continuation.py."
+    }
+  },
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "medium",
+      "blocking": false,
+      "area": "Regeneration needed for the narrowed Qadosh row and the Glory edits",
+      "issue": "prefix_name_semantic_scope_v9.json is review-only. Its status is 'changes_required_narrow_one_context_row_and_remove_five_predicate_wrappers', it records production_edits_made=false, and its limits say 'Final regenerated XML … still required'. Its old→new sha pairs come from a regeneration under the broad row. The packet has no audit of the tree after the narrowing. context_matches skips intervals that are already marked, so the 5 predicate Qadosh wrappers and the 3 'our Glory' wrappers only go away when the affected files are regenerated from source. Narrowing the catalog alone doesn't remove them.",
+      "condition": "At the output gate, regenerate both Day of Atonement projects with catalog 0b8b7e54…. Confirm the 5 REMOVE_PREDICATE files have no divineName on קָדוֹשׁ, the 3 Glory files wrap only 'Glory', check() reports zero findings, and the total is 9645 (expected_final_total_names)."
+    },
+    {
+      "id": "N2",
+      "severity": "low",
+      "blocking": false,
+      "area": "F1 fails closed against the real recipe",
+      "issue": "The real projection (psalms/141/2, he only, bound_bibliography) now builds only if the first quotation seg in minchah_repetition_meittekha_tehillati starts with its own pb. The packet has no build log for the real batch under the new code, so a source that starts mid-page would stop the build loudly rather than produce a wrong scope. That is safe, but unconfirmed.",
+      "condition": "The output gate should confirm the real stage builds and the projection's biblScope from/to."
+    },
+    {
+      "id": "N3",
+      "severity": "low",
+      "blocking": false,
+      "area": "Missing test coverage",
+      "issue": "(a) No unit test asserts that each catalog row string is NFKD-normalized; that rests only on the report. (b) The external-link test covers https:// and HTTPS:// but not the http:// branch."
+    },
+    {
+      "id": "N4",
+      "severity": "low",
+      "blocking": false,
+      "area": "Data nits",
+      "issue": "(a) The en rows ('O Lord our','Master',',') and ('O Lord our','Master','') overlap; the empty after-context row covers the other. This is harmless because duplicate intervals are deduplicated. (b) The real projection supplies title.en although languages=['he'], so it is silently ignored. (c) The en edition Glory row duplicates the edited global row; also harmless."
+    },
+    {
+      "id": "N5",
+      "severity": "low",
+      "blocking": false,
+      "area": "Snapshots not bound together",
+      "issue": "shared_stage_equivalence.json reports 2340 XML before and after. final_encoding_review_v9.json reports 2341 source XML in candidate_v9. The equivalence run and the encoding candidate are different trees, and no record ties them to the catalog sha 0b8b7e54…."
+    }
+  ],
+  "tests_assessment": {
+    "log": "shared_final_code_tests_v3.log: '366 passed, 269 subtests passed in 22.37s'. That is +1 over v2, matching the one new F1 rejection test. I could not rerun the tests.",
+    "meaningful": "Yes. The F1 tests hit the exact failure mode from v1 and the positive bound extent, and the positive case runs the real resolver and compiler. Edition-row tests patch EDITION_CONTEXT_NAMES with an invented row and clear the cache. They cover header vs explicit project, a nested p:project, a name split across ownership, and an explicit negative winning over an edition positive.",
+    "gaps": [
+      "No test runs the real catalog against real fixtures, e.g. one Qadosh nominal case and one predicate case.",
+      "No NFKD self-mapping test (N3a).",
+      "http:// branch untested (N3b).",
+      "No end-to-end build of the real batch in the packet (N2)."
+    ]
+  },
+  "scope_and_hash_bindings": {
+    "note": "The hashes below are the ones claimed in bindings.json. I had no shell, so I did not recompute them.",
+    "final_changes.patch": "52cdbed87fb7b94ff451716821733731da38ea936d3dbf81066f4fcc69d04c15",
+    "prior_review_changes_required.json": "fb8ec68e3a0ab1eb7332679ae86c9ecccb2122d11312b3885e73776655d608dd",
+    "prefix_name_semantic_scope_v9.json": "34df11550727a716986f57d221011153f66f54daaebe6ea49561eb0667fcd3b9",
+    "actual_projection_and_note_preludes.json": "2fa2e9b550612db14e90cc074839852c79a31f9c31fb6a51e4919bdee740c8b8",
+    "shared_final_code_tests_v3.log": "8c94f34146d4b4117f4418a868277ca935e41b687f4d1c7b147973008e4b7f6a",
+    "shared_stage_equivalence.json": "ca0010fced8140d1dea79dcaba8cc39b06400fb389ae1d8af57a25bf3c6f0af2",
+    "divine_name_context_scope_supersession.json": "87822d91a1fb50c9d513a55b2ecb328dc134f7a88218ab2363a30bfba1b55344",
+    "final_encoding_review_v9.json": "e3fa65937361f30425774364360ec6d4c3c50fc678afd943461cf64021156199",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py": "48e9a86bb2207fce44c4615cb1536408f7b63c080e2ab8215de0b8cf44130cc9",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py": "99526cf0cb5cef2880e359af39fc536bbf61f63f40456a2652aa5f99dc9ccb58",
+    "opensiddur/importer/util/divine_name_context_data.py": "0b8b7e544a408ddd8d76e49f2f841d952b0c1c56f6b28c20335d84e179bdefb6",
+    "opensiddur/importer/util/divine_names_editions.yaml": "a716d7a53e625894862416b063484114b3d30513011b61bd61f7fe92529a3ef4",
+    "opensiddur/importer/util/divine_name_contexts.py": "48f8ca6ca1e2fb0f8618352e571c7248e1f703ede9933a27ce8341bf4f840ba0",
+    "opensiddur/importer/util/divine_names.py": "e9fe5a348595c68d16cad13cd6c01e81cbc3483e1bdf624341eea752b0f0c6a1",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "33c051fd677130078de5573d18080d48f2ea099fc0ed090469e8cc524826babd",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py": "24e4eb994be05752318dfafd0e32f4c9d5ad081385e233e8b3a9da4605a0e0b1",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py": "39fe9574c8a612391c410e4fd0306810cca55705c2d84b1b79d5f26fa5df978b",
+    "approval_scope": "Shared code and catalog data mechanics only: continuation helpers, the documentary stage path, verse projection/bibliography, edition-scoped Name contexts and their data, the two global Glory edits, and one edition exclusion. Approval is tied to catalog sha 0b8b7e54…; a later catalog change needs re-review."
+  },
+  "limitations": [
+    "Read-only access with no shell: hashes not recomputed, tests not rerun, no grep.",
+    "minchah_repetition.py and its test are unchanged from v1 by hash and are not in final_changes.patch (new untracked files); I relied on the v1 review of them.",
+    "prefix_name_semantic_scope_v9.json (~550 KB) was read in part: the summary, the first prefix decisions, the end of the Glory decisions, every Qadosh paragraph, exact_catalog_change, the start and end of catalog_scope_checks, the Glory inventory (start, end of the candidate list, matches) and the closing sections. I did not individually re-check the 176 row scope checks or every one of the 82 interval decisions; per the brief I did not re-judge their semantics.",
+    "I took the edition row counts (120 he + 56 en; 175 verbatim + 1 successor) from the report rather than counting them in the patch.",
+    "The real batch source XML and its compiled outputs were not in the packet (N1, N2).",
+    "Earlier pass labels, including final_encoding_review_v9 'approved_final_encoding_scope' and the v7 implementation review, were not treated as evidence for this decision.",
+    "This is not PDF/HTML or source-fidelity acceptance."
+  ],
+  "reader_provenance": {
+    "requested_model": "claude-opus-5-5",
+    "actual_model_usage": [
+      "claude-opus-5-5"
+    ],
+    "requested_effort": "medium",
+    "invocation_receipt": "/tmp/yk-day/minchah_repetition_s542_next/final_shared_code_review_v2/attempt_1/invocation.json",
+    "raw_sha256": "c35d68b5129ef7ef32004547a079ceff05380c123897691ca157620aeab1c0a4"
+  }
+}

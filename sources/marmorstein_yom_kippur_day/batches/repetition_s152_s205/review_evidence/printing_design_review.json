@@ -1,0 +1,45 @@
+{
+  "status": "changes_requested_before_production_recipe",
+  "review": "Independent review of synthetic printing selection, baseline integrity, schema and duplicate-provider isolation. No new blind sources read or production edits made.",
+  "source_hashes": {
+    "printed_reprises.py": "86dccfaf517fa9590987a88c2e782b4f98780d0dceffb090c279c0fdaf22ba33",
+    "continuation.py": "fc9075d01536378f2ffc7728b0c9dfcbb25e354f58ae4ad25137272c3405da7b",
+    "test_marmorstein_yom_kippur_day_printed_reprises.py": "a4b743ed2a83c68bc9fb3ce2d6f9a99abb6ca0f5c2fbd9fbeadce5b3e8fc1f30"
+  },
+  "checks": [
+    "All 3 supplied unittest tests pass.",
+    "Validated normalized synthetic documents with both actual RelaxNG and Schematron: 10/10 valid.",
+    "Indexed synthetic documents in throwaway real ReferenceDatabase. Real ExternalCompilerProcessor with normal registry checks gave HE and EN old/new/old in morning, with exactly n9/n11/n9 pb; repetition service alone produced new, n11; individual initial printing alone produced old, n9.",
+    "Two additional synthetic negative probes were accepted and demonstrated a normalized-name overwrite and duplicate source context providers.",
+    "Confirmed the existing earlier documentary nishmat_service.xml exposes its own addressable service and directs multiple calls straight to canonical prayers."
+  ],
+  "findings": [
+    {
+      "priority": 1,
+      "location": "printed_reprises.py:193–206",
+      "problem": "The original printing is selected only under the enclosing morning root. Compiling canonical_words.xml directly now yields both alternatives and both pages (HE ישן חדש and EN old new, n9/n11) inside an undecided choice. Prior canonical transclusions made by an independently compiled earlier service likewise have no local initial flag. This changes the earlier isolated documentary edition.",
+      "fix": "Preserve the historical default provider response when printing flags are unset, or declare initial explicitly inside every historical documentary call path and define/test the intended standalone canonical behavior. Retain the scoped new override. Exercise actual earlier nishmat_service with exact words and facsimiles as a separate entry."
+    },
+    {
+      "priority": 1,
+      "location": "printed_reprises.py:124–126, 167–174; continuation.py:885–887",
+      "problem": "Filename protections execute before the normal naming transform. Synthetic initial_stem hadash was accepted despite an existing unrelated chadash.xml containing a sentinel; normalize_document_names then returned that existing path for the initial body. write_documents would overwrite it. Raw distinct filenames can also collapse to one final batch filename.",
+      "fix": "Guard final normalized filenames against all batch entries and existent evidence before writes. Reject unnormalized amendment stems up front or perform all comparisons against the identical names the writer receives. Check reserved stems from earlier installment recipes, including contexts absent on disk."
+    },
+    {
+      "priority": 2,
+      "location": "printed_reprises.py:69–94",
+      "problem": "The initial_context is never checked for uniqueness. An entry with initial_context equal to repetition_context produced two providers for exactly the same edition context in each language. An initial_context equal to the canonical could also point the wrapper back at its own identity. Pre-amendment validate_documentary_recipe cannot see these new identities.",
+      "fix": "Check post-normalization canonical, initial_context and repetition_context are distinct and claimed by the intended files exactly once in each language across amended documents and remaining files."
+    }
+  ],
+  "documentary_limits": [
+    "A repeated witness lacking a language is rejected. This is safe for this bilateral helper; retain actual gaps separately in the service. Never fill them from the original printing.",
+    "Original XML baseline digest and file comparisons, deep-copied earlier body, refusal of prior standoff and nested correspondences are useful guards for simple whole prayers. No concrete edition recipe or PDF/HTML proof is present. An option around an old source body is not itself evidence that unrelated edition callers retain their initial reading.",
+    "The supplied tests mutate the earlier copy temporarily to compare corresp and compare body bytes; their page test samples first/middle/last and would miss extra pbs. Full pb sequence matched in this independent check. Require exact sequences in regression tests."
+  ],
+  "verification_scripts": [
+    "check_printing_design.py",
+    "check_printing_collisions.py"
+  ]
+}

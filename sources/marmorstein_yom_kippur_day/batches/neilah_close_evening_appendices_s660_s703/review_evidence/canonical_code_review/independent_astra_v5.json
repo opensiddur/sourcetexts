@@ -1,0 +1,50 @@
+{
+  "status": "changes_required",
+  "reviewer": "Independent Codex subagent",
+  "requested_model": "gpt-6.2-astra",
+  "requested_reasoning_effort": "medium",
+  "actual_model_setting": "Model and effort are not independently exposed to the reviewer. Parent requested the Astra medium fallback.",
+  "findings": [
+    {
+      "id": "V5-1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "line": 34,
+      "issue": "Every whitespace-delimited corresp token anywhere in the source tree is treated as a repeatable part. Confirmed in memory with source_witness: an ordinary segment speaker generated a description note bearing urn:x-opensiddur:instruction:role/reader, and repeat_after targeting this emitted a direct edition-qualified transclusion of the role. The set also treats tokens from multi-valued attributes as separate mappings, whereas ReferenceDatabase.add_urn_mapping indexes the entire attribute.",
+      "fix": "Collect single, indexable text URNs on body source text providers only, excluding notes and their descendants. Reject non-text, ambiguous or unindexed targets. Test a speaker note in the rendered source as an invalid target."
+    },
+    {
+      "id": "V5-2",
+      "severity": "low",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "line": 129,
+      "issue": "The suffix regex accepts slash-only and other malformed paths. In memory, canonical_documents emitted a wrapper div with corresp equal to urn:x-opensiddur:text:poem:/. This supplies no work name and is outside the repository naming scheme.",
+      "fix": "Require one or more valid nonempty slash-separated components after the prayer or poem namespace. Use the repository component grammar, preserving existing multi-component prayer identities, and test empty components."
+    }
+  ],
+  "assessment": "The arbitrary order override was removed. Deepcopy, exact repeat-spec keys, pre-insertion unique anchor matching, witness checks and placement within original item scopes address the previous order/condition and mutation concerns for the wrapper change. Logged synthetic compile exercises real resolution and checks exact refrain and closure counts. All six previous wrapper outputs have identical paths and byte hashes. Positive results do not cover the identified validation defects.",
+  "files_read": {
+    "/tmp/yk-day/next_s660/authoring/neilah_conclusion_recipe.canonical.json": "f70dd4b506a63cb2b5d622f924fcb08c2287b63218c8a6f934c83d9840395259",
+    "/tmp/yk-day/next_s660/canonical_code_review/audit_prior_wrappers.py": "ed6a8b04a82b885e62d197249e8109710160930e1a903ed3b82cf2f4336b6f21",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v5.patch": "2ae3f0a602fb145d4c3066ef5675980c521a337e6e4379e72ef6b5233210b840",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v5.json": "e90f67bf26f09f86add58eadb0373e243f32ec80f592ea534ddfbe7363b9f47f",
+    "/tmp/yk-day/next_s660/canonical_code_review/prior_wrappers_compatibility.json": "78192dbb5156fe82d7bc46a1d2a76ff2a14e68d20d29ad7c9a021ec550fee9bc",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v5.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v5.log": "30e0c690231c5d04362f97317201d8104c9fd54030f7e65d56afce952fc3e4af",
+    "/tmp/yk-day/next_s660/code_review_v4/findings.json": "a04822e9eb41e99e3c3e1c69a5d8894161e5f2714e47fe208d86880a7bb36d1a",
+    "opensiddur/common/urn_registry.py": "86cf1ce35952d63763458bc50d5649b179df91c7e25015b5d8ab3a62cb251ce3",
+    "opensiddur/common/validate_names.py": "f891d9697e66cb4d9e8a9fa22f5e6647022e6f71624ce031d90e77af47928236",
+    "opensiddur/exporter/refdb.py": "7954732bbb8d45a43e1620b9003b2127a2883738b06d7d32d70119528c05fb37",
+    "opensiddur/exporter/urn.py": "2c5a50679e256a73e51a6b2f4b86623ee0b319b640a16d73094c61f23b0e6de4",
+    "opensiddur/importer/heidenheim_1965/units.py": "b4e8455b336a2d908250e5f9e853d0d55f7a82e0046e84e916e56dd5faa70ded",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "64a359ade5f8ab34aae67c6b396565678164d67ae876e33c0617ca46ca76f7d2",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py": "cd685d49bed33ac4476de4b6d6297ae4a5b4167c3b15bbca0635e290f787ac0d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py": "efb6d0ac3408f0179299291907536f7afedf9ff593229feb209bec7678d269f2",
+    "opensiddur/importer/scan/authoring.py": "1b89a23d8456ff91d96d19e6e4fab08f391c5189a726f99a3bc5a8319371f566",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py": "b15a9be3a4b237db5c75c7071edac32afdc6f7eca2b7d866b7442931570b676c"
+  },
+  "limits": [
+    "Reviewed changed wrapper functionality and its immediate dependencies. Prior test log and historical comparison artifact inspected, not rerun. In-memory reproductions used no reference database or compiler.",
+    "Compatibility comparison covers shared single-source wrapper paths only. No source-data, PDF or HTML approval."
+  ]
+}

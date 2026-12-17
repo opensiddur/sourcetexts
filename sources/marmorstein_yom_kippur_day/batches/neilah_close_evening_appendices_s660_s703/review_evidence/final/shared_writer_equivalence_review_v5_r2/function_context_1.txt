@@ -1,0 +1,143 @@
+
+# FULL opensiddur/importer/scan/authoring.py:715–780 _canonical
+def _canonical(text):
+    """Canonical XML, ignoring only known structural-container indentation.
+
+    Whitespace between inline children can separate words or punctuation. Keep
+    it in mixed or unknown content, including explicit xml:space preservation.
+    Return None if `text` is not XML.
+    """
+    try:
+        parser = etree.XMLParser(remove_blank_text=False)
+        root = etree.fromstring(text.encode("utf-8"), parser)
+    except etree.XMLSyntaxError:
+        return None
+    t = "{" + TEI + "}"
+    # These TEI header/metadata containers have discrete element-only fields.
+    metadata = {
+        t + name
+        for name in (
+            "TEI",
+            "teiHeader",
+            "fileDesc",
+            "titleStmt",
+            "editionStmt",
+            "publicationStmt",
+            "sourceDesc",
+            "encodingDesc",
+            "profileDesc",
+            "respStmt",
+            "availability",
+            "standOff",
+        )
+    }
+    containers = {
+        t + name
+        for name in ("text", "front", "body", "back", "div", "lg", "list", "listBibl")
+    }
+    blocks = containers | {
+        t + name
+        for name in ("head", "p", "ab", "l", "item", "bibl", "note", "milestone", "pb")
+    }
+    for node in root.iter():
+        if node.tag not in metadata | containers:
+            continue
+        space = next(
+            (
+                ancestor.get(XML + "space")
+                for ancestor in (node, *node.iterancestors())
+                if ancestor.get(XML + "space") is not None
+            ),
+            None,
+        )
+        if space == "preserve":
+            continue
+        if re.search(r"[^ \t\r\n]", node.text or "") or any(
+            re.search(r"[^ \t\r\n]", child.tail or "") for child in node
+        ):
+            continue
+        if node.tag in containers and any(
+            isinstance(child.tag, str) and child.tag not in blocks for child in node
+        ):
+            continue
+        if node.text:
+            node.text = None
+        for child in node:
+            if child.tail:
+                child.tail = None
+    return etree.tostring(root, method="c14n2")
+
+# FULL opensiddur/importer/scan/authoring.py:783–787 _same
+def _same(existing, text):
+    if existing == text:
+        return True
+    canonical = _canonical(existing)
+    return canonical is not None and canonical == _canonical(text)
+
+# FULL opensiddur/importer/scan/authoring.py:790–815 refuse_changes
+def refuse_changes(prepared, obsolete_paths=()):
+    """The `prepared` ((path, text) pairs) that would change nothing on disk; raise
+    WouldChangeExisting instead if writing them or removing `obsolete_paths` would change an
+    existing file.
+
+    For importers whose committed output holds more than they can regenerate, so that a run
+    reproduces what it owns and cannot silently discard the rest. An existing XML file that
+    differs only in declaration, attribute order or indentation inside known TEI
+    element-only containers is equivalent. Mixed or unknown content and explicit
+    xml:space preservation retain whitespace significance.
+    Comparing with what is on disk now, not with a recorded hash, means a legitimate later
+    edit never makes the importer refuse to run; it only keeps the edit from being
+    overwritten unawares.
+    """
+    unchanged, changed = [], []
+    for path, text in prepared:
+        if path.exists():
+            same = _same(path.read_text(encoding="utf-8"), text)
+            (unchanged if same else changed).append(path)
+    changed += [path for path in obsolete_paths if path.exists()]
+    if changed:
+        raise WouldChangeExisting(
+            "Refusing to change existing files (pass --overwrite to replace them, then "
+            "keep only the changes you want):\n" + "\n".join(map(str, sorted(changed)))
+        )
+    return unchanged
+
+# FULL opensiddur/importer/scan/authoring.py:818–855 write_documents
+def write_documents(
+    documents,
+    *,
+    validator,
+    obsolete_paths=(),
+    overwrite=True,
+):
+    """Validate the complete generated set before writing or removing any files.
+
+    With ``overwrite=False``, refuse (writing nothing) when the set would change or remove
+    an existing file: see :func:`refuse_changes`. Either way, a file that is already
+    equivalent (differing only in declaration, attribute order or indentation in
+    known TEI element-only containers) is left as it is. Meaningful mixed-content
+    whitespace is a content change, including when overwrite is enabled.
+    """
+    prepared = []
+    for path, root in documents:
+        xml = normalized_xml(root)
+        valid, errors = validator(xml)
+        if not valid:
+            raise ValueError(f"{path}: " + "\n".join(errors))
+        prepared.append((path, xml))
+    if not overwrite:
+        unchanged = set(refuse_changes(prepared, obsolete_paths))
+        written = [path for path, _ in prepared]
+        for path, xml in prepared:
+            if path not in unchanged:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(xml, encoding="utf-8")
+        return written
+    for path, xml in prepared:
+        if path.exists() and _same(path.read_text(encoding="utf-8"), xml):
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(xml, encoding="utf-8")
+    for path in obsolete_paths:
+        path.unlink(missing_ok=True)
+    return [path for path, _ in prepared]

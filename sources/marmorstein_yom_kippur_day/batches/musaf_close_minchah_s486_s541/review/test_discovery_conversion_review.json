@@ -1,0 +1,141 @@
+{
+  "decision": "approve",
+  "scope": "unittest discovery conversion after the False subtest return was replaced by continue",
+  "sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_heidenheim_mixed_containers.py": "0e02b834f376cf131da2c3212968fc12cd929ce3c48f9e3072d337720b92540d",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py": "b02f546a4c51482c2c3aea32d9b64bcd8658514880fd59d83051dd5c01b67e7f",
+    "/tmp/yk-day/test_heidenheim_mixed_containers.py.before_unittest": "9e542ef15ed6656dd95bceeb9778b034044d02b037571c55f23d90285c6976aa",
+    "/tmp/yk-day/test_marmorstein_yom_kippur_day_musaf_close_minchah.py.before_unittest": "64077af78a6c3305f33f8bf1d499a9a3b6bdaccbd2b09feb85486dde15b4649b",
+    "/tmp/yk-day/musaf_close_s486_next/unittest_discovery_conversion_fixed.log": "1416e125b15f6c4d38d631809e44bf40a19f1478218cf3942371156c2ed3c5ce",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.github/workflows/tests.yml": "8f3b6e7523b28909efbadcef62488166ba92db3017b5f3bc528c20b9fcdb4f67",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.gitmodules": "53004e9f7d4cc0e0a57533769178ebfa5e71c32409be9d0663d634dc12b1a727"
+  },
+  "assertion_review": "All 16+12 original test names retained. AST comparisons of 53+34 assertion/raises sites across the two files found corresponding operands, exceptions and regexes; membership and identity cases use equivalent unittest methods. All six parametrizations execute their full original lists. The positive selection-label path checks note tag/text, condition order and closing marker.",
+  "isolation": "TemporaryDirectory per method with registered cleanup. Two parameterized recipe tests share a temporary directory within a method, but construct fresh recipes and overwrite the sole input before each read. All six stage/build monkeypatches retain their original target/replacement and TestCase.enterContext registers cleanup. Tests build temporary source, checklist, provider and project fixtures.",
+  "ci": "CI uses Python 3.13 unittest discovery, with ordinary checkout. Independent matching CI discovery pattern for each module executed 28 methods plus 17 successful subtests. Python audit hook blocked Python-level open/listdir/scandir/chdir under either registered data submodule during imports and tests, with zero attempts. Source inspection found no unpatched stage access to either submodule. The hook does not trace native syscalls.",
+  "independent_named_run": "28 methods passed",
+  "discovery_subtests": [
+    {
+      "method": "test_invalid_parashah_type_is_rejected",
+      "parameters": {
+        "kind": "closed-4"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_invalid_parashah_type_is_rejected",
+      "parameters": {
+        "kind": "other"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_invalid_parashah_type_is_rejected",
+      "parameters": {
+        "kind": null
+      },
+      "ok": true
+    },
+    {
+      "method": "test_preserving_matching_source_rows_requires_explicit_opt_in",
+      "parameters": {
+        "preserve": false
+      },
+      "ok": true
+    },
+    {
+      "method": "test_preserving_matching_source_rows_requires_explicit_opt_in",
+      "parameters": {
+        "preserve": true
+      },
+      "ok": true
+    },
+    {
+      "method": "test_standalone_selection_label_has_valid_order_and_requires_condition",
+      "parameters": {
+        "has_condition": false
+      },
+      "ok": true
+    },
+    {
+      "method": "test_standalone_selection_label_has_valid_order_and_requires_condition",
+      "parameters": {
+        "has_condition": true
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_or_inconsistent_source_containers_are_rejected",
+      "parameters": {
+        "value": "div"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_or_inconsistent_source_containers_are_rejected",
+      "parameters": {
+        "value": "note"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_or_inconsistent_source_containers_are_rejected",
+      "parameters": {
+        "value": null
+      },
+      "ok": true
+    },
+    {
+      "method": "test_service_recipe_rejects_missing_or_crossed_sources",
+      "parameters": {
+        "change": "unowned"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_service_recipe_rejects_missing_or_crossed_sources",
+      "parameters": {
+        "change": "reordered"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_service_recipe_rejects_missing_or_crossed_sources",
+      "parameters": {
+        "change": "cross_service"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_authoring_amendments_are_not_silently_ignored",
+      "parameters": {
+        "field": "service_corrections"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_authoring_amendments_are_not_silently_ignored",
+      "parameters": {
+        "field": "canonical_wrappers"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_authoring_amendments_are_not_silently_ignored",
+      "parameters": {
+        "field": "canonical_verse_projections"
+      },
+      "ok": true
+    },
+    {
+      "method": "test_unsupported_authoring_amendments_are_not_silently_ignored",
+      "parameters": {
+        "field": "unhandled_amendment"
+      },
+      "ok": true
+    }
+  ],
+  "findings": [],
+  "closed_issue": "Earlier conversion returned from the test after the False case; fixed version printed both False and True subtests as successful in the independent recording result.",
+  "limits": "Only these two modules, current checkout and CI discovery behavior reviewed."
+}

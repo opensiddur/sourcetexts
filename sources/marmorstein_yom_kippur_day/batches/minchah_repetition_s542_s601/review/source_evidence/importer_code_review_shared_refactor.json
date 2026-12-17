@@ -1,0 +1,86 @@
+{
+  "status": "approved_shared_helper_refactor_code_only",
+  "scope": "Current uncommitted importer and integration changes; no source, semantic or PDF/HTML acceptance implied.",
+  "reviewer": {
+    "actual_model": "unknown_not_exposed",
+    "effort": "unknown_not_exposed"
+  },
+  "repository": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master",
+  "files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "sha256": "f495e9a6f01529d25e7f2dcc7d600e1305251a3cdf64ebebc037315073a11e85"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+      "sha256": "0dc63aba0f5326ca49720b348e78a27bb7f06c71af7b0192ba3acfa3f3327586"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "114e818f9101ed20fb987a08bb89d1ab2a945c4faf88b10dfa1a9eae578be391"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+      "sha256": "39fe9574c8a612391c410e4fd0306810cca55705c2d84b1b79d5f26fa5df978b"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+      "sha256": "6b88133d10da4d7ab8887be8658b8d93bd5d2411aa7df563f641a7a922c7d252"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py",
+      "sha256": "b62fca53050e2d0b202619fbd02df05d388dea7b62e8a2d463c1308079d1d458"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+      "sha256": "fdb136256a39966e4f0b4941e2ab21e09b9c492ee60be08808c3e7319a0125bf"
+    }
+  ],
+  "findings": [],
+  "checks": {
+    "incremental_regeneration": "Existing later link is preserved only after exact-language/publication/div identity and provider presence validation; append_service rejects duplicate or misplaced links. Stage repeat is byte-idempotent in focused tests.",
+    "ownership": "Generated structural destinations and existing providers validated before writes. New source paths are isolated from earlier batch stems/canonical providers and existing foreign output identities. Earlier service is appended, not re-rendered from a partial recipe.",
+    "missing_translations": "Absent whole-unit English remains absent. Additional source-scoped probe verifies Hebrew1/2/3 and English1/3 within one original paragraph with a missing middle English witness; no substitution or borrowing.",
+    "review_independence": "load_recipe uses authoring JSON only. Status not tested, no approval receipt/hash gate; corrections can change text. Unsupported amendment fields rejected.",
+    "earlier_sources": "Only new unit providers/rows, own structural service and the predecessor structural service are output. Existing predecessor source labels retain their role corresp; caption cleanup confined to new documents.",
+    "full_pipeline": "build.py invokes new stage after prior stage whenever authoring recipe exists; preceding stage preserves validated new continuation for standalone predecessor rebuilding.",
+    "shared_pipeline": "New batch is declarative CONFIG plus small CLI/preservation delegates; generic orchestration is in existing continuation.py, and earlier Musaf/Minchah stage reuses shared caption/append/ownership/loader helpers. No new competing renderer.",
+    "cycles": "New references to musaf_continuation are lazy function imports; existing import graph finishes before calls. Importing and running both actual stages and their16 tests succeeds. Outer stage_cli intercepts check/overwrite before delegated decorated continuation.main, avoiding its kwargs guard on roundtrip modes."
+  },
+  "tests": [
+    {
+      "path": "/tmp/yk-day/minchah_repetition_s542_next/importer_shared_refactor_independent_tests.log",
+      "sha256": "29030669c0eeaabfb9dc4c23efcef3c3f511357990298dc9310cca77ec815bc8",
+      "result": "16 tests across both stage modules PASS; synthetic validators stubbed in fixtures."
+    },
+    {
+      "path": "/tmp/yk-day/minchah_repetition_s542_next/importer_code_review_probes.json",
+      "sha256": "daa0877f7d6cef86bc0b1b558d749267ecb5994ff38cf155e8126455acb14fe4",
+      "result": [
+        {
+          "case": "foreign_source_provider_rejected_before_write",
+          "status": "PASS",
+          "detail": "Musaf source would overwrite an existing structural service: closing.xml"
+        },
+        {
+          "case": "foreign_predecessor_provider_rejected_before_write",
+          "status": "PASS",
+          "detail": "Musaf structural provider has the wrong identity or language"
+        },
+        {
+          "case": "partial_unit_witness_run_with_middle_translation_gap",
+          "status": "PASS",
+          "detail": "Hebrew rows1/2/3; English rows1/3 with same original paragraph and explicit missing middle witness; no borrowed middle words"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Source/image adjudication560–569 remains pending86 dedicated receipts; this is not source approval.",
+    "Current tests use synthetic data and a stubbed XML schema validator. Real recipe schema, complete-book roundtrip, and PDF/HTML reviews remain separate acceptance requirements."
+  ],
+  "supersedes": {
+    "path": "/tmp/yk-day/minchah_repetition_s542_next/importer_code_review_initial_814d5ccc.json",
+    "sha256": "814d5ccc5e9e6d49ddf6e474e1993f998256307abfb67fa398241baf282d7312"
+  }
+}

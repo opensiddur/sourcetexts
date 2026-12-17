@@ -1,0 +1,60 @@
+{
+  "decision": "approve",
+  "blockers": [],
+  "nonblocking_limitations": [
+    "This approval covers only the documentary_hebrew profile. The parallel profile has changed bytes that I did not review. pixel_comparison_browser.json shows changed pixels on documentary_parallel-1280-s483 (bbox 922,858–931,865) and documentary_parallel-1280-s484 (bbox 922,245–931,252), and its HTML sha changed (6088fac8… → 8e34d2f5…). That profile needs its own delta review.",
+    "Not covered: the interaction screenshots, in particular the note-149 popup screenshot that the prior approval reviewed. The browser pixel receipt is titled 'all178browser_source_screenshots' and does not include the 16 interaction captures. If the popup screenshot includes the line ending in וַעֲרִירִי, it can no longer be shown identical. Its prior approval does not carry over unless a receipt proves it was re-captured and is pixel-identical, or someone reviews it.",
+    "Some report files were too large to read in full, so I read parts of them. pixel_comparison_browser.json: lines 1–1444 of 4633. This covers every documentary_hebrew entry and the parallel 1280 entries plus the first parallel 390 entries; I did not read the rest of the parallel 390 entries or anything after them. pixel_comparison_documentary_hebrew.json: the header and changed_pages summary, all_pages entries for pages 1–56, and pages 149–174 in full; I did not see the entries for pages 57–148. baseline_manifest.json: first 150 lines. current/pdf_qa_documentary_hebrew.json and current/browser/browser.json: first 200 lines each. In what I read, I could not find the claims about 'max geometry delta 0.0', 'all 178 trusted clicks/URLs checked' or the 400-page parallel PDF identity. I take those from the brief and did not confirm them myself.",
+    "The brief says 8 browser screens changed. For documentary_hebrew I confirmed 5 changed: 1280-s483, 1280-s484, 1280-s485, 390-s483 and 390-s484. 390-s485 has the same file and pixel hash before and after, which fits because that line is above its viewport. The other 3 changed screens must be in the parallel profile; I saw 2 of them.",
+    "I checked visual presentation only. I did not do my own source-scan comparison of the s483 reading. That the apparatus text 'נ״א וַעֲרִירוּת' is unchanged comes from the PDF footnote pixels plus punctuation_delta_v10.json and html_readable_text_delta.json.",
+    "Earlier nonblocking observations remain open and are unaffected by this delta: the space before the period after א׳ on s438/s440/s442, where the regional rubric sits on s483/s484, the role labels on the s479 KiAnu pairs, and inconsistent PDF backlink margins.",
+    "I did not operate a browser or click anything myself. Screenshots show only the visible part of the viewport."
+  ],
+  "exact_images_inspected": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-1280-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-1280-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-1280-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-1280-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-1280-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-1280-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-390-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-390-s483.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-390-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-390-s484.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/browser/documentary_hebrew-390-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/documentary_hebrew-390-s485.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline/pdf/documentary_hebrew/page-172.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/pdf/documentary_hebrew/page-172.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/detail_crops/documentary_hebrew_before_colon.png",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/detail_crops/documentary_hebrew_after_colon.png"
+  ],
+  "failed_images": [],
+  "reports_read": [
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_hebrew_manifest.json (full)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline_manifest.json (partial: lines 1–150)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_browser.json (partial: lines 1–1444 of 4633; all documentary_hebrew entries included)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_documentary_hebrew.json (partial: header and changed_pages summary, all_pages for pages 1–56 and 149–174; pages 57–148 not read)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/html_readable_text_delta.json (full)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/pdf_qa_documentary_hebrew.json (partial: lines 1–200)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/browser.json (partial: lines 1–200)",
+    "/tmp/yk-day/musaf_s430_next/punctuation_delta_v10.json (full)",
+    "/tmp/yk-day/musaf_s430_next/final_presentation_review_v9/summary.json (full)",
+    "/tmp/yk-day/musaf_s430_next/signed_variant_colon_gap_diagnostic_v9.json (full)"
+  ],
+  "QA_assessment": {
+    "fix_correctness": "Correct. In the source the colon follows the closing parenthesis of '(נ״א וַעֲרִירוּת)' directly. Now that the parenthesis has moved to anchored apparatus, the guideline says to remove the separator gap before punctuation. Current output: HTML shows 'וַעֲרִירִי¹⁴⁹:' and PDF p.172 shows 'וַעֲרִירִי¹⁴⁷:', with the colon right after the note marker. Baseline output had a visible space ('¹⁴⁹ :' and '¹⁴⁷ :'). The enlarged before/after crops confirm the space is gone, the colon is intact and not clipped, and nothing collides with the superscript. Placement is consistent with the earlier accepted occurrence at note 42.",
+    "pixel_delta_visual_check": "I compared baseline and current side by side in all 5 changed documentary_hebrew screenshot pairs and on PDF p.172. Only the colon position next to the marker differs. These are unchanged: line breaks, line positions and paragraph geometry; the preceding lines (…מיתה בידי שמים:, …מלקות ארבעים:); the two brown Yiddish regional rubrics that follow; the alternate penalty list; the 'ועל כלם וכו׳' link; the rule; the refrain; the ↗ source backlinks; the colophon (s485); and footnote 147 'נ״א וַעֲרִירוּת' at the foot of the PDF page. I saw no reflow, clipping, overlap, lost words, change to RTL punctuation order, or change to role/caption/conditional structure. The reported bboxes are about 9×7 px (browser) and 9×10 px (PDF) and sit exactly on the colon.",
+    "byte_delta_evidence": "html_readable_text_delta.json shows the old and new documentary_hebrew HTML are identical once whitespace is removed. The only change is ' </span> ' → '</span>' at offset 3992670, with no lexical or pointing change. punctuation_delta_v10.json shows 2 ASCII spaces removed in each of two XML files (musaf_selichot_al_chet_penalty_main.xml and its _service_rows copy), the other 248 XML files byte-identical, the recipe sha unchanged, and words, points, punctuation, note anchors, scopes and page markers all unchanged.",
+    "pixel_identity_evidence_documentary_hebrew": "Browser: all documentary_hebrew entries other than the 5 changed screens have matching file and decoded-pixel sha256 (same:true). That includes 390-s485 and every screen for s430–s482. PDF: changed_pages lists only page 172 out of 174 compared. I directly checked same:true for pages 1–56 and 149–174, which covers the whole new range 151–174 and the colophon. For pages 57–148 I rely on the changed_pages summary.",
+    "not_independently_verified": "Trusted-click/URL checks, max geometry delta 0.0, the parallel-profile PDF page identity and the interaction-screenshot identity are taken from the brief or reports. I did not check them in the parts I read."
+  },
+  "artifact_hashes": {
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/book.pdf": "985082ab92355e346166af04581d7d8fb2d0b60794f44e8e903316040311c737",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/book.html": "4f8b2d7113b3f4e307661ae4ad96cbd33e4bfd0f482f677b1bd69b71b41b00ce",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/print.xml": "c822a3f152f7ce0261caf84cb4b1cf6c8bf3252a983b5c584599ae87ea3b90a2",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/electronic.xml": "e52ed0a9d5f8a2195c255034b706e5117a0230e2de03c954f7c4c9e3a7acc84c"
+  },
+  "actual_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "precise_approval_scope": "Visual delta approval for the documentary_hebrew v10 artifacts only (book.pdf 985082ab…, book.html 4f8b2d71…, print.xml c822a3f1…, electronic.xml e52ed0a9…). (1) Fresh review of changed pixels: browser screenshots documentary_hebrew-1280-s483/s484/s485 and -390-s483/s484, PDF page 172, and the two enlarged colon crops. (2) Prior v7/v9 approval carries over only where decoded-pixel identity is shown: the remaining documentary_hebrew source screenshots, including 390-s485, and documentary_hebrew PDF pages 1–171 and 173–174. I checked identity directly for pages 1–56 and 149–174; pages 57–148 rely on the changed_pages summary. Excluded: the documentary_parallel profile (HTML, PDF and screenshots, which have changed bytes and pixels); all 16 interaction screenshots, including the note-149 popup; source-reading, pointing, encoding and conditional-semantics acceptance; the claims about trusted clicks and geometry; any expanded service or release claim; and acceptance or promotion of the source batch or the overall 703-scan volume. This is not an independent browser or click test."
+}

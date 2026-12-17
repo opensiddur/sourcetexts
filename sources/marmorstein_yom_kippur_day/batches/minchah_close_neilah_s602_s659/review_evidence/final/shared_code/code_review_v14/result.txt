@@ -1,0 +1,47 @@
+{
+  "status": "changes_required",
+  "scope": "Read-only static review of the three V13 findings and their interactions with literal-source selection, row repacking, and grouped validation. No code or tests were executed.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "actual_model_if_exposed": null,
+  "effort": "medium",
+  "previous_finding_dispositions": [
+    {
+      "finding": "V13_1",
+      "disposition": "fixed for the reported trigger",
+      "evidence": "musaf_continuation.py:206 invokes source-shape validation before rebuilding the division, including for implicit full selection. A printed heading outside the marked rows now causes rejection before it can be discarded."
+    },
+    {
+      "finding": "V13_2",
+      "disposition": "fixed for the reported trigger",
+      "evidence": "musaf_continuation.py:210 collects container IDs within the rebuilt section. A referenced header paragraph survives the copy, and documentary_rows.py subsequently prefixes its ID and the matching local pointer together."
+    },
+    {
+      "finding": "V13_3",
+      "disposition": "fixed for the reported trigger",
+      "evidence": "documentary_rows.py:730 records the replacement identity for a retained verse milestone. The standOff rewrite uses that mapping for a note targeting the verse, so grouped validation can resolve the new target. The added regression checks unique resolution on the derived tree."
+    }
+  ],
+  "remaining_concrete_findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 338,
+      "trigger": "Use the existing three-row fixture with rows 1 and 3 selected. Put uniquely identified verse milestones in rows 1 and 3 and replace the fixture note with a range whose target and targetEnd are those verse URNs.",
+      "consequence": "The pre-pruning range check only examines pairs of #xml:id pointers. Row 2 is removed, then both verse URNs are rebound to retained milestones. The derived range silently loses the words of row 2 even though both endpoints resolve. If the end verse is instead in omitted row 2, its old URN survives because the replacement map contains only retained milestones. Grouped validation at continuation.py:797 checks only target, so it also misses that dangling targetEnd.",
+      "recommendation": "Resolve both endpoints against the original witness before pruning. Reject a retained note range that loses an endpoint or crosses a discarded row. Validate targetEnd in the derived witness and cover both cases alongside the existing local-ID range regression."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "status": "APPROVED_BOUNDED_IMPLEMENTATION_AND_12_FILE_CANDIDATE",
+  "reviewer": "independent ci_regression_review agent",
+  "production_mutations": false,
+  "current_code_sha256": {
+    "opensiddur/importer/heidenheim_1965/scripture_factoring.py": "1e8a8bf3419eb464a928f05bdda139aa5a1d244d94f0cf30a45ee41896cab198",
+    "opensiddur/tests/importer/heidenheim_1965/test_scripture_factoring.py": "78b36d6c71853a5192b8943eab300af2198d2fcf4a80d8454a0d39c1cdc1fb5d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/factoring.py": "7dce148812426ffaee395ceef1f426a3aef4e882a5059d22f264a7060adbe42d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "c56f095e20e0d0484ac7e1508ca425f9a310671c727496c0c13f7458fba383ec"
+  },
+  "configuration_sha256": "99574013f29d7cf72f86613d8867a96e3b21b4a0804ccb9ad4a288e7fddfd245",
+  "review_history": {
+    "initial": "review_initial.json",
+    "initial_sha256": "06ab0619125e89a799f52f229968e873a5d8ad8013b21092cbd4533518bf3a90",
+    "dispositions": "S1outsidecall/S2foreignscope/S3emptyverses/C1differentfilenamecollision/R1unownedrowwords/R2foreignrowpublication all independently rejected with inputbytes unchanged. A later permanent body-sibling regression firstfailed, then passed after wholebody check; history retained."
+  },
+  "independent_checks": {
+    "pytest": "8passed,13subtests passed in0.17s; targeted ScriptureFactoringTests",
+    "ruff": "All4changedfilesPASS",
+    "probes": "7unsupported-shape probes reject; all inputbytes unchanged",
+    "actual_regeneration": "All12 serialized actual outputs byte-exact refreshedcandidate; all10 actual inputs remain unchanged; all12current schema receipt hashes reverified",
+    "word_metadata_preservation": "All4Bible providers preserve normalized-whitespace sourcewords/points, exactName+choicesubtrees, exact orderedPB attributes, sourceparagraph counts/attributes; all3 HELev18directions exact, all156 rowtargets canonical@ownproject. Naki source note+anchor owned byHEpureJonah only; original8titlecitations remain onlocalcalls. Emptydirectnotesgroups removedwithoutcontent."
+  },
+  "evidence": {
+    "final_independent_probes.json": "d93f77ae1970863cc9e40690f81b5d7f63184a43a204ba973433e8e30484436e",
+    "actual_candidate_regeneration_final.json": "0d98353f69b578d60903dbd8a59873d55bc1867c4ddfef3fc5b574338813e072",
+    "actual_candidate_checks.json": "bf8c09ebd34c5a740645d14ee6aa42a8bdd2d74f4e2f9385528cdc488c0426cc"
+  },
+  "architecture": "One shared rendered-tree helper plus existing dispatcher/writer/managed-ledger integration; config semantic liveauthoring; no runtime approval/hash/status gates introduced. Inputs deepcopied; all transactions preflight before validatingwriter; fullcorpus supplied byexisting dispatcher. Incoming-retired-reference and sameedition competingprovider checks retained. Newproviders require explicitmanagedownership. Build stage follows accepted source/role amendments.",
+  "design_verdict": "Current changes honor bounded revised contract.4new canonical wholeBook/chapterproviders;8wordless existing callers, canonical verse calls, sharedrowIDs retained; no pagefragmentURNs/partialalias preservation.",
+  "blockers": [],
+  "remaining_gates": [
+    "This is not fullreplay/wholevolume/compiler/presentation acceptance. Current refreshedschema receipt says all12RNG+SchematronPASS and is hashbound, but schemaexecution was primaryagentwork; independent regeneration verified actualhashes.",
+    "Fullcorpus incoming proof: prior read-only census624definition-only identities/0incoming over24015XML remains separatefrozen authority. Private regeneration here supplied8selected+2reference docs; fullstage must exercise dispatcher currentwholecorpus and managedexactsets.",
+    "Actual complete/chapter/verse resolver ranges, crossprojectalignment and PDF/HTML/call-localapparatus presentation remain downstream acceptancegates."
+  ]
+}

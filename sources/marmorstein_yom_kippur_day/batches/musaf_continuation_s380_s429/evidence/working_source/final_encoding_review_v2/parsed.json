@@ -1,0 +1,113 @@
+{
+  "status": "changes_required",
+  "reviewed_inputs": [
+    "final_encoding_review_v2/input_manifest.json (20 listed receipts; hashes NOT recomputed — no shell available)",
+    "final_encoding_review_v2/SCAN_DIGITIZATION_INSTRUCTIONS.md (full)",
+    "final_encoding_review_v2/JLPTEI-3.md (full)",
+    "final_encoding_review_v2/validation.json (172 results, recipe_sha256 cef88908…)",
+    "final_encoding_review_v2/source_reading_checkpoint.json",
+    "final_encoding_review_v2/source_pages_adjudicated.json (targeted reads: s391–s395, s398_b1, s414_b12–b15, s415_b7/b9, s416_b8/b9/b17, s417_b2/b7, s420, s424_b1–b9, s424_b25, all ע״ס captions, all נ״א sigla, all Frankfurt/Metz rubrics)",
+    "final_encoding_review_v2/documentary_grouping_resolution.json",
+    "final_encoding_review_v2/performance_context_resolution.json",
+    "final_encoding_review_v2/generated_grouping_condition_followup.json",
+    "final_encoding_review_v2/condition_binding_recipe_receipt.json (service section)",
+    "final_encoding_review_v2/existing_stanza_binding_receipt.json (Heye stanza groups; Haochez hehagui)",
+    "final_encoding_review_v2/reprise_identity_context_decision.json (provider inventory, corresp rule)",
+    "candidate he+en musaf_continuation_service.xml (structure, every conditional and note)",
+    "candidate he+en musaf_musaf_yk_amidah_b4_qedushat_hayom_part1.xml, its _service_rows.xml and _offering_variant.xml (full)",
+    "candidate he musaf_eloheinu_heyeh_im_pifiyot.xml (full body) and _service_rows.xml row_1",
+    "candidate he musaf_aleinu_musaf_yk_service_rows.xml (full body)",
+    "candidate he musaf_tainu_meacharekha_service_rows.xml rows 1–4 and Metz footnote",
+    "candidate he musaf_ashrei_ayin_service_rows.xml rows 4–5; musaf_emet_mah_nehdar_service_rows.xml row map",
+    "corpus-wide greps of all 172 files: instruction/description/commentary notes, sic/corr, hyphen wraps, divineName, canonical corresp claims, signed-variant anchors, vehoveh conditionals, tei:head"
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "priority": "required",
+      "topic": "Regional and omission condition captions remain body instructions inside gated rows instead of being the j:conditional's own note",
+      "evidence": [
+        "he musaf_ashrei_ayin_service_rows.xml:55-56 (row_4): tei:note type=instruction xml:lang=en 'In Frankfurt a. M. and in several other congregations the following passages in small print are omitted:' (s416_b8) and 'ובמיץ אומרים זה.' (s416_b9), inside a row gated by he musaf_continuation_service.xml:1383-1411 (daytime_continuation_233: no note, no @type). The en witness has the same pattern (en musaf_ashrei_ayin_service_rows.xml:56, s417_b2).",
+        "he musaf_emet_mah_nehdar_service_rows.xml:58-60 (row_6): s414_b12 and s414_b13, gated by daytime_continuation_223. en musaf_emet_mah_nehdar_service_rows.xml:62 (s415_b7).",
+        "he and en musaf_aval_avonot_avoteinu_small_print_service_rows.xml:41: 'In most communities the following passages in small print are omitted.' (s416_b17, s417_b7), gated by daytime_continuation_238."
+      ],
+      "reason": "These rubrics say when or where the passage is recited, so under JLPTEI 'Kinds of rubric' they are conditions. SCAN_DIGITIZATION_INSTRUCTIONS (lines 219-221, 842-847) requires a printed condition label to be the conditional's note so that a decided condition suppresses it. As encoded, with metz=true or include_small_print_laments=true the reader still sees 'In most communities … omitted' or 'In Metz they say this' above words they are reciting. This is the same defect class the prior reviewer required fixing for the Sabbath labels (generated_grouping_condition_followup.json). The Ashrei caption governs r4–r6, but r4, r5 and r6 are three separate conditionals with an identical outer predicate, and the caption sits only in r4.",
+      "required": "Use one outer conditional per governed passage, carrying the bilingual caption(s) as the conditional's note: Mareh Kohen w02.r6–r8; Ashrei w03.r4–r6, with the r5 parenthetical as a nested conditional; small-print span(s). Keep the explicit closer '(In Frankfurt a. M. they begin again here)' as an ordinary note after the governed words. It is correctly outside the gate in row_9 (he musaf_emet_mah_nehdar_service_rows.xml:76). Verify the true, false and undefined paths. If the curator deliberately reads guide line 747 ('Keep regional captions inside their conditions') as permitting the current form, record that decision explicitly. No current receipt does."
+    },
+    {
+      "id": "F2",
+      "priority": "required",
+      "topic": "Signed offering variant (נ״א) anchored at the start of the following row instead of beside the replaced words",
+      "evidence": [
+        "he musaf_musaf_yk_amidah_b4_qedushat_hayom_part1_service_rows.xml:98: the anchor is the first child of row_11's <tei:p>, before 'וּשְׁנֵי תְמִידִים כְּהִלְכָתָם'. The replaced reading 'וּשְׁנֵי שְׂעִירִים לְכַפֵּר.' ends row_10 (line 95). Source s394_b1: '…לְכַפֵּר. (נ״א וְשָׂעִיר לְכַפֵּר מִלְּבַד חַטַּאת הַכִּפֻּרִים) וּשְׁנֵי תְמִידִים'.",
+        "The same placement appears in pure he :77, pure en :88, and en _service_rows."
+      ],
+      "reason": "In parallel output the marker attaches to the 'two regular offerings' row. It reads as an alternative to ושני תמידים rather than to ושני שעירים לכפר (guide lines 533-536 and 718-721). Every other signed variant in the batch places its anchor immediately after the varied word inside its own row: ki_maqdishekha :48, od_yizzakher :49, veattah :50, umeet :50, taavat_lev :55.",
+      "required": "Move the anchor to the end of row_10/part_2, immediately after 'לְכַפֵּר.' / 'to atone', in pure and row renditions in both languages. Alternatively, give the note a target/targetEnd span over the replaced phrase."
+    },
+    {
+      "id": "F3",
+      "priority": "should_fix",
+      "topic": "The only printed body heading ('סדר.', s398_b1, kind=heading) is encoded as an inline commentary note; the service file title reuses it",
+      "evidence": [
+        "he musaf_ammitz_koach_service_rows.xml:43: <tei:note type=\"commentary\" xml:lang=\"he\" …>סדר.</tei:note>",
+        "The candidate contains no tei:head at all (grep).",
+        "he musaf_continuation_service.xml:5 title 'סדר.' and en :5 'Order of Service': the s398 Avodah heading, or an unprinted English equivalent, is used as the title of the whole s380–429 continuation."
+      ],
+      "reason": "The guide distinguishes body headings from captions and commentary, and requires structural headings to contain what they title (lines 72-74, 399-401, 408-410). A heading as commentary loses its Contents and navigation role. The file-level titles misdescribe the continuation, and the English title is editorial without being marked as such.",
+      "required": "Encode s398_b1 as the tei:head of the Avodah structural division, or record an explicit edition decision. Give the continuation service accurate, editorially credited titles."
+    },
+    {
+      "id": "F4",
+      "priority": "should_fix",
+      "topic": "Editorial English apparatus label presented without editorial marking",
+      "evidence": "en musaf_musaf_yk_amidah_b4_qedushat_hayom_part1.xml:37 and en _service_rows standOff: <tei:seg type=\"variant\">Alternative reading:</tei:seg>. The English source s395_b1 prints only '(and one goat to atone apart from the sin-offering of atonement)', with no siglum. The en offering_variant keeps the printed parentheses; the he side strips them and moves the printed נ״א into the note.",
+      "required": "Mark the English label as supplied or editorial, or omit it. Document the parenthesis treatment as a normalization."
+    },
+    {
+      "id": "F5",
+      "priority": "low",
+      "topic": "Possible missing j:divineName on אֲדֹנָי",
+      "evidence": "he musaf_eloheinu_heyeh_im_pifiyot.xml:65 (Ps 69:7 in Heye/12): 'קֹוֶֽיךָ אֲדֹנָי אֱלֹהִים צְבָאוֹת' is unmarked. Across all 172 files only יְיָ/ייָ forms carry j:divineName.",
+      "required": "Confirm the project's Divine Name convention for אֲדֹנָי (JLPTEI covers 'another epithet'). If earlier volumes mark it, mark this sole occurrence."
+    },
+    {
+      "id": "F6",
+      "priority": "low",
+      "topic": "Traceability and consistency notes",
+      "items": [
+        "The reprise ref targets rows/musaf_aleinu_musaf_yk/row_4@…-he (he musaf_eloheinu_heyeh_im_pifiyot_service_rows.xml:41), while performance_context_resolution.json records occurrences/…/row_4/he/part_1. The generated target, the displayed row, is the better one; update the receipt.",
+        "b4 rows renumber pure row_12/13 as rows row_11/12, aligned through alignment/row_12/13 (he musaf_continuation_service.xml:615-633). This is consistent but confusing; record the mapping.",
+        "en musaf_kohen_gadol_yom_tov_and_prayer.xml:45: <tei:sic>May it by Thy will</tei:sic> brackets the whole phrase where the misprint is only 'by'.",
+        "en s395_b3 'the most precious of day' (Hebrew חמדת ימים) is retained uncorrected. That is acceptable if deliberate, but it is not covered by the three-typo decision.",
+        "Consecutive identical gates (Emet 223/224/225, small-print 238–243) could be one scope (guide lines 159-162). They have no visible effect because they are unmarked and carry no note; this resolves together with F1."
+      ]
+    }
+  ],
+  "remaining_source_questions": [],
+  "verified": [
+    "Four Sabbath labels are direct tei:note children of type=marked conditionals: he musaf_continuation_service.xml:589-604 and :620-635 ('(אַם שַׁבָּת:)', xml:lang=de-Hebr, facs n391/n393), en :590/:621 '(On the Sabbath)'. They govern exactly Num 28:9-10 (b4 row_8) and Yismechu (b4 row_12), matching s392_b4–b5 and s394_b2–b3.",
+    "b4 inline Shabbat parentheses are type=marked conditionals at the printed extents (s391_b7/s392_b1/s392_b3). [צוֹם] is a variant conditional nested inside the Shabbat scope, faithfully reflecting the printed nested brackets in s392_b3.",
+    "Signed alternatives in ki_maqdishekha, od_yizzakher, veattah, umeet and taavat_lev are standOff apparatus with anchors directly after the varied word. The offering variant is a separate edition-qualified module transcluded only from apparatus, with no extra offering row in the service spine (he musaf_continuation_service.xml:553-636).",
+    "Three English sic/corr present, in both pure and row renditions: rebulid→rebuild (b4), jov→joy (taavat_lev), 'May it by'→'May it be' (kohen_gadol).",
+    "No English line-end hyphen and no letter-hyphen-whitespace-letter sequence remains in any en file (grep); compounds such as 'whole-offering' and 'meal-offering' are retained.",
+    "The English optional ', is' shares the Hebrew vehoveh selector urn:x-opensiddur:condition:poem:haochez_beyad_middat_mishpat/hehagui/vehoveh (he/en musaf_haochez_beyad_middat_mishpat.xml). 'hehagui' is an existing canonical stanza name, reused rather than renamed.",
+    "Heye: canonical stanza milestones 1–10 and 12 are bounded with bare stanza terminators. Stanza 11 (partial 'כַּכָּתוּב בְּתוֹרָתֶֽךָ…') carries only seg/@source. Rows files carry no canonical corresp; only the 22 pure he modules (56 claims) do.",
+    "musaf_elekha_teluyot and musaf_frame_addir_reprise carry no canonical poem/prayer corresp. This is consistent with reprise_identity_context_decision's rule against a second canonical provider in the project.",
+    "Ashrei optional parenthetical subgroup appears only on w03.r5 (daytime_continuation_234: regional AND parenthetical, type=marked). r4 and r6 carry only the regional gate.",
+    "Al-4 'הוּא אֱלֹהֵֽינוּ … אֵין עוֹד:' (including Deut 4:39 Veyadata as a bounded quotation) is a separate row with role/congregation. The reprise instruction s394_b8 is a tei:ref to the displayed rows/…/row_4 occurrence and precedes סוגרים הארון / החזן אומר בנגון at its printed position.",
+    "The Metz footnote s424_b25, with the corrected reading מיץ, is a standOff commentary note (xml:lang=de-Hebr, n='*)') anchored at the start of s424_b8 (דְּבָרְךָ), the block that carries the printed marker.",
+    "Frankfurt gates (Tisgav, Heye/12 Veneemar) and the 'begin again' closer placement match condition_binding_recipe_receipt.",
+    "English rubrics printed on Hebrew pages are tagged xml:lang=en inside the Hebrew witness; the Judeo-German rubrics are tagged de-Hebr.",
+    "Every inspected page break carries an Archive /page/nNNN.jpg facs plus the printed @n. Bibliography pointers use the file/fragment form /…/index#daytime_source_bibl; licence is CC0; credits are trc/mrk with contributor URN opensiddur.org/codex."
+  ],
+  "limitations": [
+    "No shell: I could not compute SHA-256 for any input or XML. Hash binding of the reviewed files to input_manifest.json, validation.json and source_reading_checkpoint.json is unverified.",
+    "validation.json still has status 'private_semantic_draft_not_accepted' and a 'remaining' list naming items claimed as fixed (conditions, Heye/Haochez stanzas, abbreviations, sic/corr, reflow, Metz/Aleinu). I checked those items in the XML directly, not through a validator receipt.",
+    "I did not run schema, feature-registry, naming, refdb or resolver checks. Canonical provider uniqueness against earlier project files and other volumes cannot be verified from the supplied tree; only within-candidate claims were inspected.",
+    "Project index.xml (daytime_source_bibl bibliography, source licence and translator/author statements) and contributor.jsonl were not supplied, so bibliography, licensing and credit completeness are unverified.",
+    "candidate_compact.json (a single very long line) was not read in full. I did not read all 172 files word-for-word: exact-word, acrostic (682), quotation (73) and role (256) coverage rests on the prior mechanical checks plus my targeted spot checks.",
+    "I had no image access; no source reading was re-adjudicated, and no new pointing questions are raised.",
+    "This is encoding, guideline, alignment and order review only. It implies no approval of PDF/HTML output or of an expanded daytime release."
+  ]
+}

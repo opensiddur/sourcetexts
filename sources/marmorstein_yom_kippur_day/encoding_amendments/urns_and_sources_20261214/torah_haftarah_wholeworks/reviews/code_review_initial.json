@@ -1,0 +1,38 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "scope": "Shared factor_whole_work helper, adapter dispatch and synthetic tests only. No actual15work/replay/presentation acceptance.",
+  "findings": [
+    {
+      "id": "W1",
+      "priority": "P1",
+      "location": "factoring.py:238\u2013265",
+      "description": "Incoming fragment guard omits unqualified structural identities and qualified source_group. Existing fixture + external ptr LOCAL#sabbath or LOCAL/stanza_1@example-he#sabbath is accepted; moved target ID no longer exists in caller. Relative occurrence.xml#sabbath also accepted.",
+      "fix": "Resolve all supported identity/document reference forms to source document; reject stranded incoming IDs. Add controls for bare/qualified root/group/part and file pointers."
+    },
+    {
+      "id": "W2",
+      "priority": "P1",
+      "location": "factoring.py:233\u2013273",
+      "description": "Outgoing moved references are unchecked. Outer structural div xml:id=place plus ptr target=#place inside selected paragraph is accepted. Pure provider retains ptr but not outer target ID.",
+      "fix": "Reject outgoing references whose targets do not survive in provider, accounting for copied header. Preserve/test internal conditional links."
+    }
+  ],
+  "defensive_observation": "body.text=EXTRA accepted and copied twice; body-level text may be schema-invalid, so this is only defensive scope-gap evidence, not independently valid-input production regression.",
+  "positive_assessment": [
+    "Originals deep-copied, exactC14N/path/provider collision guards.",
+    "Exact reviewed quote mappings removed, semantic controls/choices/Names/quotation provenance retained.",
+    "Adapter final-image and validating writer guards unchanged."
+  ],
+  "tests": {
+    "log": "/tmp/yk-torah-factoring-20261215/tests.log",
+    "result": "2 passed,8 subtests passed",
+    "incoming_probes": "/tmp/yk-torah-factoring-20261215/probes.json",
+    "outgoing_probe": "Independently executed fixture accepted dangling #place with no provider ID."
+  },
+  "input_sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/factoring.py": "086cec7c28e2c46c9c297190d0cb5624a78ca4cfcda54d88f54415112d5be0a7",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py": "d0b5a173b8fb944c6f9135d97a43cb2492f17ef8b8d3bc0b6bbb1e8ab9125608",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/heidenheim_1965/test_whole_work_factoring.py": "4a4ba3dd75a7be029f0172c045e7d532bf6915574e93bfd22115ad38a4f55abc"
+  },
+  "no_production_edits": true
+}

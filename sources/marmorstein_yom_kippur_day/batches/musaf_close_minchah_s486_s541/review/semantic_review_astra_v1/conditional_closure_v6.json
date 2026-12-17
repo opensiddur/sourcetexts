@@ -1,0 +1,364 @@
+{
+  "decision": "approve",
+  "scope": "C1 label ordering, six-vs-four Vetearev byte identity, and instruction_nodes code closure",
+  "actual_model": "GPT-6.2 Astra (per parent dispatch)",
+  "effort": "medium (per parent dispatch)",
+  "files_read": {
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_service.xml": "61922d737d8fcaaa5b38f1ae0608722c5d14139d9835a5910dfe197ae595dc11",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_berikh_shemeh_service_rows.xml": "f028f2cf8f3d686991993bd218b16b1e51004f6a6aa5ff5c4f3337360c0a7e4e",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_shema_torah_service_rows.xml": "b3f3ec039f578dd376f54b537fd7da58f3c3ded8d0923561827629723fa7f9ac",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_gaddelu_service_rows.xml": "b42c4b4e155e4fb415b941977406271616f52eb73b18a01d421d24b985244901",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/validation.json": "b4caeefcd8448dd08c8fe2e783b26eb0860545fc0b51be436f4831acff7b00e3",
+    "/tmp/yk-day/musaf_close_s486_next/encoding_recipe_working_v3.json": "e1d88b5cf4837bf77cd39f17b9913df0fea4795a521965c980712ccf4ed4c76e",
+    "/tmp/yk-day/musaf_close_s486_next/selection_label_tests.log": "14a89f84a9188adcd0d1619aa660dee77b90ddc2d9383785257f31eb93f6a431",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "33644b3cf7875f31f11db839e3a0989d9f4ac8fb32e2fb9d84a9b5711a5b7e3e",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_heidenheim_mixed_containers.py": "e6437859d2d3b5febf17665c9a3034b26f3a837aad8631d499ee6ba7025123d3",
+    "/tmp/yk-day/musaf_close_s486_next/stage_code_review_b6_closure/snapshot/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "eef57c0c785e0ae39a57513af652af51b0f03ef613c4c2e1f34f04c659949bab",
+    "/tmp/yk_c1v6.py": "c9ce08dab25c2d79f9e9fb4cc6b2ba852e31f81b35d67ae9250f7a2153ebcd9e",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_service.xml": "4932e3e59dcbfee9bcd09bccf6eff6bec5e5d479011d1d7fcf1489f3a9556f47",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_conclusion_musaf_vetearev_service_rows.xml": "3956321bf864856fdde37ac785e45667159280d406d28070162d365f75d5b277",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_service.xml": "23aa509c895c0439d7e3f4ddff9490f530dcc35ed02a1c85554c6d1876f33b88",
+    "/tmp/yk-day/musaf_close_s486_next/candidate_v6/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/musaf_conclusion_musaf_vetearev_service_rows.xml": "9c3b9a8f00e23556cb5f551311f5d8a138ef8cf6f2d7bd731d471e0bf2ff147b"
+  },
+  "verified": [
+    "Working v3 recipe hash matches candidate v6 validation receipt, 290 requests, no failures.",
+    "Only changes in shacharit_close.py since B6 snapshot are a guard for missing conditions and placement of label at child zero, before the feature expression. Only a standalone label is moved; ordinary operative notes remain siblings inside their scopes. Two parameterized cases enforce fail-closed guard and proper serialized child/closer order. Supplied 39-pass focused test log.",
+    "Both Vetearev callers and both Vetearev row files match reviewed v4 bytes. All nine selector combinations per compiler agree for the five checked items. The undecided prefix retains its comma, introduced before the operative suffix; Gaddelu is present once for all combinations."
+  ],
+  "count_columns": [
+    "selection_label",
+    "operative_tail",
+    "Berikh opening",
+    "Shema opening",
+    "Gaddelu opening"
+  ],
+  "actual": [
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": false,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": null,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "CompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": false,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": null,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "ExternalCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": null,
+      "begin_at_gaddelu": false,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": null,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": true,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": null,
+      "counts": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": true,
+      "counts": [
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "compiler": "InlineCompilerProcessor",
+      "frankfurt": false,
+      "begin_at_gaddelu": false,
+      "counts": [
+        0,
+        0,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "limitations": [
+    "Compiler integration probe copies v6 actual sibling range and resolves its four external row calls in memory to their exact v6 provider elements by project and URN. Tests use real conditional processing with declarations in three compiler entry points. The test isolates this junction; it does not exercise ordinary reference database lookup, whole-book routing, layout, or finalized source acceptance."
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "status": "APPROVED_BOUNDED_REPLAY_IMPLEMENTATION",
+  "scope": "Independent read-only compatibility-context and authenticated title-transaction implementation review. No generated-data activation, full-book replay, registry, scope, PDF/HTML or whole-batch acceptance.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py",
+      "sha256": "2d11c4ba9cbfc8ce94eeb64b3e1d66c98a0df25d3294b16b4cb011dc5228378e"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "2419b2ee28fbe6c188f5ef3e6d84b6f9c86cc192860a80bb0e25d32fe491ea51"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py",
+      "sha256": "8528396f43d9bb9219351a4d8591b2211a0a46f8ea0c628ac652255ff80f3e8f"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_title_context_data.py",
+      "sha256": "6cd4d1f43eb43b7f9fb4a452d0e744af74ea2636f929b7d85d8bdf43a375f769"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "b124633450a52c668c8f443895c76f9d3a06fdce27895e87fa34bc1245fea7c0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/titles.py",
+      "sha256": "7f200f1530e729a7c1a9eed50913f18a2ffac99822ff6abb53b31966d96351db"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_titles.py",
+      "sha256": "fb19ae29525e62d29256f6b61f694be8f73966015ea4431f58000129def66d18"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_titles.py",
+      "sha256": "20185c25b8792020632019280a253262866fdc6080949d542ea8da7659372632"
+    }
+  ],
+  "transaction_inputs": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v1/cleanup.json",
+      "sha256": "cf05ad1d1a563603b124688fb0e452bd2be1427a2cfa27ec3a25d6d8cab8fb1b"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/title_wrapper_cleanup_v1/cleanup_preimages.tar.gz",
+      "sha256": "e14c143a355f8e3c3d4bca0c7a1893b89889b4734d7c5c2653f760e6fa3e6ae5"
+    }
+  ],
+  "findings": [],
+  "controls_verified": [
+    "Historical ContextVar defaults false, nests safely and resets by token in finally. The current/historical compiled positive tries use explicit mode cache keys; negative custom catalogs bypass that mode.",
+    "Build authenticates catalog/preimage contract through restore before enabling historical mode. Historical mode exists only around _build in the private complete replay; following-witness checks, attribution/factor finalization, title cleanup/negative scan and promotion run after mode exit.",
+    "Contract requires reviewed status, nonempty document list, exact current positive/rejected module-file hashes and exact whole archive hash. Tar members must be unique files and exactly match manifest paths; paths reuse existing strict owned non-index two-component path guard. No archive extraction to filesystem.",
+    "Every archive preimage independently hashes correctly, reproduces the exact positive integer wrapper count through shared cleanup, then reaches bound postimage. Current targets accept only exact reviewed before/after C14N states; restore alone may omit absent fresh-build targets.",
+    "All documents are preflighted before restore writes. Forward pass preflights serializer C14N equivalence and scans the entire owned XML set with prepared replacements for any residual rejected title before calling the existing validate-all-before-write writer.",
+    "Final changed title outputs must be a subset of already generated paths; existing managed ownership and optimistic all-or-nothing promotion remain downstream unchanged. No new normalization, source-reading edits or blanket title vocabulary removal."
+  ],
+  "independent_tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/util/test_divine_name_titles.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_titles.py -q",
+    "status": "PASS",
+    "tests": 16,
+    "subtests": 8,
+    "duration_seconds": 0.23,
+    "coverage": [
+      "normal/historical warmed-cache separation",
+      "nested and exception reset",
+      "forward/inverse/idempotent exact result",
+      "stale input and catalog/archive authentication failures",
+      "postimage/count mismatch",
+      "unmanifested wrapper blocks all first writes",
+      "missing contract does not select compatibility",
+      "missing target permitted only in fresh restoration"
+    ]
+  },
+  "actual_contract_probe": {
+    "method": "Invoke actual amend_reviewed_titles(restore=True) on a temporary empty project with source contract symlinked read-only to private cleanup bundle. All archived documents are authenticated and forward-cleaned in memory before absent targets skip restoration.",
+    "status": "PASS",
+    "documents": 143,
+    "wrappers": 249,
+    "project_files_written": 0,
+    "limits": "Proves actual archive/catalog/pre/postimage/count authentication; not full staged-book replay or afterimage data activation."
+  },
+  "remaining_requirements": [
+    "Fresh and already-amended full replay must pass old guards, current whole-owned negative audit, exact expected postimages, validating writer and ownership gates.",
+    "Actual final output inverse/whole-corpus review and presentation disposition remain separate.",
+    "Bounded143-row negative inventory is not a comprehensive title/Name semantic audit."
+  ],
+  "reviewer_edits": false
+}

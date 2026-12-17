@@ -1,0 +1,26 @@
+--- reviewed/opensiddur/exporter/html/css.py
++++ current/opensiddur/exporter/html/css.py
+@@ -210,7 +210,9 @@
+     if typography.notes.anchor.value == "inline":
+         rules.append(".note-caller { vertical-align: baseline; }")
+     elif typography.notes.anchor.value == "interlinear":
+-        rules.append(".note-caller { position: absolute; transform: translateY(-0.6em); }")
++        rules.append(
++            ".note-caller { position: absolute; transform: translateY(-0.6em); }"
++        )
+     if typography.parallel.layout.value == "interleaved":
+         rules += [
+             ".par { grid-template-columns: 1fr; "
+--- reviewed/opensiddur/tests/exporter/test_html_note_layout.py
++++ current/opensiddur/tests/exporter/test_html_note_layout.py
+@@ -9,9 +9,9 @@
+ 
+ from lxml import etree, html
+ 
+-from opensiddur.tests.exporter.test_html_book import _render
+ from opensiddur.exporter.html.css import typography_css
+ from opensiddur.exporter.typography import TypographyConfig
++from opensiddur.tests.exporter.test_html_book import _render
+ 
+ CHROME = shutil.which("google-chrome") or shutil.which("chromium")
+ CSS = Path(__file__).parents[2] / "exporter/html/assets/reader.css"

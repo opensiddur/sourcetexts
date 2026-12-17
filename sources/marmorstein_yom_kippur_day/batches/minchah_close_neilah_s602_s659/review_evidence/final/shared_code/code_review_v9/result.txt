@@ -1,0 +1,86 @@
+{
+  "status": "changes_required",
+  "scope": "Static review of partial documentary rows, caption page context, note and scope preservation, source-container IDs, spoken-role removal, and canonical wrapper integration through the grouped Minchah/Neilah stage.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "manifest.json",
+    "changes.diff",
+    "previous_review.json",
+    "resolutions.json",
+    "retired_feature.json"
+  ],
+  "effort": "medium",
+  "actual_model_if_exposed": null,
+  "findings": [
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "line": 334,
+      "trigger": "In a partially selected source that requires repacking, wrap a retained source line in tei:lg with xml:id=\"verse_group\" and target #verse_group from a standOff note. The source-shape check permits lg, while the preflight collects IDs only from p and l.",
+      "consequence": "Rebuilding the section removes the identified line group. Its note survives, and the subsequent reference check uses IDs from the rebuilt tree, so the documentary note keeps a dangling target.",
+      "recommendation": "Check local targets against every source element that repacking will discard. Preserve the ID when its exact extent survives, or reject before returning the view. Cover a referenced lg or nested div in the regression."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 614,
+      "trigger": "Give an explicitly selected part the children prayer-part milestone, pb with tail \"First \", and seg containing \"second.\". Add the opening caption \"Reader:\". This source passes the opening-page check.",
+      "consequence": "Inserting the caption immediately before the seg yields “First Reader: second.” The completed-row check also passes because the page precedes all three pieces. The opening caption interrupts the prayer.",
+      "recommendation": "Place the opening caption before the first source word in the bounded part while preserving its page and condition. Reject an unsupported mixed-content layout if that placement cannot be established. Assert the exact visible order and unchanged source bytes."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 633,
+      "trigger": "Use an ordinary fully called unit without documentary_part_selection. In its first row, put the opening pb inside the first seg with the prayer words in its tail, as in the caption-resume regression, and supply a literal opening caption.",
+      "consequence": "The caption becomes a sibling before the seg. Because chosen is None, the completed-row check is skipped and the callable row emits its caption before its first page. This path uses ordinary bounded parts and needs no printing wrapper.",
+      "recommendation": "Run the caption page-context check for fully called rows that receive an opening caption as well. Extend the existing regression with a fully called unit and assert page, caption, and exactly one copy of the prayer words in order."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 1343,
+      "trigger": "Use the spelling substitution exercised by the respelled-projection regression on a canonical wrapper URN, with a wrapper stem that stays unchanged.",
+      "consequence": "The grouped pipeline normalizes the output document before destination validation, but registers the raw recipe URN as its expected identity. check_service_provider then compares the normalized division and publication identifiers against the raw URN and rejects the wrapper. A respelled stem also misses the wrapper-specific destination check.",
+      "recommendation": "Normalize the wrapper stem and expected URN with the same spelling rules used for the output documents. Exercise a respelled wrapper through the main-stage rebuild and destination-ownership regression."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V8_1",
+      "disposition": "Resolved. The resumed pb has its tail cleared. The regression checks exact caption and prayer order, one occurrence of the prayer words, and unchanged source bytes."
+    },
+    {
+      "finding": "V8_2",
+      "disposition": "Closed under the clarified visibility contract. In fixture row 2 the conditional opens before the page and closes after the seg. A caption inserted immediately before that seg shares the condition. The visible path reaches the page first, and the hidden path emits none of the three."
+    },
+    {
+      "finding": "V8_3",
+      "disposition": "The reported printing-choice fixture is retired. A separate fully called ordinary-row trigger for the caption guard remains, as detailed above."
+    },
+    {
+      "finding": "V8_4",
+      "disposition": "Closed by retirement of the first-printing reconstruction. The grouped integration calls the existing canonical wrapper renderer, which assembles qualified source transclusions."
+    },
+    {
+      "finding": "V8_5",
+      "disposition": "Closed by retirement of the reconstruction that erased the source annotation. Documentary derivation deep-copies the source before spoken-role removal. The shared token filter retains unrelated analyses and literal caption text."
+    },
+    {
+      "finding": "V8_6",
+      "disposition": "Resolved for the reported paragraph and line targets in partial repacking. The new preflight rejects those references before reconstruction, and the preserved-row path retains their containers. Referenced enclosing groups remain exposed as detailed above."
+    }
+  ],
+  "limitations": [
+    "Only the listed snapshots were inspected. No project code or tests were executed, no files were edited, and no network access was used.",
+    "The main-stage wrapper regression was read statically. It asserts qualified target order, witness availability, caption exclusion, byte-identical rebuilds, and rejection of a foreign canonical provider before writes.",
+    "The repetition.py baseline identity is recorded in retired_feature.json. The file and baseline were outside the listed snapshots, so their bytes were not independently compared."
+  ]
+}

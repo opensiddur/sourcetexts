@@ -1,0 +1,40 @@
+{
+  "status": "PASS_NARROW_APPEND_SERIALIZATION_FIX_CODE_REVIEW",
+  "scope": [
+    "append_to_opening serialization roundtrip before adding absent final call",
+    "append_to_continuation same boundary",
+    "fresh/loaded exact byte and Unicode preservation regression",
+    "operational digitization instruction paragraph"
+  ],
+  "file_sha256": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py": "0ce7971fa1897c6038fff0a4c9cc0ee02118203c16dc37163259c10fcf8886d7",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_selichot.py": "82353507c6076a710e498b1a63bafad383d1ad1a74d114b11a73a6a438b15912",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_selichot.py": "67224879a658eeaa1e9b0ef07a32b35c07511c4811152015cd3660c7af9a2c8b",
+    "opensiddur/importer/scan/authoring.py": "f35761eaf9ab5f4654244b05e84d6fba01124b505a3a2e25034c70b5c4124769",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "83288e6d907d43537deab95c84e99085673db1916d9ab6c49dff21878494efed"
+  },
+  "findings": [],
+  "verified_behavior": [
+    "Both helpers validate original provider/language and existing-call uniqueness/location/type before return or append; valid existing call returns without reserializing.",
+    "Both helpers deepcopy the input before mutation; absent-call path normalizes through established normalized_xml once, parses that serialization, then appends the same last direct-child edition-qualified external call.",
+    "Fresh render and parsed normalized input now traverse the identical serialization boundary; this addresses the observed v7 structural-tail mismatch without permitting old file formatting exemptions.",
+    "Existing normalized_xml preserves NBSP binding spaces and CGJ while applying existing NFKD policy; new test uses pointed Jerusalem CGJ+NBSP phrase-dot fixture and confirms exact paragraph content.",
+    "Regression explicitly covers both helpers and both languages, source-object immutability, one-call count, fresh-vs-loaded normalized bytes and repeated-call idempotence. Separate tests exercise wrong provider/language and duplicate/nested/nonfinal/inline calls.",
+    "Instruction update requires exact bytes, scoped text, pointing/binding spaces and retention of failed guard receipts; it does not authorize masking semantic changes."
+  ],
+  "independent_test_run": {
+    "command": ".venv/bin/python -m pytest -q opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_selichot.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+    "result": "35 passed; 22 subtests passed; one read-only pytest-cache warning; no test failures",
+    "scope": "both relevant complete test modules"
+  },
+  "prior_focused_run": {
+    "path": "append_rebuild_tests_v8.log",
+    "sha256": "a6c8e05e1faeabffee97a7c404521e475618b6eb540c94274ec1be351ff48c34",
+    "result": "13 passed,7subtests passed"
+  },
+  "limitations": [
+    "Narrow code review of serialization fix, not full approval of every unrelated change currently in importer files.",
+    "Fresh full-rebuild guard and final compiled equivalence are separately required; failed v7 receipts remain history."
+  ],
+  "production_modified_by_reviewer": false
+}

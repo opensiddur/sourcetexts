@@ -1,0 +1,172 @@
+{
+  "status": "changes_required",
+  "reviewer": "/root/source114_final_role; runtime model identifier/setting not exposed",
+  "input_hashes": {
+    "/tmp/yk-day/repetition_close_s152_s205/recipe_draft.json": "1825fc0fcaa415c561e522f27755b88ffe94b9ecad9468e8d97ab0fe9beb8339",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md": "873d939ed1e12b0b059b34ab2b71b4832cebeae56558df16bf041fedb38de9f9",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/naming/spellings.yaml": "28371d36ef8e3256607c89a3318d2d1bfb2929e261456c3fb37830aaf6e4f858"
+  },
+  "rename_map": [
+    {
+      "old": "uvekhen_hakkol_yakhtirukha",
+      "recommended": "uvekhen_lekha_hakol_yakhtiru",
+      "source": "וּבְכֵן לְךָ הַכֹּל יַכְתִּירוּ",
+      "reason": "Add printed lekha; final verb is yakhtiru, not yakhtirukha. Article-induced kaf dagesh is not doubled.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "umikkol_yamim",
+      "recommended": "umikol_yamim",
+      "source": "וּמִכָּל יָמִים",
+      "reason": "Explicit prefix rule and spellings.yaml mikkol→mikol; kaf dagesh caused by mi is not doubled.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "eilekha_veadekha",
+      "recommended": "elekha_veadekha",
+      "source": "אֵלֶיךָ וְעָדֶיךָ",
+      "reason": "Explicit schema suffix exception: ֶיךָ has e, not ei; spellings.yaml eleikha→elekha.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "eilekha_teluyot",
+      "recommended": "elekha_teluyot",
+      "source": "אֵלֶיךָ תְּלוּיוֹת",
+      "reason": "Same suffix exception; no other change.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "haaddir_bishmei_aliyot",
+      "recommended": "haaddir_bishmei_aliyyot",
+      "source": "הָאַדִּיר בִּשְׁמֵי עֲלִיּוֹת",
+      "reason": "Yod has internal dagesh hazak; double y. Addir already correctly doubles internal dalet.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "haamen_kippei",
+      "recommended": "haimmen_kippei",
+      "source": "הָאִמֵּן כִּפֵּי",
+      "reason": "Alef hiriq gives i, mem dagesh hazak gives mm; kippei correctly has doubled internal pe.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "meein_kamokha_beammetzekha",
+      "recommended": "meein_kamokha_beammetzakh",
+      "source": "מֵאֵין כָּמוֹךָ בְּאַמְּצָךְ",
+      "reason": "Source tsadi has qamatz, final khaf sheva; beammetzakh, not extra segol+kha suffix.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    },
+    {
+      "old": "qedushah_kaqqatuv",
+      "recommended": "qedushah_kakatuv",
+      "source": "כַּכָּתוּב",
+      "reason": "New contextual frame, not pre-existing canonical root: kaf letter is k, never q; preposition-induced kaf dagesh is not doubled.",
+      "confidence": "high",
+      "scope": "new name only; propagate file stems and all matching new URN path components consistently"
+    }
+  ],
+  "additional_pointing_based_candidate": {
+    "old": "umah_yaatzor",
+    "recommended": "umah_yaatzar",
+    "source": "וּמַה יַעֲצָר",
+    "confidence": "moderate",
+    "reason": "Current resolved source prints qamatz under tsadi. Regular table gives a; o requires identifying qamatz qatan. Do not silently infer o from familiar lexical form. Root should settle naming treatment explicitly before introducing canonical identity."
+  },
+  "identity_reuse_fix": {
+    "old": "urn:x-opensiddur:text:poem:ani",
+    "reuse": "urn:x-opensiddur:text:prayer:amidah/ani_hashem_elohaykhem",
+    "source": "אֲנִי יְיָ אֱלֹהֵיכֶם",
+    "evidence": "Exact normalized Hebrew incipit match to canonical prayer registry; preserve existing spelling unchanged. No new poem identity."
+  },
+  "false_positive_identity_rejected": {
+    "new": "meein_kamokha_beammetzekha",
+    "existing": "urn:x-opensiddur:text:prayer:meein_kamokha_adonai",
+    "reason": "Only first words overlap; existing text continues יהוה גדול אתה while new complete poem continues באמצך שמים ושמי שמים. Do not substitute."
+  },
+  "explicit_nonchanges": [
+    {
+      "stem": "hatokhen_mitachat",
+      "source": "הַתֹּכֵן מִתַּחַת",
+      "reason": "Article-induced tav and mi-prefix-induced tav are not doubled. ch digraph is never doubled. Existing spelling conforms."
+    },
+    {
+      "stem": "haaddir_bishmei_*",
+      "reason": "Dalet in addir is internal dagesh, so dd remains. It is not the article-initial letter."
+    },
+    {
+      "stem": "haazurim_beahav",
+      "reason": "Printed הָאֲזוּרִים בְּאַהַב conforms."
+    }
+  ],
+  "existing_canonical_names_do_not_rename": [
+    {
+      "stem": "lael_orekh_din",
+      "urn": "urn:x-opensiddur:text:poem:lael_orekh_din",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "uvekhen_lekha_taaleh_qedushah",
+      "urn": "urn:x-opensiddur:text:prayer:uvekhen_lekha_taaleh_qedushah",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "qedushah_qadosh",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/qadosh",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "qedushah_kevodo",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/kevodo",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "qedushah_mimeqomo",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/mimeqomo",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "qedushah_echad_hu",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/echad_hu_eloheinu",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "addir_adiraynu",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/addir_adiraynu",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "uvedivrei",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/uvedivrei",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "ledor_vador",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/qedushah/ledor_vador",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "ki_maqdishekha",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/ki_maqdishekha",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "od_yizkor_lanu",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/od_yizkor_lanu",
+      "decision": "reuse unchanged"
+    },
+    {
+      "stem": "tisgav_levaddekha",
+      "urn": "urn:x-opensiddur:text:prayer:amidah/tisgav_levaddekha",
+      "decision": "reuse unchanged"
+    }
+  ],
+  "common_english_exceptions_applicable": [],
+  "identity_audit_method": "All current registry JSONL prayer and poem records, aliases included as records where present; normalized Hebrew removes marks and punctuation, normalizes whitespace, compares first 2 words by containment and first 3 by similarity. All new roots checked; only Ani exact identity found. Existing full-corpus lookup from alignment plans remains evidence for source-text reuse. This check does not replace final XML name validator."
+}

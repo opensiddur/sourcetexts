@@ -1,0 +1,48 @@
+{
+  "status": "approved_code_only",
+  "files": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "71648d47b4a65df5307a1292d472d002f495f835c972c0d949bd2f449bc5ffe2",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "6dd3f2c7f5ad8e33d6bf6e1c3cfb3c700c0a75c07d3b910a059e03502b47f197",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "b09ba99d4978af7ffc7aea4bd2f009cc247097b239831718df324663126cc136"
+  },
+  "raw_sha256": "357e09740323d65afa18e094b4c6630c31205f412da089b3f810d67d0139b78d",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 6,
+      "outputTokens": 3413,
+      "cacheReadInputTokens": 52002,
+      "cacheCreationInputTokens": 47165,
+      "webSearchRequests": 0,
+      "costUSD": 0.4560044,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1934,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 47165,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "requested_effort": "medium",
+  "verdict": {
+    "verdict": "approved",
+    "files_read": [
+      "/tmp/yk-day/nishmat_s58_s101/code_review/continuation.py",
+      "/tmp/yk-day/nishmat_s58_s101/code_review/build.py",
+      "/tmp/yk-day/nishmat_s58_s101/code_review/test_marmorstein_yom_kippur_day_continuation.py",
+      "/tmp/yk-day/nishmat_s58_s101/tests.log",
+      "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/authoring.py"
+    ],
+    "blockers": [],
+    "limitations": [
+      "I read the code and the supplied verbose test log only. I did not run the tests myself. The log shows 39 passed and 33 subtests passed, and each test is listed by name, including the three TestConditionalPageResumption tests.",
+      "Page-resumption recheck. resume_source_pages (continuation.py:38-79) rejects duplicate conditional IDs before changing anything. It requires exactly one matching opener and one matching closer. It requires exactly one pb with the configured facs inside that scope, and that pb must be the last page break in the scope. It copies only that pb, removes xml:id from the copy, moves the closer's tail onto the copy, and puts the copy straight after the closer. The original pb keeps its xml:id and stays at its printed word boundary. validate_page_resumptions (82-87) rejects responsive units, including ones whose resumption dict is empty but present, and language keys the unit doesn't have. It runs both in source_witness and in validate_documentary_recipe. The new tests cover each of these paths.",
+      "Interaction with apply_corrections checked against authoring.py. _locate searches both text and tail nodes, so a correction aimed at the words after the closer still finds them once those words become the copied pb's tail. A 'follows'-style correction behaves the same as before, because neither endConditional nor pb has any text of its own. The final identity validation still runs after the corrections are applied.",
+      "Non-blocking edge case. resume_source_pages takes its node list once, before the loop. If a future recipe nests conditional scopes and sets resumption events on both, the outer scope's last-page and uniqueness checks would not see the pb copy added for the inner scope. The current single-level design doesn't hit this, and I'm not requiring a change for it.",
+      "Non-blocking. If a new page starts right after the closer, the copied pb sits next to that page's own pb. The output is still valid and only repeats a page marker, which the stated export deduplication should absorb.",
+      "I did not check the rest of the previously approved functionality line by line beyond reading the current files in full. Nothing I saw contradicts the earlier fixes: stable response_corresp identities, contiguous groups, before_target guards, layout-conflict and empty-wrapper guards, checks against stranded directions at range and part level, printed-order coverage for responsive ranges, the outer-parenthesis rule, and the single condition-label note before the feature structures with its attributes kept.",
+      "Out of scope and not approved here: compiling the real settings with the actual page-resumption configuration, the final source9 approval, reading the transcription against the source, and reviewing the generated PDF and HTML."
+    ]
+  }
+}

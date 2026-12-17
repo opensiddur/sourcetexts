@@ -1,0 +1,171 @@
+{
+  "decision": "approve",
+  "actual_model": "claude-opus-5-5 (Opus 5.5)",
+  "requested_cli_reasoning": "medium (as requested; I can't independently confirm the CLI setting from inside the session)",
+  "reviewed_profile": "documentary_hebrew (the only profile in the supplied manifest)",
+  "images_inspected": {
+    "count": 81,
+    "failed_opens": 0,
+    "pdf_pages": [
+      "page-001",
+      "page-002",
+      "page-114",
+      "page-115",
+      "page-116",
+      "page-117",
+      "page-118",
+      "page-119",
+      "page-120",
+      "page-121",
+      "page-122",
+      "page-123",
+      "page-124",
+      "page-125",
+      "page-126",
+      "page-127",
+      "page-128",
+      "page-129",
+      "page-130",
+      "page-131",
+      "page-132",
+      "page-133",
+      "page-134",
+      "page-135",
+      "page-136"
+    ],
+    "html_desktop_1280": [
+      "s324",
+      "s326",
+      "s328",
+      "s330",
+      "s332",
+      "s334",
+      "s336",
+      "s338",
+      "s340",
+      "s342",
+      "s344",
+      "s346",
+      "s348",
+      "s350",
+      "s352",
+      "s354",
+      "s356",
+      "s358",
+      "s360",
+      "s362",
+      "s364",
+      "s366",
+      "s368",
+      "s370",
+      "s372",
+      "s374",
+      "s376",
+      "s378"
+    ],
+    "html_mobile_390": [
+      "s324",
+      "s326",
+      "s328",
+      "s330",
+      "s332",
+      "s334",
+      "s336",
+      "s338",
+      "s340",
+      "s342",
+      "s344",
+      "s346",
+      "s348",
+      "s350",
+      "s352",
+      "s354",
+      "s356",
+      "s358",
+      "s360",
+      "s362",
+      "s364",
+      "s366",
+      "s368",
+      "s370",
+      "s372",
+      "s374",
+      "s376",
+      "s378"
+    ]
+  },
+  "blockers": [],
+  "nonblocking_findings": [
+    {
+      "id": "N1",
+      "where": "PDF p.134 (book p.126); HTML 1280 s376/s378; 390 s378",
+      "issue": "The English rubric reads 'In Frankfurt a. M. and some other communities, the folowing is said:' ('folowing' has one l). The other rubrics say 'following'. It looks the same in PDF and HTML, so it comes from the data, not the layout. Per the no-normalising rule, I left it unfixed. Check scan 376: if the 1965 English text prints 'folowing', keep it; if not, it is a typo introduced during transcription."
+    },
+    {
+      "id": "N2",
+      "where": "PDF p.115; HTML 1280 s324/s326; 390 s326",
+      "issue": "The rubric 'קבלה מר\"ת לומר ד פסוקים אלו, קודם שמתחיל החזן המלך וקודם הקדיש:' starts with a stray period ('. קבלה…') at its right edge. It appears the same way in every medium, so it is in the data. Confirm against scan 324 that the source really prints a mark there."
+    },
+    {
+      "id": "N3",
+      "where": "PDF p.120 / HTML s342–s344 (Al Chet alternative)",
+      "issue": "The two Judeo-German rubrics ('אין פפד\"ם … ווירד דאַז היער אונטענשטעהענדע געבעטעט.' and '… ווירד נאך דיעזער אָרדנונג געבעטעט.') sit directly one above the other, with no text between them. Both are readable, distinct, and the same in PDF and HTML, and the order is: ordinary list → Frankfurt list → one shared 'ועל כלם' refrain (a working link) → shared continuation. The briefing says this structure was already verified, so this is not a blocker. Still, two near-identical stacked rubrics may confuse readers; a quick check against scans 342/344 is worthwhile."
+    },
+    {
+      "id": "N4",
+      "where": "PDF p.120 (92), p.127 (94, 97, 98); HTML s342, s362, s364",
+      "issue": "Small footnote-spacing problems. There is a space between some variant-note numbers and the punctuation after them (e.g. 'וַעֲרִירִי ⁹² :', 'חֲסִידֶיךָ ⁹⁴ .'). On mobile 390 s362, a number that belongs to the next word ('בְּוַעַד ⁹⁷' / 'אֲלָפִים') ends up at the end of one line, with its word on the next."
+    },
+    {
+      "id": "N5",
+      "where": "PDF p.135 (colophon)",
+      "issue": "The running header 'חֲזָרַת הַתְּפִלָּה לִשְׁלִיחַ צִבּוּר.' carries over onto the Metadata/Legal page. This is cosmetic."
+    },
+    {
+      "id": "N6",
+      "where": "PDF p.124 / HTML s358 (scan 358 start)",
+      "issue": "The page-change backlink falls inside the line 'ק׳ אֲדֹנָי שְׁמָעָה | אֲדֹנָי סְלָחָה.', so the response is split into two lines. Nothing is lost and the order is correct; this is acceptable as a page-boundary effect."
+    },
+    {
+      "id": "N7",
+      "where": "font_and_box_qa.json",
+      "issue": "Seven overfull \\vbox warnings of 0.27pt each. No clipping is visible on any inspected page. There are no missing-character warnings."
+    }
+  ],
+  "checklist_assessment": {
+    "legibility": "Pass. All Hebrew body text, bold role captions and English rubrics are readable at both HTML widths and in the PDF. I saw no dotted circles or substitute glyphs.",
+    "hebrew_pointing": "At these resolutions, vowels and cantillation sit on the right letters, with no detached or overlapping marks. Very small marks (meteg, and the meteg+CGJ+hiriq sequence in Jerusalem spellings) can't be confirmed at this pixel size. The briefing says pointing disputes were decided separately, and I did not reopen them. On p.127, 'בִּבְדוּדֵי' (scan 362) is visible.",
+    "roles_and_direction": "Pass. The local printed role captions (ח׳, ק׳, חו\"ק, קו\"ח, חזן קהל, פותחים הארון, סוגרים הארון, ע\"ס א\"ב) keep their actual abbreviations and are bold and right-aligned. English rubrics sit on the RTL side as headings or inline lead-ins, consistently between PDF and HTML.",
+    "mixed_script_order": "No reversed runs seen at 1280 or in the PDF. On 390 the wrapped English rubrics ('When the scroll of the Torah…', 'The Reader says half Kaddish.') stay in reading order, though I can't confirm the position of their final punctuation at this pixel size.",
+    "english_wraps": "Applies to the English rubrics only, since this profile has no bilingual rows. They wrap cleanly on 390, e.g. 'In Frankfurt a. M. and some other communities, the folowing is said:'.",
+    "column_pairing_resumption": "Not applicable to this Hebrew-only profile; the bilingual paired output is not in this manifest. Text picks up correctly after genuine gaps: the Frankfurt alternative interleaves scans 376/378 (PDF p.134 has backlinks 378→376→378), Shabbat-conditional blocks are set off by rules, and the alternative-ending tracks are separated by rubric plus rule.",
+    "variant_notes_numbers": "Notes 88–98 in the PDF appear in order at page bottoms, with 'נ\"א' readings (e.g. 'נ\"א וְשָׂעִיר לְכַפֵּר מִלְּבַד חַטַּאת הַכִּפֻּרִים', 'נ\"א עֲרִירוּת', 'נ\"א אֲזוֹן'). HTML numbers them separately and is offset by 2 (94–100); that is acceptable as its own sequence. I can't see the HTML note text itself in these screenshots.",
+    "heading_hierarchy_bookmarks_contents": "Pass. Main headings 'תְּפִלָּה לִשְׁלִיחַ צִבּוּר.', 'תְּפִלַּת מוּסָף לְיוֹם כִּפּוּר.' and 'חֲזָרַת הַתְּפִלָּה לִשְׁלִיחַ צִבּוּר.' are centred and large; running headers match. The PDF named destinations section*.28–34 land on pp.115–123 and the metadata destinations on p.135. As you said, the printed Contents is intentionally absent; HTML has a Contents button.",
+    "clipping_overlap_truncation_blanks": "None seen. p.2 is the established blank back of the title page; p.136 is the genizah notice; page-end white space on pp.119/126/128–131 follows the narrow verse layout and is not truncation.",
+    "page_change_backlinks": "Pass. PDF: margin arrows match source_events for all 28 new scans (324–378) on pp.115–134, with no bad bounds or invalid URLs, and the arrows sit on the correct side for each recto/verso page. HTML: arrows are visible in every screenshot, and the browser.json geometry has hit=true for all 28 scans at both 390 and 1280.",
+    "repeat_links": "Pass. 'ועל כלם וכו׳.' (Al Chet) and the inline 'נחשב כצג וכו׳.', 'היום בפתחך וכו׳.', 'מסטין בכבל וכו׳.' links are boxed in the PDF and blue/underlined in HTML; internal_links on pp.121/123 resolve to section*.30/32–34. Repeated word units are shown as derived reprises, not invented text.",
+    "credits_licences": "Pass. PDF p.135 shows CC0 1.0 with its URL, contributor credits, and the source citation: Prayerbook for the Day of Atonement, Basle: Victor Goldschmidt 1965, archive.org URL, Heidenheim arrangement, English translation by Jenny Marmorstein, imaging by Aharon N. Varady.",
+    "conditions": "Shabbat insertions show as '(אִם שַׁבָּת:)' blocks or bracketed '[הַשַּׁבָּת הַזֶּה וְ…]' text, which matches 'unknown conditions remain marked'.",
+    "special_cases": "MiYaarokh common section, then 'In some communities…' and the Frankfurt alternative endings: present and separated. Eilei Marom alternative ending: Hebrew only, after 'In some communities the following is said:'. Addir (scan 378): Hebrew only, with the 'בפפד\"מ אין אומרים כאן אדיר אדירנו.' rubric and bracketed text, and the batch ends there; nothing from scan 381 is imported. No page claims Musaf is complete."
+  },
+  "qa_assessment": {
+    "pdf_qa_documentary_hebrew.json": "Consistent with the pixels: 136 pages; every scan from 324 to 378 has a source_event on the expected new page; bad_bounds=[]; invalid_urls=[].",
+    "browser.json": "390 and 1280 each report count=231, visible=202, and geometry hit=true plus trusted clicks for all 28 new scans pointing to the correct archive.org n(scan-1).jpg. I did not click anything myself; I am relying on these supplied trusted-click reports.",
+    "font_and_box_qa.json": "No missing characters; seven 0.27pt overfull vboxes, none visible.",
+    "paired_final_actual_parallel_review.json / runtime_condition_review.json": "Read as context only (476 Hebrew rows, Al Chet order, MiYaarokh 1–16, Eilei Marom last rows 21–25, 9 Shabbat conditions marked and unresolved, 7 linked reprises, no role-caption change from v10). The pixels match these where visible."
+  },
+  "limitations": [
+    "The manifest covers only the documentary_hebrew PDF/HTML. It contains no bilingual Hebrew-left/English-right paired pages or screenshots, so pairing, English word continuation and row alignment for the 474 paired rows can't be judged visually from this set.",
+    "I couldn't open any source scan: /tmp/yk-day/cache/marmorstein_yom_kippur_day/pages can't be listed with the tools available, and every filename I guessed failed. So N1–N3 are flagged for a source check, not decided against the scan.",
+    "At these image resolutions, very small marks (meteg, the CGJ sequence, the exact position of the dot in footnote numbers) can't be confirmed pixel by pixel.",
+    "The HTML variant-note bodies are not visible in the supplied screenshots."
+  ],
+  "artifact_hashes": {
+    "/tmp/yk-day/musaf_s324_next/paired_final/exports/documentary_hebrew/book.pdf": "4dc7a90b93701efe6f83ed6024230cd3ad7388124755baa0baa15df01133bf93",
+    "/tmp/yk-day/musaf_s324_next/paired_final/exports/documentary_hebrew/book.html": "eab3d79617f1358cbb9e6cde6bfee0b008a67d9cd4dae7dcb1074a86594a29e5",
+    "/tmp/yk-day/musaf_s324_next/paired_final/exports/documentary_hebrew/print.xml": "ed5770114385db02c36f0be8b973f7a992195d6f136ef55696405fe107d558b7",
+    "/tmp/yk-day/musaf_s324_next/paired_final/exports/documentary_hebrew/electronic.xml": "934256b284c435d19b7436d8e3353807d78798a14b8c72e72489f0192ff5c243",
+    "pdf_sha256_in_qa_reports_matches_manifest": true
+  },
+  "scope": "Second presentation review of the final documentary_hebrew PDF (title pp.1–2, prior boundary p.114, new pp.115–134, colophon pp.135–136) and HTML at 1280 and 390 for scans 324–378 (Yom Kippur daytime Musaf batch 324–379). The book continues past 379, so Musaf is not complete. No files were modified."
+}

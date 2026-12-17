@@ -1,0 +1,34 @@
+{
+  "status": "CHANGES_REQUIRED",
+  "scope": "Shared Scriptureownership amendment, common adapter/refactor, finalstage wiring, semanticreader children and guidance. No actualcandidate/replay approval.",
+  "findings": [
+    {
+      "id": "S1",
+      "priority": "P1",
+      "description": "Symmetric containment permits a smaller canonicalowner inside a larger selectedquotation, even if unowned words remain outside. Synthetic sourcequote Unowned intro <seg corresp=BiblePsalms1/1>First</seg> unowned end passes with only First ownerguard and removes source+quotation type.",
+      "evidence": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_2/partial_owner_probe.json",
+      "fix": "Validate union of owner intervals covers every selected main-recitation text event. Allow structural and whitespace-only gaps but reject any uncovered prefix/suffix/intervening recitation. Chapter-label bindings mayuse multipleverseowners; require complete selectedmaintext coverage, not merely onecontainedowner."
+    }
+  ],
+  "positive_assessment": [
+    "Originalgeneric identitysource API retains Bible protection. New API is explicit and hash-bound, not namespace deletion.",
+    "Copies preflighted before any inputmutation; fullbefore/postimage + nodehash + ownerURI/unit/text guards.",
+    "Prayers/poems/note/head/adaptation sourceancestors protected.",
+    "Common adapter preserves prior caption behavior, validates normalizedpostimage before same validatingwriter; finalstage generatedownership maintained.",
+    "Three readerchild identities distinguish delivery/action semantics and do not erase reusable captionwording; registrydiff otherwise ordering only."
+  ],
+  "tests": {
+    "command": ".venv/bin/python -m pytest opensiddur/tests/importer/scan/test_amendments.py opensiddur/tests/importer/scan/test_reference_amendments.py opensiddur/tests/importer/test_marmorstein_speaker_amendment.py opensiddur/tests/importer/test_marmorstein_yom_kippur_day_factoring.py -q",
+    "result": "26 passed,34 subtests passed in0.45s",
+    "negative_probe": "Unsafe largerquotation accepted; not covered by currenttests."
+  },
+  "input_sha256": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/amendments.py": "1f8b654e1875dc60eb1cdf913c6ee86c2071923a4f2298ac1fa04544b3022589",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "25fc517a0401b88e2419a71e18cdd5849ad9542f303d4c7eb079ad41f89fb802",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "1b6a074a80f5368239dba4aee9e42dec6e2f8402c373f9e088342769637425a2",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/scan/test_amendments.py": "0f780e2fa6193b55e256bc01cf65b5ad8baf6e9391504f37df53aa71a2df18ce",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/instruction.jsonl": "f282a60493949f237a2a5d74b136664ecffb035793736405d8ab781ce448c636",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SIDDUR_URN_SCHEME.md": "59295c53d882114e1698f835e63910b9079b2cb981aa94c85623f5a6f1fd19ba"
+  },
+  "no_production_edits": true
+}

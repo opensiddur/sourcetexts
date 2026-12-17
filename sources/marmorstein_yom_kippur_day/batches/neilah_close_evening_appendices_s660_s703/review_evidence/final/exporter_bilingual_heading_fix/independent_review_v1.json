@@ -1,0 +1,26 @@
+{
+  "status": "approved_code_review",
+  "branch": "fix/bilingual-heading-navigation",
+  "base": "fe76a620b35c971f95ce0b693cf16ba618ca205b",
+  "findings": [],
+  "reviewer": "Independent Astra reviewer, GPT-6.2 Astra medium fallback as assigned",
+  "files_sha256": {
+    "opensiddur/exporter/html/assets/reader.js": "ec3e693e209f1e48a8a5cdf3b6dbecf36ef6bb59f8309a1c4f843d9491ee653d",
+    "opensiddur/tests/exporter/test_reader_navigation.py": "c90f6a296f9faabacd190a09c0d4ba9ab9e5a4e4b2b40fba224af34398f50b68",
+    "opensiddur/exporter/html/html.xslt": "fca7d406c962005d31b753e83b2c6a735666f1335e85e3f66f2f5b85a32845c0",
+    "before_fix_regression.log": "c49e9a3eb15cb136e4fbdfb7d5f73a68587448719dc13cd44d9596c96412701f",
+    "browser_measurements.json": "7b49cdcc11bcc403187aa74632e6608a3ce8710c5c336c9ed8731869006bd388",
+    "tests_related.log": "6b5e5a6b244a6229c20f84bb75ed281d6852910b922c1b08476079571b0d4009",
+    "ruff_full.log": "12a3a95e3cf7a39f9fc896c16346348b76fb6e039ab07fb54846775fe72df4f0",
+    "js_syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "independent_edges_v1.json": "45a645e8d1cfe22af9ef0edc4a5700a07745b664da2b1cf4098754f949598a68",
+    "changes_v1.patch": "195d220f039feb190c82c39228e465272f66c389baabe43f02ec46806f207653"
+  },
+  "conclusion": "The shared reader scrolls to the first visible adjacent counterpart. Same-language or different-level headings, hidden predecessor headings, intervening elements, section boundaries and word targets retain independent positions. HTML transformation emits each division as a distinct element. The existing opening parallel-row handling takes precedence.",
+  "checks": [
+    "Inspected actual production source, XSLT rendering and browser regression fixture. Actual and frozen modified files match the manifest.",
+    "Independently exercised settleOn from frozen production code against targeted DOM doubles for pair, hidden/same-language/other-level predecessor, intervening blocks, sibling boundary and word destination.",
+    "Verified four recorded Chrome routes and pre-fix reproduction. Related family reported 162 tests and 316 subtests passing."
+  ],
+  "limits": "Code review only. F3 actual-book evidence belongs to a separate visual review."
+}

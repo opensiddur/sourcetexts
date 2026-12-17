@@ -1,0 +1,320 @@
+F.......................................................... [ 37%]
+....................... [ 51%]
+.....................................................................F......                                       [100%]
+=================================== FAILURES ===================================
+_ TestNoteCallerLayout.test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose _
+
+self = <opensiddur.tests.exporter.test_html_note_layout.TestNoteCallerLayout testMethod=test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose>
+
+    def test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose(self):
+        body = "".join(
+            f'<tei:div xml:lang="{lang}"><tei:p xml:id="{lang}">{prefix} '
+            f'<tei:seg xml:id="{lang}-word">{word}</tei:seg>'
+            '<tei:note type="commentary">A popover explanation.</tei:note>'
+            f": {suffix}</tei:p></tei:div>"
+            for lang, prefix, word, suffix in (
+                (
+                    "en",
+                    "These words introduce the final",
+                    "petition",
+                    "and continue afterward.",
+                ),
+                ("he", "אלה הדברים שלפני המלה", "תפילה", "ואלה הדברים שלאחריה."),
+            )
+        )
+        body += "<tei:p>Alpha <tei:note>Hidden note</tei:note> beta</tei:p><tei:p>Alpha beta</tei:p>"
+        configs = {
+            anchor: typography_css(
+                TypographyConfig.model_validate(
+                    {
+                        "notes": {"anchor": anchor},
+                        "styles": {"note_mark": {"size": "12pt"}},
+                    },
+                    context={"resolve_fonts": False},
+                )
+            )
+            for anchor in ("superscript", "inline", "interlinear")
+        }
+        rendered = etree.tostring(_render(body), encoding="unicode", method="html")
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            page = base / "fixture.html"
+            page.write_text(
+                '<!doctype html><meta charset="utf-8"><style>'
+                + CSS.read_text()
+                + "body{font:20px serif;} .os-book{margin:0;padding:0;} "
+                + "p{font-size:20px;line-height:32px;} [lang=he]{direction:rtl;}"
+                + '</style><main class="os-book">'
+                + rendered
+                + """</main><script>
+                const configs=CONFIGS;
+                const style=document.createElement('style');document.head.append(style);
+                const result={failures:[],wrapped:0,checked:0};
+                for (const anchor of ['superscript','inline']) {
+                style.textContent=configs[anchor];
+                for (const lang of ['en','he']) {
+                  const p=document.querySelector('section[lang='+lang+'] p'), word=p.querySelector('.seg');
+                  const button=p.querySelector('.note-ref'), mark=p.querySelector('.note-mark')||button;
+                  if (Math.abs(parseFloat(getComputedStyle(mark).fontSize)-16)>0.1)
+                    result.failures.push({lang,anchor,typography:'note mark size lost'});
+                  for (let width=120;width<=390;width++) {
+                    p.style.width=width+'px';
+                    const w=word.getBoundingClientRect(), b=button.getBoundingClientRect();
+                    result.checked++;
+                    const m=mark.getBoundingClientRect();
+                    const tail=p.querySelector('.note-anchor').nextSibling;
+                    const start=tail.textContent.indexOf(':');
+                    if (start<0) throw new Error('Missing punctuation fixture');
+                    const range=document.createRange();range.setStart(tail,start);range.setEnd(tail,start+1);
+                    const colon=range.getBoundingClientRect();
+                    if (lang==='he' ? colon.right>m.left+1 : colon.left<m.right-1)
+                      result.failures.push({lang,width,punctuation:'wrong visual order'});
+                    const hit=document.elementFromPoint(m.left+m.width/2,m.top+m.height/2);
+                    if (hit!==button) result.failures.push({lang,width,hit:'misses native button'});
+                    if (b.left>m.left+1||b.right<m.right-1||b.bottom<m.top||b.top>m.bottom)
+                      result.failures.push({lang,width,hitArea:'misses marker'});
+                    if (p.scrollWidth>width+1) result.failures.push({lang,width,overflow:p.scrollWidth});
+                    if (!(b.top <= w.bottom && b.bottom >= w.top))
+                      result.failures.push({lang,width,word:w.toJSON(),caller:b.toJSON()});
+                    if (p.getBoundingClientRect().height>48) result.wrapped++;
+                  }
+                  button.focus();
+                  if (document.activeElement!==button) result.failures.push({lang,focus:'lost'});
+                  button.click();
+                  if (!p.querySelector('[popover]').matches(':popover-open'))
+                    result.failures.push({lang,popover:'did not open'});
+                  p.querySelector('[popover]').hidePopover();
+                }
+                }
+                style.textContent=configs.interlinear;
+                for (const lang of ['en','he']) {
+                  const p=document.querySelector('section[lang='+lang+'] p'), caller=p.querySelector('.note-caller')||p.querySelector('.note-ref');
+                  if (getComputedStyle(caller).position!=='absolute') result.failures.push({lang,interlinear:'not overprinted'});
+                  const tail=p.querySelector('.note-anchor').nextSibling;
+                  function tailLeft(){const r=document.createRange();r.selectNodeContents(tail);return r.getBoundingClientRect().left;}
+                  const before=tailLeft();p.querySelector('.note-anchor').style.display='none';
+                  if (Math.abs(before-tailLeft())>1) result.failures.push({lang,interlinear:'reserves width'});
+                  p.querySelector('.note-anchor').style.display='';
+                }
+                const paragraphs=[...document.querySelectorAll('.body > p')];
+                const hidden=paragraphs[0], control=paragraphs[1];hidden.querySelector('.note-anchor').style.display='none';
+                function betaOffset(p){const tail=p.lastChild,start=tail.textContent.indexOf('beta'),r=document.createRange();r.setStart(tail,start);r.setEnd(tail,start+1);return r.getBoundingClientRect().left-p.getBoundingClientRect().left;}
+                if(Math.abs(betaOffset(hidden)-betaOffset(control))>1) result.failures.push({hidden:'changes spaces'});
+                const pre=document.createElement('pre');pre.id='metrics';
+                pre.textContent=JSON.stringify(result);document.body.append(pre);
+                </script>""".replace("CONFIGS", json.dumps(configs)),
+                encoding="utf-8",
+            )
+>           run = subprocess.run(
+                [
+                    CHROME,
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-dev-shm-usage",
+                    "--disable-background-networking",
+                    "--no-proxy-server",
+                    "--disable-extensions",
+                    "--disable-component-update",
+                    "--no-first-run",
+                    "--timeout=10000",
+                    "--virtual-time-budget=1000",
+                    "--user-data-dir=" + str(base / "chrome"),
+                    "--dump-dom",
+                    page.as_uri(),
+                ],
+                check=True,
+                text=True,
+                capture_output=True,
+                timeout=90,
+            )
+
+opensiddur/tests/exporter/test_html_note_layout.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = 90, check = True
+popenargs = (['/usr/bin/google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-networking', ...],)
+kwargs = {'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: -5 args: ['/usr/bin/google-chrome', '--headless=new', '-...>
+stdout = ''
+stderr = '[6:6:1214/213113.364754:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)\n'
+retcode = -5
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['/usr/bin/google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-networking', '--no-proxy-server', '--disable-extensions', '--disable-component-update', '--no-first-run', '--timeout=10000', '--virtual-time-budget=1000', '--user-data-dir=/tmp/tmpnfl5ft5m/chrome', '--dump-dom', 'file:///tmp/tmpnfl5ft5m/fixture.html']' died with <Signals.SIGTRAP: 5>.
+
+../../../../.local/share/uv/python/cpython-3.12.13-linux-x86_64-gnu/lib/python3.12/subprocess.py:571: CalledProcessError
+________ TestHtmlTypography.test_browser_font_language_sizes_and_styles ________
+
+self = <opensiddur.tests.exporter.test_html_typography.TestHtmlTypography testMethod=test_browser_font_language_sizes_and_styles>
+
+        @unittest.skipUnless(
+            CHROME, "Chrome or Chromium is required for computed-style checks"
+        )
+        def test_browser_font_language_sizes_and_styles(self):
+            settings = {
+                "book": {"project": "proj", "file_name": "index.xml"},
+                "distribution": {"notice": "none", "back_notice": "none"},
+                "typography": {
+                    "page": {"base_font_size": "12pt"},
+                    "fonts": {
+                        "latin": [{"name": "DejaVu Sans", "normal_size": 10}],
+                        "hebrew": [{"name": "DejaVu Serif", "normal_size": 15}],
+                        "display": [{"name": "DejaVu Sans Mono", "normal_size": 18}],
+                    },
+                    "paragraphs": {
+                        "indent": "6pt",
+                        "spacing": "8pt",
+                        "line_spacing": 1.5,
+                        "alignment": "left",
+                    },
+                    "lists": {"item_indent": "9pt"},
+                    "styles": {
+                        "heading1": {
+                            "font": "display",
+                            "size": "large",
+                            "weight": "bold",
+                            "align": "right",
+                        },
+                        "heading2": {"size": "9pt", "style": "italic"},
+                        "heading_translation": {"font": "display", "size": "small"},
+                        "title_main": {
+                            "font": "display",
+                            "size": "14pt",
+                            "align": "left",
+                            "space_before": "3pt",
+                            "space_after": "4pt",
+                        },
+                        "list_label": {"variant": "small-caps"},
+                    },
+                    "table_of_contents": {"depth": 2},
+                },
+            }
+            body = """
+    <tei:p corresp="he">Hebrew <tei:foreign xml:lang="en" corresp="en">English
+     <tei:foreign xml:lang="he" corresp="nested-he">Hebrew</tei:foreign>
+     <tei:foreign xml:lang="he-Latn" corresp="translit">shalom</tei:foreign>
+    </tei:foreign><tei:seg corresp="restored">Hebrew</tei:seg></tei:p>
+    <tei:div><tei:head p:heading-level="1" corresp="heading">Heading</tei:head>
+     <tei:head p:heading-level="1" xml:lang="en" corresp="alt-heading">Translation</tei:head>
+     <tei:p>Body</tei:p></tei:div>
+    <tei:div><tei:head p:heading-level="2" corresp="absolute">Heading
+     <tei:foreign xml:lang="en" corresp="absolute-en">English</tei:foreign></tei:head></tei:div>
+    <tei:list><tei:label corresp="label">Label</tei:label><tei:item corresp="item">Item</tei:item></tei:list>
+    """
+            script = """
+    <script>
+    const proof = {};
+    for (const id of ["he", "en", "nested-he", "translit", "restored", "heading", "alt-heading", "absolute", "absolute-en", "label", "item", "title"]) {
+      const style = getComputedStyle(document.getElementById(id));
+      proof[id] = Object.fromEntries(["fontFamily","fontSize","fontWeight","fontStyle","fontVariant","textIndent","marginTop","marginBottom","marginLeft","lineHeight","textAlign"].map(key => [key, style[key]]));
+    }
+    const result = document.createElement("pre");
+    result.id = "typography-proof";
+    result.textContent = JSON.stringify(proof);
+    document.body.append(result);
+    </script>
+    """
+            with tempfile.TemporaryDirectory() as directory:
+                base = Path(directory)
+                (base / "proj").mkdir()
+                (base / "proj/index.xml").write_text(INDEX)
+                source = base / "compiled.xml"
+                compiled = _compiled(body, lang="he").replace(
+                    b"<tei:text><tei:body>",
+                    b"<tei:text><tei:front><tei:titlePage><tei:docTitle>"
+                    b'<tei:titlePart type="main" corresp="title">Title</tei:titlePart>'
+                    b"</tei:docTitle></tei:titlePage></tei:front><tei:body>",
+                )
+                source.write_bytes(compiled)
+                config = base / "settings.yaml"
+                config.write_text(yaml.safe_dump(settings))
+                page = build_book(source, config, base)
+                self.assertIn('"contentsDepth":2', page)
+                output = base / "book.html"
+                output.write_text(page.replace("</body>", script + "</body>"))
+                command = [
+                    CHROME,
+                    "--headless=new",
+                    "--no-sandbox",
+                    "--disable-gpu",
+                    "--disable-dev-shm-usage",
+                    f"--user-data-dir={base / 'profile'}",
+                    "--dump-dom",
+                    output.as_uri(),
+                ]
+                result = subprocess.run(command, capture_output=True, text=True, timeout=45)
+>               self.assertEqual(result.returncode, 0, result.stderr[-2000:])
+E               AssertionError: -5 != 0 : [83:83:1214/213126.784609:ERROR:third_party/crashpad/crashpad/util/linux/socket.cc:45] setsockopt: Operation not permitted (1)
+
+opensiddur/tests/exporter/test_html_typography.py:295: AssertionError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/exporter/test_html_note_layout.py::TestNoteCallerLayout::test_callers_follow_the_word_in_wrapping_rtl_and_ltr_prose
+FAILED opensiddur/tests/exporter/test_html_typography.py::TestHtmlTypography::test_browser_font_language_sizes_and_styles
+2 failed, 156 passed, 308 subtests passed in 14.52s

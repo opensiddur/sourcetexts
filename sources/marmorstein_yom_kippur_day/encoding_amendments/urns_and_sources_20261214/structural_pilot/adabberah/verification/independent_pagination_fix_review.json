@@ -1,0 +1,34 @@
+{
+  "status": "APPROVED",
+  "scope": "Independent read-only review of the new shared rubric-only-stream keep classification and one synthetic regression only. No source, project, implementation edits by reviewer. Not final PDF/HTML acceptance.",
+  "model": "GPT-6 reviewer (current agent)",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/exporter/tex/reledmac.xslt",
+      "sha256": "1bcbc20a5c7330c52b1beea5a585c3363db154b2a33ee9dc62facc45375ac2a6"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/exporter/test_reledmac_xslt.py",
+      "sha256": "a30d983c27aa53f6f173e2c41a7fdb71570b3f7813c796f534df8a17172142fc"
+    }
+  ],
+  "git_head": "932d56c1c9e7a0f015994335cc00a5d91adfeba2",
+  "patch_sha256": "0065e17a2525a64b6cb73e2bd6bf39c1596d4f936b6560a7ba3a4c8a5e0deddb",
+  "findings": [],
+  "analysis": [
+    "Predicate operates on the flattened singleton stream, correctly recovering source-l/source-p captions separated from paired words by compilation. It requires a visible instruction/description and rejects align-verses, forced single-pstart and alt-column streams.",
+    "The allowed leaves contain no prayer text: notes, authored line breaks, structural paragraph/block breaks, XML layout whitespace and existing silent-milestone predicate. Headings and arbitrary visible wrappers/words reject classification conservatively.",
+    "Only instructionnote gets a local existing OSKeepAttr=3 group; no new forced break, wording/order, source ownership, macros, Lua, numbering or alignment modifications. Existing standalone behavior retained.",
+    "The committed-style regression uses body-sibling caption div/lg/l and p:parallel, accurately reproducing the actual compiled stream partition, verifies one caption and ordering before begin-pairs."
+  ],
+  "tests": {
+    "focused_command": ".venv/bin/python -m pytest opensiddur/tests/exporter/test_reledmac_xslt.py::TestKeepTogether -q",
+    "result": "21 passed,13 subtests passed in2.12s",
+    "independent_probes": "/home/efeins/.cache/opensiddur/urn-review-20261214/adabberah_caption_keep_code_review_v1/synthetic_probes.json",
+    "independent_probes_sha256": "d27d6fc8164267c05879ba88b200ba98dfb278fb8a77f24a8b55b09d4593f2df",
+    "probes_result": "8/8 PASS; l-only,p-only,silent-milestone captions newly tagged. Mixed prose, mixed poetry, paired cue, milestone-only and visible-heading controls preserve entire old/new TeX byte equality."
+  },
+  "limits": [
+    "Previous generated-TeX-only causal PDF probe diagnoses the mechanism but is not the new implementation acceptance artifact. Actual v9 PDFs and independent final visual review must bind the production implementation separately."
+  ]
+}

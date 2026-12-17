@@ -1,0 +1,88 @@
+{
+  "status": "APPROVED_BOUNDED_SHARED_REFERENCE_NORMALIZER",
+  "reviewer": "Independent Codex ci_regression_review agent",
+  "frozen_file_sha256": {
+    "opensiddur/importer/scan/amendments.py": "507ec84a60796c952f265e75abda69a00891f01a52e1f100716cb3447e5b5d6c",
+    "opensiddur/importer/heidenheim_1965/identities.py": "4bd69152d8d5fa907e62d0d347b9525be33f27e52a873dd4d40e9db1cc5700a4",
+    "opensiddur/importer/marmorstein_yom_kippur_day/encoding.py": "9cd600c40d003bfd936d4788b7b9b58d77c7af8d0f22a8c6df0186d2cc9930f4",
+    "opensiddur/tests/importer/scan/test_reference_amendments.py": "4b490203fa39d5ae0a7f2c3a1082224ec5b88f2d105e7f0bc17a2e70e7ced2c6"
+  },
+  "findings": [],
+  "previous_findings": {
+    "REF1": "CLOSED: strict string, nonempty path, COMPONENT_RE and parse roundtrip rule guards before mutation.",
+    "N1": "CLOSED: all rule validation completes before separate overlap/chaining pass; malformed later None/int keys produce ValueError without mutation."
+  },
+  "independent_negative_reproductions": [
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer:bad//part",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer:Bad",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer:bad path",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer:example@",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": "urn:x-opensiddur:text:prayer:example#",
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_destination": null,
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_source": null,
+      "ValueError": true,
+      "tree_unchanged": true
+    },
+    {
+      "bad_later_source": 2,
+      "ValueError": true,
+      "tree_unchanged": true
+    }
+  ],
+  "curated_rules_checked": 12,
+  "curated_rules_idempotent_and_words_preserved": true,
+  "historical_snapshot_safety": "Read normalized_snapshot callers: original raw XML sha256 is verified before normalization. Earlier caller/provider snapshots remain immutable and compare under trusted exact normalization; modified words still fail. No relaxation of raw hash checks, subtree content equality, disk trusted-byte equality or caller counts in the patch.",
+  "metadata_scope": "Only unqualified corresp,target,targetEnd,source,ref,ana attrs and tei:idno type=urn text. Whitespace-separated tokens preserve exact separators and / @ # suffixes. No source words/tails or unrelated attrs rewritten. Explicit text-reference mappings mirror condition references; no inferred genre.",
+  "architecture": "One book-agnostic scan helper, explicit curated shared Heidenheim identity catalogue and small daytime normalization hook. No new corpus I/O or registry load introduced.",
+  "test_results": {
+    "focused_current": "5tests and12subtests PASS on exact final frozen4filevector; focused_tests_final.log.",
+    "additional_pure_reproductions": "Nine malformed source/destination cases ValueError+no mutation; all12curatedrules idempotent and text unchanged.",
+    "ruff": "All4exact frozen reviewed paths PASS; ruff_final.log."
+  },
+  "evidence": {
+    "focused_tests.log": "7ab18436ac0899b881322e0b3e233740bf5c1866d5e29a9953f3bf9ad6679112",
+    "focused_tests_v2.log": "8bbabe625c511988b399157a242031f4b23c5b870c4b88bdb61eb47f17533c6e",
+    "ruff.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "focused_tests_final.log": "c6dfe9f32594a2dc1a4c50da3afa4b47f39ba4cc10905b179cb89456134305c6",
+    "ruff_final.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+  },
+  "previous_attempt_note": "review_v1.json records direct pre-fix malformed-rule observations, but its file hashes were captured concurrently after the parent fix. It is NOT a coherent frozen pre-fix code approval; this separately frozen v2 is authoritative for current code. Retain the observation as historical finding only.",
+  "remaining_gates": [
+    "Three ownership data mappings require their separate independent source/identity review. This code approval does not adjudicate them.",
+    "Required full migrated generator replay/validators against exact frozen code remains separate."
+  ],
+  "limits": [
+    "No live code edits or corpus/db calls by reviewer.",
+    "Focused tests synthetic only."
+  ]
+}

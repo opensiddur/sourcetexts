@@ -1,0 +1,79 @@
+```json
+{
+  "status": "approved_v3_semantics_code_and_f8_actual_corpus",
+  "findings": [
+    {
+      "id": "F8-1",
+      "severity": "info",
+      "subject": "Whole-corpus delta: only the 4 batch files changed",
+      "result": "Both the delta file and the independent recomputation report 3031 owned XML files, 3027 byte-identical and 4 changed. The 4 changed files are the Heidenheim-he and Marmorstein-en neilah_conclusion_avinu.xml and _service_rows.xml. The before/after sha256 values are the same in both reports. earlier_accepted_files_changed=false. No other edition and no earlier file changed. V3-5 had warned that rows could reach other Avinu Malkenu litanies in the edition. That did not happen: the rows matched nothing outside these two Neilah copies."
+    },
+    {
+      "id": "F8-2",
+      "severity": "info",
+      "subject": "Hebrew before/after snapshots checked directly",
+      "result": "I compared both Hebrew copies line by line. In the before files, paragraphs 6, 8, 9, 14, 15, 16, 19, 20, 21, 22, 23, 25, 26, 32 and 38 are bare text. The other 23 paragraphs have the whole span, and paragraph 2 also has the standalone מֶֽלֶךְ, giving 24 Names. In the after files, exactly those 15 paragraphs gain one bare <j:divineName>: 13 × 'אָבִֽינוּ מַלְכֵּֽנוּ', plus 'אָ״מַ' (paragraph 9) and 'אָ׳מַ' (paragraph 32). That gives 39 Names. Each span ends before the petition and has no @type. Outside the added wrappers, all other content is identical: words, pointing, line breaks (paragraphs 37/38), pb/facs, milestones, notes, seg@source and seg@type. Both reports say C14N is identical after Names are stripped."
+    },
+    {
+      "id": "F8-3",
+      "severity": "info",
+      "subject": "Paragraph 38 in the service-rows copy with the trailing English note",
+      "result": "In the after service_rows file, row_38 has <j:divineName>אָבִֽינוּ מַלְכֵּֽנוּ</j:divineName> חָנֵּנוּ וַעֲנֵֽנוּ… inside the seg. The sibling tei:note 'The Holy Ark is closed.' and the closing milestone are unchanged. The row_1 note 'The Holy Ark is opened.' is also unchanged. The trailing note did not stop the match."
+    },
+    {
+      "id": "F8-4",
+      "severity": "info",
+      "subject": "Acronym codepoints match the row literals",
+      "result": "In the actual XML, paragraph 9 has the Hebrew gershayim (U+05F4) in אָ״מַ and paragraph 32 has the Hebrew geresh (U+05F3) in אָ׳מַ, not ASCII quote marks. Both Names exist in the after files. The matcher compares literally against NFKD block text, so these Names could only have been created if the source codepoints match the row strings. The source codepoints are therefore equal to the row literals in both copies, including the service copy. The delta and recomputation report the same two literal texts."
+    },
+    {
+      "id": "F8-5",
+      "severity": "info",
+      "subject": "English copies",
+      "result": "Both after files have 39 Names: 38 × 'Our Father, our King' (one per petition) and the pre-existing 'king' in petition 2. The reported delta is 33→39 (+6) in each copy, with no removals and C14N identical after stripping. The tei:choice sic/corr in petition 12 and both Ark notes in the row copy are intact."
+    },
+    {
+      "id": "F8-6",
+      "severity": "info",
+      "subject": "38-invocation inventory",
+      "result": "In all 4 files, each of paragraphs 1–38 holds exactly one compound invocation (Hebrew paragraphs 9 and 32 are the literal acronyms). Paragraph 2 is the only paragraph with a second Name (מֶֽלֶךְ / 'king'). This agrees with the XML I read and with the recomputation's total_compound_invocations=38 and total_Names=39 per file."
+    },
+    {
+      "id": "V3-8-closure",
+      "severity": "info",
+      "subject": "Abbreviation mark in paragraph 32 (s678)",
+      "result": "The enlarged crop s678_target.png shows a single compact raised slanted stroke between ָא and ַמ. Directly below it, paragraph 9's form is not shown, but the paragraph 32 mark is clearly one stroke, not two. Qamats under the aleph and patah under the mem are clearly visible. This agrees with the dedicated reader record (single raised tick, not a pair). The closed adjudication s678_q03 decided אָ׳מַ, and the source sha256 b70366fe… is identical for the original and current JPEG. The transcription, the actual XML and the row literal all keep the geresh. The source and row are consistent, and nothing was normalized to gershayim by convention. Paragraphs 9 and 32 use different marks because the print uses different marks."
+    },
+    {
+      "id": "T-1",
+      "severity": "info",
+      "subject": "8-test verbose log",
+      "result": "collected 8 items; all 8 NeilahInvocationContextTests methods PASSED, with 16 subtests passed. The method names match the 8 reviewed in v3."
+    },
+    {
+      "id": "R-1",
+      "severity": "low",
+      "subject": "Non-blocking items carried over from v3",
+      "result": "These remain open as hygiene items and do not affect correctness: V3-5/F1 (the comment wording 'Reviewed Neilah direct invocations' and the English 'scans677/679' citation), V3-6 (קְרַע is the shortest guard), and the V3-7 test gaps (no acronym negatives, no Hebrew bare-office negative, the rejection test covers only the חָתְמֵֽנוּ row, and paragraph 38 is not tested with trailing English). manifest_v3.json still says status 'PENDING_HE_EN_COMBINED_INDEPENDENT_REVIEW', and its test_results path points to neilah_name_context_tests_v3.log rather than this independent log."
+    }
+  ],
+  "closed_holds": [
+    "F8 whole-corpus delta: 4 files changed (HE 24→39 in each copy: +13 full + 2 acronyms; EN 33→39 in each copy: +6). No existing Name removed. C14N identical after Name strip. The other 3027 owned XML files are byte-identical.",
+    "Other Heidenheim-he Avinu Malkenu litanies outside Neilah: no other file changed, so there is nothing further to check.",
+    "Paragraph 38 in service_rows with the trailing English note is marked in the actual corpus.",
+    "Acronym codepoints: the actual XML has U+05F4 (paragraph 9) and U+05F3 (paragraph 32), equal to the row literals in both the pure and service copies. This is shown by the Names actually being created under a literal NFKD match.",
+    "All 38 invocations are marked once per copy in all 4 files. The only extra Name is the pre-existing king/מֶֽלֶךְ in petition 2.",
+    "V3-8 geresh vs gershayim: closed by the prior dedicated adjudication s678_q03 (identical source bytes), confirmed by the enlarged crop showing a single raised stroke.",
+    "Marmorstein-en and all other projects are unchanged apart from the approved English marks."
+  ],
+  "limits": [
+    "Read-only review: I ran no commands and recomputed no hashes. The 3031-file byte comparison, the sha256 values, C14N equality and the 3027 identical count are taken from the two provided audit JSONs, which agree with each other. I directly checked the 2 Hebrew before/after pairs and the 2 English after files.",
+    "I was not given English before snapshots. The +6 English delta per copy rests on the audit reports and the already approved English rows.",
+    "Codepoints were judged from the rendered characters plus the fact that the literal match succeeded. I did not hex-dump them.",
+    "I judged V3-8 only from the provided enlarged crop and the preserved reader/case records, without reopening the full-page image. Where the low-resolution full-page reading is uncertain, I followed the closed adjudication, as instructed.",
+    "Per instructions, I did not reread the 15k-line catalog or the frozen code files. That code and rows are unchanged since v3 is taken as stated.",
+    "The test log shows the venv and rootdir but no test-file hash, so it does not by itself bind the run to ac7e69….",
+    "This approval covers the Name-wrapper semantics, the code and the actual F8 corpus delta. It does not cover PDF/HTML presentation, and it does not cover source punctuation or point changes, which are out of scope."
+  ]
+}
+```

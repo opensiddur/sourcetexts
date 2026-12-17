@@ -1,0 +1,16 @@
+Independently review the shared importer refactor and thin new Minchah/Neilah stage. This is code review, NOT source/encoding/finalbook acceptance. Read ALL exact snapshots below. The guide requires shared production code and transcription-only new-stage inputs, localconditions and no competing implementation. Compare old Musaf/Minchah behavior from diff to new groupedhelper; do not broaden scope to rewrite all historical loaders. Check output/identity ownership, no mutation/dropping/reordering earlier service words/calls, single-service preservation callbacks, top-level Neilah vsMinchah hierarchy, Hebrew-only gaps, canonicalprojections/isolation, strict reject foreign/malformed/suffixwrongcalls, source_root derivation, no reviewhash/status dependencies in newdata path. Audit tests for meaningful synthetic coverage and CI behavior withoutsubmodules. Explain everybug withfile+line+concretetrigger andfix. Existing replay proves prior2341XML+2settings unchanged beforefinalsmallguard; finalfullcandidate willretest. No sourcewords are encoded yet, do NOT approve batchpages or claimPDFreview. Use Read only exactfiles no otherrepo/files/tools, no edits. Return JSON {status:'approved_code'|'changes_required',review_scope,actual_model_if_exposed,requested_effort:'medium',files_read,findings:[{severity,file,line,trigger,consequence,recommendation}],limitations}. Do not invent unrun tests.
+/tmp/yk-day/next_s602/code_review_v1/AGENTS.md
+/tmp/yk-day/next_s602/code_review_v1/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md
+/tmp/yk-day/next_s602/code_review_v1/schema/JLPTEI-3.md
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/importer/marmorstein_yom_kippur_day/build.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py
+/tmp/yk-day/next_s602/code_review_v1/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py
+/tmp/yk-day/next_s602/code_review_v1/changes.diff
+/tmp/yk-day/next_s602/code_review_v1/shared_pipeline_tests_v4.log
+/tmp/yk-day/next_s602/code_review_v1/shared_pipeline_replay.json
+/tmp/yk-day/next_s602/code_review_v1/manifest.json

@@ -1,0 +1,80 @@
+{
+  "status": "APPROVED_SHARED_CURRENT_POLICY_ENTRY_AND_PRODUCER_SERIALIZATION; AUTHORITATIVE_FULL_REPLAY_STILL_REQUIRED",
+  "production_changes": false,
+  "independent_reviewer": "Codex /root/f3_parallel_html; actual code read and in-memory real-data serialization; no external model run claimed",
+  "findings": [],
+  "actual_proofs": {
+    "all_reviewed_input_Name_outputs_match_corrected_v2_after_common_serializer": 1306,
+    "input_trees_preserved_by_deepcopy_serializer": 1306,
+    "reviewed_inputs_without_inferable_edition": 232,
+    "actual_unscoped_output_divergences_resolved": 96,
+    "Metsudah_without_metadata": 223,
+    "RH1_RH2_omitted_URN_parts_words": 9,
+    "actual_Metsudah_mark_in_text_outputs_matching_v2": 223,
+    "new_per_batch_marker_implementations": 0
+  },
+  "active_producer_routes": [
+    {
+      "family": "RH1",
+      "route": "build/continuation/module generators -> scan.authoring.write_documents -> normalized_xml(root,project=output_path.parent.name) -> mark_divine_names",
+      "check_route": "scan.roundtrip.check uses same explicit output-project serialization",
+      "result": "PASS shared serialization; no redundant unit_document hook needed"
+    },
+    {
+      "family": "RH2",
+      "route": "modules/rows/assembly -> shared write_documents -> normalized_xml with explicit project",
+      "result": "PASS; omitted-publication hodaah word providers included"
+    },
+    {
+      "family": "YK_Eve",
+      "route": "direct documentary constructors and generated modules -> shared write_documents -> normalized_xml with explicitproject",
+      "result": "PASS shared route; normalize_document_names only respells references and is not a competing Name marker"
+    },
+    {
+      "family": "Metsudah",
+      "route": "sefaria.convert.write_project -> mark_divine_names_in_text(xml,project=project_dir.name)",
+      "result": "PASS223actual missing-metadata inputs; no Name signatures differ from accepted correctedv2"
+    },
+    {
+      "family": "YK_Day",
+      "route": "existing explicit final current-title cleanup plus shared final serializer",
+      "result": "Same shared routine; explicit cleanup remains idempotent, no second policy implementation"
+    }
+  ],
+  "shared_API_review": [
+    "Automatic cleanup uses existing title_exclusions result; historical scope returns{}, so no new private ContextVar import or historical cleanup bypass flag is introduced. Explicit unwrap_rejected_titles retains its intentional current-cleanup behavior.",
+    "Complete reviewed rejected wrappers removed before inference; existing overlap/semantic-attribute guards preserved. Literal words/pointing/acrostic children retained. Removal count contributes to return value so remove-only mark_in_text/file operations serialize real changes.",
+    "normalized_xml optionalproject defaultsNone for direct callers/header inference, deep-copies input, and supplies current owner from known output path in BOTH write and --check. Generic writer/check use shared routine, not per-volume cleanup.",
+    "Metsudah writer passes actual project_dir.name because most generated headers lack qualified publication URNs; no new global ownership inference or vocabulary widening.",
+    "Independent synthetic checks passed remove-only count/serialization, premarked-title historical preservation, current-mode reset, exception unwinding. No production generator currently invokes historical_title_marking; existing historical facility remains isolated QA, not a broad opt-out."
+  ],
+  "withdrawn_preliminary_assessment": "Initial concern that unit_document conditional source_encoding skipped the shared marker was corrected by tracing unconditional final normalized_xml. No extra unit_document hook is needed or endorsed. The genuine gap was missing explicit project on final serializers.",
+  "scope_limits": [
+    "No full raw-source RH1/RH2/Eve/Metsudah/Day generator replay performed in this independent review. Actual full replay and final regenerated-file inventory remain authoritative acceptance gates.",
+    "Prior accepted bounded policy review remains independent_implementation_verification_final.json; this additive review binds shared-entry/writer changes only. Two existing pending semantic families remain unchanged.",
+    "No PDF/HTML acceptance claim from this code/serialization proof."
+  ],
+  "evidence": [
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ci_name_alignment/existing_title_policy_current_20261216/full_closure/independent_generator_missing_project_scope.json",
+      "sha256": "8a2cd1a22506b4230e225b62e42ee0ff29f89855ab46b1cb194817209489908e"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ci_name_alignment/existing_title_policy_current_20261216/full_closure/independent_generator_serialization_proof.json",
+      "sha256": "d5b27c56fae3d764033330f387618068f366dd8b01defbcfcb9920184244ea48"
+    },
+    {
+      "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/ci_name_alignment/existing_title_policy_current_20261216/full_closure/independent_metsudah_serialization_proof.json",
+      "sha256": "b5ba0c0622067e96ef7ba36bb8730eb8bdd6768f374b8ddf549e41dc300bf22c"
+    }
+  ],
+  "code_sha256": {
+    "opensiddur/importer/util/divine_names.py": "b1c5ac290ed6c13b02c2bfecd5625948cae1cb948be93b0234072c5135fab8fd",
+    "opensiddur/importer/util/divine_name_contexts.py": "91b4836f66c173c5d396b23c0eae18159872863d36237b01553018d58c1bb480",
+    "opensiddur/importer/scan/authoring.py": "0ba7664c19a37b6773b549f220d36554db08ece06c2addd4fd84050f86359225",
+    "opensiddur/importer/scan/roundtrip.py": "f371078ff3ace33e2214246e0cd9e92903241f6d8deb3d9e95081993b84588f2",
+    "opensiddur/importer/sefaria/convert.py": "efa4e6ab9e751a708c07242e1d03e52e4da303c8437e5204fa42cf904729ee84",
+    "opensiddur/tests/importer/util/test_divine_name_titles.py": "fe61eb759caeaedb36166ca250022a3f58cca1d3baa6c38318b0f8b6a63e8aeb"
+  },
+  "runtime_hash_or_approval_guards": false
+}

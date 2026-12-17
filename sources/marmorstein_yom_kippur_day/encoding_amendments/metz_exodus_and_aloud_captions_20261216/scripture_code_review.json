@@ -1,0 +1,42 @@
+{
+  "status": "APPROVED_INDEPENDENT_BOUNDED_CODE_REVIEW",
+  "scope": "Shared paired Scripture excerpt shape and Day integration only",
+  "review_model": "Independent Codex subagent, manual code inspection and live Python API probes against cloned current source trees",
+  "code": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/heidenheim_1965/scripture_factoring.py",
+      "sha256": "43fad2c2bfb20536720e76709c5a46a89e61fce0bf9868fbf75275caea994f65"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/factoring.py",
+      "sha256": "c28cf69e49d5f89d64cf62b82132162d95e96084599ca381524943881871972b"
+    }
+  ],
+  "probe": {
+    "path": "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/source/az_yashir_remaining_scope/independent_code_review/extended_probe_43fad2c2bfb2.json",
+    "sha256": "204353cf312620623cec4e84716d5b489d2599669fe5ccfaa36607398dcb3081",
+    "accepted": 2,
+    "rejected_as_expected": 14
+  },
+  "raw_primary_inputs": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/tanakh-miqra_al_pi_hamasorah-he/exodus.xml",
+      "sha256": "1c1df467a56cd1bec3f03e52e29a0d4c6d4801be935107f83943615987d4bb10"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/evening_alenu.xml",
+      "sha256": "21a608209b0e89ad80f8d29c2e3b9e3eacd80e1fb0371793807fb349791de3b0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/az_yashir.xml",
+      "sha256": "a724bc76b9f07d07be585ac33175e012321e8d030a05a2375f931faa23e15d54"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/az_yashir.xml",
+      "sha256": "6fcb3b994a2c08552d9dff6d99eb508205e7af4685a4a968c8ab7c5449110cf4"
+    }
+  ],
+  "result": "All reported blocking findings resolved against the bound code. Existing layout/markup outside proven scopes fails closed. The current valid fixture generates five files. Same-project collisions fail and other editions remain eligible.",
+  "reusable_design": "New path remains a shape of the shared Scripture-printings transaction. It reuses chapter-reference scope, source selectors, exact metadata/literal event bounds, publication and condition helpers, edition-qualification, and Day validating writer. Live authoring checks are semantic and the report hashes bind evidence only.",
+  "scope_limit": "The report does not claim the production replay or final exporter acceptance; the proposal input was adapted to evolving runtime field names and explicit structural bindings before testing. No tracked edits or source re-transcription."
+}

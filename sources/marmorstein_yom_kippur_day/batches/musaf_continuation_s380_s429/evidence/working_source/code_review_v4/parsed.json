@@ -1,0 +1,68 @@
+{
+  "status": "approved_code",
+  "summary": "All seven earlier findings are fixed or acceptably resolved in the current code. I found no correctness or fail-closed defect that blocks code approval. Two low, non-blocking items remain: several new rejection paths have no direct negative test, and documentary_views checks for unclaimed content only inside p/l elements, not at division level. Neither changes the rendered output compared with the existing documentary_rows path.",
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "low",
+      "blocking": false,
+      "area": "test coverage of the new rejection paths",
+      "location": "test_marmorstein_yom_kippur_day_musaf_continuation.py:293-316; musaf_continuation.py:47-53, 117-145, 351-387",
+      "issue": "Each new F2/F5 rejection path below is correct when read, but no test checks that it actually rejects. Heading evidence has only a success-path test: nothing tests evidence on a group's second item, evidence together with heading_resp, a head whose text differs, a malformed or zero scan, an evidence language with no heading, unexpected evidence fields, or printed_page None (pb without @n). Explicit Divine Name has no tests for an absent-language key, unexpected entry fields, or the skipping of note/corr/sic/expan/j:read/j:written text. validate_output_ownership still has no tests for a duplicate destination, an unknown project, or an existing structural file that belongs to another source. The F1 and F3 rejection tests asked for earlier were added.",
+      "recommendation": "Optional: add one parametrized rejection test for each of service_document, source_witness and validate_output_ownership. Code approval does not depend on this."
+    },
+    {
+      "id": "N2",
+      "severity": "low",
+      "blocking": false,
+      "area": "documentary_views: content outside p/l",
+      "location": "musaf_continuation.py:241-257",
+      "issue": "The coverage check walks only the children of //tei:text//tei:p and //tei:l. Afterwards the whole source section is cleared and rebuilt, so anything that sits directly in the division is removed from the view without being checked. That can include the opening tei:pb and a unit tei:head emitted by unit_document (rosh_hashanah_1/build.py:537-544 via morning.literal_witness), unit-level instruction notes, lg/canonical-scope wrappers, and the literal division's @facs and @corresp. This is not a regression. Without views, documentary_rows also leaves these outside every row wrapper and strips text: corresps, so the transcluded rows are the same. Every part also keeps its own pb right after its marker (morning.py:97-118; continuation.py:231-239). Even so, the error text 'must preserve every source child' claims more than the code checks.",
+      "recommendation": "Optional: for units with documentary_row, reject a section that contains head, note, text-bearing nodes, or any pb other than a duplicate opening pb outside p/l. Or narrow the error message."
+    }
+  ],
+  "previous_findings_disposition": {
+    "F1": "Resolved. Each part now copies children[start:end] up to the next identified (corresp) prayer-part milestone, so closing milestones, gap pbs with tails, anchors and closing stanza markers move with their part (lxml deepcopy keeps tails). Overlap raises. Text before a part, or leading children with no prior prayer-part milestone, raises. A final pass requires every child of every p/l under tei:text to be claimed and no p/l to carry direct text, so markers for parts that are never called also fail closed. Tests cover a leading anchor/pb/seg (the input is left unchanged), a gap pb with a tail, a closing stanza marker, and that concatenated text is preserved.",
+    "F2": "Resolved. Evidence is per language as {scan, printed_page}, with unknown fields rejected. Its languages must be a subset of the item's heading languages. It is accepted only on the first item of a group and never with heading_resp. The single group head must match item['heading'][lang] exactly. facs comes from page_image_url(IDENTIFIER, scan-1, size=''), which matches every other page event (s10 → n9, as the test checks). Only one pb can be added per group because only the first item qualifies. continuation._validate_order (lines 437-446) independently requires headings to be on the first group item.",
+    "F3": "Resolved. Merged pieces must have the same tag and the same attributes apart from xml:id; anything else raises. Members of a row must be contiguous. A test covers p with no attributes merged with p[@type].",
+    "F4": "Largely resolved. TestContinuationEntryPoint runs musaf_continuation.main on a synthetic approved batch: approval hash, provider checks, rendering, documentary_views, documentary_rows, the amended isolation check, name normalization, ownership, writes, and byte-identical rebuild idempotence, while index.xml and unrelated.txt stay untouched. Schema validation is mocked in that test; the user states it was run separately. The remaining gaps are listed in N1.",
+    "F5": "Resolved as scoped. Unknown language keys and unexpected entry fields are rejected. Text whose owner or any ancestor is divineName/note/expan/corr/sic/j:read/j:written is skipped, and a tail is attributed to its parent, which is correct. Prefixed names fail closed by design.",
+    "F6": "Resolved. A missing receipt now gives a ValueError that names the receipt path, and preserve_approved_continuation runs the full approved_recipe check before re-appending the link.",
+    "F7": "Accepted rationale. Genuine partial translations need not have identical row sets. documentary_rows raises 'Parallel witnesses must select the same documentary row' for each called parallel span (documentary_rows.py:243-251), and main runs it before any write."
+  },
+  "verified": [
+    "documentary_views deep-copies the recipe and the touched source. The pure source tree and the recipe's paragraph numbers are unchanged, and units without documentary_row keep their original root object.",
+    "Element identity in the claimed set is stable because the set holds references to the lxml proxies.",
+    "Container xml:id is removed from split copies, so no duplicate IDs are produced. A note left pointing at a removed id would be caught by validate_documentary_recipe(service_recipe, {**sources, **rows}) before writing.",
+    "The outer-scope check rejects declare/conditional markers outside a seg. This includes the unit-level j:conditional and the cross-container conditional markers moved to division level in shacharit_close.source_witness.",
+    "A stanza opener placed before a container's first part (repetition.stanza_boundaries) makes documentary_views raise, so that combination fails closed.",
+    "Heading pb placement inside a heading_alignment_corresp milestone pair puts the pb immediately before the head, within the aligned heading row.",
+    "In main, the ordering is: approval → opening provider identity → rendering → documentary/isolation checks → views → rows → second documentary check → service/opening documents → corrections → amended isolation (before renaming) → normalization → ownership → validated write. Nothing is written before every check passes.",
+    "validate_output_ownership checks source outputs with validate_destinations, and checks structural outputs for language, section corresp and publication idno, against existing files as well.",
+    "append_to_opening remains non-mutating and idempotent; existing tests cover this.",
+    "build.py preflights the continuation receipt (lines 183-185) and rejects a continuation without the opening recipe (lines 172-177)."
+  ],
+  "limitations": [
+    "Static review only. I did not run tests or builds. tests.log shows 'Ran 42 tests ... OK' plus the paths written, which include musaf_continuation_service.xml from two main runs.",
+    "The end-to-end test mocks validate. I could not check the claimed separate schema validation of 172 files from these inputs.",
+    "rosh_hashanah_1.build.unit_document was read only around opening_page/head. source_instruction and words() were not read in full.",
+    "Source readings, recipe contents, and PDF/HTML rendering acceptance were out of scope."
+  ],
+  "reviewed_inputs": [
+    "code_review_v4/previous_findings.json",
+    "code_review_v4/musaf_continuation.py",
+    "code_review_v4/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+    "code_review_v4/test_marmorstein_yom_kippur_day_musaf_opening.py (MusafFixtures, entry-point tests)",
+    "code_review_v4/musaf_opening.py",
+    "code_review_v4/build.py (musaf preflight and dispatch)",
+    "code_review_v4/SCAN_DIGITIZATION_INSTRUCTIONS.md (grep only)",
+    "code_review_v4/tests.log, prompt.txt (result.json was empty)",
+    "worktree marmorstein_yom_kippur_day/continuation.py (resume_source_pages, attach_citation_anchors, source_witness, _validate_order, service_document group heads, validate_documentary_recipe)",
+    "worktree marmorstein_yom_kippur_day/documentary_rows.py",
+    "worktree marmorstein_yom_kippur_day/shacharit_close.py (source_witness, service_document)",
+    "worktree marmorstein_yom_kippur_day/repetition.py (part_source_pages, stanza_boundaries, printed_occurrences, source_witness)",
+    "worktree marmorstein_yom_kippur_day/morning.py (witness_header, literal_witness)",
+    "worktree marmorstein_rosh_hashanah_1/build.py (unit_document opening_page/head excerpt)",
+    "worktree opensiddur/importer/util/internet_archive.py (page_image_url)"
+  ]
+}

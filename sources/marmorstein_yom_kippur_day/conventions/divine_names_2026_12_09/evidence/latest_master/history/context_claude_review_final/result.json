@@ -1,0 +1,5 @@
+{
+  "decision": "approve",
+  "blockers": [],
+  "summary": "The one remaining blocker, NESTED-BLOCK-INSIDE-ENCLOSED-INLINE, is fixed. In the current divine_name_contexts.py (aea1bd…), _validate_interval (lines 209-215) and wrap_interval (lines 226-232) check every child that is enclosed or starts inside the interval, using `any(node.tag in BLOCKS for node in child.iter())`. child.iter() includes the child itself and all its descendants, so a note, rdg, lem, j:option, p, l, ab or head at any depth inside an enclosed seg, hi or old divineName is now refused. mark_context_names (lines 285-292) validates every collected interval before it wraps anything, so a refusal leaves the tree unchanged. The requested regression, test_nested_block_in_enclosed_acrostic_refuses (test file lines 231-237), uses the exact example from my earlier report, expects ValueError('unrelated block') and asserts the bytes are unchanged. The fixes I verified in the previous closure are still in place in the current code. The hash-bound receipt, the Hebrew and English final acceptance reports and the King crossing adjudication all name the same code, data and test hashes as the manifest."
+}

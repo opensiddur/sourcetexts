@@ -1,0 +1,31 @@
+{
+  "status": "approved",
+  "findings": [
+    {
+      "id": "N1",
+      "severity": "info",
+      "blocking": false,
+      "path": "opensiddur/importer/scan/authoring.py",
+      "line": 716,
+      "issue": "The _canonical docstring says it ignores 'only known structural-container indentation'. It also strips whitespace in the TEI metadata containers (teiHeader, fileDesc, titleStmt, respStmt and the others). The public docstrings for refuse_changes and write_documents describe this correctly ('known TEI element-only containers'). Only this private docstring is narrower than what the code does.",
+      "proposed_minimal_fix": "Optional: 'ignoring only indentation in known TEI element-only (metadata and structural) containers'."
+    },
+    {
+      "id": "N2",
+      "severity": "info",
+      "blocking": false,
+      "path": "opensiddur/tests/importer/scan/test_authoring.py",
+      "line": 824,
+      "issue": "The writer-level inline-space test only exercises overwrite=True. The overwrite=False path (refuse_changes) calls the same _same, which the direct mixed-content tests already cover in both directions. So this isn't a gap in protection. It's just that no test checks it through the whole writer.",
+      "proposed_minimal_fix": "None required."
+    }
+  ],
+  "tests_assessment": "The T1 fix is real and the test now catches the V4 bug. The parent is built as <tag>[leading]<inline>word</inline>[old/new tail]<seg>:</seg> suffix</tag>. With leading=None, the parent's first child is an element. While libxml2 parses the U+0020 between the two inline elements, the last child so far is that first element, because ' suffix' hasn't been parsed yet. So areBlanks treats the space as blank, and V4's remove_blank_text parser drops it. The final ' suffix' tail also matters for formatting: it makes the new_space=None document mixed content, so libxml2's formatter adds no indentation. Without it, pretty-printing would turn the first tail into '\\n  ' and the new_space=None direction couldn't be tested. The test observes the whitespace without normalizing it. It compares the full file text against normalized_xml(root), and it checks written[0].tail == new_space on the parsed raw tail, not on itertext. The direction is not ambiguous. In the ' '→None case V4 skips the write and leaves ' ' on disk. In the None→' ' case V4 skips and leaves no space. Both fail the tail assertion. j:divineName is covered because root[0] is the j:divineName element itself, so the tail check is on that element. The counterfactual results match this analysis exactly. It reports 28 failures and 0 errors, which is all 7 tags × 2 inline kinds × 2 directions with leading=None. All leading='Prefix ' cases pass on V4, as expected, because the parent's first child is then text. Current V5 passes, and the count of 74 is the previous 73 plus the one new method. The T2 additions are correct and fail for the right reason. (a) Pretty-printed vs compact teiHeader/fileDesc/titleStmt/respStmt gives True; this guards against regressions and passes on V4 too. (b) A div with <p/> followed by ' ' and then <seg> gives False. seg isn't in blocks, so the space is kept. This also fails on V4, where areBlanks would have dropped it. (c) An outer div with xml:space='preserve' and an inner div with xml:space='default'. The nearest-ancestor lookup finds 'default' on the inner div and strips. A version that matched 'preserve' on any ancestor would return False and fail. The compact_inner string replacements produce <div preserve><div default><p>A</p></div></div> as intended. The D1 docstrings now accurately describe the code. I found no remaining code or test defect.",
+  "limits": [
+    "I only used Read and executed nothing. I could not recompute the SHA-256 values for the source files or excerpts. The manifest, excerpt manifest, 74-pass log and V4 counterfactual JSON are taken as provided.",
+    "I reviewed the function excerpts and the V5→r2 delta, not the full files. I didn't see normalized_xml or the TEI/J/XML constants. The counterfactual failing and V5 passing show that normalized_xml keeps the inline U+0020 tail and doesn't indent the mixed parent.",
+    "The V4 behavior analysis relies on libxml2's areBlanks semantics, which the supplied counterfactual corroborates. I didn't run the monkeypatched V4 _canonical myself.",
+    "I didn't check whether committed corpus files have indentation outside the known TEI containers that V5 would now treat as a change. That would cause a rewrite or refusal, not silent data loss.",
+    "This approval covers only the writer-equivalence code and tests. Source, PDF and HTML content acceptance is a separate review."
+  ]
+}

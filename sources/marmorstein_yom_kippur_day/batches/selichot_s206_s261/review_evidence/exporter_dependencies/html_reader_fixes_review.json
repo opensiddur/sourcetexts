@@ -1,0 +1,261 @@
+{
+  "decision": "APPROVED: corrected narrow HTML-only implementation; no unresolved findings in reviewed diff.",
+  "scope": "Independent code and synthetic/actual-H classifier QA. This is not regenerated H HTML artifact acceptance, PDF/source review, or whole-batch approval.",
+  "worktree": "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master",
+  "branch": "fix/paired-heading-navigation",
+  "base_head": "94f3c227d155c959de26825d6b28a61347628188",
+  "hashes": {
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/markers.py": "39062c388f1c6e57a602e78037abca4aaf55c3f96650f5bf3ee1324830b74ddb",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/html.py": "8f90919e333a08b25f71c6cc60b57dfc6ea35868c69f0b4a65057319f4b06a6b",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/html.xslt": "3ba4c4d3daa73db0d287e113575d94033b2e2f36e205d691476ec86a337f7303",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/assets/condition.js": "39e719da9dd47325c01d0595f248a0556a0712fec0782ab1841851c2485edeba",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/assets/reader.js": "f2e3397874971908d7bb0cf103c3fd6907856e1117668f3b296e67e50ef3e8a1",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/tests/exporter/test_html_book.py": "6311bdfcf99d7c8a9d7c610303e9ff071bf91d3c1532d89c52ed945cefd9c70e",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/tests/exporter/test_html_markers.py": "980158328159ac3642a2071328037bb593b73d5a330233c5053864e7ee659fae",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/tests/exporter/test_reader_caption_rows.py": "eb07b67258f74e4635ccff2b4c1afa7d31a9c27c2e068faa0b5f31a34cc255f9",
+    "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/tests/exporter/test_reader_navigation.py": "f8ced6fc5ad9ccf567ef0360ed87165daab07ad36589962fd30406a100453c0d",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/probe.py": "42f376cb5f7cbb9fda63fa27045b1e5588f96d48adc9bd2fd48fd642678b20fa",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/results.json": "9d80b662e22e66c810c98d7352886ca0782c3b99f8d885dcca79110c0bca5c0d",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/navigation_probe.js": "60ae5bed46fb19fe32761aa415e5d84b820026219fc19add0c657b9758e156d5",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/navigation_results.json": "14d3f53f431b52ed520b62dfc32fb4d42eaf0c8e306e0fbebef60b2ddbbdbd0f",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/tests.txt": "69829dc8a7e04ab54932417a00de2a7a333a01e6d076cf6bca03c82e86f05ece",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/browser_tests.txt": "207a32b27ac0cb55d3da56c661a3e5498646430fecbde58a8c6dea40a10ead9c",
+    "/tmp/yk-day/selichot_s206_next/html_reader_fixes_review/browser_tests_unsandboxed.txt": "2faa0dcae3e05c77d0eef0f3ee5c313b6c81cd6ae4dc8441dc4e417590e70634"
+  },
+  "findings": [
+    {
+      "status": "fixed_and_independently_verified",
+      "severity": "P1",
+      "file": "/home/efeins/.codex/worktrees/fix-paired-heading-navigation/master/opensiddur/exporter/html/markers.py",
+      "line": 376,
+      "initial_problem": "Initial implementation used is_silent on closers, deriving opener-only semantics and omitting unknown closing brackets from marker occurrences; closer-only row was wrongly collapsed.",
+      "remedy": "Read propagated P_SILENT set on both ends by mark_silent_scopes.",
+      "initial_evidence": "Initial independent focused run: 1 failed,181 passed,228 subtests. New separate-closer test failed IndexError at missing occurrence.",
+      "current_evidence": "Corrected focused run 183 passed,228 subtests; independent actual-derived two-marker probe now records both occurrences."
+    }
+  ],
+  "design_review": {
+    "marker_rows": "Separate metadata {cid,scopes=measured-before}; own Undefined plus all governors nonFalse; exact Python/JS agreement tested over81 combinations. Ordinary words remain under existing row logic.",
+    "safety": "Atomic paired markers only; whitespace outside; structural div/parallel/item wrappers; no xml:id; div attributes only corresp/p:part. Commentary, nested conditions, source pb/anchors/refs and unknown elements excluded. Inert rubric foreign@xml:lang supported for actual caption69. All-silent positively classified row has no candidates and collapses; unpaired marker rejected.",
+    "navigation": "Only first heading in each of paired columns changes destination to common row. Later nested heading/body anchors retain native targets. Exact production target-selection block independently checked across6 cases; native browser confirms actual TOC links and anchor scrolling."
+  },
+  "verification": {
+    "focused_tests": "........................................................... [ 32%]\n.................................................... [ 60%]\n........................................................................                      [100%]\n183 passed, 228 subtests passed in 5.36s",
+    "native_chrome": "..                                                                   [100%]\n2 passed, 4 subtests passed in 1.71s",
+    "native_chrome_widths": [
+      390,
+      1280
+    ],
+    "sandbox_attempt": "Both browser tests initially terminated SIGTRAP before page execution inside sandbox. Same exact tests outside sandbox passed. Original failure output retained.",
+    "actual_H_classifier": {
+      "source": "/tmp/yk-day/selichot_s206_next/review_candidate_H/exports_release/documentary_parallel/electronic.xml",
+      "source_sha256": "aff3130744cc5a8680be08aa26889c970c7f5d7b8876f0d2a0165df2fb71405d",
+      "actual_caption_rows": 17,
+      "all_bilingual_rows_classified": true,
+      "negative_cases_rejected": [
+        "words",
+        "tail",
+        "commentary",
+        "anchor",
+        "pb",
+        "ref",
+        "unknown",
+        "unpaired",
+        "nested_marker",
+        "wrapper_id"
+      ],
+      "python_node_truth_table_cases": 81,
+      "closer_occurrence_count": 2,
+      "caption_occurrences": [
+        [
+          {
+            "cid": 57,
+            "scopes": []
+          },
+          {
+            "cid": 58,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 59,
+            "scopes": []
+          },
+          {
+            "cid": 60,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 61,
+            "scopes": []
+          },
+          {
+            "cid": 62,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 63,
+            "scopes": []
+          },
+          {
+            "cid": 64,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 65,
+            "scopes": []
+          },
+          {
+            "cid": 66,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 67,
+            "scopes": []
+          },
+          {
+            "cid": 68,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 69,
+            "scopes": []
+          },
+          {
+            "cid": 70,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 71,
+            "scopes": []
+          },
+          {
+            "cid": 72,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 73,
+            "scopes": []
+          },
+          {
+            "cid": 74,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 75,
+            "scopes": []
+          },
+          {
+            "cid": 76,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 77,
+            "scopes": []
+          },
+          {
+            "cid": 78,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 79,
+            "scopes": []
+          },
+          {
+            "cid": 80,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 81,
+            "scopes": []
+          },
+          {
+            "cid": 82,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 83,
+            "scopes": []
+          },
+          {
+            "cid": 84,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 85,
+            "scopes": []
+          },
+          {
+            "cid": 86,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 91,
+            "scopes": []
+          },
+          {
+            "cid": 92,
+            "scopes": []
+          }
+        ],
+        [
+          {
+            "cid": 97,
+            "scopes": []
+          },
+          {
+            "cid": 98,
+            "scopes": []
+          }
+        ]
+      ],
+      "scope": "Independent production classifier probe; no production changes or browser geometry claim."
+    },
+    "navigation_probe": {
+      "cases": [
+        "opening-primary-shared-row",
+        "opening-parallel-shared-row",
+        "later-nested-heading-keeps-own-target",
+        "body-anchor-keeps-own-target",
+        "unpaired-heading-keeps-own-target",
+        "nonparallel-heading-keeps-own-target"
+      ],
+      "scope": "Executes exact production target-selection code with neutral DOM doubles; no geometry claim."
+    },
+    "diff_check": "git diff --check passed."
+  },
+  "limitations": [
+    "Actual H17 rows independently classified against frozen electronic.xml; full regenerated H browser artifact still belongs to release QA.",
+    "No production code or frozen source edits performed by this reviewer.",
+    "Browser tests are synthetic fixtures and protect geometry/conditions/navigation; no claim to PDF pixel equivalence."
+  ]
+}

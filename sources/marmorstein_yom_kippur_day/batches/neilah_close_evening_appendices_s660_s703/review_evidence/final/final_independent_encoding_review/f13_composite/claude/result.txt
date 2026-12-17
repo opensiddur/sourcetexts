@@ -1,0 +1,75 @@
+```json
+{
+  "decision": "approved_f13_written_source_encoding_amendment",
+  "blockers": [],
+  "checks": [
+    {
+      "check": "The Hebrew confession citation_1 line has no literal space or newline before the colon",
+      "evidence": "In the frozen v13 file confession_al_chet_continuous.xml at line 118, stanza_55 reads `<tei:seg source=\"urn:x-opensiddur:text:prayer:al_chet\" type=\"prayer\">וְעַל חֲטָאִים שֶׁ״חַ עֲלֵיהֶם כָּרֵת וַעֲרִירִי<tei:anchor xml:id=\"confession_al_chet_continuous_citation_1\"/></tei:seg><tei:seg source=\"urn:x-opensiddur:text:prayer:al_chet\" type=\"prayer\">:</tei:seg> </tei:p>`. Nothing sits between `</tei:seg>` and `<tei:seg>`. The single space before `</tei:p>` also appears on every other stanza line (64–125) and comes after the colon segment, so it is the normal layout pattern, not the removed separator."
+    },
+    {
+      "check": "Source page 270 agrees with moving the inline variant to the apparatus, with the colon closing the preceding phrase",
+      "evidence": "The last line above the rule on s270 (page 137) reads ועל חטאים ש״ח עליהם כרת וַעֲרִירִי (נ״א וַעֲרִירוּת): so the colon follows the closing parenthesis of the inline alternative. The XML keeps the phrase ending at וַעֲרִירִי, with the anchor before the colon-only segment. The standOff note (lines 36–56) targets #confession_al_chet_continuous_citation_1 and holds <tei:seg type=\"variant\">נ״א וַעֲרִירוּת</tei:seg>, matching the source wording. Its rite/variant condition structure is present. This matches scan guide lines 1176–1179."
+    },
+    {
+      "check": "No other content in the confession file shows a visible anomaly",
+      "evidence": "I read the whole body (stanzas 1–64, lines 58–141). Readings, pointing, divineName elements, pb/facs values and milestones look consistent and show no extra spacing. Whole-file byte equivalence to F10, apart from the allowed change, rests on the native audit (own_written_summary.json: entire_XML_exact_after_reversing_only_allowed_change=true). I did not run that comparison myself."
+    },
+    {
+      "check": "The Hebrew Isaiah note 0 standOff target is the same-edition canonical verse URI, the citation text is kept, and leading anchor 0 is gone",
+      "evidence": "In torah_isaiah_57_14_21.xml (he), line 36 reads <tei:note type=\"citation\" target=\"urn:x-opensiddur:text:bible:isaiah/57/14@prayerbook_for_the_day_of_atonement-heidenheim-1965-he\" xml:lang=\"he\">, and its ref text is בישעיה סמן נ״ז פסוק י״ד. That matches the s310 line (בישעיה סמן נ״ז פסוק י״ד.); the parentheses were already omitted in the previously approved reading, and this change did not alter that. The body has no anchor with a citation/leading id. The only anchor in the body is torah_isaiah_57_14_21_source_note_1."
+    },
+    {
+      "check": "The English Isaiah note 0 standOff target is the same-edition canonical verse URI, the citation text is kept, and leading anchor 0 is gone",
+      "evidence": "In torah_isaiah_57_14_21.xml (en), line 36 has target=\"urn:x-opensiddur:text:bible:isaiah/57/14@prayerbook_for_the_day_of_atonement-marmorstein-1965-en\". Line 37 has the refs 'Jes. 57, v. 14—21' and '58 v. 1—14.', matching s311 (Jes. 57, v. 14—21; 58 v. 1—14.). The body has no anchor elements at all."
+    },
+    {
+      "check": "The target is only the first complete verse (57:14), not the whole chapter or prayer",
+      "evidence": "In both files, stanza_1's <tei:p> contains <tei:milestone unit=\"verse\" corresp=\"urn:x-opensiddur:text:bible:isaiah/57/14\"/>, then the single quotation seg with source=…/57/14, then the closing <tei:milestone unit=\"verse\"/><tei:milestone unit=\"chapter\"/>. The note targets the verse URI with its edition qualifier, not isaiah/57 or the prayer unit's URN. This matches scan guide lines 967–973."
+    },
+    {
+      "check": "English words are unchanged and agree with the source",
+      "evidence": "The English 57:14 seg reads 'He said: Make level, clear a way, remove the stumbling block from the path of My people.', and the start of 57:15 ('For thus says He / who is lofty and exalted…') matches s311. The other English verses (57:15–21) show the expected line breaks, pb elements and divineName markup, with nothing odd. Their byte equality to F10 rests on the native audit."
+    },
+    {
+      "check": "The other Hebrew qere note and anchor 1 on 57:19 are intact",
+      "evidence": "Line 60 of the Hebrew file has <tei:choice><j:read>ניב</j:read><j:written>נִ֣וב</j:written></tei:choice><tei:anchor xml:id=\"torah_isaiah_57_14_21_source_note_1\" n=\"*\"/> inside the 57:19 seg. The standOff commentary note at lines 41–43 targets #torah_isaiah_57_14_21_source_note_1 with n=\"*)\" and the text '*) ניב ק׳.'"
+    },
+    {
+      "check": "Whole-corpus scope: 3031 files, 3028 unchanged, exactly 3 changes, all 12230 Names exact",
+      "evidence": "own_written_summary.json reports total_XML 3031, exact_unchanged 3028, and three listed changes with their before/after sha256 values and classifications. It also reports all12230_Name_values_attributes_exact=true, normalization_used_for_colon_check=false, and full_rebuild_receipt status FULL_SCHEMA_REBUILD_PASSED_PRIVATE_NOT_ACCEPTED. I accepted these as native-executed results; this reviewer computed no hashes."
+    },
+    {
+      "check": "Source metadata: exactly 5 operations on the earlier resolved file, guards rebound, before-history kept",
+      "evidence": "own_composite_data_check.json lists 1 join_next add, 2 target replaces and 2 source_placement removes. It reports resolved_sha256 8f9bc92a…, resolved_exact_prior_plus_five_operations=true, all_raw_text_pointing_offsets_conditions_credits_and_otherdata_exact=true and all_current_approval_hashes_match_actual_resolved_bytes=true, and lists six before-files with their hashes. This agrees with the separate approvals in review_f12_punctuation.json (the one join_next) and review_haftarah_annotation_data.json (the four citation operations)."
+    },
+    {
+      "check": "The prior F10 approval is kept",
+      "evidence": "review_f10_written.json has status APPROVED_F10_WRITTEN_SOURCE_ENCODING_AMENDMENT. Its limits say PDF/HTML approval is pending and no new full-page transcription was done, which is consistent with the scope of this review."
+    }
+  ],
+  "files_actually_read": [
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/f13_composite/own_written_summary.json",
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/f13_composite/own_composite_data_check.json",
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/review_f10_written.json",
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/review_haftarah_annotation_data.json",
+    "/tmp/yk-day/next_s660/final_independent_encoding_review/review_f12_punctuation.json",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md (lines 390-425, 967-973, 1176-1185 end)",
+    "/tmp/yk-day/next_s660/final_presentation_v13/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/confession_al_chet_continuous.xml (full, lines 1-141)",
+    "/tmp/yk-day/next_s660/final_presentation_v13/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/torah_isaiah_57_14_21.xml (full)",
+    "/tmp/yk-day/next_s660/final_presentation_v13/project/prayerbook_for_the_day_of_atonement-marmorstein-1965-en/torah_isaiah_57_14_21.xml (full)",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s270.jpg",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s310.jpg",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s311.jpg"
+  ],
+  "limits": [
+    "This was a read-only review with no shell access. I computed no sha256 values and ran no byte or C14N comparison. The claims of 3031 files, 3028 unchanged, 12230 Names exact and whole-file equivalence after reverting the allowed changes come from the native-executed summaries, not from this reviewer.",
+    "I did not read the F10 'before' XML files, so I did not diff before and after myself. I checked that each frozen v13 body matches the described after-state and agrees with the source images.",
+    "own_written_summary.json names authoring_full_candidate as the actual_rebuilt path. That frozen v13 matches all 3031 sha values is taken from the request; I did not check it here.",
+    "own_composite_data_check.json still says the final V5 shared-writer code is pending. I did not read the separate V5r2/V6 approvals or the full-schema PASS for 3076 files; I accepted them as stated in the request.",
+    "I read source images s270, s310 and s311 only for the amended points. This is not a new full-page transcription; the earlier approved readings are kept.",
+    "The compiled XML, final PDF and HTML were not inspected or approved. The compiler probe that put the note inside the correct verse paragraph and column is accepted from review_haftarah_annotation_data.json, and final presentation approval is still pending.",
+    "I wrote no code and edited no files."
+  ]
+}
+```

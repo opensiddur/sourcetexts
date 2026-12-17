@@ -1,0 +1,70 @@
+.....F.............................................................                                                     [100%]
+=================================== FAILURES ===================================
+_ TestAbsentServices.test_ungrouped_publisher_fails_before_writing_absent_counterpart _
+
+self = <opensiddur.tests.importer.test_marmorstein_yom_kippur_day_missing_services.TestAbsentServices testMethod=test_ungrouped_publisher_fails_before_writing_absent_counterpart>
+
+    def test_ungrouped_publisher_fails_before_writing_absent_counterpart(self):
+        from opensiddur.tests.importer.test_marmorstein_yom_kippur_day_musaf_close_minchah import (
+            synthetic_batch,
+        )
+    
+        with tempfile.TemporaryDirectory() as temporary:
+            source, projects = synthetic_batch(Path(temporary))
+            batch = next(source.rglob("encoding_recipe.json")).parent
+            data = json.loads((batch / "encoding_recipe.json").read_text())
+            data["title"] = {"he": "מקור", "en": "Source"}
+            for unit, item in zip(data["units"], data["order"], strict=True):
+                unit["languages"].pop("en")
+                item.pop("service")
+                item["witnesses"] = ["he"]
+                for span in item["ranges"]:
+                    span["witnesses"] = ["he"]
+                    for part in span["parts"]:
+                        part["witnesses"] = ["he"]
+            before = {p: p.read_bytes() for p in projects.rglob("*.xml")}
+            with (
+                patch.object(continuation, "approved_recipe", return_value=data),
+                self.assertRaisesRegex(ValueError, "counterpart-aware"),
+            ):
+>               continuation.main(
+                    [
+                        "--source-root",
+                        str(source),
+                        "--project-directory",
+                        str(projects),
+                    ],
+                    batch_name=str(batch.relative_to(source / neilah_close.BOOK)),
+                )
+
+opensiddur/tests/importer/test_marmorstein_yom_kippur_day_missing_services.py:201: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py:147: in main
+    return function(argv, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+opensiddur/importer/marmorstein_yom_kippur_day/continuation.py:1911: in main
+    etree.parse(str(path)).getroot(),
+    ^^^^^^^^^^^^^^^^^^^^^^
+src/lxml/etree.pyx:3716: in lxml.etree.parse
+    ???
+src/lxml/parser.pxi:2044: in lxml.etree._parseDocument
+    ???
+src/lxml/parser.pxi:2070: in lxml.etree._parseDocumentFromURL
+    ???
+src/lxml/parser.pxi:1961: in lxml.etree._parseDocFromFile
+    ???
+src/lxml/parser.pxi:1230: in lxml.etree._BaseParser._parseDocFromFile
+    ???
+src/lxml/parser.pxi:647: in lxml.etree._ParserContext._handleParseResultDoc
+    ???
+src/lxml/parser.pxi:765: in lxml.etree._handleParseResult
+    ???
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+>   ???
+E   OSError: Error reading file '/tmp/tmpwj0mf5b5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/morning_prayers_service.xml': failed to load "/tmp/tmpwj0mf5b5/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/morning_prayers_service.xml": No such file or directory
+
+src/lxml/parser.pxi:687: OSError
+=========================== short test summary info ============================
+FAILED opensiddur/tests/importer/test_marmorstein_yom_kippur_day_missing_services.py::TestAbsentServices::test_ungrouped_publisher_fails_before_writing_absent_counterpart
+1 failed, 66 passed, 97 subtests passed in 14.51s

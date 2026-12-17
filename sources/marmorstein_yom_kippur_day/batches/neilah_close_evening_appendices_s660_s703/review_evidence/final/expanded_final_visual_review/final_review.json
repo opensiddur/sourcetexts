@@ -1,0 +1,118 @@
+{
+  "status": "changes_required",
+  "scope": "Expanded final presentation, F2",
+  "pdf_status": "approved_expanded_pdf_visual_with_link_caveats",
+  "html_status": "changes_required",
+  "pdf_review_sha256": "93ba2fd4c9d2aacd7f6da105373e5d7d93d3b727332c8b877d0e1001ce8a97b1",
+  "html_review_sha256": "e248e8fe928a2581b90358a9e4c6c2639bbe536f9540fbf22d201c33bfaa6e20",
+  "findings": [
+    {
+      "severity": "changes_required",
+      "subject": "Bilingual Contents landing",
+      "observed": "Every tested nested Contents link scrolls to the English heading. The preceding Hebrew heading is entirely above or behind the sticky toolbar on desktop and mobile. The panel presents English labels.",
+      "measurements": [
+        {
+          "width": 1280,
+          "route": "minyan_saturday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -0.734375,
+          "top": 51.234375,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 1265
+        },
+        {
+          "width": 1280,
+          "route": "no_minyan",
+          "text": "Veyitten Lekha and Psalm 128",
+          "previous": "ויתן לך ותהלים קכח",
+          "previousTop": -0.75,
+          "top": 51.21875,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 1265
+        },
+        {
+          "width": 1280,
+          "route": "weekday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -1.34375,
+          "top": 50.625,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 1265
+        },
+        {
+          "width": 1280,
+          "route": "undecided_saturday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -0.75,
+          "top": 51.21875,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 1265
+        },
+        {
+          "width": 390,
+          "route": "minyan_saturday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -0.5,
+          "top": 51.46875,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 390
+        },
+        {
+          "width": 390,
+          "route": "no_minyan",
+          "text": "Veyitten Lekha and Psalm 128",
+          "previous": "ויתן לך ותהלים קכח",
+          "previousTop": -0.75,
+          "top": 51.21875,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 390
+        },
+        {
+          "width": 390,
+          "route": "weekday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -1.203125,
+          "top": 50.765625,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 390
+        },
+        {
+          "width": 390,
+          "route": "undecided_saturday",
+          "text": "Mourner’s Kaddish",
+          "previous": "קדיש יתום",
+          "previousTop": -0.515625,
+          "top": 51.453125,
+          "toolbar_bottom": 50.78125,
+          "open": false,
+          "scroll": 390
+        }
+      ],
+      "rule": "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md:975",
+      "fix": "For consecutive sibling counterpart headings, target the first visible heading and position it below the sticky toolbar. Recheck nested destinations in both viewport sizes."
+    }
+  ],
+  "ancillary_pdf_metadata": {
+    "nonweb_uris": [
+      "PhilipBirnbaumHaSiddurHaShalemTheDailyPrayerBook1949",
+      "mahzor-lyom-kipur-jenny-marmorstein-1965",
+      "mahzor-lyom-rishon-shel-rosh-hashanah-day-one-jenny-marmorstein-1965",
+      "urn:x-opensiddur:text:bible:psalms/128"
+    ],
+    "details": "Three separate bare archive IDs are exported as URI actions as well as adjacent correct absolute archive.org/details links. The Psalm 128 citation prints its Hebrew label and links via a URN action which requires a URI handler; it is not an embedded PDF destination. No broken scan URLs or colliding rectangles identified.",
+    "classification": "Nonblocking inherited behavior of the common exporter. Verified F1 and F2 PDF and TeX are byte-identical. Bare identifier actions and canonical URI citations are distinct from the required direct scan-image backlinks and adjacent absolute bibliography URLs. No claim that every metadata action resolves in a standard web browser."
+  },
+  "artifact_provenance": "F1 PDF reused after equality checks including newly rendered F2 TeX. See PDF review and manifest."
+}

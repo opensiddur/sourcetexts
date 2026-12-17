@@ -1,0 +1,46 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "id": "V15-1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 851,
+      "issue": "Once providers are installed, reviewed_following_witnesses checks surviving calls but never requires all expected calls to be present. The downstream append_service permits an empty actual following sequence. In the real standalone minchah_close_neilah stage on a synthetic complete chain, removing all final Hebrew root calls while leaving all their providers and the English tail intact returns success and leaves zero final Hebrew services reachable from the index.",
+      "fix": "Validate the complete reviewed per-language call sequence for an installed durable index, or restore the complete checked tail. Distinguish an intermediate privately rebuilt predecessor or genuine pre-final checkpoint explicitly. Test all expected calls missing from one witness while providers exist."
+    },
+    {
+      "id": "V15-2",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 794,
+      "issue": "The deletion predicate permits corresp on every direct child division of the body. A schema-valid provider with the expected empty root followed by a second empty sibling div bearing another text URN passes both check_service_provider and service_is_empty_skeleton; deleting it would remove the separately indexed second identity. Independently reproduced with a real generated header and actual RNG+Schematron.",
+      "fix": "Require exactly one direct structural service division in the known deletable scaffold, carrying the expected identity, in addition to rejecting independently addressable descendants. Add a second top-level provider regression."
+    }
+  ],
+  "scope": "Original V14 reproductions for standoff apparatus loss, missing memorial call and file, dangling call to missing memorial, and invalid empty body are closed. Confirmed by focused suite and further independent standalone-stage probes. Verified legitimate missing-English witness case and prior checkpoint. Frozen final full-family log: 334 passed, 422 subtests. Independent selected rerun: 6 passed, 8 subtests.",
+  "reviewer": "Independent continuing Codex reviewer; runtime model/effort cannot be independently attested.",
+  "files_read_and_verified": {
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "6af8cfcc5b0f392cebcbf0fa3e6625af95b6a958546401bd4feb5909542f9277",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/shacharit_close.py": "9e951e1eb8b75e7cb38014100066291abcb293a285d7f35b2ab535620b3890bb",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "0f1c58938aeb9a88645d771cb22d2d938856e458f26bb7409cf708c1cb3aa1be",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "6d9e8e188e293c6b0fcda9799d8a7de80c91fcd78ea19ff4274ceb2148ef5b53",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py": "addc1f00329d7338e96a51b14bc0fd64be255b3799015b4488ace88888fc61c7",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py": "0faae99938627af42c0d6068160cffb999ca2d8b48f3dd7937e877242ad9fc74",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py": "f27c88d57d53b1f9814c567f7472537e355f0f8ae9ac16bb7a72f72aa35e036f",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "4cbf8fa4cf80fd8370f96c852f106bbd484365d5dca759e3300d679366fb72cf",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_missing_services.py": "9ff6915b34ef5e7d7a2bd6017be64476cbd0b442c012cf62b2b74076d9e49519",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py": "a3be3a156414b77bdaea018ba9023cdee8eaec0adc828006de8ffcd6032b47b5",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_roundtrip.py": "31c7223c31b39e6d43459a26c5722e9d7c02f2569e0f5e6c08b04d1da34289e4",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v15/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_neilah_close.py": "1b7e0d8545033ca36bb6ca8e3980b6bddc9397ecaf10e2905cca4d95dcb7b3b9",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v15.json": "5431d658bc64503a5cf8939289292fb47067f1e9920f0d880638f6f545b507df",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v15_specific.patch": "84962e3c3f37da613dd5f5b0a8a174158114711ca687c16351848207ee0f174a",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v15_frozen.log": "84ab4d5cbe1ea1b62d291c31a28a1e7546b6bce71fa67e1b5179cae2d68fe31d",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v15.log": "f89b5905d1ee7ee5fa75e6f76b46c3aebd944a531bb138a53c505a8f711e2fcd",
+    "/tmp/yk-day/next_s660/canonical_code_review/independent_astra_v14.json": "1cc7292d60edb1b3491afa4eee0bea83c2f8f9e89b2a61647357ddad2939b2ce",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py": "4263f5270e007b1989f23fab287c6fd88e24aded8eae04fe0ddff95e82f5d4b4"
+  },
+  "limits": [
+    "Synthetic isolated files and schema validation only. No source project, production database, PDF or HTML approval."
+  ]
+}

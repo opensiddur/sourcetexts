@@ -1,0 +1,25 @@
+--- initial_fixture
++++ final_fixture
+@@ -235,7 +235,10 @@
+         )
+         before = etree.tostring(root)
+         out = etree.fromstring(a.normalized_xml(root).encode())
+-        self.assertEqual("".join(out.itertext()), "עַל־פְּנֵי כָּל־אָרֶץיְיָ")
++        self.assertEqual(
++            "".join(out.find("{" + a.TEI + "}p").itertext()),
++            unicodedata.normalize("NFKD", "עַל־פְּנֵי כָּל־אָרֶץיְיָ"),
++        )
+         self.assertEqual(out.xpath("//@corresp"), ["urn:test:one"])
+         self.assertEqual(out.xpath("//@source"), ["urn:test:quotation"])
+         self.assertEqual(out.xpath("//@facs"), ["https://example.org/page"])
+@@ -247,7 +250,9 @@
+         root = self.parent()
+         root.text = "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־\nלָנוּ"
+         normal = etree.fromstring(a.normalized_xml(root).encode())
+-        self.assertEqual(normal.text, "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־לָנוּ")
++        self.assertEqual(
++            normal.text, unicodedata.normalize("NFKD", "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־לָנוּ")
++        )
+         preserved = etree.fromstring(
+             a.normalized_xml(root, normalize_unicode=False).encode()
+         )

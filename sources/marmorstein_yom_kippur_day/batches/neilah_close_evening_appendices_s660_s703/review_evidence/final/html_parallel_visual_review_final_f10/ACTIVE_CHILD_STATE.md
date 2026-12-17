@@ -1,0 +1,24 @@
+# F10 independent HTML review state
+
+Agent /root/f3_parallel_html. Parent asked both documentary HE+parallel and expanded finalHTML approval, no source/code edits. R cwd marmorstein-yom-kippur-day-processor/master. Parent now preparing narrow F11 synthetic ordinary-space code fix; actual F10 frozen outputs remain valid and may be reused inF11 ONLY with exact output hashes/proof. Do not infer wholebatch/PDF acceptance.
+
+All F10 browser QA finished PASS0errors. F=/tmp/yk-day/next_s660/final_presentation_v10:
+- qa/html/browser.json:4views main212PNG; adds earlier source272/280/288/296/304/312/328/344/430/476/484 to44newscans660–703. HE34new+11older perwidth, parallel44new+11older perwidth. Source296 is oldHEPDF107 FullKaddish.
+- qa/html-navigation-supplement/browser.json:48actual reference clicks+12notes; captures16namedrepeat/closing3landings and12ordinaryopenpopups.
+- qa/html-targeted/browser.json:18exact-rowclause andprintedchoice captures; fixed generic sic has locator to LAST occurrence inF10 (F8first hitoldone, excludedhistoricalprobe).
+- qa/html-contents/browser.json and review_ready.json:88actual Contents links all22×4, stableallvisiblecounterpartheads;32nativePNG selected4earlier+last4newheadings perview.
+- qa/html-expanded/runtime.json:8conditionalroutesPASS,12PNG.
+- qa/html-expanded-contents/supplemental_contents.json:8actualContentsclickroutesPASS,4PNG for noMinyan Contents+landing bothwidths.
+
+IMPORTANT harness failure explained: initialallContents cached olddialog BEFORE toolbarclick, toolbarremoves/recreatesdialog, scriptclickedDETACHED oldanchor, leavingnewmodalopen/bypassingdocument-linksettling. Preserved qa/html-contents_rejected_detached_dialog_attempt. Corrected script /tmp/yk-day/next_s660/html_contents_final_v10_v2.mjs re-fetches LIVE dialog after toolbarclick. No productchanges. F8 earlier '850ms layout' explanation incomplete; freshF8probe wasgood butinitialallContentsinvalid. Current review_harness_disposition.json records actualcause; rootadded durableguidebullet. Neverusebadmodalscreensasapproval.
+
+Claude review coordinator DETACHED activePID991591 (do not stop unless actualreason), script O/run_review.py, log launcher_v2.log. O=/tmp/yk-day/next_s660/html_parallel_visual_review_final_f10.
+It waited allQAready then assigned exactly288FRESHimages in12slices of24,max2concurrent, modelclaude-opus-5-5 effortmedium. All194changed/newmainPNG vsF8+94supplementalPNG assigned.18mainimages exactpixelsameF8, separatelyreusedwithprovenance. Wait for each claude_slice_NN/{receipt.json,findings.json}: mandatory returncode0,result_errorfalse,missingReadpaths[], decisionapproved_html_visual_slice,blockers[]. FullReadreceipt links actualimages andactualmodel. Raw events contain imagepayloads—DO NOTcommit events.jsonl or images; preserve text receipts/findings/hashes only. Review authorized by user standing allClaude transfers. rootallteamAGENTS requires independentreview.
+
+review_launch_manifest.json gives allQAhashes+fresh288/reused18. assigned_images.json SHA each. image_comparison.json per212mainimages. scan_guide_frozen.md currentguide including live-dialogrule. input_facts.json bindsall3actualHTMLSHA/QA facts and notesdocumentaryerrorsprinted expected3ENsicforms plusfourthHE2maqafSIC vs1CORR.
+
+Own native views completed: all12expandedruntimePNG; source296all4(main); source672/673all8(main); parallel1280all8Contentsnewlivecorrectimages. Need nativeown additional popups/closing/targetedsamples ifClaudeissues. Mainall288ClaudeReadcoverage mandatory—do not claim own nativeviewall.
+
+Source proof parent: final_independent_encoding_review/f10_written/own_classifier.json compares3031files,69changed; all12230Namesexact.66C14N-equivalent aftermaqafLF reflow/SICunwrap,3Ezekielparagraph/samewordcases explicitly reviewed. Parentcompleting wholevolume_reflow_amendment.json. Source689actually2strokes confirmed; F9/F104thchoice preservesSIC2bars,CORR1. Rootearlieronebarimpressionwithdrawn. NewcorrectedHTML must retain2bars in documentaryerrors:printed. Sharedmaqaf sourceword fixes resolve F8hold; cannot carry F8changes_required toF10 blindly.
+
+NEXT: boundedwait for12Claude slices complete; inspecteachresult andeverymissingRead. Anyblocked/quota use userauthorizedGPT6.2Astra medium fallback via parent ifneeded, preserving actualmodel/read provenance, no userpermissionagain. Analyze/adjudicate anyvisualfindings againstactualF10HTML/screens and relevant source/previouscaptures; no source/code edits bythisagent. Ifallpass, finalmanifest binds all3book.html SHA, inputmanifest, actualassets(nooverrides),allQA,288freshimages+18pixelreuse,12receipts/findings, priorF8visualobservations/harnessdisposition. Final review O/review.json decision APPROVED onlyactualF10HTML scope, noPDF/fullbatchclaim. Includeexplicit artifacts map profile->{book.html:SHA}, expected byparentgate. Report hash/path toparent. F11reuse possibleonly exactHTMLSHAproof.

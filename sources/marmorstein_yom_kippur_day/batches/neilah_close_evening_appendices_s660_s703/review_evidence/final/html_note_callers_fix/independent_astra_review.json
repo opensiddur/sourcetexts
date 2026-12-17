@@ -1,0 +1,30 @@
+{
+  "decision": "changes_required",
+  "reviewer": "Codex GPT-6 family",
+  "effort": "inherited; exact runtime model identifier and effort are unavailable to reviewer",
+  "scope": "HTML generator, conditional visibility, accessibility and tests. Real-book presentation not reviewed.",
+  "manifest_sha256": "06a33b50670e49a92d4f6674df7d4735cb420eba166afc8424298bbd71eca5af",
+  "base_commit": "b5435fee8637209d7657b63869d343c4f03a8f56",
+  "files": {
+    "opensiddur/exporter/html/html.xslt": "55d0cad4e362665a60c113b77947e6fe03517550718d040d8f85decfcca35003",
+    "opensiddur/exporter/html/assets/reader.css": "e222fec32c983158ed6e8dfb95c7177f01b70b70f629c3eff3328ed8bc3ca353",
+    "opensiddur/tests/exporter/test_html_book.py": "3faa650120a497ec9b058d3c25c8f30835f13b39af9843d2dc69ead2957b17e2",
+    "opensiddur/tests/exporter/test_html_note_layout.py": "679ad09c8838d1590c4640025a912d788d73997464ea0fd5e8f75a5e8b68dbaa"
+  },
+  "additional_code": {
+    "opensiddur/exporter/html/css.py": "9c039d25d41babea6f0df399d454ef7a661a19f9d03a2c34c82ac6fbb4680899"
+  },
+  "findings": [
+    {
+      "priority": 1,
+      "location": "opensiddur/exporter/html/css.py:82,211-213",
+      "issue": "note_mark typography still targets the empty absolutely positioned button. The visible marker misses even its default xx-small style, as well as configured styles and inline/interlinear placement. Interlinear moves the hit area away from the stationary mark. Browser fixture must include actual generated typography CSS."
+    },
+    {
+      "priority": 2,
+      "location": "opensiddur/exporter/html/html.xslt:646,660",
+      "issue": "Joiners outside the scope-bearing anchor survive a false condition and prevent whitespace collapse. Headless Chrome rendering of Alpha + space + hidden note + space + beta moves beta from x=80 to x=92 at 20px monospace. Bind the joiners to the same visibility as the note including print."
+    }
+  ],
+  "positive_evidence": "Logs: 150 tests, 255 subtests passed and baseline 48 synthetic failures. 542 default-style width assertions use actual transformed output and Chromium glyph and hit testing. Native accessible button name and popovertarget are preserved."
+}

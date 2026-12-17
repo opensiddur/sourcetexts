@@ -1,0 +1,141 @@
+{
+  "status": "PASS",
+  "checks": {
+    "features": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.exporter.validate_features",
+        "--project-directory",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_presentation_v15/project",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      ],
+      "exit": 0,
+      "elapsed": 0.6728861331939697,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "naming": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.common.validate_names",
+        "--check",
+        "--project-directory",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_presentation_v15/project",
+        "--settings-directory",
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/settings",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      ],
+      "exit": 0,
+      "elapsed": 2.5865161418914795,
+      "log_sha256": "9f39b95a41e9a24388d8b4c20a0031163bf04e2588723d72e818d234ce50fa0f"
+    },
+    "registry": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.common.urn_registry",
+        "--check",
+        "--project-directory",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_presentation_v15/project",
+        "--reference-db",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_technical_checks_v15/reference.db"
+      ],
+      "exit": 0,
+      "elapsed": 8.901198625564575,
+      "log_sha256": "3467b36e02bf5b066d8103afdefdc8a6aa86ac0f1f6eb48c98c427bbe09a83a3"
+    },
+    "references": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.exporter.validate_urn_references",
+        "--project-directory",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_presentation_v15/project",
+        "--reference-db",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_technical_checks_v15/reference.db",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "prayerbook_for_the_day_of_atonement-marmorstein-1965-en"
+      ],
+      "exit": 0,
+      "elapsed": 4.245777368545532,
+      "log_sha256": "b241bcfe270fc5e9af716adbde1c4677f71e8ff870998246f298074f60318e95"
+    },
+    "books": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/python",
+        "-m",
+        "opensiddur.exporter.books",
+        "--check",
+        "--project-directory",
+        "/tmp/yk-day/minchah_repetition_s542_next/final_presentation_v15/project",
+        "--settings-directory",
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/settings",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_hebrew",
+        "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/documentary_parallel"
+      ],
+      "exit": 0,
+      "elapsed": 0.5296545028686523,
+      "log_sha256": "ca77e90abdac116be3d850b171764b310b70027a625daddf254484a5e0ca3752"
+    },
+    "ruff_check": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+        "opensiddur/importer/util/divine_name_context_data.py",
+        "opensiddur/importer/util/divine_name_contexts.py",
+        "opensiddur/importer/util/divine_names.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+        "opensiddur/tests/importer/util/test_divine_name_contexts.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py"
+      ],
+      "exit": 0,
+      "elapsed": 0.021304607391357422,
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+    },
+    "ruff_format": {
+      "command": [
+        "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/.venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+        "opensiddur/importer/util/divine_name_context_data.py",
+        "opensiddur/importer/util/divine_name_contexts.py",
+        "opensiddur/importer/util/divine_names.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+        "opensiddur/tests/importer/util/test_divine_name_contexts.py",
+        "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+        "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py"
+      ],
+      "exit": 0,
+      "elapsed": 0.022354841232299805,
+      "log_sha256": "04eb0d6e6734823dcd2b2b704729e976f683df7a8f334da7216520ef1cb319bf"
+    },
+    "diff": {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit": 0,
+      "elapsed": 0.40424370765686035,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

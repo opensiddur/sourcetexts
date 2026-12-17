@@ -1,0 +1,113 @@
+{
+  "status": "PASS for scoped replay of all 369 v29 mark actions. Verified action delta, proof hashes and pointers, all previously reviewed constraints and source-only header.",
+  "inputs": {
+    "/tmp/yk-day/musaf_close_s486_next/qualified_localization/ready_actions_003.json": "9b6189d7d6357c85739f5fde4d33cd21e0d640357db5412ec89179c6b22b0b89",
+    "/tmp/yk-day/musaf_close_s486_next/qualified_localization/ready_actions_003_independent_review.json": "55ae6fe3af2e2983f55fce43f922966217f05190809bc391533aabfd0c4e5aee",
+    "/tmp/yk-day/musaf_close_s486_next/qualified_localization/ready_actions_004.json": "142128a9d670364c1920f7159069056e7a17144d7f1fa8657d5ac379fc4b2126",
+    "/tmp/yk-day/musaf_close_s486_next/encoding_recipe_working_v29.json": "ab1ae1cd29de3eedf64d2ec66026d79abab3144707df7ae70b645723013cbed8"
+  },
+  "summary": {
+    "dedup_actions": 369,
+    "states": {
+      "insert": 217,
+      "retain_present": 145,
+      "retain_absent": 2,
+      "remove": 5
+    },
+    "explicit_absence_retains": 38,
+    "held": 0,
+    "source_only_running_headers": 1,
+    "conflicts": 0
+  },
+  "proof_only_changed_indices": [
+    127,
+    128,
+    225,
+    256,
+    320,
+    337,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365
+  ],
+  "additional_action": {
+    "action": "ensure_absent_requested_mark_only",
+    "mark": "֤",
+    "unicode_codepoint": "U+05A4",
+    "current_state": "remove",
+    "recipe_binding": {
+      "path": [
+        "units",
+        39,
+        "languages",
+        "he",
+        45,
+        "fragments",
+        0,
+        "text"
+      ],
+      "word_span": [
+        0,
+        10
+      ],
+      "word_exact": "וַיֹּ֤אמֶר",
+      "host_cluster_span": [
+        2,
+        6
+      ],
+      "host_cluster": "יֹּ֤",
+      "host_character": "י",
+      "host_index_0based": 1
+    },
+    "source_receipts": [
+      {
+        "path": "/tmp/yk-day/musaf_close_s486_next/qualified_localization/s518_single_mahpakh_host_resolution.json",
+        "sha256": "ce81e7c6cfefd5b8a971692e3678e1bf1e61686906dbd24330a98602da0360d4",
+        "entry": ""
+      }
+    ],
+    "supporting_questions": [
+      "s518_single_mahpakh_host_resolution"
+    ],
+    "reason": "Independent source review confirms one mahpakh on alef; remove stale yod duplicate while preserving yod holam and dagesh.",
+    "constraints": "Mark only, exactbasev29cluster."
+  },
+  "paired_mahapakh_target": {
+    "row": 320,
+    "native_source": "s518.jpg",
+    "native_xyxy": [
+      669,
+      1459,
+      861,
+      1552
+    ],
+    "proof": "Single bent arrow under alef. Current yod sign must move. Holam placement remains unchanged.",
+    "additional_action": "ensure_absent_requested_mark_only",
+    "unicode_codepoint": "U+05A4",
+    "path": [
+      "units",
+      39,
+      "languages",
+      "he",
+      45,
+      "fragments",
+      0,
+      "text"
+    ],
+    "host_index_0based": 1,
+    "host_cluster_span": [
+      2,
+      6
+    ],
+    "host_cluster": "יֹּ֤",
+    "result_word": "וַיֹּא֤מֶר"
+  },
+  "earlier_review_applies_to_rows": 368,
+  "post_replay_work": "Verify actual rendered clusters and annotation boundaries, two separate lexical corrections and Jerusalem spelling. Keep the running header source-only and both physical copies of variant evidence synchronized."
+}

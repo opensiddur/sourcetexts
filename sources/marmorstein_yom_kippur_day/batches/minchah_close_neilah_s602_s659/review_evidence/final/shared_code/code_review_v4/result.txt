@@ -1,0 +1,113 @@
+{
+  "status": "changes_required",
+  "scope": "Independent static review of the frozen importer, stage wiring, regression tests, diff, and all seven previous findings. Each reported example has a corresponding guard or mapping change. Whole-call expansion and partial selection still have concrete preservation defects.",
+  "files_read": [
+    "AGENTS.md",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md",
+    "schema/JLPTEI-3.md",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_close_minchah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_repetition.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_close_minchah.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_minchah_close_neilah.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/__init__.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "manifest.json",
+    "previous_review.json",
+    "resolutions.json",
+    "changes.diff"
+  ],
+  "actual_model_if_exposed": "Codex based on GPT-6. The runtime did not expose an exact deployment identifier or confirm the GPT6.2Astra CLI selection.",
+  "effort": "medium",
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 71,
+      "trigger": "On the preserved-source-row path, expand a complete whole-provider call with an extra unmarked tei:p between two marked paragraphs. Give the extra paragraph printed words, a note, or a tei:pb. The shape check accepts everything inside a paragraph, while row_nodes is populated only from recipe segment markers.",
+      "consequence": "The extra paragraph remains in the derived XML outside every callable wrapper. Following the generated service targets silently skips its contents, even though the part list is complete.",
+      "recommendation": "Check coverage against the actual row containers before expanding a whole call. Require every source word, note, and page marker within the original target to belong to a callable row, or reject the expansion. Test an unmarked paragraph by following the generated targets."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 241,
+      "trigger": "Select row 2 alone when a tei:pb in row 1 establishes the source page for row 2 and row 2 has no opening page marker. Removing row 1 passes the tail, ID-reference, and setting checks.",
+      "consequence": "The selected words lose their opening scan provenance. A later page break inside row 2 cannot identify the page of the words preceding it. The preservation test gives every row its own opening marker and misses this case.",
+      "recommendation": "Determine the effective source page at each retained row before pruning. Preserve its opening page context at the callable boundary, or reject an ambiguous selection. Cover a retained row with words before its first internal page change."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 206,
+      "trigger": "On the preserved-row path, put a j:declare and its matching j:endDeclare as siblings around the provider div in tei:body. The same case applies to a conditional pair. The shape check starts inside the div, and the scope check rejects an enclosing pair only when at least one endpoint belongs to a discarded container.",
+      "consequence": "The pair survives in the copied file, but both endpoints fall outside every emitted row wrapper. The service calls contain the selected words without the declaration or condition that surrounds them in the source.",
+      "recommendation": "Check effective scope at each independently callable row boundary, including enclosing pairs outside the inspected div. Carry the scope around the calls or reject the derivation. Exercise a sibling declaration pair with a feature value and verify its position relative to the generated calls."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 451,
+      "trigger": "Attach a standoff commentary note to a retained prayer-part URN using tei:note/@target. The source passes continuation.py's note-target validation. Derivation removes the part's corresp, while the subsequent destination rewrite handles tei:ref and the ID rewrite handles only fragment pointers.",
+      "consequence": "The derived note still names the removed identity. The grouped stage rejects the rendition during its second validate_documentary_recipe call, including for a complete selection. The regression fixture uses a local anchor and does not exercise the supported URN form.",
+      "recommendation": "Preserve the note's exact attachment when replacing source-part identities. Use a part-local anchor when several parts share a row, and check both endpoints of ranged notes. Add a grouped-stage regression with a URN-targeted note."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 541,
+      "trigger": "Give an explicit whole-provider call an item instruction whose before_target is the provider URN. This placement passes validation of the original whole call. After expansion, the placement rewrite indexes targets with that URN, although the map contains only segment identities.",
+      "consequence": "A valid opening rubric causes a KeyError before the service can be emitted. The whole-call regression has no instruction anchored to the original target.",
+      "recommendation": "Translate placement on the whole-provider opening to the first emitted row for each applicable witness, or emit the instruction once before that witness's expanded sequence. Verify its wording and order through the service renderer."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 95,
+      "trigger": "Use separate witness-specific whole-call items for a bilingual unit. Let the first item select Hebrew rows 1 and 3, while English also has row 2. Expansion builds rows only for the item's witnesses, but the ordering helper adds edges from every language, including the edge to row 2.",
+      "consequence": "The helper indexes a missing row in predecessors or successors and raises KeyError. The asymmetric regression always includes both witnesses in the same item.",
+      "recommendation": "Build ordering constraints from the witnesses participating in the current call. Test separate Hebrew and English whole calls whose combined selections cover both witnesses."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": 1,
+      "disposition": "Fixed for the reported discarded-endpoint case. The new guard detects a selected milestone between discarded endpoints for both conditional and declaration pairs. Effective scope outside the callable wrappers remains an issue."
+    },
+    {
+      "finding": 2,
+      "disposition": "Fixed for the reported explicit-selection repack. documentary_views checks the source before clearing the section, rejecting a nonblank paragraph tail and direct sibling page markers or notes."
+    },
+    {
+      "finding": 3,
+      "disposition": "Partially fixed. A direct sibling heading, instruction, or page marker is rejected. The same content inside an unmarked sibling paragraph still escapes the whole-call coverage check."
+    },
+    {
+      "finding": 4,
+      "disposition": "Fixed for the reported cross-unit references. Qualified source refs and before/after part instructions consult the retained destination set for the language. An omitted destination keeps its pure-provider target."
+    },
+    {
+      "finding": 5,
+      "disposition": "Fixed for the reported respelled projection. validate_amended_batch_isolation respells both recipe stems and candidate document stems. The supplied regressions cover the pre-normalization amender and post-normalization grouped call sites."
+    },
+    {
+      "finding": 6,
+      "disposition": "Fixed for the reported joint bilingual whole call. Precedence edges produce rows 1, 2, 3 in either language iteration order. Witness-specific whole calls still expose a separate missing-row failure."
+    },
+    {
+      "finding": 7,
+      "disposition": "Fixed for targetEnd on the retained structural call and on an allowed following call. append_service rejects the attribute before accepting the existing suffix, and the preservation callback validates the existing call before regenerating it."
+    }
+  ],
+  "limitations": [
+    "Read-only static inspection of the listed snapshots, with targeted reads of larger files. No edits, network access, project execution, tests, builds, or replay were performed.",
+    "The findings describe input shapes and control flow. Their occurrence in this edition's recipes was not established. Source transcription and final PDF/HTML acceptance were outside scope."
+  ]
+}

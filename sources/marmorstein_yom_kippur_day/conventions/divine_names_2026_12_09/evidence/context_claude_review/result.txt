@@ -1,0 +1,66 @@
+```json
+{
+  "decision": "changes_required",
+  "summary": "The two earlier defects are fixed in the current divine_name_contexts.py (0d15c2…), and each has a regression test. Attribute-dropping is fixed by refusing to wrap before any change is made. Word-join (EN-C1) is fixed by the nine-field joined-left/right flags. Outside-text scope (EN-C2) is fixed because matching is limited to the outermost text/standOff. The design stays bounded: matches are case- and pointing-sensitive and need exact before/after context. There is no global bare King or Father regex, and the source characters are checked again after wrapping. Two of the required preflight guarantees are still missing, and none of the supplied evidence was produced against the current code hash.",
+  "blockers": [
+    {
+      "id": "PREFLIGHT-CROSSING",
+      "where": "divine_name_contexts.py:184-193 (wrap_interval), called from mark_context_names:249-250",
+      "issue": "Two refusals happen only in wrap_interval, during mutation: 'Reviewed name crosses an inline container' and 'crosses an unrelated block' (for example a tei:note strictly inside the interval). mark_context_names wraps matches one at a time, from the last offset backwards. If an earlier match then raises, the later intervals are already wrapped and the tree is left partly changed. The requirement was to preflight-reject crossings. context_matches does preflight crossings of existing names, type conflicts and attribute loss, but not these two cases.",
+      "test_gap": "test_no_crossing_unrelated_inline_container (`My <seg>Make</seg>r`) actually tests a seg that is fully enclosed. No test covers a real crossing, such as `<hi>our Fa</hi>ther` or `Ma<note>x</note>ker`, or checks that the input is unchanged when this refusal fires. The attribute refusal already has such a check.",
+      "fix": "Run the container and nested-block crossing checks inside context_matches, before any wrap, or validate every interval on a deep copy first. Add regressions for both crossings that assert the bytes are unchanged on refusal."
+    },
+    {
+      "id": "PREFLIGHT-SAME-INTERVAL-TYPE-CONFLICT",
+      "where": "divine_name_contexts.py:158-166",
+      "issue": "Two rows can produce the same (a,b) interval with different types (None vs 'circumlocution'). Both survive the set(), and the overlap loop silently keeps whichever sorts first (None before 'circumlocution') and drops the other. It should raise. Only type conflicts with an existing enclosed j:divineName are rejected (lines 151-152).",
+      "fix": "Raise when kept candidates share (a,b) but differ in typ. Add a unit test. Nothing I read shows the current corpus triggering this. I did not scan all 868 rows."
+    }
+  ],
+  "nonblocking_limitations": [
+    "Evidence is not bound to the current code. Both independent reports record divine_name_contexts.py = 1cef05…, but the manifest/current hash is 0d15c2…. The English report's status is still 'changes_required_code_boundary_and_scope'. I confirmed by reading the code that EN-C1 and EN-C2 are addressed. The Hebrew report itself lists the fresh whole-corpus regeneration and 505/204 coverage audit as pending. Its 14-test log predates the boundary/scope changes. context_tests.log has only '91 passed, 38 subtests passed', with no command, file list or hashes, and test_divine_name_contexts.py has about 16 test cases. So the log cannot be tied to the manifest snapshot. Re-run the full English and Hebrew corpus probes and the tests against 0d15c2… and record the hashes.",
+    "The Hebrew word-join guard does nothing in pointed text. The joined_left/right check uses `text[i].isalpha()`, and Hebrew niqqud/dagesh (category Mn) are not alphabetic. The data was generated the same way: rows like ('הַ','צּוּר') and ('הַגּוֹאֵל מִמָּֽוֶת וּ','פוֹדֶה') carry joined_left=False even though they are joined to a prefix. Today's corpus matches stay consistent, and the exact before-context still prevents prefix-inside errors. But the EN-C1 protection doesn't exist for pointed Hebrew. A source that drops a space after a pointed word (e.g. `יְיָאֲדוֹנִי`) would still match. Consider testing the base letter of the preceding grapheme cluster.",
+    "Hebrew regressions are thin. test_pointing_sensitive_and_prefix_outside contains no prefix letter, so prefix-outside is not unit-tested. The only word-join regressions are English (MyMaker, Halleluyah). The Hebrew report's regression list (human Father/Jacob, אדוננו פלוני, Messiah Redeemer, Nishmat First/Last, and so on) does not appear in the reviewed test file. It seems to live in probe scripts.",
+    "There is no unit test for skipping teiHeader, tei:fs/fLib/fvLib, j:condition or j:declare in the context path. The code covers them through _context_skipped. The parametrized metadata test covers only ref/title/bibl/num/idno/code.",
+    "Rows anchored with left/right=True compare against the whole rstripped block prefix or suffix. Some anchored befores begin with a space (for example ' קֶדֶם מִפְעָלֶיךָ יְיָ'). Re-indenting the XML can then silently stop such rows from matching. That fails safe, as a missed mark, but check() will not report it either.",
+    "The name match is pointing-exact only up to the row's last code point. Extra trailing marks on the final letter are ignored, though the bounding after-context mitigates this. The wrapped span always extends to whole grapheme clusters, so no characters are split.",
+    "The idempotence regression is English-only. If any Hebrew row ever has joined_right=True, normalize_marks._part_of_word would unwrap it on the next run and the context pass would wrap it again, so the run would not be idempotent. I saw no such Hebrew rows in the parts of the data I read.",
+    "The catalog is finite. Future batches need explicit semantic review and new context rows. A checker result of zero is not proof by itself, because check() uses the same matcher. This review is not PDF approval and does not adjudicate the corpus's semantic decisions, which are audited separately."
+  ],
+  "verified": [
+    "Attribute-dropping is fixed. Refusal happens in context_matches before any mutation (lines 153-156). test_enlarging_attributed_name_refuses_before_mutation asserts the bytes are unchanged.",
+    "EN-C1 word-join is fixed. The nine-field joined_left/right flags are enforced at lines 113-119. test_no_unreviewed_embedded_word covers the MyMaker negative and the Halleluyah→yah positive.",
+    "EN-C2 outside-text is fixed. Scopes are the outermost text/standOff, with root as fallback (lines 95-99). test_existing_text_scope_excludes_other_blocks covers it.",
+    "Exact characters and inline attributes are preserved. Children are moved, never rebuilt. The itertext equality is asserted after each wrap. The acrostic seg's @n is kept, as tested.",
+    "Names are never nested. Intervals already inside a name are skipped. Old names enclosed by a new one are stripped with strip_tags, but only if they carry no attributes besides type.",
+    "Metadata and declarations are skipped through _context_skipped. Nested blocks (notes) are dropped from the parent's view and processed as their own blocks.",
+    "Language handling: en rows require every touched owner to be en*. he rows exclude yi/lad.",
+    "Prefixes stay outside and suffixes inside in the Hebrew rows I sampled: הַ|צּוּר, הַגּוֹאֵל…וּ|פוֹדֶה, מְחֹקְקֵנוּ, the provenance row מוֹשִׁיעִי, and multi-word מֶֽלֶךְ הָעוֹלָם and אָבִֽינוּ מַלְכֵּֽנוּ. English rows (Father, Master, Helper, 'our Glory') are bounded by long exact contexts. I found no bare-office regex in divine_names.py either."
+  ],
+  "actual_model": "claude-opus-5-5",
+  "effort": "medium",
+  "files_read": [
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_claude_review/manifest.json",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_contexts.py (full)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py (sampled: lines 1-80 EN, 5000-5399 and 6800-7099 HE)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/schema/JLPTEI-3.md (lines 1-400 only; the 'Special inline tags' Divine Name section was not reached)",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/SCAN_DIGITIZATION_INSTRUCTIONS.md (lines 1-300 only)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_tests.log (full)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_hebrew_independent_review.json (full)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_english_independent_review.json (lines 1-120 of 551KB)",
+    "/tmp/yk-day/divine_name_update_2026_12_09/context_provenance.json (lines 1-80 of 572KB)"
+  ],
+  "manifest_hashes": {
+    "note": "Copied from the manifest. I could not recompute them because this review had no shell.",
+    "schema/JLPTEI-3.md": "4ee6b5612180edcd0910e5048f6d3dfab3e76c11b4fd13b4987ae739781d9fe2",
+    "opensiddur/importer/util/divine_name_contexts.py": "0d15c2d25a293eff0f590e000e054b7b880330912d2002b80997f44b43ebafb4",
+    "opensiddur/importer/util/divine_name_context_data.py": "ad6f75dc4e0eac3cfd7fc72d573db38ebbfc244f10175e762ce8d83b320a9aff",
+    "opensiddur/importer/util/divine_names.py": "51a199283bf979805cf6bdcd9926b08ed9e1b2dd29c5cb8ba68d71395c8d238a",
+    "opensiddur/tests/importer/util/test_divine_name_contexts.py": "85c4b13e0737ccf6c06bcf895676c80b1a8d7f5e6afa450938143798636f4b95",
+    "specs/SCAN_DIGITIZATION_INSTRUCTIONS.md": "eccb7de85ba3eb0bc7c5d22cbdca5335b14dd298b0a19e0d37816f6fd8a540f5",
+    "hash_mismatch": "Both independent reports reviewed divine_name_contexts.py at 1cef05cad818b0793b3897ae7f34b206f418a2d3beb1b12fd73b37d8265e290d, not the current 0d15c2…."
+  }
+}
+```

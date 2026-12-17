@@ -1,0 +1,16 @@
+INDEXED 24128
+new 1 of 563
+new 101 of 563
+new 201 of 563
+new 301 of 563
+new 401 of 563
+new 501 of 563
+existing_joint 1 of 44
+Traceback (most recent call last):
+  File "/tmp/review_restoration_executable.py", line 68, in <module>
+    out=compile_note(path,xpath,[owner,foreign]if mode=='own'else[foreign,owner],reading);actual=''.join(out.itertext());expected=display(n,reading)if mode=='own'else'FOREIGN_'+n.get('corresp')[len(ROLE):];assert actual==expected,(path,xpath,mode,reading,actual,expected)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/review_restoration_executable.py", line 62, in compile_note
+    owner=Path(path).parent.name;s=LinearData(xml_cache=XMLCache(Q),project_priority=[owner],instruction_priority=priority,annotation_projects=[owner],abbreviation_reading=reading,defer_reader_settings=True);parts=ExternalCompilerProcessor(owner,Path(path).name,from_start=xpath,to_end=xpath,linear_data=s,reference_database=db).process();root=E.Element('review');root.extend(parts);notes=root.xpath('.//t:note',namespaces=N);assert len(notes)==1,(path,xpath,E.tostring(root));return notes[0]
+                                                                                                                                                                                                                                                                                                                                                                                                                                                 ^^^^^^^^^^^^^
+AssertionError: ('prayerbook_for_the_day_of_atonement-heidenheim-1965-he/repetition_before_selichot_service.xml', '/tei:TEI/tei:text/tei:body/tei:div/tei:div[5]/tei:div[1]/tei:p[1]/tei:note', b'<review><j:conditional xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:tei="http://www.tei-c.org/ns/1.0" xml:id="daytime_repetition_before_selichot_72_2f6e452b">\n            <tei:note type="instruction" xml:lang="he" facs="https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n199.jpg">&#1489;&#1508;&#1471;&#1508;&#1471;&#1491;&#1524;&#1502; &#1488;&#1497;&#1503; &#1488;&#1493;&#1502;&#1512;&#1497;&#1501; &#1514;&#1513;&#1490;&#1489; &#1493;&#1500;&#1488; &#1499;&#1499;&#1514;&#1493;&#1489;.</tei:note>\n            <j:all>\n              <tei:fs type="opensiddur:rite">\n                <tei:f name="frankfurt_am_main">\n                  <tei:binary value="false"/>\n                </tei:f>\n              </tei:fs>\n            </j:all>\n          </j:conditional><tei:note xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewishliturgy.org/ns/processing" type="description" xml:lang="he" facs="https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n199.jpg" corresp="urn:x-opensiddur:instruction:role/reader_and_congregation"><tei:choice><tei:abbr>&#1511;&#1493;&#1524;&#1495;</tei:abbr></tei:choice></tei:note><j:endConditional xmlns:tei="http://www.tei-c.org/ns/1.0" xmlns:j="http://jewishliturgy.org/ns/jlptei/2" xmlns:p="http://jewishliturgy.org/ns/processing" target="#daytime_repetition_before_selichot_72_2f6e452b"/></review>')

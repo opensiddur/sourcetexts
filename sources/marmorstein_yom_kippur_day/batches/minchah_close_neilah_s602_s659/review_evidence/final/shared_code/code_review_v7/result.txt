@@ -1,0 +1,87 @@
+{
+  "status": "changes_required",
+  "scope": "Focused static follow-up on all five V6 findings, covering partial documentary rows, the bounded printing wrapper, and validation of derived printing calls.",
+  "files_read": [
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+    "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_partial_documentary_rows.py",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_documentary_printing_choices.py",
+    "manifest.json",
+    "since_previous.diff",
+    "previous_review.json",
+    "resolutions.json"
+  ],
+  "effort": "medium",
+  "actual_model_if_exposed": null,
+  "findings": [
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/repetition.py",
+      "line": 202,
+      "trigger": "In the bounded printing fixture, set the canonical paragraph's tail to additional printed punctuation. Leave the recipe unchanged. Every element still has an allowed tag.",
+      "consequence": "The wrapper accepts the XML and removes the paragraph with its tail. Both printing options are reconstructed from recipe text, so the punctuation disappears from the returned provider. An additional paragraph or an unrepresented page break passes the same check.",
+      "recommendation": "Before clearing the division, verify that the actual subtree represents exactly the supported canonical printing, including mixed text, tails, and page markers. Add regressions for a printed paragraph tail and an extra page break that assert rejection leaves the input intact."
+    },
+    {
+      "severity": "high",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 83,
+      "trigger": "Place the retained row's opening pb inside tei:choice/tei:abbr before the abbreviated words, with expanded words in the sibling tei:expan. The page has no j:option ancestor or active conditional.",
+      "consequence": "The opening-page check accepts the row. A reading that selects the expansion emits its words without the page. The same check can authorize dropping an identical unconditional opening page during repacking.",
+      "recommendation": "Account for alternative children of tei:choice when checking page coverage, or reject a branch-local opening page for unsupported choice shapes. Cover the abbr/expan case."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 575,
+      "trigger": "Put the opening pb and all prayer words inside a conditional within the first seg, and give the part a literal opening speaker caption. The source row passes its page check before the caption is inserted.",
+      "consequence": "The caption becomes a sibling before the seg. With the condition false, the callable row emits the caption without any page. With it true, the caption still precedes the opening page.",
+      "recommendation": "Check page coverage on the completed callable row after inserting literal directions. Reject a placement whose page cannot be established, and cover the caption on both condition routes."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 423,
+      "trigger": "Keep valid direct provider calls covering every printing flag. Also include a call to its generated service-row descriptor, omit documentary_printing_source from that descriptor, and omit the derived call's declarations.",
+      "consequence": "The validator defaults the origin to the descriptor's own key, finds no flags, and skips the call at line 432. The direct calls satisfy the final coverage check, leaving the additional printing-row call without a verified origin or selection.",
+      "recommendation": "Recognize descriptors belonging to known printing providers from the generator's stem and row identity convention before the no-flags early exit. Require the matching origin and validate each such call. Add a missing-origin regression with flag coverage supplied by other calls."
+    },
+    {
+      "severity": "medium",
+      "file": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 467,
+      "trigger": "Give a retained source prayer seg an existing ana token of urn:x-opensiddur:instruction:role/reader. The new two-fragment test supplies the role only in the recipe and starts with unmarked XML.",
+      "consequence": "The deep copy carries the existing spoken-role token into the derived row. Removing the recipe-driven assignment prevents new annotations but leaves this input marked.",
+      "recommendation": "Remove spoken-role tokens from the derived prayer content while preserving unrelated analysis tokens, literal captions, and the pure provider. Cover a pre-annotated source fragment."
+    }
+  ],
+  "previous_findings_disposition": [
+    {
+      "finding": "V6_1",
+      "disposition": "The reported enclosing-element tail is fixed. The traversal reads text on entry and tails on exit. Alternative TEI readings and captions inserted after validation still expose page-coverage gaps."
+    },
+    {
+      "finding": "V6_2",
+      "disposition": "Resolved. The end anchor follows the last seg and its printed tail. For part-targeted notes, the code rejects unrepresented words before the first seg or beyond the final seg and its tail. The regressions check the punctuation's position and both rejection cases."
+    },
+    {
+      "finding": "V6_3",
+      "disposition": "The recipe-driven assignment is removed across all fragments, and literal captions are retained. Existing spoken-role analysis in supplied source XML still survives derivation."
+    },
+    {
+      "finding": "V6_4",
+      "disposition": "The reported two-provider swap is rejected by independent stem, URN suffix, and row-target checks. Omitting the origin can still bypass all three checks."
+    },
+    {
+      "finding": "V6_5",
+      "disposition": "The reported inline note and the other tested unsupported tags are rejected before mutation. The tag allowlist still accepts unrepresented text, tails, and additional elements of supported kinds."
+    }
+  ],
+  "limitations": [
+    "The six code and test snapshots matched their manifest SHA-256 digests. Review used only the ten listed files and targeted dependency reads. No code or tests were executed, no files were edited, and no network access was used.",
+    "Pure-provider preservation during documentary derivation was checked through the copy paths and the supplied byte-equality assertions. The printing-wrapper finding concerns the earlier operation that constructs the provider in place.",
+    "The triggers describe accepted inputs in the supplied code. Their occurrence in production material was not established. Whole-call expansion was outside scope."
+  ]
+}

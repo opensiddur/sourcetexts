@@ -1,0 +1,46 @@
+{
+  "status": "approved_code_review",
+  "reviewer": {
+    "service": "independent in-product agent",
+    "model": "Inherited parent model; exact runtime identifier not exposed to this child",
+    "reasoning_setting": "Inherited parent setting; not separately exposed"
+  },
+  "files_sha256": {
+    "opensiddur/exporter/html/assets/reader.css": "5d88feed672c4c89a23c4d61dd5e8ed6c57893291367ac77bc18e518b7b09cf6",
+    "opensiddur/tests/exporter/test_html_poetry_layout.py": "895447ea4f83e37cc89a46cc528312626caf7ab920abe2455a810280bb616d17"
+  },
+  "css_status": "approved",
+  "css_review": [
+    "The two rules are scoped to line groups nested inside an already arranged line; standalone groups are unaffected.",
+    "Two-class selector specificity overrides span:is(.lg) display:block, with margin reset. Nested source-line indentation is removed while the arranged parent line retains its layout.",
+    "No source wording, XML, references, conditions or metadata are changed."
+  ],
+  "findings": [],
+  "actual_browser_verification": {
+    "file": "html_poetry_actual_geometry.json",
+    "sha256": "41fc422d85b4b61302fb0820afa74234ec1fa27780c8eb25c8caf153159c9311",
+    "actual_html_sha256": "06ea45b68fa52be6c3a33cccd3adf748e49ce6de4b0f461f61ddf37bc855d50d",
+    "baseline_visible_nested_roles": 151,
+    "baseline_all_role_word_separation_px": 19.796875,
+    "fixed_visible_nested_roles": 151,
+    "fixed_all_role_word_separation_px": 0,
+    "method": "Headless Chrome at1280x900, local copy of actual HEHTML; CSSinjected onlyforfixedcopy. First source text range rectangle compared with role label rectangle."
+  },
+  "ci_browser_availability": "Follows existing HTML-browser tests: google-chrome/chromium discovery and skip if unavailable; no new runtime dependency. Restricted sandbox required escalation to start Chrome; ordinary CI runner is not this sandbox.",
+  "limitations": [
+    "This approves the narrow CSS and browser regression, not all final PDF/HTML acceptance findings."
+  ],
+  "closed_findings": [
+    {
+      "problem": "Top-level const top collided with window.top, preventing metrics script execution.",
+      "resolution": "Renamed helper and all4 calls to elementTop; actual Chrome now executes metrics successfully."
+    }
+  ],
+  "independent_synthetic_browser_proof": {
+    "browser": "/usr/bin/google-chrome",
+    "fixed_css": "passed: role/response same top and standalone lines remain distinct",
+    "original_css": "failed as expected: role67 vsresponse91,24px separation",
+    "fixture": "Actual committed-test fixture with helper renamed; baseline CSS differs only by removal of two new rules."
+  },
+  "parent_reported_suite": "131HTMLtests plus136subtests passed with Ruff format/lint clean."
+}

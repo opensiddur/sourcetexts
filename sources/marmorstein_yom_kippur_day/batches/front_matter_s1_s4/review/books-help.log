@@ -1,0 +1,40 @@
+usage: books.py [-h] [--project-directory PROJECT_DIRECTORY]
+                [--settings-directory SETTINGS_DIRECTORY]
+                [--output-directory OUTPUT_DIRECTORY] [--suffix SUFFIX]
+                [--format {pdf,html}] [--check | --list | --formats]
+                [names ...]
+
+Build a PDF for every settings file in the settings directory. The reference
+database must be built first (python -m opensiddur.exporter.refdb).
+
+positional arguments:
+  names                 Build only these: a book (chumash-opensiddur-he) or
+                        one of its settings (chumash-opensiddur-he/annual).
+                        Default: all.
+
+options:
+  -h, --help            show this help message and exit
+  --project-directory PROJECT_DIRECTORY
+                        Base directory containing project subdirectories
+                        (default: <repo>/opensiddur-projects/project).
+  --settings-directory SETTINGS_DIRECTORY
+                        Directory of book settings (default: settings/ beside
+                        the project directory).
+  --output-directory OUTPUT_DIRECTORY, -o OUTPUT_DIRECTORY
+                        Where to write the PDFs and per-book logs (default:
+                        ./books).
+  --suffix SUFFIX       Appended to each output's name, e.g. the release tag:
+                        chumash-opensiddur-he-annual-v20261201.pdf.
+  --format {pdf,html}   Build only this format, pdf or html (the electronic
+                        book), for the books whose settings list it.
+                        Repeatable. Default: each book's own `formats:`.
+  --check               Only validate the settings, the books they name and
+                        their fonts; build nothing.
+  --list                Print the names of the settings files (e.g. chumash-
+                        opensiddur-he/annual) as a JSON list, leaving out
+                        those whose requires_processor this processor does not
+                        meet; build nothing. The release workflow builds one
+                        book per name.
+  --formats             Print the formats one settings file lists (e.g.
+                        ["html"]) as JSON; build nothing. The release workflow
+                        builds only those.

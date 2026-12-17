@@ -1,0 +1,58 @@
+{
+  "status": "review_findings_addressed_not_batch_acceptance",
+  "review": "code_review_v2/parsed.json",
+  "review_sha256": "60f7d9786e34d919cd3458350e7fafac720af430a62ba9e6013693b6ada6491f",
+  "resolutions": [
+    {
+      "finding": "standalone opening rebuild can drop continuation",
+      "resolution": "Preserve only approved existing final continuation link, requiring matching language, publication and provider scope; first build without link stays unchanged."
+    },
+    {
+      "finding": "post-normalization isolation may skip renamed stems",
+      "resolution": "Apply amended isolation after corrections but before normalization, preserving raw recipe-to-document mapping."
+    },
+    {
+      "finding": "missing negative provider identity tests",
+      "resolution": "Synthetic tests reject wrong body scope, language, publication identity and wrong edition; no-link case asserts no approval read and no new call."
+    }
+  ],
+  "checks": [
+    {
+      "command": "pytest Musaf continuation and opening tests",
+      "result": "31 passed, 35 subtests passed"
+    },
+    {
+      "command": "pytest opensiddur/tests/common/test_text_encoding.py",
+      "result": "3 passed"
+    },
+    {
+      "command": "ruff check --no-cache (four changed files)",
+      "result": "passed"
+    },
+    {
+      "command": "ruff format --check --no-cache (four changed files)",
+      "result": "passed"
+    }
+  ],
+  "files": [
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "547a17f5009a6932ff8f53ca6e174a5818563a067c3f127ab00c684660e61f7e"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_opening.py",
+      "sha256": "d8f576fee8b7574282a2467421fe64986acb783915c8cc79985579842e78d1b8"
+    },
+    {
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/musaf_continuation.py",
+      "sha256": "70829c2db5edd31023a77063467efebd919e1dd3eed2c04546c09d5c30f0de22"
+    },
+    {
+      "path": "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_musaf_continuation.py",
+      "sha256": "204a5b88a301d89ef9204b3f9b712803769492fcffe25c4fab4091bf55743de8"
+    }
+  ],
+  "remaining": [
+    "Full new recipe integration and source/output acceptance are not established by these code checks."
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "decision": "changes_required",
+  "scope": "F13 actual frozen HTML presentation phase only; no PDF/code/whole-batch acceptance. Five source operations approved separately; global citation caller class held.",
+  "artifacts": {
+    "documentary_hebrew": {
+      "book.html": "0d30f81a3c1977b1bde8e7870e18e2e0560b104cef223e97cf04d4a5ce70f6c1"
+    },
+    "documentary_parallel": {
+      "book.html": "f8c824345683f51c94e520f10d9d11a2093d98e56beb6e835ed0a4694fcc80f8"
+    },
+    "yom_kippur_conclusion_maariv": {
+      "book.html": "5dd7dcc49f0c8426eabfbadef44fe9d607c8b416c5577bbfa336a5eac3b278df"
+    }
+  },
+  "actual_assets": "Original production assets, no overrides in final capture",
+  "independent_review": {
+    "model": "claude-opus-5-5",
+    "effort": "medium explicitly requested",
+    "slices": [
+      {
+        "slice": "claude_slice_01",
+        "decision": "changes_required",
+        "native_pngs": 24,
+        "receipt_sha256": "5868e03985d6848ec7af1ac8c1aee007152d2942970b3a0901a33ebf72281e48",
+        "findings_sha256": "25c3f9de90454688f2af77c0caa8be7fa462f161cc284dc656a807c79238d07d",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html/documentary_parallel-1280-s304.png",
+            "issue": "At the start of the first Torah reading, the English citation note marker '109' sits on its own line. It is not attached to the first verse it belongs to. This is the same kind of detached caller row that F10 found at the Haftarah, and the F13 repair fixed only the Haftarah.",
+            "evidence": "Under the italic English heading 'Reading from the first Torah Scroll.' (y≈830), a small orange '109' is alone at x≈150, y≈902. The first verse, 'And the Lord spoke to Moses after the death of the two sons of Aaron…', starts about 30px lower at y≈932, as a separate line. The opposite Hebrew column has the rubric 'וקוראים בס״ת א׳ בפ׳ אחרי מות…' at y≈858–878, then 'וַיְדַבֵּר יְהוָה אֶל־מֹשֶׁה…' at y≈932, with nothing beside the '109'. This '109' is a note caller, not a page label. It has the same orange superscript style as note 102 (s272) and notes 111–113 (s312). Page changes in this book appear as ↗ gutter arrows, and two of them are visible elsewhere in this same shot (y≈525). In the same set of shots, the repaired Haftarah markers ¹¹¹ and ¹¹² sit inline at the end of the first verse (s312). So the problem is limited to this Torah-reading opening, which was not part of the repair."
+          }
+        ]
+      },
+      {
+        "slice": "claude_slice_02",
+        "decision": "approved_html_visual_slice",
+        "native_pngs": 24,
+        "receipt_sha256": "16a210c8893cf14e920b0a9d7c73be7bf6dd0a944f0d8962930cb1a35209b71c",
+        "findings_sha256": "beb2e49da6b451e7b59b9a8c288fc86b0e35d64bd9f7af138139bd45bdb0f7a9",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_03",
+        "decision": "approved_html_visual_slice",
+        "native_pngs": 24,
+        "receipt_sha256": "e1cf5839ff5a81238e04aa6c2a229c1691bb59f80dff397d98d11d7349351d13",
+        "findings_sha256": "62951ff8819a950d436d7273ab985fbd5a27a5f3564ad4cc68f8c65cbd0dc283",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_04",
+        "decision": "changes_required",
+        "native_pngs": 24,
+        "receipt_sha256": "6c33bed0a7262f6eff37f84266b58001a15ecee44590af96aa6844d624eade34",
+        "findings_sha256": "cbf8d9a57514e1d2a49d5d034ab8956e03af576da05f502071bac297be32c99d",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": [
+          {
+            "image": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html/documentary_parallel-390-s691.png",
+            "issue": "Possible artificial space inside the word אֵת in the Hebrew-only Veyitten passage (Deut 28:12), shown as 'אֵ ת כָּל־'. This needs a tight crop and a DOM/copy-text check before any code change. If the DOM has a space or break opportunity there, it is a word-split defect.",
+            "evidence": "The last full line of the first Veyitten paragraph (y≈990) reads 'הַשָּׁמַיִם , לָתֵת מְטַר־אַרְצְךָ בְּעִתּוֹ , וּלְבָרֵךְ אֵ ת כָּל־'. There is a visible gap between alef-tsere and tav, about as wide as the word spaces on that stretched justified line. The same line appears independently at the top of s693 (y≈50) with the same gap. The line also shows spaces before both commas ('הַשָּׁמַיִם ,' and 'בְּעִתּוֹ ,'), while the commas on the next line ('יָדֶךָ, … רַבִּים,') are attached. The comma spacing may be documentary per the guide, but the gap inside אֵת is not a plausible source reading. I can only view the image at native size and cannot enlarge it, so I cannot confirm this. I am reporting it so it gets checked, not as a settled reading."
+          }
+        ]
+      },
+      {
+        "slice": "claude_slice_05",
+        "decision": "approved_html_visual_slice",
+        "native_pngs": 24,
+        "receipt_sha256": "40668abfb41024383b741de52077e2d13c2e9dbfae35f2daaabce730605e8322",
+        "findings_sha256": "cd9d714c5cab81af38ac72d7a2aa278a8e0e75d46cb71955de3e97d59300a37a",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": []
+      },
+      {
+        "slice": "claude_slice_06",
+        "decision": "approved_html_visual_slice",
+        "native_pngs": 1,
+        "receipt_sha256": "55734c77e948391b8e62b4592d07cfa09bfd17258ee69464b74fb3672c6ebc44",
+        "findings_sha256": "856c21abfe15b2057b5b6592ede2d790aedd7de80e05e4fc318e05a3066201cb",
+        "models": [
+          "claude-opus-5-5"
+        ],
+        "missing_Read_paths": [],
+        "blockers": []
+      }
+    ],
+    "fresh_native_images": 121,
+    "exact_pixel_reuse_from_F10": 203,
+    "total_screenshots": 324,
+    "missing_Read_paths": []
+  },
+  "machine_qa": [
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html/browser.json",
+      "sha256": "5d0c1a3d95e81940b21b8427c84dbcf9fa2ffd11b9d4120572e0ef2bdf0c2a75",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-navigation-supplement/browser.json",
+      "sha256": "ab1e34359250b073c575a47345bd08d360f3da2ededf10d5664515b4b8ca7662",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-targeted/browser.json",
+      "sha256": "f7a49b8b0f0f1dcbe4a9c63b835e0edc8c27119b8df4d9c5b81abe02abf7d60b",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-contents/browser.json",
+      "sha256": "3fde1b10be3fe27857879e948d0cfcf30b9e600fcdbe582352d692c504fcff83",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-expanded/runtime.json",
+      "sha256": "542c6d3d2d3103b3b25050a7c4dfe116c2e1bf23c31dc76f9a495c0be8634485",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-expanded-contents/supplemental_contents.json",
+      "sha256": "afb9fe8921d2e56c56be9611e6c0e850e9912483d73f6e1080bda6f4fb9059ac",
+      "status": "PASS"
+    },
+    {
+      "path": "/tmp/yk-day/next_s660/final_presentation_v13/qa/html-repairs/browser.json",
+      "sha256": "d3acb563e2617c3771a3da7ed67ddc511f61dba2d2e134088ce2f1d51142084c",
+      "status": "PASS"
+    }
+  ],
+  "verified_runtime_counts": {
+    "main_screenshots": 222,
+    "actual_reference_clicks": 48,
+    "actual_Contents_clicks": 88,
+    "open_popup_captures": 12,
+    "expanded_routes": 8,
+    "expanded_Contents_routes": 8,
+    "focused_repair_images": 8
+  },
+  "closed_F10_findings": [
+    {
+      "id": "note78_colon",
+      "status": "Verified fixed DOM and native images both profiles/widths",
+      "evidence": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f13/own_native_repairs.json"
+    },
+    {
+      "id": "Haftarah111_112_caller_row",
+      "status": "Verified fixed DOM/native images and actual Contents clicks both profiles/widths",
+      "evidence": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f13/own_repair_dom.json"
+    }
+  ],
+  "blocking_findings": [
+    {
+      "id": "global_remaining_orphan_citation_callers",
+      "status": "confirmed all7 same class",
+      "ids": [
+        "note-109",
+        "note-115",
+        "note-116",
+        "note-117",
+        "note-118",
+        "note-119",
+        "note-120"
+      ],
+      "scope": "Parallel HTML first Torah Leviticus16, Psalm145, Psalm29, Psalm24. HE and expanded zero orphans.",
+      "inventory": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f13/all_footnote_callers_audit.json",
+      "description": "Exhaustive ALL footnote/commentary inventory396callers confirms7notes in paragraphs without lexical words. Existing source-qualified standoff repair assigned; do not approve until final zero-orphan audit."
+    }
+  ],
+  "adjudicated_nondefects": [
+    {
+      "id": "Veyitten_et_optical_gap",
+      "status": "no text split",
+      "evidence": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f13/veyitten_et_word_adjudication.json",
+      "description": "Tentative optical gap near viewport edge: exact DOM has contiguous אֵת in one text node, no whitespace/wbr/inline boundary. Native crop shows justified Hebrew letter spacing. No source/code change justified."
+    }
+  ],
+  "source_review": {
+    "path": "/tmp/yk-day/next_s660/final_independent_encoding_review/review_f13_written.json",
+    "sha256": "a26fc13fbce067def69ee59ac5b6b84e0e36726d554acc36ab7ba016361a4edc",
+    "scope": "Independent3031written classifier approves3filedelta and exact12230Name values/attributes; does not waive presentation finding."
+  },
+  "prior_phase_review": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f10/review.json",
+    "sha256": "c6c70092212642af01f764dc37f98b0f0d3bc75307402da6d24b219e0858dfc3"
+  },
+  "qa_harness_disposition": "Repair script first output-path mistake preserved/redone in isolated html-repairs; waiter stopped BEFORE any Claude transfer. All final reports isolated PASS, exact hashes bound. Earlier detached Contents anchor attempt invalid/preserved; final88clicks query live dialog.",
+  "manifest": {
+    "path": "/tmp/yk-day/next_s660/html_parallel_visual_review_final_f13/manifest.json",
+    "sha256": "3526d09fcec4350368f96e711b5bc4065c21e567785863b35e47a409f4d6c676"
+  },
+  "successor_requirements": [
+    "Retake caller class contexts both profiles/widths; exhaustive ALLcaller audit must PASS_ZERO_ORPHANS.",
+    "Carry forward per-image observations only by exact RGB pixel proof; independently native Read changed captures and force repair focus.",
+    "No full703native HTML review, PDF, or whole-batch approval implied."
+  ]
+}

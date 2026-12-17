@@ -1,0 +1,61 @@
+{
+  "status": "APPROVED_APPROPRIATE_TARGETED_ACCEPTANCE_SCOPE",
+  "scope": "Independent test-scope sufficiency assessment; not a PASS assertion for the unfinished broad exporter run or pending required GitHub CI.",
+  "baseline_full_suite": {
+    "receipt": "/tmp/yk-day/next_s660/full_tests_final_f8_receipt.json",
+    "sha256": "683fcc5e65f14b7e215fcd37178376db5d9543ea150dd22343834b40672e894f",
+    "status": "PASS",
+    "exit_code": 0,
+    "tested_code_files": 828
+  },
+  "actual_R_hash_audit": {
+    "expected_amendment_manifest": "/tmp/yk-day/next_s660/current_approved_code_amendments.json",
+    "sha256": "bbf54321dd81eed68c2f2fb9336b0aed7791be54e38f768a524fdc2f3632457d",
+    "changed_existing_files": [
+      "opensiddur/tests/exporter/test_html_typography.py",
+      "opensiddur/tests/exporter/test_html_book.py",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py",
+      "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py",
+      "opensiddur/tests/importer/scan/test_authoring.py",
+      "opensiddur/exporter/html/css.py",
+      "opensiddur/exporter/html/html.xslt",
+      "opensiddur/exporter/html/assets/reader.css",
+      "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py",
+      "opensiddur/importer/scan/authoring.py"
+    ],
+    "new_test_files": [
+      "opensiddur/tests/exporter/test_html_note_layout.py"
+    ],
+    "all_other_828_baseline_file_hashes_exact_except_expected_amendments": true,
+    "all_12_candidate_hashes_verified": true
+  },
+  "current_required_checks": [
+    {
+      "receipt": "/tmp/yk-day/next_s660/current_all_importer_tests_receipt.json",
+      "sha256": "fedc08471d8cacf12b4b967294a17380c285aa31fd484096d0fada410daa0c3a",
+      "scope": "All importer families cover every changed importer/helper and its associated tests.",
+      "passed": 3765,
+      "skipped": 11
+    },
+    {
+      "receipt": "/tmp/yk-day/next_s660/html_note_callers_fix/feature_branch_all_html_tests_receipt.json",
+      "sha256": "0af2f7b060a6bd99bb089507d465399bdbcbc1e764072b35b0dd8cbd93eb42a1",
+      "scope": "All12 HTML test files on actual R cover all3 modified HTML production files, generated typography, native browser geometry, conditional whitespace, existing HTML rendering/navigation behavior and new regression tests.",
+      "passed": 258,
+      "subtests_passed": 360
+    }
+  ],
+  "assessment": "The current all-HTML family is the appropriate required test gate for this narrow HTML-only exporter amendment. The entire earlier6708-test suite passed at the hash-bound baseline; the only12 subsequent file amendments are independently reviewed and are covered by current all-importer and all-HTML families. No compiler, reference-database, TeX or PDF production code changed. Frozen final PDF inputs and independently approved fresh PDFs add actual end-to-end evidence. Repeating unchanged TeX geometry tests is optional diagnostic coverage, not necessary to certify this HTML amendment.",
+  "remaining_gates": [
+    "Fresh actualR/F16 independent final HTML presentation review must still pass.",
+    "GitHub required test CI remains a merge-status gate until it actually reports success."
+  ],
+  "running_broad_suite": {
+    "required_for_this_amendment_acceptance": false,
+    "classification": "OPTIONAL_BACKGROUND_DIAGNOSTIC_RUNNING_NOT_PASS",
+    "path": "/tmp/yk-day/next_s660/html_note_callers_fix/exporter_tests_final.log",
+    "note": "Keep the current stable run running per parent instruction; never represent its partial progress as a pass. A concrete failure would require assessment and resolution before acceptance."
+  },
+  "no_code_mutation": true
+}

@@ -1,0 +1,43 @@
+{
+  "status": "changes_required_presentation_role_placement",
+  "reviewer": "/root/source114_final_role",
+  "hashes": {
+    "/tmp/yk-day/repetition_close_s152_s205/recipe_draft.json": "14c111e2921539acd5c2d631488e43d03c272e645a46ebded753dca0768838b6",
+    "/tmp/yk-day/repetition_close_s152_s205/source_derivation_ledger.json": "ca77900c78f44371814bf1fba3482d9fc8bc2d3ead774c2e90ba0f959a823d3b",
+    "/tmp/yk-day/repetition_close_s152_s205/source_pages_resolved.json": "dbb8962d26462423927005a3fcbe20c13798251db348596d2d452db6570b4e59",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s152.jpg": "4d6bc4ab0dab7129d1f7063930a15ec6b49a69268dfb01cb965f70681bfb291d",
+    "/tmp/yk-day/repetition_close_s152_s205/release_review/pdf/documentary_hebrew/page-47.png": "fe4d9d44c1854fca4f626471592a4c23425416c76d4146a538164918b43af2c6"
+  },
+  "visual_source_evidence": "Full source scan152 directly inspected. חזן. is positioned above the right column whose first line is לאל עורך דין; קהל. is positioned above the left column whose first line is לבוחן לבבות ביום דין. These are column-governing performance labels, not a consecutive opening sentence. Both columns alternate in responsive recitation.",
+  "current_pdf_evidence": "Current page-47.png directly inspected: opening line reads פותחים הארון. ע״ס א״ב חזן. קהל. before לאל עורך דין; לבוחן response follows on its own line without its printed קהל label. The linearization lost the source label association.",
+  "current_recipe_evidence": {
+    "first_part_role": "urn:x-opensiddur:instruction:role/reader",
+    "second_part_role": "urn:x-opensiddur:instruction:role/congregation",
+    "misplaced_label": {
+      "text": "קהל.",
+      "language": "he",
+      "witnesses": [
+        "he"
+      ],
+      "type": "instruction",
+      "facs": "https://archive.org/download/mahzor-lyom-kipur-jenny-marmorstein-1965/page/n151.jpg",
+      "source_block": "s152-b6"
+    }
+  },
+  "minimal_amendment": {
+    "operation": "move existing instruction object",
+    "from": "order[key=lael_orekh_din].ranges[0].parts[0].instructions[source_block=s152-b6]",
+    "to": "order[key=lael_orekh_din].ranges[1].parts[0].instructions before transclusion",
+    "preserve": [
+      "exact printed קהל. text",
+      "source_block/facs/language/witness provenance",
+      "all prayer text and alignment identities",
+      "existing alternating part role semantics and later printed קו״ח",
+      "חזן. and attribution/Ark instruction before first reader line"
+    ],
+    "no_new_labels": "Do not invent repeated source label text for subsequent rows. Semantic per-part roles already identify the ongoing alternation."
+  },
+  "severity": "Moderate acceptance blocker for correct performance-label placement, bounded note-only amendment. Not a transcription or source-word dispute.",
+  "acceptance_gate": "Regenerate both witnesses and PDF/HTML; spot-check קהל adjacent to first response while all actual words/order/labels preserved. Refresh final artifact hashes/reviews for changed bytes.",
+  "candidate_unchanged": true
+}

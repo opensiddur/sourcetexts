@@ -1,0 +1,44 @@
+{
+  "status": "approved_code_review",
+  "findings": [],
+  "closed": [
+    "V8-1 unrelated settings profile ownership",
+    "V8-2 reserved index stem",
+    "V8-3 duplicate structural provider after rename",
+    "V8-4 empty targets and fragment qualification",
+    "V8-5 unchecked biblical identities"
+  ],
+  "scope": [
+    "Verified live source/test/spec hashes against the manifest and snapshots, plus the separate Psalm 128 canonical registry addition. Inspected test and schema logs.",
+    "Replayed the previous failure examples using only read-only, in-memory plan and destination calls: actual undated profile collision, fresh index, renamed file colliding with rendered module, empty URN and URL, fragment placement, misspelled Bible book and nonexistent chapter. The collision/invalid cases failed closed and the qualified fragment was in order.",
+    "Re-rendered the valid proposal in memory and compared the XML serialization and settings text to the saved V8 artifact bytes. Both identical."
+  ],
+  "reviewer": "Independent Codex reviewer continuing V8; Astra medium requested, runtime model/effort not independently exposed.",
+  "files_read_and_verified": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py": "17b1a3361a54ad67ad6d11064e50d666477e60b76620eff3c3ef5ecccb30d24e",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "3bdaecff7e3bba3c68796e29281d65d21e9113dbaaa8c1fd2746892441a47ac0",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py": "006d4a84c4fab84e6c787a4004282b3f5b0662d132cbcabe6581b2a91f1c535f",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "4818e62cf4b9085b8ace8566ba0ed4508ae633855afd71b682f66524ca99a7a6",
+    "specs/MARMORSTEIN_YOM_KIPPUR_DAY.md": "0fafa13e8434efce3d57939d3f79c85bcc0774c50aab16199cd163a03503397b",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v9.log": "9d6b68e2aa44fb4408bd3ad23028c22b185cb534105493ef2f220f686a504106",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v9.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/schema_v9.json": "74201adbf339041c2c11d5fd91d8142547fea4914c80cfed23878f45081d7d35",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v9_specific.patch": "0937943081d1eabe3e756a02bae7c08ff27da3cc3ca7e2822f2c05e4a997f040",
+    "specs/urn_registry/bible.jsonl": "324981b72d7e69e066e7d1fc101205d198b321f98174fb81ce1216d77eb2038d",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py": "17b1a3361a54ad67ad6d11064e50d666477e60b76620eff3c3ef5ecccb30d24e",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "3bdaecff7e3bba3c68796e29281d65d21e9113dbaaa8c1fd2746892441a47ac0",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py": "006d4a84c4fab84e6c787a4004282b3f5b0662d132cbcabe6581b2a91f1c535f",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "4818e62cf4b9085b8ace8566ba0ed4508ae633855afd71b682f66524ca99a7a6",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v9/specs/MARMORSTEIN_YOM_KIPPUR_DAY.md": "0fafa13e8434efce3d57939d3f79c85bcc0774c50aab16199cd163a03503397b",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v9.json": "52ebb59559475411c136e237adeb78d51c817731cad50827ab57d35a1cfcf803",
+    "/tmp/yk-day/next_s660/canonical_code_review/expanded_closing_proposal.json": "023c6c97dbfd6da56da784284fa7b215d817c75d4690f9d1c91f0a3b58ef0942",
+    "/tmp/yk-day/next_s660/canonical_code_review/proposal_v8/settings/machzor_expanded-opensiddur-he/yom_kippur_conclusion_maariv.yaml": "e73fc79b048d6a930f33e6271761554ef20c7e01f2a97dbbb133f41e6138b50d",
+    "/tmp/yk-day/next_s660/canonical_code_review/proposal_v8/project/machzor_expanded-opensiddur-he/yom_kippur_conclusion_maariv.xml": "79c9ec049f5898f113be7d3557e6587d1a6b09e3a353929abbca2f2eab140367",
+    "/tmp/yk-day/next_s660/canonical_code_review/independent_astra_v8.json": "d15130768187ce5cc5f7c4368743d5585b6d3cb449ca046d81f09e5632f6dcd9",
+    "opensiddur/common/urn_registry.py": "86cf1ce35952d63763458bc50d5649b179df91c7e25015b5d8ab3a62cb251ce3"
+  },
+  "limits": [
+    "No suite, database, compiler, schema validator, or export was run in this review. Supplied logs record 97 passing tests and 143 passing subtests, Ruff success, and valid schema output.",
+    "V10 is outside scope; no source encoding, XML content, PDF or HTML approval."
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "status": "scoped_rebinding_audit_complete_three_missing_overlays_changes_required",
+  "scope": "Read-only audit of current authoring source/plan/recipe/promotion script. No whole-batch source, encoding or export approval.",
+  "bindings": [
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/recipe_draft.json",
+      "sha256": "591428be227ea8db827afadb12a7f7fd6e69732624367bed4264ca3e976c6f16"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_encoding_plan.json",
+      "sha256": "136c28073635351709a288bdb10d33bf45e9cdc41189c001506169287c057388"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/working_source_pages.json",
+      "sha256": "e8c580f7c3b3cdc1138fd1be4425a951a1007f529fbeff59b0463e4a167844e8"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/source_pages_audit_basis.json",
+      "sha256": "c550fc46447e7e2191fe57db05b5effac9f98e02d7c54049502cc2382a5793ce"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/apply_verse_provider_audit.py",
+      "sha256": "4417e89b8c61c6fdd284fd5f94ca8459a99bd3ab2213729a77a670ecc79acf1d"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/audit_source_binding.py",
+      "sha256": "cddb64be5f6f913491f011c358b054371990259fd74657f78f4eb2120bb7ffe6"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/full_verse_provider_audit.json",
+      "sha256": "0b3321e8607fd14bf303ecf6d9ce8b3b7d775edefb0d8098c5d3ecacb8d42b07"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/verse_provider_application.json",
+      "sha256": "045b4e29d347f38880547680ffa4c5eb439f5240aa6b0185e6cb691691a3d343"
+    },
+    {
+      "path": "/tmp/yk-day/selichot_s206_next/B/rebinding_unmatched_verse_comparison.json",
+      "sha256": "3d40db497fb1b181a947734ca7875cb0352120b9a788466de1c2f0433a8e35d0"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/specs/urn_registry/bible.jsonl",
+      "sha256": "198543a7306eff169b43fd668bf9fe51dbcec1ab6de04a550b373ba88348806a"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/tanakh-wlc-he/numbers.xml",
+      "sha256": "c5a30809800def5fe2e0fac53a6776514f089e956d0cb5e7a2060f29ca1ca10a"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/tanakh-wlc-he/psalms.xml",
+      "sha256": "4d36f9b3614b3878cb581ba40d28a3bd335251bbe85e6932cbe0192c9c9c2a20"
+    }
+  ],
+  "current_rebinding_result": {
+    "old_eligible_full_HE_occurrences": 91,
+    "eligible_old_proof_keys_missing_now": [],
+    "same_key_quoted_text_changed_since_basis": [],
+    "unmatched_current_overlay_keys": 32,
+    "independent_unmatched_check": "All32 unmatched current overlay spans compared against actual WLC/MAM complete verses after combining-mark removal and conventional יי→יהוה normalization. Only Exod34:5 matches a complete verse; it is already explicitly handled by separately bound remaining_paratext_review special case. The other31 unmatched spans are partial/adapted. Detailed source/provider text in rebinding_unmatched_verse_comparison.json.",
+    "conclusion": "No eligible old full-verse provider is currently silently lost because of a changed coordinate key. All91 eligible old proof keys survive. Recorded human/image source patches changed no quoted same-key text. Current result is narrower than saying pipeline safely rebases arbitrary future patches."
+  },
+  "promotion_script_findings": [
+    {
+      "severity": "medium",
+      "issue": "Exact coordinate-key lookup silently skips missing proofs.",
+      "code": "proof=proofs.get(key(q)); if not proof ... continue",
+      "evidence": "require_audited_source proves source edits were authorized, but does not transform old quote coordinates or prove new current span text still matches audited text. Both HE and EN coordinates form the key, so a change to English alone can suppress eligible Hebrew promotion. Current unmatched set happens not to lose eligible old verses.",
+      "concrete_patch": "For every overlay require either an exact bound proof with current quoted text comparison, a versioned rebind record carrying old/new span/text hashes, or an explicit reviewed source-only decision. Record skipped/unproved overlays in application report; do not silently continue. Re-audit any new or altered span against actual Bible providers before promotion."
+    },
+    {
+      "severity": "medium",
+      "issue": "Promotions are not cleared before recomputation.",
+      "code": "q[full_canonical_verse_languages] is written only when languages nonempty; existing field survives if proof now disappears or provider is already supplied.",
+      "concrete_patch": "Pop computed full_canonical_verse_languages for all overlays before recomputing from baseline providers + bound proofs. Validate uniqueness against emitted XML afterward. Current inspected unmatched overlays do not carry stale promotion flags except intentionally handled Exod34:5, so this is robustness correction rather than demonstrated current false mapping."
+    },
+    {
+      "severity": "low",
+      "issue": "Multi-fragment policy is independent of later continuous-quotation repair.",
+      "evidence": "Old eligible149 Isa1:18 and157 Isa43:25 still fail len(refs)==1. Current canonical Isa1:18 is supplied by later single-fragment Frankfurt printing; Isa43:25 is already supplied by baseline silent_mechal in both languages. Thus no canonical verse identity is missing overall.",
+      "concrete_patch": "Keep deliberate later/baseline provider choice documented. If choosing joined earlier quotation as canonical provider, promote once on its verified joined final scope and remove the other current provider; never mark both physical pieces or create duplicate canonical witnesses."
+    }
+  ],
+  "missing_bounded_overlays": [
+    {
+      "work": "shofet_kol_haaretz",
+      "stanza": 3,
+      "overlay": {
+        "source": "urn:x-opensiddur:text:bible:numbers/28/23",
+        "he": [
+          {
+            "block": "s246-b3",
+            "chars": [
+              154,
+              193
+            ]
+          }
+        ],
+        "en": [
+          {
+            "block": "s247-b2",
+            "chars": [
+              221,
+              284
+            ]
+          }
+        ],
+        "full_canonical_verse": false
+      },
+      "exact_he_text": "עֹלַת הַבֹּקֶר אֲשֶׁר לְעֹלַת הַתָּמִיד",
+      "exact_en_text": "the morning\nwhole-offering that was the constant daily offering",
+      "policy": "Bounded seg type=quotation with existing Bible source URI and local quote-context chapter/verse scopes plus explicit terminators. No canonical whole-verse corresp. Leave final source punctuation outside quote, consistent with existing stanzas1/2; leave English like outside Num28 quotation."
+    },
+    {
+      "work": "shofet_kol_haaretz",
+      "stanza": 4,
+      "overlay": {
+        "source": "urn:x-opensiddur:text:bible:numbers/28/23",
+        "he": [
+          {
+            "block": "s246-b8",
+            "chars": [
+              150,
+              189
+            ]
+          }
+        ],
+        "en": [
+          {
+            "block": "s247-b5",
+            "chars": [
+              188,
+              251
+            ]
+          }
+        ],
+        "full_canonical_verse": false
+      },
+      "exact_he_text": "עֹלַת\nהַבֹּקֶר אֲשֶׁר לְעֹלַת הַתָּמִיד",
+      "exact_en_text": "the morning whole-offering that was the constant\ndaily offering",
+      "policy": "Bounded seg type=quotation with existing Bible source URI and local quote-context chapter/verse scopes plus explicit terminators. No canonical whole-verse corresp. Leave final source punctuation outside quote, consistent with existing stanzas1/2; leave English like outside Num28 quotation."
+    },
+    {
+      "work": "sarei_qodesh_hayyom",
+      "stanza": 5,
+      "overlay": {
+        "source": "urn:x-opensiddur:text:bible:psalms/133/1",
+        "he": [
+          {
+            "block": "s246-b11",
+            "chars": [
+              328,
+              381
+            ]
+          }
+        ],
+        "en": [
+          {
+            "block": "s247-b7",
+            "chars": [
+              391,
+              457
+            ]
+          }
+        ],
+        "full_canonical_verse": false
+      },
+      "exact_he_text": "הִנֵּה\nמַה טוֹב וּמַה נָעִים שֶׁבֶת אַחִים גַּם יָחַד",
+      "exact_en_text": "Behold,\nhow good and delightful it is when brothers dwell together",
+      "policy": "Bounded seg type=quotation with existing Bible source URI and local quote-context chapter/verse scopes plus explicit terminators. No canonical whole-verse corresp. Leave final source punctuation outside quote, consistent with existing stanzas1/2; leave English like outside Num28 quotation."
+    }
+  ],
+  "existing_identity_evidence": {
+    "numbers_28_23": {
+      "identity": "urn:x-opensiddur:text:bible:numbers/28/23",
+      "actual_WLC_provider": {
+        "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/tanakh-wlc-he/numbers.xml",
+        "verse_milestone_line": 2403,
+        "half_a": "מִלְּבַד עֹלַת הַבֹּקֶר אֲשֶׁר לְעֹלַת הַתָּמִיד",
+        "half_b": "תַּעֲשׂוּ אֶת אֵלֶּה"
+      },
+      "partial_reason": "Poem quotes only עולת הבקר אשר לעלת התמיד, omitting מלבד and תעשו את אלה. It is neither complete verse nor complete registered half-verse. Existing stanza1/2 overlays66/67 already use same Bible URI source-only. Reuse it; no new canonical ID or prayer root."
+    },
+    "psalms_133_1": {
+      "identity": "urn:x-opensiddur:text:bible:psalms/133/1",
+      "actual_WLC_provider": {
+        "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/tanakh-wlc-he/psalms.xml",
+        "verse_milestone_line": 5068,
+        "text": "שיר המעלות לדוד הנה מה טוב ומה נעים שבת אחים גם יחד"
+      },
+      "partial_reason": "Sarei5 repeats הנה…יחד without biblical superscription שיר המעלות לדוד. Keep bounded @source only, matching existing Sarei stanzas1/2 overlays64/65; do not call it a complete full verse solely because the familiar sentence is complete."
+    },
+    "registry_result": "Inspected current Bible registry; it is not an exhaustive explicit row for every standard Bible verse. Both addresses already have actual canonical Bible provider milestones and existing batch source citations. No new canonical namespace entry is needed for these ordinary verse citations. No registered smaller matching excerpt was found/required for source-only markup."
+  },
+  "expected_patch_validation": [
+    "Append three quote overlays with exact bounds above; preserve coherent stanza display rows and all source coordinates.",
+    "Rerun recipe build; each affected HE/EN stanza gains one bounded quote source span, six added spans total.",
+    "Verify final colon/period remains literal once outside quote; English like remains poetic connective outside Num28:23 quote.",
+    "Canonical provider counts for Numbers28:23 and Psalms133:1 must not increase from these repeated excerpts.",
+    "Re-run provider application with explicit skipped-proof inventory and compare emitted uniqueness; no source-word change required."
+  ],
+  "limits": [
+    "No manuscript/pointing question or source text edit undertaken.",
+    "Independent unmatched full-verse comparison tests completeness, not every quotation literary attribution or English translation nuance.",
+    "The source-proof script has latent silent-skip behavior; empirical current bound snapshot has no old eligible-provider loss."
+  ]
+}

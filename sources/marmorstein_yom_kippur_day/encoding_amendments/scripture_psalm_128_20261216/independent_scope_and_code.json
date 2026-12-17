@@ -1,0 +1,161 @@
+{
+  "status": "APPROVED_BOUNDED_SHARED_INLINE_SCRIPTURE_EXTENSION",
+  "code_sha256": {
+    "opensiddur/importer/heidenheim_1965/scripture_factoring.py": "505d1eee3b1b57ba7f71de7fc174eb035bd84d957c8a1be7d52e7b078aa0283a",
+    "opensiddur/importer/heidenheim_1965/factoring.py": "8eabf25962059d539b95ab6777ab7b1229705444e36abafbcd11e4eba12df82a",
+    "opensiddur/tests/importer/heidenheim_1965/test_scripture_factoring.py": "e4602d7174823d24d0f7bb222d17c1f2a7d718c1a4d15e934ba1c92214321020",
+    "opensiddur/tests/importer/heidenheim_1965/test_complete_containers.py": "8c4341f9dcdec445dff5eb44c7f53459d76974ff73611be82aacb0bc20992776"
+  },
+  "initial_review_sha256": "ca4b4fdcd3cdead4fd6af37b29b6e61ca594f651f071ed896d490026a3f57b3f",
+  "contract_sha256": "7c4eecb67aed912057001d6d6bc08ac9b3e9083562b20f04f7a2f8e9c4c6da43",
+  "actual_resolver_artifact_sha256": "e16010edaa247904db4488c64378b38d055cc0b699dd72e40f27eae5e3109078",
+  "standalone_negative_probe_sha256": "fcd6cec87d4f4b21c7f7d83ac0484b58473f443e38862bafa153ebb2f603096a",
+  "independent_negative_probes": [
+    {
+      "result": "rejected",
+      "reason": "Complete documentary chapter is not a literal quotation",
+      "case": "foreign_quotation_lang",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Complete chapter verses have unaccounted wrapper content",
+      "case": "unowned_page",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Unexpected documentary Scripture marker ownership",
+      "case": "duplicate_row_alias",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Inline chapter verse does not belong to this occurrence",
+      "case": "malformed_source_alias",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Inline Scripture verse resolver does not select the full payload",
+      "case": "premature_scope_close",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Complete chapter verses have unaccounted wrapper content",
+      "case": "unbound_retired_marker",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Wordless Scripture occurrence defines a canonical unit",
+      "case": "retained_competing_canonical",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Documentary verse has content outside its bounds",
+      "case": "pre_scope_verse_page",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Documentary verse has content outside its bounds",
+      "case": "post_scope_verse_page",
+      "inputs_unchanged": true
+    },
+    {
+      "result": "rejected",
+      "reason": "Complete chapter page transitions differ from the documentary row",
+      "case": "source_only_between_verse_page",
+      "inputs_unchanged": true
+    }
+  ],
+  "focused_regression_tests": "23 tests and 34 subtests passed",
+  "full_live_corpus": {
+    "xml_count": 24036,
+    "original_input_bytes_unchanged": true,
+    "inventory_hash": "8591320f1775dd75ce5477e59145e5d5fc791bb70a06bbabd037c772d41aefce"
+  },
+  "psalm128_regenerated_candidate": [
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/evening_psalm_128.xml",
+      "candidate_sha256": "2ab13d48a9beae79fc3b51676607f645a5fb068484d7fb0126aa9eb2f5956088",
+      "normalized_canonical_match": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/evening_psalm_128_service_rows.xml",
+      "candidate_sha256": "5d35107f49cd23faf8a37acb8f2f0aeaa6c1a65ffc001b5f16509166bc9facda",
+      "normalized_canonical_match": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/psalm_128.xml",
+      "candidate_sha256": "742610791fc7df3caf6ac7447e52fd8fe2cac22b0dae3cfdd6d853307f91bf29",
+      "normalized_canonical_match": true
+    }
+  ],
+  "historical_jonah_and_leviticus_18_outputs": [
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/jonah.xml",
+      "sha256": "5b0ab6447cf4e0be81f2c15b225ca4b5c5e921b0b6c7c13093f7ea614622f7e7",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_jonah.xml",
+      "sha256": "3b0f44d173aedf83da5e6d4c4cb4bc3ca2725469f5e0238418acef6806537c3f",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_jonah_service_rows.xml",
+      "sha256": "7cd42ee24cf1b3ee0ccc062c258c46cde44a201ce84667a2b671adc44d8ac504",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/jonah.xml",
+      "sha256": "aaa27c0d64deda4cbd5e98c5712148ef5bc0cffdf228efcd1f3e4461f958d512",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_jonah.xml",
+      "sha256": "6d0d0b7ff8ab1f53013b6a85156d2e36bce2d594818a10dbb3509608f32fc355",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_jonah_service_rows.xml",
+      "sha256": "47f27647b473ee1a07095cf9fdd5521ad797f3a8386dcb1f154faf255d7bf3d2",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/leviticus_18.xml",
+      "sha256": "c712205abc6d5dbce8ac6a175bbd3fe04a8cbc78c0481d5f13020c9032519d87",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_leviticus_18.xml",
+      "sha256": "bd9f5f224a700b0526456c62567e5c2215ecb9264b57fd84999f5289a76127b4",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/minchah_leviticus_18_service_rows.xml",
+      "sha256": "ac9a0eb47b7e9e658e7c7b819e36dbfa541f7f38f5b90e771fd5d200e0bb2f05",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/leviticus_18.xml",
+      "sha256": "d634c369552d218a5bb9053c85bcdffa3468cc89e4795f0bb0f870a26900432a",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_leviticus_18.xml",
+      "sha256": "6c7b65327d9e43d85d7f0228b82c192f011a5a8505c89411a288fcb3b782ab9a",
+      "exact": true
+    },
+    {
+      "path": "prayerbook_for_the_day_of_atonement-marmorstein-1965-en/minchah_leviticus_18_service_rows.xml",
+      "sha256": "8b3e1cd00101d229e9a8ddf836adfa6607837a657d5eea36bfc9dc6b9eca5fca",
+      "exact": true
+    }
+  ],
+  "scope_notes": "All six verses and whole Psalm keep words, Name markup and semantic PB locations. Reading SID and documentary SID each compile one citation before the first words. The pure chapter omits that occurrence citation. Actual Psalm121/2 prints differ and Psalm121 remains held. Separate presentation review applies."
+}

@@ -1,0 +1,38 @@
+{
+  "status": "approved",
+  "original_review_sha256": "5e7dfb210f1865528fc279be88edbaea0fa2bdeafbce73342afa087f7ff0708f",
+  "code_sha256": "b6a327445a48c432a33ec0ac8284ab8b994ade75389af9ccd16112da0c3d6123",
+  "test_sha256": "e73b30b2f55ff5eb0d7443ad459c42c3a9d3b7f76546c67986b1b8ba1765cfd3",
+  "review_script_sha256": "feb6483aa54fc77f49db13dd047c9a077da38c2a4d66792ca74d7aa64ccb8931",
+  "v9_xml_manifest_sha256": "b79867a2f1ceb61d3865458e241cf1faaa527acb1e7d16e9e9d99febb273c1a6",
+  "tested_files": 250,
+  "changed_files": [
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main.xml",
+    "prayerbook_for_the_day_of_atonement-heidenheim-1965-he/musaf_selichot_al_chet_penalty_main_service_rows.xml"
+  ],
+  "exact_delta_per_changed_file": "Only the two single ASCII separator spaces after the variant anchor and enclosing seg are removed. All remaining serialized bytes are identical.",
+  "control_boundary_cases": [
+    {
+      "input": "מלה<anchor xml:id=\"v\"/> <j:conditional><seg>:</seg></j:conditional>",
+      "changed": false,
+      "output": "מלה<anchor xml:id=\"v\"/> <j:conditional><seg>:</seg></j:conditional>"
+    },
+    {
+      "input": "<j:conditional><seg>מלה<anchor xml:id=\"v\"/> </seg></j:conditional> :",
+      "changed": false,
+      "output": "<j:conditional><seg>מלה<anchor xml:id=\"v\"/> </seg></j:conditional> :"
+    },
+    {
+      "input": "<choice><expan>שנית</expan><abbr>מלה<anchor xml:id=\"v\"/> </abbr></choice> :",
+      "changed": false,
+      "output": "<choice><expan>שנית</expan><abbr>מלה<anchor xml:id=\"v\"/> </abbr></choice> :"
+    }
+  ],
+  "focused_test_result": {
+    "exit_code": 0,
+    "output": ".................                                               [100%]\n17 passed, 9 subtests passed in 0.19s\n"
+  },
+  "findings": [],
+  "remaining_blockers": [],
+  "scope": "Importer helper code and synthetic tests, plus direct projection against the 250 v9 XML trees."
+}

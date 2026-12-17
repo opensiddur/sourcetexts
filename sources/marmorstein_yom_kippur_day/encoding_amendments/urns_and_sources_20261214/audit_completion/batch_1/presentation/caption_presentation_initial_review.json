@@ -1,0 +1,112 @@
+{
+  "decision": {
+    "status": "CHANGES_REQUIRED",
+    "reviewed_images": [
+      "scope.json",
+      "hebrew_pdf-1.png",
+      "hebrew_pdf-2.png",
+      "hebrew_pdf-3.png",
+      "hebrew_pdf-4.png",
+      "hebrew_pdf-5.png",
+      "hebrew_pdf-6.png",
+      "parallel_pdf-1.png",
+      "parallel_pdf-2.png",
+      "parallel_pdf-3.png",
+      "parallel_pdf-4.png",
+      "parallel_pdf-5.png",
+      "parallel_pdf-6.png",
+      "parallel_pdf-7.png",
+      "parallel_pdf-8.png",
+      "documentary_hebrew_html_01.png",
+      "documentary_hebrew_html_02.png",
+      "documentary_hebrew_html_03.png",
+      "documentary_parallel_html_01.png",
+      "documentary_parallel_html_02.png",
+      "documentary_parallel_html_03.png",
+      "documentary_parallel_html_04.png",
+      "documentary_parallel_html_05.png"
+    ],
+    "findings": [
+      {
+        "id": 1,
+        "severity": "medium",
+        "title": "In both HTML outputs, two opening speaker captions sit on their own line, apart from their text",
+        "evidence": "documentary_hebrew_html_01.png: at the start of melekh_shokhen_ad/1, 'חזן' is alone on a line and 'מֶלֶךְ שׁוֹכֵן עַד…' is on the next line, with the source arrow (↗) on that second line. documentary_hebrew_html_02.png: at the start of qedushah_kakatuv/1, 'ח׳' is alone and 'כַּכָּתוּב עַל יַד נְבִיאֶךָ.' follows with the arrow. documentary_parallel_html_01.png and _03.png show the same split, so the Hebrew cell is one row taller than its English row ('O King, who dwells…' and 'As it is written through Thy prophet:' are each level with the bare caption). The PDFs keep both captions on the same line as their text (hebrew_pdf-3/-4, parallel_pdf-3/-5). The other five scope openings keep their captions on the same line in HTML too: 'ח׳ [ובכן]', 'ע״ס א״ב. חזן' twice, 'קו״ח', 'ח׳ כבודו' and 'ק׳ אל ברב'.",
+        "likely_cause": "The arrow is on the line after the caption, so in these two places the caption appears to come before the source page-break milestone. HTML starts a new line at the page break; the PDF puts the arrow in the margin, which hides the problem.",
+        "action": "In the compiled XML for these two divs (he repetition_opening_service.xml div[18]; he repetition_before_selichot_service.xml div[14], en div[13]), check the order of the speaker label and the page-break milestone. If the label comes before the page break, move the break before the label (or wherever the scan puts it) and keep the label in the same block as its text. Do not change any words, points or role URNs. Then regenerate both HTML outputs and confirm the caption and the text are on one line."
+      },
+      {
+        "id": 2,
+        "severity": "low",
+        "title": "The 'אך וכו׳' cross-reference is drawn with a red link box in the PDFs and takes a row of its own in the parallel PDF",
+        "evidence": "hebrew_pdf-3.png: 'אך וכו׳' has a red hyperref box at the end of the last אך line. parallel_pdf-5.png: the same boxed text is on a row of its own, with an empty English cell. The HTML shows it as an ordinary underlined link on the same line (documentary_parallel_html_03.png).",
+        "action": "Not blocking for this caption-only change. Optionally match the internal-link style to the cyan URL boxes, or hide link borders. Confirm that the empty English row is intended, since there is no translation to show and none should be invented."
+      }
+    ],
+    "verified_ok": [
+      "All 7 scope occurrences appear in every output, in this order: melekh_shokhen_ad, akh_atim_bechin introduction, al_yisrael_emunato, qedushah_kakatuv, qedushah_qadosh, qedushah_kevodo, el_berov_etzot.",
+      "The Hebrew speaker labels (חזן, ח׳, קהל, ק׳, קו״ח, ע״ס א״ב.) are shown in bold in the PDFs and in colour in the HTML. Text is right-to-left with the right direction, and the English column is left-to-right.",
+      "Parallel rows line up refrain by refrain all through the אך and על ישראל litanies. I saw no drift between the columns.",
+      "No clipping or overlapping text in any image. Long prose paragraphs (ק׳ לכן כל ליל, קו״ח לכן כל אשר) wrap cleanly. The English 'cre-/ator' hyphenation carries across the page 4→5 break of the parallel PDF without loss.",
+      "Source arrows appear at the openings and at page transitions inside paragraphs (ק׳ אל ברב) in all outputs, with matching arrows in both columns.",
+      "The bracketed '[ובכן]' appears the same way everywhere, which is allowed for documentary or unknown conditions.",
+      "The original edition is credited the same way in every colophon (Heidenheim & Marmorstein, Prayerbook for the Day of Atonement, Basle 1965, IA identifier, Varady credit). The CC0 licence and the contributor credits are present."
+    ],
+    "limitations": [
+      "I could not find the compiled XML (I had no directory listing and the filenames I guessed do not exist). So I could not confirm from the XML which four captions changed role to reader, which four labels changed instruction to description, or that every reusable instruction role URN is still there. The rendered output agrees with a speaker-attribute-only change but cannot prove it.",
+      "I did not judge readings or pointing against the scan, or why some rows have no caption (e.g. 'אַךְ בּוֹטְחִים…', 'עַל יִשְׂרָאֵל קְדֻשָּׁתוֹ…').",
+      "I did not judge translation fidelity, for example 'חנון ורחום לכל פעל' paired with 'for Thou art merciful to every creature.' I also did not add English speaker captions, since the English source shows none.",
+      "The blank pages hebrew_pdf-2 and parallel_pdf-2 are taken to be intended front-matter versos."
+    ]
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 8017,
+      "cacheReadInputTokens": 338613,
+      "cacheCreationInputTokens": 70674,
+      "webSearchRequests": 0,
+      "costUSD": 0.7935186,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 2993,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 70674,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "stream_sha256": "40ba250800308280eb07b350fc5adf91e1cebba7732db0ea565f66c36016a2d5",
+  "read_files": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/scope.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/hebrew_pdf-6.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-1.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-2.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-3.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-4.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-5.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-6.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-7.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/parallel_pdf-8.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_html_03.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_parallel_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_parallel_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_parallel_html_03.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_parallel_html_04.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_parallel_html_05.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/compiled/hebrew.xml"
+  ],
+  "all_expected_images_read": 22
+}

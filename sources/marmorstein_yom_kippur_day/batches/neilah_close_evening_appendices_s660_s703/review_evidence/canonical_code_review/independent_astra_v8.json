@@ -1,0 +1,82 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "id": "V8-1",
+      "severity": "high",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py",
+      "line": 273,
+      "issue": "An existing unrelated settings profile is unconditionally scheduled for replacement. Reproduced read-only with the proposed recipe changing only stem to undated against opensiddur-projects/project: plan returned the existing RH1 undated.yaml destination and replacement data despite the existing profile pointing to index.xml. No undated.xml exists to trigger the XML guard.",
+      "fix": "Reject an existing unrelated or unidentifiable settings profile before writing either artifact. Test the real collision shape with a synthetic unrelated profile naming index.xml."
+    },
+    {
+      "id": "V8-2",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py",
+      "line": 156,
+      "issue": "The ordinary valid filename index is accepted. With an empty output directory plan returns expanded/index.xml and a profile treating the closing module as the project entry point. The documented bounded contribution should never own the expanded index.",
+      "fix": "Reserve stem index regardless of whether an expanded index is currently on disk; cover a fresh destination."
+    },
+    {
+      "id": "V8-3",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py",
+      "line": 240,
+      "issue": "The structural URN collision guard checks only the candidate filename. Read-only plan against the rendered proposal directory with the same URN and a different stem returned a second XML claiming the identical URN; reference indexing keeps the first mapping.",
+      "fix": "Reject an existing expanded provider for the structural URN at another path, or make the supported module identity to filename mapping unambiguous. Test a repeated URN with a new stem."
+    },
+    {
+      "id": "V8-4",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py",
+      "line": 296,
+      "issue": "The new links accept a bare urn:x-opensiddur:text: or https:// as a destination. With a valid unqualified text URN carrying #place, the qualifier is appended after the fragment, producing #place@project instead of @project#place. All three results reproduced with source_instruction.",
+      "fix": "Validate nonempty text namespace and path and a valid HTTP(S) authority; handle supported fragments before adding the project qualifier or reject fragments explicitly. Cover each case."
+    },
+    {
+      "id": "V8-5",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py",
+      "line": 95,
+      "issue": "The Biblical reference exemption accepts nonexistent canonical targets purely by shape, e.g. bible:pslams/128 and bible:psalms/99999. They pass validation and become dangling transclusions.",
+      "fix": "Use canonical Bible book/chapter/verse bounds, or keep the unregistered exception bounded to the needed verified biblical reference(s). Retain canonical Psalms 128 and reject the typo and nonexistent chapter."
+    }
+  ],
+  "reviewer": "Independent Codex reviewer, Astra medium requested; actual runtime model/effort unavailable to reviewer.",
+  "files_read_and_verified": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/build.py": "ed211c784e7c25922d3c35da144a90cf89d5120906b2df648d4341d9b8b985af",
+    "opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "a01bdc2a381280b1f4d01ab85913f856c74cf70719ca16ef4af1fc705f78d338",
+    "opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "9bda2cb73879ee6165d247094cd7f30be9498a2a7d76f46c5d177a0d0629c47b",
+    "opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py": "0743cbd1bfc5c26052299f177963217b281f7f777ad845da3e8158e32887c94d",
+    "opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py": "917ba1ccadc214da501fa4852110b74a49ae208fbafd96cf85b87c6aec3af043",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py": "01697786f3e665c7e1c273930a3cb3fe782e14bda7c36fe940c054855423e6e2",
+    "opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "e373186b4d7a91e501fb93f8e0445a16882c9f89200bc07e996ef7d8347c37ff",
+    "specs/MARMORSTEIN_YOM_KIPPUR_DAY.md": "84df796c967d547af8c44b33d57b836cab0a94aa33a7a5da87593631c75fd362",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v8_atomic.log": "f582e609e505063226e3712cfdae019faf5b2b2b2af4b4a8b012b604043ead78",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v8.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/schema_v8.json": "0052844d1b9bc24233c679811ec5a3b49dede5a404a47e5e646811a68751bff2",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v8_tracked.patch": "ca69a2cc71f52628f3bf5e28b49961bebf2dd5b306df0c38e1c06f47a32615c5",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v8_new.patch": "6166ac16159aa0828c1a90dec4ef458bd800797d67cc91187c5dee77551ef1e5",
+    "/tmp/yk-day/next_s660/canonical_code_review/expanded_closing_proposal.json": "023c6c97dbfd6da56da784284fa7b215d817c75d4690f9d1c91f0a3b58ef0942",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/build.py": "ed211c784e7c25922d3c35da144a90cf89d5120906b2df648d4341d9b8b985af",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/continuation.py": "a01bdc2a381280b1f4d01ab85913f856c74cf70719ca16ef4af1fc705f78d338",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/roundtrip.py": "9bda2cb73879ee6165d247094cd7f30be9498a2a7d76f46c5d177a0d0629c47b",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/expanded_closing.py": "0743cbd1bfc5c26052299f177963217b281f7f777ad845da3e8158e32887c94d",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/importer/marmorstein_yom_kippur_day/neilah_close.py": "917ba1ccadc214da501fa4852110b74a49ae208fbafd96cf85b87c6aec3af043",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_expanded_closing.py": "01697786f3e665c7e1c273930a3cb3fe782e14bda7c36fe940c054855423e6e2",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_continuation.py": "e373186b4d7a91e501fb93f8e0445a16882c9f89200bc07e996ef7d8347c37ff",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v8/specs/MARMORSTEIN_YOM_KIPPUR_DAY.md": "84df796c967d547af8c44b33d57b836cab0a94aa33a7a5da87593631c75fd362",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v8.json": "7901575e49e18094838ca0ee6de943f6fff04887c99381eb914710cefd360ace",
+    "opensiddur/importer/marmorstein_rosh_hashanah_1/build.py": "bab5ff00fce1cb936ed003a8548cea4e473903dd4f00fe85d76d7dfd3f5ee43c",
+    "opensiddur/importer/scan/authoring.py": "1b89a23d8456ff91d96d19e6e4fab08f391c5189a726f99a3bc5a8319371f566",
+    "opensiddur/common/urn_registry.py": "86cf1ce35952d63763458bc50d5649b179df91c7e25015b5d8ab3a62cb251ce3",
+    "opensiddur/importer/heidenheim_1965/units.py": "b4e8455b336a2d908250e5f9e853d0d55f7a82e0046e84e916e56dd5faa70ded",
+    "opensiddur-projects/settings/machzor_expanded-opensiddur-he/undated.yaml": "42bb91f7f32859df33b00ca92b882c7a344129c0e6589d5ef39b3f8944be6561",
+    "schema/jlptei.odd.xml": "63f0242d11f158a0c00d9a3c6539207bdebd1ac1d048a07d93b9748b71a05cea"
+  },
+  "assessment": "The supplied proposal and existing synthetic compile evidence support local post-fast and Maariv declaration behavior, minyan/shabbat handling and source separation for the chosen inputs. The changed-files hash set and snapshots match. Staged generation failure is tested before any promotion.",
+  "limits": [
+    "Observed selected planning results and rendered instructional XML entirely in memory. No project or settings artifact was written and no compiler, refdb or tests were run by this review. Existing result logs and schema report were inspected.",
+    "Code review only. No source XML, actual provider ranges, PDF or HTML approval."
+  ]
+}

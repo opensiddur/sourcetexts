@@ -1,0 +1,121 @@
+{
+  "decision": {
+    "status": "ACCEPTED",
+    "scope_note": "Covers only the two bounded components: their URNs, source fidelity and speaker roles. This is not whole-volume final acceptance and not a whole-volume UX sign-off.",
+    "components": {
+      "works": {
+        "name": "14 canonical prayers (close/Torah service occurrences)",
+        "status": "ACCEPTED"
+      },
+      "captions": {
+        "name": "8 speaker-caption attribute corrections",
+        "status": "ACCEPTED"
+      }
+    },
+    "finding_dispositions": [
+      {
+        "component": "works",
+        "initial_finding": 1,
+        "title": "English direction 'When the scroll of the Torah is returned to the Holy Ark:' in the Hebrew stream",
+        "initial_severity": "major",
+        "disposition": "REJECTED as a defect. The encoding is faithful to the source.",
+        "evidence": [
+          "s322.jpg (leaf n321, printed p.163, the Hebrew page) and the source_s322_rubric.png crop both show the italic English line 'When the scroll of the Torah is returned to the Holy Ark:' printed directly above וּבְנֻחֹה יֹאמַר. The Hebrew witness itself prints it.",
+          "The same page also prints English rubrics 'Reader:', 'Congregation:', 'On the Sabbath:' and 'On weekdays:' next to כ\"ט/כ\"ד. English directions on the Hebrew pages are this edition's own practice, so the initial claim that this is 'the only English text in the Hebrew body' is a sampling artifact. shacharit_close_torah_service.xml:3167 already encodes 'On weekdays:' as xml:lang=\"en\" with facs n321.",
+          "The original service file, shacharit_close_torah_service.xml:3223, already contains <tei:note type=\"instruction\" xml:lang=\"en\" facs=\"…/n321.jpg\">When the scroll of the Torah is returned to the Holy Ark:</tei:note> before the torah_uvenuchoh transclusion. The candidate did not introduce it.",
+          "The candidate torah_uvenuchoh.xml has no words: a div with a URN, stanza and prayer-part milestones and one j:transclude. The candidate uvenuchoh_yomar_shuvah.xml holds only the verses (Num 10:36; Ps 132:8–10; Prov 4:2, 3:18, 3:17; Lam 5:21), each with a source URN and pb n=163 facs n321. No rubric has moved into the reusable provider.",
+          "Compiled works_presentation/documentary_hebrew_print.xml:225 places the note at the service level, outside the provider, with the right language tag and facs. The project rule says context belongs to the place, not the text, and this placement follows it.",
+          "The initial action ('Remove the English rubric') would delete words the source prints. That is not permitted."
+        ]
+      },
+      {
+        "component": "works",
+        "initial_finding": 2,
+        "title": "Directions inline in single-language output, separate headings in parallel",
+        "initial_severity": "minor",
+        "disposition": "NOT BLOCKING. The reviewer already marked it as needing no change, and no text differs.",
+        "evidence": [
+          "documentary_hebrew_print.xml:168, 181 and 212 show that the directions are service-level tei:note elements with source-language tags (he, de-Hebr). How they are laid out is a choice of the output stage, not an encoding fact."
+        ]
+      },
+      {
+        "component": "captions",
+        "initial_finding": 1,
+        "title": "Two opening captions (חזן at melekh_shokhen_ad/1, ח׳ at qedushah_kakatuv/1) on their own HTML line",
+        "initial_severity": "medium",
+        "disposition": "NOT CAUSED BY THIS CHANGE, NOT BLOCKING. It is an existing whole-volume layout item. The suggested cause, page-break order, is also wrong.",
+        "evidence": [
+          "I compared caption_baseline/documentary_hebrew_html_01.png with caption_presentation/…_01.png, and _02 with _02. They are visually identical, including the bare 'חזן' line above מֶלֶךְ שׁוֹכֵן עַד and the bare 'ח׳' line above כַּכָּתוּב עַל יַד נְבִיאֶךָ. caption_pixel_comparison.json reports the same SHA-256 and pixel_difference_bbox=null for all 8 HTML captures.",
+          "baseline_html_comparison.json reports the same number of non-empty paragraphs and the same link records for both components and both HTML layouts (works: 23/23 and 43/43 paragraphs, 18/18 and 28/28 links; captions: 15/15 and 94/94 paragraphs, 14/14 and 20/20 links).",
+          "Actual cause, from the compiled caption_presentation/documentary_hebrew_electronic.xml:49–52. In the melekh_shokhen_ad/1 occurrence, the transcluded provider contributes a block <tei:div><tei:p>…</tei:p></tei:div> after the caption note, so the HTML starts a new block. At :61–63 (melekh_shokhen_ad/2) the provider contributes only inline content, and that caption stays on the same line. The pb is inside the provider's tei:p, after the caption, which is correct for a caption on the same page (n117). It does not come before the caption. Moving page breaks or captions, as the initial review proposed, has no basis in the source.",
+          "speaker_captions.json changes only @corresp on 4 elements (reader_and_congregation → reader) and @type on 4 elements (instruction → description). Before and after c14n hashes are recorded, and no text nodes are touched. An attribute value cannot change block structure, and the pixel identity confirms that it did not."
+        ]
+      },
+      {
+        "component": "captions",
+        "initial_finding": 2,
+        "title": "'אך וכו׳' cross-reference link box / own row in parallel PDF",
+        "initial_severity": "low",
+        "disposition": "NOT BLOCKING. The reviewer said so too. It is link styling in the output stage and existed before this change. The empty English cell is correct because no translation is printed, and none may be invented."
+      }
+    ],
+    "verified_in_compiled_xml": [
+      "Caption notes in the reviewed range are type=\"description\" xml:lang=\"he\", and each has its page facs. The role URNs are present: instruction:role/reader on חזן and ח׳, and instruction:role/congregation on קהל (documentary_hebrew_electronic.xml:49, 61, 75, 87, 92, 115, 129, 143, 157). The ע״ס א״ב. label (:86) has no role, which is right because it is not a speaker.",
+      "All 14 works occurrences in documentary_hebrew_print.xml go through a wordless occurrence wrapper to a pure provider, and each provider carries its canonical text URN (vidui/3, vidui/13, hirshanu_ufashanu_lakhen, vidui/16, vidui/17, vidui/19, amidah/sheotekha_levadekha, amidah/hodaah/modim_derabbanan, asher_qiddeshanu_biqdushato, addir_bamarom_shokhen, amidah/oseh_hashalom, kaddish/selichot_preface, vezot_hatorah, uvenuchoh_yomar_shuvah). The service-level instructions stay outside the providers, in the language they are printed in."
+    ],
+    "residual_non_blocking_items_for_whole_volume_ux": [
+      "HTML: a speaker caption appears on its own line when the transcluded provider opens with a block element (div/p). This was already true before the change, at melekh_shokhen_ad/1 and qedushah_kakatuv/1. Fix it in the output stage, or in how the provider's blocks are wrapped. Do not move source words, page breaks or roles.",
+      "Parallel PDF: according to the initial review (parallel_pdf-5), the xml:lang=\"en\" rubric inside the Hebrew column is set right-aligned and hyphenated as if it were RTL text. That is a bidi problem in the output stage. The encoding has the correct language tag (documentary_hebrew_print.xml:225). Showing the rubric in both columns is faithful as long as both witnesses print it.",
+      "PDF internal-link border style ('אך וכו׳')."
+    ],
+    "limitations": [
+      "I did not open the PDF page images or the parallel HTML captures myself. The RTL-hyphenation and duplicate-rubric observations come from the initial review's description. For the HTML captures I rely on the supplied SHA-256 and pixel report, and I visually checked the two Hebrew HTML before/after pairs.",
+      "I did not read the English facing page (the English witness for p.163), so I have not confirmed that it prints the same rubric. That decides only whether showing the rubric in both parallel columns is fully faithful. It does not affect the Hebrew encoding, which the Hebrew page alone supports.",
+      "I read the original service file only around the torah_uvenuchoh and Psalm 24/29 region (lines 3080–3233), and the compiled caption XML only up to line 164. I did not individually re-locate the other caption corrections (elements 999, 1597 and 2349 and the 4 type changes) in the compiled XML. I rely on the c14n-hashed amendment record and the pixel identity.",
+      "I made no new scan readings or pointing judgments. The s322 reading of the English rubric is clear in both the crop and the full page and needs no adjudication."
+    ]
+  },
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_model_usage": {
+    "claude-opus-5-5": {
+      "inputTokens": 16,
+      "outputTokens": 7041,
+      "cacheReadInputTokens": 415500,
+      "cacheCreationInputTokens": 90057,
+      "webSearchRequests": 0,
+      "costUSD": 0.9444400000000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 128000,
+      "thinkingTokens": 1435,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 90057,
+      "canonicalModel": "claude-opus-5-5",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "stream_sha256": "f0c6f8c3918122a5e296fc446e41d947cb44db56460ced96cea578448d2cf3b2",
+  "read_files": [
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation_initial_review.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation_initial_review.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/source_s322_rubric.png",
+    "/tmp/yk-day/cache/marmorstein_yom_kippur_day/pages/s322.jpg",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/baseline_html_comparison.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_pixel_comparison.json",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/torah_uvenuchoh.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/candidate/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/uvenuchoh_yomar_shuvah.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/candidate/amendment/speaker_captions.json",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_baseline/documentary_hebrew_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_html_01.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_baseline/documentary_hebrew_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_html_02.png",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/works_presentation/documentary_hebrew_print.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-projects/master/project/prayerbook_for_the_day_of_atonement-heidenheim-1965-he/shacharit_close_torah_service.xml",
+    "/home/efeins/.cache/opensiddur/urn-review-20261214/audit_completion_20261215/batch_1/caption_presentation/documentary_hebrew_electronic.xml"
+  ],
+  "prior_visual_reviews": "works_presentation_initial_review.json17imagesandcaption_presentation_initial_review.json22imagesallactualRead;finalartifactsunchanged"
+}

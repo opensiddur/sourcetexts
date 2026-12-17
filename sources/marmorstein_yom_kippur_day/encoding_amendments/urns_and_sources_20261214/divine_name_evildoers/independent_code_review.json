@@ -1,0 +1,33 @@
+{
+  "status": "APPROVED_BOUNDED_SHARED_CODE_FIX",
+  "scope": "Definite Psalm 34:17 evildoers false divine-name classification only. Does not decide pending policy for predicate titles or approve data regeneration/activation.",
+  "reviewer": "Independent Codex agent /root/f3_hebrew_html; exact runtime model/effort not exposed.",
+  "reviewed_files": {
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_context_data.py": "2089d36adeb8dff2dbf9fcf5032445467266a1bfebbbc5c91c927e221d85d95a",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py": "78b73f7644d57cc47d275f3eb8bf0c7e556f2b1b1eb0c5104532f80ef3aa0006",
+    "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/tests/importer/util/test_divine_name_contexts.py": "bed234fc64881631ddcae1f86749b3a2e6a6d1352b493a3ba6741b032264ba27"
+  },
+  "findings": [],
+  "reasoning": [
+    "The deleted context row targets plural evildoers עשי רע, not God; deleting this exact positive cannot legitimately remove a divine title in this verse.",
+    "The explicit Hebrew skeleton negative accepts the prefix in בעשי and matches רע; it does not suppress unrelated generic עשי contexts.",
+    "Relaxing the bare-name-vocabulary prefilter in _excepted_nearby permits auditing reviewed contextual vocabulary. The remaining single-word gate and exact negative phrase matching remain.",
+    "_excepted additionally unmarks a private deep-copy and recomputes candidate spans before returning an audit finding; the nearby heuristic alone does not unconditionally invalidate a mark.",
+    "Existing documentary words and points remain intact. Code emits an excepted audit finding on the actual bad legacy mark; this code review does not unwrap the real corpus or activate a manifest."
+  ],
+  "verification": {
+    "unittest_utility_modules": "124 tests PASS",
+    "pytest_utility_plus_opensiddur_org": "174 tests, 42 subtests PASS",
+    "actual_current_daytime": "Existing psalm_34.xml still has the erroneous j:divineName around עֹֽשֵׂי and current check identifies it as excepted. Data correction remains pending."
+  },
+  "actual_data_correction_pending": true,
+  "production_data_changed_by_reviewer": false,
+  "broader_predicate_policy_decided": false,
+  "evidence_sha256": {
+    "actual_current_daytime_pending.json": "e13438856c0ed7d48d93b03f362057203b0beb173d9b7676e4b9d497ac4fa24b",
+    "diff.patch": "16052c01524c2dbf9d65a2311056f9b4f1cb5e54ecd57d7cf4f77400fb934666",
+    "test_divine_name_contexts.py": "bed234fc64881631ddcae1f86749b3a2e6a6d1352b493a3ba6741b032264ba27",
+    "divine_names.py": "78b73f7644d57cc47d275f3eb8bf0c7e556f2b1b1eb0c5104532f80ef3aa0006",
+    "divine_name_context_data.py": "2089d36adeb8dff2dbf9fcf5032445467266a1bfebbbc5c91c927e221d85d95a"
+  }
+}

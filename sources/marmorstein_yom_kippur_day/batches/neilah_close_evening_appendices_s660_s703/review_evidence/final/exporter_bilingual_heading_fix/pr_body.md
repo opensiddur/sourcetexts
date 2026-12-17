@@ -1,0 +1,3 @@
+Contents links to the second of two adjacent bilingual headings could leave the first heading hidden above the sticky toolbar. Keep visible same-level heading counterparts together when they are adjacent siblings in different languages. Opening parallel rows retain their existing behavior, and later nested headings and ordinary word anchors keep their own landing position. Discovered during the expanded-edition review for #366.
+
+Verified in headless Chrome at mobile and desktop widths, with Hebrew–English and English–Hebrew heading orders; the new regression fails on the previous reader. Related HTML/browser checks pass: 162 tests and 316 subtests, plus full Ruff checks and JavaScript syntax validation. Independent review approved the frozen change with no findings.

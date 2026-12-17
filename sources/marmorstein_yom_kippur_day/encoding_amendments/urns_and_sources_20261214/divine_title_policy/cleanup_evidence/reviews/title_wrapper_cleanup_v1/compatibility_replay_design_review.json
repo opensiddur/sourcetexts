@@ -1,0 +1,57 @@
+{
+  "status": "DESIGN_VIABLE_WITH_MANDATORY_FAIL_CLOSED_CONTROLS",
+  "scope": "Read-only architectural assessment of proposed historical marking compatibility replay; no implementation or data promotion approval.",
+  "input_files": [
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_name_contexts.py",
+      "sha256": "578daffb69c25f679e57559ae61e174ce537083ce41f5f92f4eec77a60bcf9ca"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/util/divine_names.py",
+      "sha256": "2419b2ee28fbe6c188f5ef3e6d84b6f9c86cc192860a80bb0e25d32fe491ea51"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/build.py",
+      "sha256": "c742aeb417d2e6ac4285c130f500b800fa8849cc4a060dd64fa1314859a7d4e8"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/marmorstein_yom_kippur_day/attributions.py",
+      "sha256": "c79d1817601894ad27ecd8727b4133df20995e83a17e6386647b4d4b31fc2545"
+    },
+    {
+      "path": "/home/efeins/.codex/worktrees/marmorstein-yom-kippur-day-processor/master/opensiddur/importer/scan/authoring.py",
+      "sha256": "7f977edc6bd1e7b5bdf4b0c9e69c779ca3321f814b340be1e8231726a6f2b630"
+    }
+  ],
+  "rationale": "Immutable recipe/source approvals and authenticated old attribution/factor preimages may legitimately require the exact earlier marking policy during reconstruction. Reproducing that historical intermediate state in private atomic staging, then applying an independently reviewed exact final amendment under current policy, preserves rather than rewrites historical authority. It must never become a permissive fallback or ordinary-authoring mode.",
+  "mandatory_controls": [
+    "Enter historical mode only inside authenticated complete private build, with required reviewed title cleanup manifest and authenticated catalog/preimage authority. No public skip/fallback knob, import-time global flag or automatic inference from failed hashes. Missing/stale/malformed authority must fail before writes/promotion.",
+    "Restore only the exact143 retired rows with their original project scopes. Current positive catalog remains authoritative otherwise; do not restore an unreviewed historical whole vocabulary.",
+    "Separate historical/current compiled trie cache keys: current compiled_contexts is cached with no arguments, so simply branching on a ContextVar inside that cached function would leak the first computed policy to later calls. Read mode outside cached constructor or key the constructor explicitly.",
+    "Use ContextVar token reset in finally; ensure success, exceptions and nested contexts restore the prior mode. Ordinary authoring and all other projects/calls after the private build see current mode.",
+    "Leave historical mode before final cleanup, serialization/current-policy checks and promotion. No subsequent normalized writer may re-add rejected wrappers under legacy mode.",
+    "Order inverse restoration before old attribution/factoring preimage checks; final forward cleanup after those stages and before managed ownership/postimage verification/promotion. Each inverse transition accepts only its exact bound postimage and reconstructs its exact bound preimage. Never wholesale restore archive bytes over unknown current input.",
+    "Archive restoration must bind owned safe relative paths, unique documents, exact bytes/C14N and original wrapper attributes/children/offsets. Preserve immutable original source evidence and old binding maps. No path traversal, symlink escape, cross-project writes or copied arbitrary XML from an unverified archive.",
+    "Forward cleanup verifies exact expected whole-file preimage before any modification and exact postimage after; complete preflight across documents, not a sequence that partly promotes before later error. Managed ledger additions do not substitute for these exact amendment checks.",
+    "After cleanup, inspect the entire generated set under current rejected-title policy and fail on any remaining candidate or partial/larger/link-bearing match, including files absent from the reviewed249-wrapper list. Do not silently legacy-accept new inputs or suppress findings.",
+    "Preserve seven unmanaged/protected inputs and all other XML metadata/text/conditions/anchors. Add only reviewed posthashes to ownership ledger, retaining all old accepted hashes for authenticated replay.",
+    "Current-policy negative scan is bounded to143 catalog rows, not proof all titles in the edition comply. State that limit in gate receipts; followup semantic audit remains necessary.",
+    "Final production promotion remains all-or-nothing under existing optimistic concurrency checks; failed authentication/restore/replay/cleanup/audit must leave live project/settings/source bytes untouched."
+  ],
+  "required_tests": [
+    "Warm current cache, enter historical mode, see legacy match, exit and see current behavior again; also reverse warm order.",
+    "Nested contexts and raised exception reset mode with no leakage into another subsequent build/importer call.",
+    "No reviewed manifest/invalid authority rejects entry; wrong catalog hash or scope does not silently fall back.",
+    "Fresh private replay reproduces exact old attribution and canonical-factor preimages, including anna_elohim_chayyim, without editing old bindings.",
+    "Already-cleaned replay restores only known cleaned state, then yields exact same final postimages (idempotence).",
+    "Unknown modified XML and stale title/preimage/postimage hashes fail with no live writes; one valid earlier document followed by invalid later one remains atomic.",
+    "A newly introduced rejected wrapper outside the manifest is detected by whole-generated-set audit and blocks promotion.",
+    "Historical-only unowned/protected file remains byte-identical and never enters amendment selection.",
+    "Inverse remove-only-wrappers proof: all source characters, nested markup, references, conditions, Names outside reviewed positions, anchors and captions unchanged.",
+    "Ordinary/future normalized_xml authoring outside replay does not add predicate titles; direct invocations continue to be marked.",
+    "Historical mode not active during postcleanup audit/serialization, proving a later writer cannot silently re-add old marks.",
+    "Full fresh and already-amended replay plus exact managed-set ownership/posthash verification required before activation."
+  ],
+  "finding_severity": "The no-argument trie cache is a concrete current implementation hazard to address, not an objection to the proposed explicit replay design.",
+  "no_edits": true
+}

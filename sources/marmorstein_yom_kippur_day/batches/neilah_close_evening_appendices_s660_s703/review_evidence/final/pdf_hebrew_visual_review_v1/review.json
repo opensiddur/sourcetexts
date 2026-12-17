@@ -1,0 +1,109 @@
+{
+  "status": "REJECT_F1_PRESENTATION_PENDING_CORRECTIONS",
+  "scope": "Independent preliminary documentary Hebrew PDF visual review only, scans 660–703. Other profiles and source readings outside scope.",
+  "manifest_sha256": "bd4619bc4f751689d5567b968fd92fc49cc12429461da8d5ef938db04662d779",
+  "viewed": "18 original 144 dpi pages (222–239), three before renders, 12 prefix contact sheets (1–221) and one changed-pages contact.",
+  "blocking_findings": [
+    {
+      "page": 226,
+      "scan": 671,
+      "issue": "Hebrew link label within English Frankfurt instruction runs left-to-right; MuPDF glyph x increases from initial alef 165.54 to final kaf 217.68. TeX line 12873 lacks RTL isolation. Named link target does resolve to this page.",
+      "verify": "RTL glyph order for אנא תבא לפניך inside English."
+    },
+    {
+      "page": 227,
+      "scan": 673,
+      "issue": "Visible and TeX-generated standalone “as .” after סדר דוכן; optional page segment suppressed, leaving unusable instruction.",
+      "verify": "Readable complete direction, retaining and verifying the page destination whenever the target is in the edition."
+    },
+    {
+      "page": 237,
+      "scan": 697,
+      "issue": "Reprise יהא שלמא רבא וכו׳ is an external URN URI, not a usable local jump.",
+      "verify": "Follow local destination to actual intended reprise."
+    }
+  ],
+  "observations": [
+    "Three separate opposing lines present a single mixed-language Kaddish instruction on page 237. Page 234 also splits the Sabbath direction from the linked Hebrew word. These are readability issues; the rendered strings are all present.",
+    "Greek/Latin replacement boxes and clipped Hebrew pointing were not seen. Fonts embedded according to pdffonts. No changed-page text clips, source glyph collisions or visually misplaced apparatus.",
+    "New heading outline destinations section*.54/.56/.57/.59 point to pages 230/235/236/237, matching actual Yichud, moon, Kaddish and memorial headings. Internal annotations on 222,224,226,234 resolve to physical pages 222,223,226 and 107/235/236 as appropriate.",
+    "Correspondence QA accounts for all 34 distinct scan transition numbers of this profile in the new batch. All displayed page arrows alternate outer margins as expected."
+  ],
+  "raw_warning_triage": {
+    "annotation": {
+      "raw": [
+        {
+          "pdf_page": 160,
+          "rect": [
+            -327.196,
+            242.402,
+            103.195,
+            255.285
+          ],
+          "pagebox": [
+            0.0,
+            0.0,
+            612.0,
+            792.0
+          ]
+        }
+      ],
+      "assessment": "Exact baseline rectangle and pagebox; edge-reaching red border visible on unchanged p160. Existing artifact limitation retained."
+    },
+    "urn_uri_delta": [
+      {
+        "page": 231,
+        "uri": "urn:x-opensiddur:text:bible:deuteronomy/6/4",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 231,
+        "uri": "urn:x-opensiddur:text:bible:deuteronomy/11/13",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 232,
+        "uri": "urn:x-opensiddur:text:bible:numbers/15/37",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 235,
+        "uri": "urn:x-opensiddur:text:bible:psalms/128",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 236,
+        "uri": "urn:x-opensiddur:text:bible:psalms/121",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 236,
+        "uri": "urn:x-opensiddur:text:bible:psalms/150",
+        "count": 1,
+        "class": "bibliographic citation; label and note checked visually, external identifier does not implement internal navigation"
+      },
+      {
+        "page": 237,
+        "uri": "urn:x-opensiddur:text:siddur:yom_kippur/daytime/appendices/kaddish/occurrences/kaddish_main/he/part_2@prayerbook_for_the_day_of_atonement-heidenheim-1965-he",
+        "count": 1,
+        "class": "blocking in-book reprise direction"
+      }
+    ],
+    "vboxes": {
+      "existing": 22,
+      "new": {
+        "12621": "0.26999pt, p222 thirteen attributes. Glyphs and final lines clear.",
+        "12884": "1.26465pt, p226 Ashamnu, line and apparatus intact.",
+        "13434": "0.26999pt, p235 Al Ken with outer arrow. Neither clipped nor superimposed.",
+        "13555": "0.26999pt, Kaddish insert boundary, pp236–237. Text visible, separate-line layout as above."
+      },
+      "note": "Exact baseline log shares first 22 overfull vbox warnings. No overfull hbox, missing glyphs, unresolved TeX reference or out-of-page words in QA. The same bibtex fallback, generated book.bib and unsupported Hebrew bibliography-locale warning appear in both logs; colophon visually checked."
+    }
+  },
+  "followup": "Require corrected artifact hash, comparison/inspection of changed renders and navigational destinations before acceptance."
+}

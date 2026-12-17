@@ -1,0 +1,37 @@
+
+
+class TestDaytimePesuqei(unittest.TestCase):
+    def test_rehoming_changes_only_edition_urns(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import edition_contexts
+
+        canonical = "urn:x-opensiddur:text:bible:psalms/1"
+        arrangement = "urn:x-opensiddur:text:siddur:rosh_hashanah/day_two/repeat"
+        printed = "Printed words rosh_hashanah/day_two/repeat"
+        result = edition_contexts({"urn": arrangement, "source": canonical, "text": printed})
+        self.assertEqual(ROOT_URN + "/repeat", result["urn"])
+        self.assertEqual(canonical, result["source"])
+        self.assertEqual(printed, result["text"])
+
+    def test_documentary_omission_and_range_keep_caller_paragraph(self):
+        from opensiddur.importer.marmorstein_yom_kippur_day.pesuqei import service_document
+
+        chapter = "urn:x-opensiddur:text:bible:psalms/1"
+        recipe = {
+            "units": [{"stem": "excerpt", "urn": chapter, "languages": {"he": [], "en": []}},
+                      {"stem": "repeat", "urn": ROOT_URN + "/repeat", "languages": {"he": []}}],
+            "order": [{"key": "excerpt", "ranges": [
+                {"target": chapter + "/1", "witnesses": ["he", "en"]},
+                {"target": chapter + "/2", "witnesses": ["he"]},
+                {"target": chapter + "/3", "witnesses": ["he", "en"]}]},
+                {"key": "repeat", "hebrew_only_repeat": True}],
+        }
+        ns = {"tei": TEI, "j": "http://jewishliturgy.org/ns/jlptei/2"}
+        en = service_document(recipe, "en")
+        calls = en.xpath('//j:transclude/@target', namespaces=ns)
+        self.assertEqual([chapter + "/1@" + PROJECTS["en"], chapter + "/3@" + PROJECTS["en"]], calls)
+        self.assertEqual(2, len(en.xpath('//tei:p/j:transclude', namespaces=ns)))
+        he = service_document(recipe, "he")
+        self.assertEqual(4, len(he.xpath('//j:transclude', namespaces=ns)))
+        recipe["units"][1]["languages"]["en"] = []
+        with self.assertRaisesRegex(ValueError, "cannot invent English"):
+            service_document(recipe, "he")

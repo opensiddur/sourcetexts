@@ -1,0 +1,276 @@
+{
+  "status": "approved_final_documentary_presentation_delta_v10",
+  "artifacts_sha256": {
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/book.pdf": "985082ab92355e346166af04581d7d8fb2d0b60794f44e8e903316040311c737",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/book.html": "4f8b2d7113b3f4e307661ae4ad96cbd33e4bfd0f482f677b1bd69b71b41b00ce",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/print.xml": "c822a3f152f7ce0261caf84cb4b1cf6c8bf3252a983b5c584599ae87ea3b90a2",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_hebrew/electronic.xml": "e52ed0a9d5f8a2195c255034b706e5117a0230e2de03c954f7c4c9e3a7acc84c",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/book.pdf": "336915ca032ddcff53922b75655dd0ef41072b882bb596f7edfc46fb4d799795",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/book.html": "8e34d2f529e8849a211d8e6dd524aa651b2113086b8873dcb13192731952dc32",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/print.xml": "ce9a4afee3628ca42ddf42485830fb011e0e42c4f311fd653b872660dbeb8fa6",
+    "/tmp/yk-day/musaf_s430_next/presentation_candidate/exports/documentary_parallel/electronic.xml": "0955922c624e55515c634cf82f7c32d53082f1fcc57a8f13174d608c1e889dd6"
+  },
+  "scope": "Final v10 documentary Hebrew and parallel PDF/HTML presentation only, source scans430–485 and complete-book unchanged-pixel propagation. No sourcebatch/production acceptance or promotion.",
+  "requested_model": "claude-opus-5-5",
+  "requested_effort": "medium",
+  "actual_models": [
+    "claude-opus-5-5"
+  ],
+  "blockers": [],
+  "sessions": [
+    {
+      "session": "delta_documentary_hebrew",
+      "decision": "approve",
+      "manifest": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_hebrew_manifest.json",
+      "manifest_sha256": "6618cd1f3752305e5899fdb5184bca8ef00869491e509733b5d28886c50d14e0",
+      "raws": [
+        {
+          "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_hebrew_raw.jsonl",
+          "sha256": "d329cdd31ab58e79d01b4d8a791ad07f938bf9905e92ab9acd1df12c9f9324ec"
+        }
+      ],
+      "parsed_report": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_hebrew_parsed.json",
+      "parsed_sha256": "25bfba3c44978dd63d5d3d0d5d4f0e3e0cceb0707fdc6e692f781dfbec87ceae",
+      "coverage": {
+        "assigned_images": 16,
+        "actual_successful_Read_image_payloads": 16,
+        "missing_images": [],
+        "reported_exact_images_complete": true,
+        "failed_Read_attempts": [],
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "actual_session_ids": [
+          "561d9afa-fd41-4cbb-9c39-d7c6c2657b40"
+        ],
+        "artifact_and_manifest_image_report_hashes_reverified": true
+      },
+      "nonblocking_limitations": [
+        "This approval covers only the documentary_hebrew profile. The parallel profile has changed bytes that I did not review. pixel_comparison_browser.json shows changed pixels on documentary_parallel-1280-s483 (bbox 922,858–931,865) and documentary_parallel-1280-s484 (bbox 922,245–931,252), and its HTML sha changed (6088fac8… → 8e34d2f5…). That profile needs its own delta review.",
+        "Not covered: the interaction screenshots, in particular the note-149 popup screenshot that the prior approval reviewed. The browser pixel receipt is titled 'all178browser_source_screenshots' and does not include the 16 interaction captures. If the popup screenshot includes the line ending in וַעֲרִירִי, it can no longer be shown identical. Its prior approval does not carry over unless a receipt proves it was re-captured and is pixel-identical, or someone reviews it.",
+        "Some report files were too large to read in full, so I read parts of them. pixel_comparison_browser.json: lines 1–1444 of 4633. This covers every documentary_hebrew entry and the parallel 1280 entries plus the first parallel 390 entries; I did not read the rest of the parallel 390 entries or anything after them. pixel_comparison_documentary_hebrew.json: the header and changed_pages summary, all_pages entries for pages 1–56, and pages 149–174 in full; I did not see the entries for pages 57–148. baseline_manifest.json: first 150 lines. current/pdf_qa_documentary_hebrew.json and current/browser/browser.json: first 200 lines each. In what I read, I could not find the claims about 'max geometry delta 0.0', 'all 178 trusted clicks/URLs checked' or the 400-page parallel PDF identity. I take those from the brief and did not confirm them myself.",
+        "The brief says 8 browser screens changed. For documentary_hebrew I confirmed 5 changed: 1280-s483, 1280-s484, 1280-s485, 390-s483 and 390-s484. 390-s485 has the same file and pixel hash before and after, which fits because that line is above its viewport. The other 3 changed screens must be in the parallel profile; I saw 2 of them.",
+        "I checked visual presentation only. I did not do my own source-scan comparison of the s483 reading. That the apparatus text 'נ״א וַעֲרִירוּת' is unchanged comes from the PDF footnote pixels plus punctuation_delta_v10.json and html_readable_text_delta.json.",
+        "Earlier nonblocking observations remain open and are unaffected by this delta: the space before the period after א׳ on s438/s440/s442, where the regional rubric sits on s483/s484, the role labels on the s479 KiAnu pairs, and inconsistent PDF backlink margins.",
+        "I did not operate a browser or click anything myself. Screenshots show only the visible part of the viewport."
+      ]
+    },
+    {
+      "session": "delta_documentary_parallel",
+      "decision": "approve",
+      "manifest": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_parallel_manifest.json",
+      "manifest_sha256": "a5b2160220fb95ec5411d8df0d851bebd90bc33fa64609e440441bc3dd58603f",
+      "raws": [
+        {
+          "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/parallel_browser_phase1_raw.jsonl",
+          "sha256": "1f367c90a087c3029fb0733360fabe0c3fb0502c5a4125c0bab1b57556cab991"
+        },
+        {
+          "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_parallel_raw.jsonl",
+          "sha256": "dde7fef9db49e67bdbf3363d0a34c843042f7b33bc45d613a5a21cc436baa2bb"
+        }
+      ],
+      "parsed_report": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/delta_documentary_parallel_parsed.json",
+      "parsed_sha256": "d40220a0d75a61f8034d37a3ab05e1ec12b868b2d21965d401fa017a934900f8",
+      "coverage": {
+        "assigned_images": 16,
+        "actual_successful_Read_image_payloads": 16,
+        "missing_images": [],
+        "reported_exact_images_complete": true,
+        "failed_Read_attempts": [],
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "actual_session_ids": [
+          "f751f7f3-30d8-4b03-a737-171ebebd03df"
+        ],
+        "artifact_and_manifest_image_report_hashes_reverified": true
+      },
+      "nonblocking_limitations": [
+        "PDF page 397 (printed folio 389), current: in the line 'וְעַל חֲטָאִים שֶׁ״ח עֲלֵיהֶם כָּרֵת וַעֲרִירִי', the sof-pasuq colon now comes directly after note marker 179 ('וַעֲרִירִי¹⁷⁹:'). The baseline had a visible space there ('וַעֲרִירִי¹⁷⁹ :'). The enlarged before/after crops confirm it. In both crops the words עֲלֵיהֶם כָּרֵת וַעֲרִירִי have the same letters and the same visible vowels, including qamatz/tsere under כָּרֵת and the hataf-patah under the ayin of וַעֲרִירִי. The superscript 179 is unchanged in size and position. Only the colon moved, and only to the left. It stays on the same line and does not touch or overlap the marker. The line above (מִיתָה בִּידֵי שָׁמַיִם:) and the bold Yiddish rubric below are the same in both crops.",
+        "The receipt's change box for page 397 is [685,615,694,625], about 9×10 px. On the full-page render that matches the colon position at the left end of the וַעֲרִירִי line. I compared the rest of the page by eye and could not see any difference. That covers: the header (389 / סדר.), the ↗ source arrows in the left margin at the ברכילות line and the refrain line, the על חטא list, the refrain ועל כלם אלוה סליחות, the ש״ח penalty list, both bold Frankfurt Yiddish rubrics in the same position, the alternate list of six lines ending in the red-boxed link 'ועל כלם וכו׳', the short rule, the full refrain, the paragraph ועל חטאים שאנו חייבים עליהם ארבע מיתות, ואתה רחום, and the footnote '179 נ״א וַעֲרִירוּת' below its rule. No line moved, nothing reflowed, nothing is clipped or overlapping, and the right-to-left reading order is intact.",
+        "I did not decode the pixels of the other 399 parallel PDF pages myself. That they are exactly identical comes from pixel_comparison_overview.json (one changed page, exact_pixel_identical_remainder 399), which points to the full per-page receipt pixel_comparison_documentary_parallel.json by hash (0c7878fb…). I did not open the full per-page receipt.",
+        "I could not recompute file hashes with read-only tools. The artifact hashes below are the ones in the final manifest. The PDF hash 336915ca… also matches pdf_sha256 in pdf_link_delta_qa.json and in current/pdf_qa_documentary_parallel.json. The page-397 image hashes in the manifest match the overview receipt.",
+        "pdf_qa_documentary_parallel.json is 7950 lines; I read lines 1–1870. That covers the new-range pages 354–400, the scan-to-page map for scans 430–485 (483 and 484 on p.397, 485 on p.398), the PDF hash and the 400-page count, and the start of the source-event list. I relied on pdf_link_delta_qa.json for the summary that source-link rectangles, URLs and page membership are identical to v7, with no overlaps or out-of-bounds links.",
+        "Retained from Phase 1 (the 12 browser frames for scans 483–485 at 1280 and 390): at 1280 the colon gap after note 181 is visibly closed on s483 and s484, and nothing else moved. s485 and 390-s483 are hash-identical between baseline and current. On 390-s484 the changed line is half hidden under the sticky toolbar in both baseline and current, so I could not clearly confirm the closure by eye at 390. That is caused by where the capture was scrolled, not by the change.",
+        "Issues already accepted in v9 and not affected by this change: the Hebrew-only pages 392–397 have no English column; the red/cyan link borders are viewer overlays that do not print; the 'Metadata' heading in the colophon has no content of its own.",
+        "I did not judge pointing glyph by glyph beyond the enlarged crop, nor source fidelity or conditional semantics. html_readable_text_delta.json reports that the whitespace-stripped text is identical and that no letters or pointing changed.",
+        "pdf_link_delta_qa.json also lists a documentary_hebrew PDF hash (985082ab…). The Hebrew profile is outside this session's scope, and this approval says nothing about it."
+      ]
+    },
+    {
+      "session": "interaction_delta",
+      "decision": "approve",
+      "manifest": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_delta_manifest.json",
+      "manifest_sha256": "b76d3b4c76915f799a1c4bb03e326c4b4dd12bc8e8a9e0959567815cb90054bc",
+      "raws": [
+        {
+          "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_delta_raw.jsonl",
+          "sha256": "3c1b1a1569a638eaba49086e370f679978f664cd628a642e23c48dd3781aaf10"
+        }
+      ],
+      "parsed_report": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_delta_parsed.json",
+      "parsed_sha256": "362ca6cbb8b26fe602bceb584953a5b6d7b272bb53fca35abf852697fb5b8ba4",
+      "coverage": {
+        "assigned_images": 21,
+        "actual_successful_Read_image_payloads": 21,
+        "missing_images": [],
+        "reported_exact_images_complete": true,
+        "failed_Read_attempts": [],
+        "actual_models": [
+          "claude-opus-5-5"
+        ],
+        "actual_session_ids": [
+          "8e95f77a-5c35-4829-96ce-719aa5b5bf6e"
+        ],
+        "artifact_and_manifest_image_report_hashes_reverified": true
+      },
+      "nonblocking_limitations": [
+        "documentary_parallel-1280-note-181 (current): the colon after anchor 181 on 'וַעֲרִירִי' is about 5px closer to the anchor than in the baseline (baseline colon x≈924, current x≈929). That matches the removed space. At this resolution a small gap still seems to remain between the superscript '181' and ':'. In the Hebrew-only 1280 frame the colon looks tighter ('וַעֲרִירִי¹⁴⁹:'). The HTML byte-delta receipt shows the same 2-space removal in both profiles, so the remaining gap is most likely just the superscript's side bearing or a different column width. I can't settle this from 1280×1000 pixels. It looks cosmetic only, and nothing is clipped.",
+        "documentary_hebrew-390-note-149 is byte-identical to its baseline (same hash). In this frame the note-149 popup (x≈143–246) covers the left, line-final end of the anchored 'כרת וערירי' row, so the colon is hidden under the popup. Because of that, this frame neither shows nor contradicts the spacing change. The popup itself ('149 נ״א וַעֲרִירוּת') is fully readable and not clipped.",
+        "documentary_parallel-390-note-181: compared with the baseline, the colon sits about 7px closer to anchor 181 (baseline x≈124, current x≈131). This is consistent with the removed space. The popup partly covers the row above it, which is normal overlay behaviour.",
+        "The large pixel bboxes for parallel-1280-note-161, parallel-1280-note-181 and parallel-1280-reprise come from a different viewport position or row offset (roughly 1–98px vertical shift). The text did not change: in each case the popup text, target row and refrain wording match the baseline when compared side by side. parallel-1280-note-161 shows the target row higher up and the popup over a different English line. The popup text is identical and readable in both frames.",
+        "I did not click anything or operate the browser. The Contents/reprise settling and Settings data (53/54 controls, no console errors, no corrective scrolling) come from browser_interactions.json. The Contents and reprise frames show only the landed state, not an open Contents panel.",
+        "The 1280/390 resolution let me confirm that pointed Hebrew renders with no tofu, no clipping and no collisions. It was not enough to check individual vowels, cantillation, dagesh, meteg or CGJ glyph by glyph. That is out of scope here and is covered by separate reviews.",
+        "html_readable_text_delta.json gives nonwhitespace_token_counts [26,26]. This looks like a local-region count, not a whole-book count. The separate flags fullbook_text_identical_when_whitespace_removed=true and identical_when_whitespace_removed=true are what carry the equivalence claim."
+      ]
+    }
+  ],
+  "prior_full_baseline_approval": {
+    "receipt": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v9/summary.json",
+    "sha256": "a85240b657060e7cec80b16611963cc6f630506501503afaea112cf5f6389bf2",
+    "images_reviewed": 271,
+    "original_raws_immutable": true
+  },
+  "fresh_changed_artifact_review": {
+    "assigned_successful_image_Reads": 53,
+    "both_profiles_affected_scan_browser_frames": "483,484,485 at1280and390, paired before/after",
+    "PDF_changed_pages_and_enlarged_crops": "HE172/parallel397 before/after plus enlargedpairedcolonregions",
+    "all16fresh_interaction_screenshots_reviewed": true,
+    "parallel_review_in_two_phases": "SameClaude session first12browserimages, then4PDF/cropimages and final4artifacthashes; finalapprove coversunion16."
+  },
+  "exact_pixel_propagation": {
+    "PDF_profiles": {
+      "documentary_hebrew": {
+        "all_pages_compared": 174,
+        "only_changed_page": 172,
+        "changed_pixel_bbox": [
+          620,
+          217,
+          629,
+          227
+        ],
+        "pixel_identical_pages": 173,
+        "complete_receipt": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_documentary_hebrew.json"
+      },
+      "documentary_parallel": {
+        "all_pages_compared": 400,
+        "only_changed_page": 397,
+        "changed_pixel_bbox": [
+          685,
+          615,
+          694,
+          625
+        ],
+        "pixel_identical_pages": 399,
+        "complete_receipt": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_documentary_parallel.json"
+      }
+    },
+    "PDF_total_pages": 574,
+    "PDF_pixel_identical_pages": 572,
+    "PDF_only_changed_pages": [
+      "documentary_hebrew172",
+      "documentary_parallel397"
+    ],
+    "browser_all_frames_refreshed": 178,
+    "browser_pixel_identical_frames": 170,
+    "browser_only_changed_frames": 8,
+    "browser_changed_regions": "Onlycolonregions9×6–7px",
+    "max_source_link_geometry_delta": 0.0,
+    "all178trusted_source_URL_clicks_verified": true,
+    "readable_text_and_entire_HTML_bytes": "BothHTMLdocuments differONLYby2ASCIIspacesremovedaroundoneclosing-spanboundary; allwords,points,punctuation,JS,CSS,attributesidenticalotherwise.",
+    "fresh_interaction_frames": 16,
+    "interaction_frame_changes": "Fiveframesdiffer;oneonlycolon,othersvirtualizedviewportcomposition. All16newframesindependentlyreviewedandtrustedbehaviorpassed."
+  },
+  "punctuation_guideline_closure": "Requiredartifactgapbeforecolonafteranchoredsignedvariantremoved. ActualcurrentPDF/HTMLpixelsreviewed; no sourceword/point/variant/anchor/scope/facsimilechange. Priorcosmeticgapobservationisclosed.",
+  "link_QA": {
+    "all_source_URLs_rectangles_pageplacements_identical_to_baseline": true,
+    "new_page_source_links": 94,
+    "new_overlaps": 0,
+    "out_of_bounds": 0,
+    "named_internal_links_checked": 220,
+    "missing_named_destinations": 0
+  },
+  "supplementary_receipts": [
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/baseline_manifest.json",
+      "sha256": "082e80af5658ad71dc43c15746663733654130fb62f323546c5b06e58d785569"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_overview.json",
+      "sha256": "b649f23bc1a992f76c23a043f6215b92802e56ad7f255c2e8f08a73cb49e7d7b"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_browser.json",
+      "sha256": "3e48f76097bcb7c7f97b207752d17a868eb6b933c196416b4d32e1f12a9b9f0e"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_documentary_hebrew.json",
+      "sha256": "fefd0ad0c21cac96f5e6eb856f9dd460458ffd9fd9cd5d0c4fc805da984bc46b"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pixel_comparison_documentary_parallel.json",
+      "sha256": "0c7878fbaa46d394233859ff4f1286d3d9bab8c2ec8103cfd5cf528d13fc9220"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/html_readable_text_delta.json",
+      "sha256": "c77b5b0af9a0644f1f772f1d6a9bcb5d8aa545e70f5f27e79aef26f1898330bb"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/pdf_link_delta_qa.json",
+      "sha256": "40835352760efbfd30240fb0d77d07fea15362f80b1b5e1a9e45a1c7d6d045ac"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/interaction_comparison_v10.json",
+      "sha256": "b4726d2884768ad0fbd18f0eb370af737cd02758f3cd421d56ea47d5661dfb47"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/browser/browser.json",
+      "sha256": "f05d2ddffa8abd89d8f698cfa0012e80adb51b1ff551fc18ad913eb08920e113"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/interactions/browser_interactions.json",
+      "sha256": "840ac37a15c1d5193bd1a80b0aee92bfed75ac7c8a288794f7d28c67fa3a994b"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/pdf_qa_documentary_hebrew.json",
+      "sha256": "837a5c0d9d5bcb31cd8f1b8b20d4e57da74dec5157a09318288145c63d019b28"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/current/pdf_qa_documentary_parallel.json",
+      "sha256": "57a91870d3a1508c134b781e8b7b4050d4f08db7c04b77644c38acdb69985238"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/documentary_hebrew_font_qa.json",
+      "sha256": "83c4fb3efd151e9935d7566d6d2cc0372584985d84a8a0f219af33a6618038a6"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v10/documentary_parallel_font_qa.json",
+      "sha256": "7059d8b041c37f93cd3571a1e0406f711a71ff05f947407fd14a917bf224ae1c"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/punctuation_delta_v10.json",
+      "sha256": "e48bd38d8989e7d1c3251892469a7643bf71b1a7f6ae65894646e36f6b14a607"
+    },
+    {
+      "file": "/tmp/yk-day/musaf_s430_next/final_presentation_review_v9/summary.json",
+      "sha256": "a85240b657060e7cec80b16611963cc6f630506501503afaea112cf5f6389bf2"
+    }
+  ],
+  "limits": [
+    "Approval is bound to these exact eight final artifact hashes and pixel/behavior receipts; future changed artifacts need fresh affected-output review.",
+    "No independent sourcebatch acceptance, production promotion, expanded release or full703scanvolume acceptance claimed.",
+    "Unchanged-image propagation relies on explicit complete decodedpixelidentity proofs; it is not blanket carry of v7 approval."
+  ],
+  "production_code_or_exports_modified_by_reviewer": false
+}

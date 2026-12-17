@@ -1,0 +1,30 @@
+{
+  "status": "changes_required",
+  "reviewer": "Independent Codex reviewer continuing prior Astra-medium-requested reviews; runtime model setting not independently exposed.",
+  "findings": [
+    {
+      "id": "V10-1",
+      "severity": "medium",
+      "path": "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py",
+      "line": 862,
+      "issue": "An exact half missing its verse opener passes if an earlier quotation in the document opened the same qualified verse. The accumulator verse_contexts retains entries after the earlier quotation ends. Reproduced with the source_witness/documentary_views fixture: assign the first quotation\u2019s /a opener the canonical verse correspondence, remove the numbered verse opener from the later /b quotation, and documentary_rows emits the latter under the first quotation\u2019s local quotation_2/b. That parent belongs to the other row and the missing opener goes undetected.",
+      "fix": "For a matching exact-half quotation, require a currently active verse opener inside that quotation. Preserve a qualified opener only if its localized correspondence is the mapped parent and it is active at the half; reject an absent, closed, or unrelated opener. Keep the existing general qualified path for other encodings. Add a test combining an earlier closed qualified parent and a subsequent malformed exact half of the same verse."
+    }
+  ],
+  "scope": "Reviewed live source and changed tests, both snapshots, patch and prior invocation logs. The positive regression exercises the pure source, view, row, service and private compiler for both halves. Its missing-parent cases have no earlier qualified entry and miss this defect. Confirmed the defect using actual in-memory source and row rendering. The ordinary positive path produces local IDs and does not add a canonical whole-verse provider.",
+  "files_read_and_verified": {
+    "opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "547e6f753b01b22a8bb795494828dd65d7b8a95b539324878ee3b16544aab392",
+    "opensiddur/tests/importer/test_marmorstein_documentary_rows.py": "3af966659f55701ceacf4f1cd35f1a66e69fdc8600823a559ae449632eb83ff6",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v10.log": "63f39d1c781493af0fa7a00ad12bc6278feda5db2d6784953c351eb82924c3d3",
+    "/tmp/yk-day/next_s660/canonical_code_review/tests_v10_final.log": "a04186157c5931b8d257a8888489d492cac5079ee8676702f7e0bf01631bdca8",
+    "/tmp/yk-day/next_s660/canonical_code_review/ruff_v10.log": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+    "/tmp/yk-day/next_s660/canonical_code_review/changes_v10.patch": "9e657d136a0a436492c5e1d27fb701c8fae613420e87fec2de377315747f3f92",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v10/opensiddur/importer/marmorstein_yom_kippur_day/documentary_rows.py": "547e6f753b01b22a8bb795494828dd65d7b8a95b539324878ee3b16544aab392",
+    "/tmp/yk-day/next_s660/canonical_code_review/snapshots_v10/opensiddur/tests/importer/test_marmorstein_documentary_rows.py": "3af966659f55701ceacf4f1cd35f1a66e69fdc8600823a559ae449632eb83ff6",
+    "/tmp/yk-day/next_s660/canonical_code_review/manifest_v10.json": "dd6fc44ad1fbd98ea2f57efcfe994444a5258afdba4aef93311efea70257b0ce"
+  },
+  "limits": [
+    "No database or compiler run by this review. Logged targeted suite reports 77 tests and 98 subtests, final narrowed run 8 tests and 8 subtests.",
+    "No source XML, PDF or HTML approval."
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "status": "approved_code_correctness_with_nonblocking_performance_finding",
+  "release_proof_status": "Candidate E not tested in this review. The HTML fixture uses candidate D compiled XML rendered with the revised exporter.",
+  "reviewer": {
+    "actual_model": "GPT-6.2 Astra",
+    "effort": "medium"
+  },
+  "working_tree": "/home/efeins/.codex/worktrees/fix-conditional-scan-links/master",
+  "files": {
+    "opensiddur/exporter/html/assets/scan_links.js": "8d997295693009dc68c06bf39cd27899f1675bc161f5664a30538606cf08a9aa",
+    "opensiddur/tests/exporter/test_scan_links_js.py": "2a5f6395b555d96ff12da4209cc04e9389321d849c0d12a905dd52f801af2832",
+    "opensiddur/exporter/html/assets/book.html": "d422b74d55c215bb28e1eb34824ce1db96933a1adfd407e3e1f40e5877852a9c",
+    "opensiddur/exporter/html/assets/reader.css": "d59cfb46a14034c8ed1ca037a669b8467a26a722925daf637c9fdcea30145450",
+    "opensiddur/exporter/html/assets/reader.js": "35c425fdac17a5ad2069bf5d9dc167469311fdd625172aaa73d9534f667c7d3d",
+    "opensiddur/exporter/html/html.py": "6dd91169b32d30ed8f9f5d32b64ff9bd5fd8e78ed58f70492fe9dcd17c2819e5",
+    "opensiddur/exporter/html/html.xslt": "f178f4d4958735be50fb02f3bae8aefd9ada4a24c0996c3dc5c1dd9869b4198e",
+    "opensiddur/exporter/scan_links.py": "c430162c7daf8df94a32b42817790e68d27672a18a797a688cd6239f98b17bd1",
+    "opensiddur/exporter/tex/latex.py": "0c6e17b0856554a4c9c794abbc6358257c37803bb4e3173450b87093c9115f9f",
+    "opensiddur/exporter/tex/reledmac.xslt": "ee96582d666498e2b1f8ea88f8753cd204cb50f7f0850f080301e0e55a324675",
+    "opensiddur/tests/exporter/test_scan_links.py": "e7f5acd1b3400463155255db678f0108f7a8db2e6540e0c9788e482900156777"
+  },
+  "prior_review_sha256": "1554b8f99190052affeb92c1a114ef67d34739c7e51ccb409c265649c1d763d7",
+  "input_evidence": {
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/run.py": "b079852427cec69464e3fa108748cb11e32ccc22bc721577d15cc62a827f854f",
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/print.json": "19e4dfca1df464de022f64ccb8555d17ac5736f40f4bfd1d1b04c4c16afa8998",
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/browser.mjs": "ab07734d71916fcc631a0848678553bb702b0f558e614aba2ce16c888fa62170",
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/browser.json": "71f033662601dc2faf8962e7f31d66b792031bee79e25cf45b4d4def21316722",
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/documentary_parallel/book.html": "874539965f1147a5b21e78a186e407addde46f3caeb9b5d4074e630355bfc6c7",
+    "/tmp/yk-day/selichot_s262_next/scan_link_review2/documentary_hebrew/book.html": "0eccb6eab57b812d4335cd040e706acf12d8c1819c14c764ac751e19b2dfb549"
+  },
+  "print_observations": [
+    {
+      "mode": "both",
+      "surviving_url_count": 1,
+      "english_spoken": true,
+      "literal_candidates_in_render": 3,
+      "sentinels_left": 0,
+      "url_after_rubric": false
+    },
+    {
+      "mode": "primary",
+      "surviving_url_count": 1,
+      "english_spoken": true,
+      "literal_candidates_in_render": 2,
+      "sentinels_left": 0,
+      "url_after_rubric": true
+    },
+    {
+      "mode": "combined",
+      "surviving_url_count": 1,
+      "english_spoken": true,
+      "literal_candidates_in_render": 2,
+      "sentinels_left": 0,
+      "url_after_rubric": true
+    }
+  ],
+  "print_assertions": "Every mode preserved both body texts and exactly one facsimile URI. Both mode preserved the rubric source link. Primary and combined suppressed the English rubric and retained the following English body scan. The unmatched close on the final same-page paragraph never produced a second link. No sentinel remained. URL escaping matches the specified f:escape-url character set.",
+  "browser_observations": {
+    "documentary_hebrew": {
+      "noScript": {
+        "total": 234,
+        "count": 172,
+        "repeat": 56,
+        "bad": [],
+        "wasLive": null,
+        "bookScriptRan": false
+      },
+      "liveDefault": {
+        "total": 234,
+        "count": 172,
+        "repeat": 56,
+        "bad": [],
+        "wasLive": "true",
+        "bookScriptRan": true
+      },
+      "controls": [
+        {
+          "text": "Frankfurt am main",
+          "id": "os-setting-9",
+          "options": [
+            [
+              "",
+              "Not set — show every option"
+            ],
+            [
+              "true",
+              "Yes"
+            ],
+            [
+              "false",
+              "No"
+            ]
+          ]
+        },
+        {
+          "text": "X opensiddur:condition:siddur:yom kippur/daytime/shacharit/frankfurt penalty order",
+          "id": "os-setting-11",
+          "options": [
+            [
+              "",
+              "Not set — show every option"
+            ],
+            [
+              "true",
+              "Yes"
+            ],
+            [
+              "false",
+              "No"
+            ]
+          ]
+        }
+      ],
+      "flips": [
+        {
+          "o": [
+            "true",
+            "Yes"
+          ],
+          "total": 234,
+          "count": 170,
+          "repeat": 51,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        },
+        {
+          "o": [
+            "false",
+            "No"
+          ],
+          "total": 234,
+          "count": 170,
+          "repeat": 54,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        },
+        {
+          "o": [
+            "",
+            "Not set — show every option"
+          ],
+          "total": 234,
+          "count": 172,
+          "repeat": 56,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        }
+      ]
+    },
+    "documentary_parallel": {
+      "noScript": {
+        "total": 457,
+        "count": 334,
+        "repeat": 111,
+        "bad": [],
+        "wasLive": null,
+        "bookScriptRan": false
+      },
+      "liveDefault": {
+        "total": 457,
+        "count": 334,
+        "repeat": 111,
+        "bad": [],
+        "wasLive": "true",
+        "bookScriptRan": true
+      },
+      "controls": [
+        {
+          "text": "Frankfurt am main",
+          "id": "os-setting-10",
+          "options": [
+            [
+              "",
+              "Not set — show every option"
+            ],
+            [
+              "true",
+              "Yes"
+            ],
+            [
+              "false",
+              "No"
+            ]
+          ]
+        },
+        {
+          "text": "X opensiddur:condition:siddur:yom kippur/daytime/shacharit/frankfurt penalty order",
+          "id": "os-setting-12",
+          "options": [
+            [
+              "",
+              "Not set — show every option"
+            ],
+            [
+              "true",
+              "Yes"
+            ],
+            [
+              "false",
+              "No"
+            ]
+          ]
+        }
+      ],
+      "flips": [
+        {
+          "o": [
+            "true",
+            "Yes"
+          ],
+          "total": 457,
+          "count": 330,
+          "repeat": 101,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        },
+        {
+          "o": [
+            "false",
+            "No"
+          ],
+          "total": 457,
+          "count": 330,
+          "repeat": 107,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        },
+        {
+          "o": [
+            "",
+            "Not set — show every option"
+          ],
+          "total": 457,
+          "count": 334,
+          "repeat": 111,
+          "bad": [],
+          "wasLive": "true",
+          "bookScriptRan": true
+        }
+      ]
+    }
+  },
+  "browser_assertions": "Actually disabled Chromium page scripts via DevTools Emulation.setScriptExecutionDisabled. No OSScanLinks API loaded and no data-scan-live appeared. For every scan candidate in both complete books, an independent per-witness page-sequence oracle over visible DOM elements matched the visible controls for the no-script default, live default, and in-place Frankfurt yes/no/unset transitions. 234 Hebrew candidates and 457 parallel candidates. Rendered default setting CSS governed skipped scopes and settled marker rubrics.",
+  "findings": [
+    {
+      "severity": "nonblocking_performance",
+      "file": "opensiddur/exporter/html/html.py:134",
+      "evidence": "Measured default_scan_links alone on the 7,248,907-character parallel main and its 986-byte default scope CSS: 11.94 seconds; complete local build took 25.52 seconds. This pass runs even for books with scan links switched off, when it still parses the document and runs a full-tree XPath for each selector before discovering no source links.",
+      "suggestion": "Short-circuit books without scan candidates. Index the emitted class selectors, or evaluate them only against candidate ancestors, to avoid full-tree scans per generated selector."
+    }
+  ],
+  "previous_issue_dispositions": {
+    "print_rubric_loss": "resolved",
+    "no_script_default_repeats": "resolved",
+    "unmatched_fixed_end": "resolved",
+    "double_live_refresh": "resolved"
+  }
+}

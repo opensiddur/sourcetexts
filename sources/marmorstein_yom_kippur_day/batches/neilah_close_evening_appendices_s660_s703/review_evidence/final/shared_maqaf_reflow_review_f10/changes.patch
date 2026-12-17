@@ -1,0 +1,197 @@
+--- before/opensiddur/importer/scan/authoring.py
++++ after/opensiddur/importer/scan/authoring.py
+@@ -59,6 +59,8 @@
+ def normalized_xml(root, *, normalize_unicode=True):
+     """Normalize source glyphs while preserving binding spaces before phrase dots.
+ 
++    Physical line-wrap whitespace immediately after a maqaf is removed from
++    logical text; all other line breaks and explicit layout markers remain.
+     A unit that is a whole paragraph or stanza has its milestones put outside the block
+     (see `hoist_block_milestones`), so a transclusion of it keeps the block. `root` itself
+     is not changed. With ``normalize_unicode=False`` the text keeps the code points it
+@@ -68,6 +70,18 @@
+     root = deepcopy(root)
+     hoist_block_milestones(root)
+     mark_divine_names(root)
++    if normalize_unicode:
++        # Raw scan readings keep their physical lines. A maqaf binds the next
++        # word even when that word starts on the following printed line.
++        for node in root.iter():
++            for field in ("text", "tail"):
++                value = getattr(node, field)
++                if value:
++                    setattr(
++                        node,
++                        field,
++                        re.sub(r"(?<=־)[ \t]*(?:\r\n|\r|\n)[ \t]*", "", value),
++                    )
+     xml = etree.tostring(root, encoding="unicode", pretty_print=True)
+     if normalize_unicode:
+         xml = "\u00a0".join(
+--- before/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
++++ after/opensiddur/importer/marmorstein_yom_kippur_day/selichot_opening.py
+@@ -370,15 +370,54 @@
+                         )
+             container = etree.SubElement(division, t + "lg") if poetry else division
+             quotes, paragraphs = [], []
++            previous_block = None
+             for piece in pieces:
++                source_block = next(
++                    (
++                        node
++                        for node in piece.iterancestors()
++                        if node.tag in {t + "p", t + "l", t + "ab"}
++                    ),
++                    None,
++                )
+                 quote = deepcopy(piece)
+                 quote.tail = " "
+                 for marker in list(quote.iter(t + "milestone")):
+                     _remove_preserving_tail(marker)
+-                paragraph = etree.SubElement(container, t + ("l" if poetry else "p"))
++                if (
++                    not poetry
++                    and paragraphs
++                    and source_block is previous_block
++                    and source_block is not None
++                ):
++                    paragraph = paragraphs[-1]
++                    if (
++                        "".join(
++                            value for _, _, value in _inline_text_fields(quotes[-1])
++                        )
++                        .rstrip()
++                        .endswith("־")
++                    ):
++                        quotes[-1].tail = ""
++                        for event, node in etree.iterwalk(
++                            quote, events=("start", "end")
++                        ):
++                            if event == "start" and node.tag == t + "pb":
++                                node.set("break", "no")
++                                break
++                            value = node.text if event == "start" else node.tail
++                            if (node is not quote or event == "start") and (
++                                value or ""
++                            ).strip():
++                                break
++                else:
++                    paragraph = etree.SubElement(
++                        container, t + ("l" if poetry else "p")
++                    )
++                    paragraphs.append(paragraph)
+                 paragraph.append(quote)
+                 quotes.append(quote)
+-                paragraphs.append(paragraph)
++                previous_block = source_block
+             chapter = etree.Element(
+                 t + "milestone", unit="chapter", corresp=spec["context"] + "/chapter"
+             )
+--- before/opensiddur/tests/importer/scan/test_authoring.py
++++ after/opensiddur/tests/importer/scan/test_authoring.py
+@@ -223,6 +223,35 @@
+         self.assertEqual(result.text, unicodedata.normalize("NFKD", "וֵ"))
+         self.assertEqual(result[0].tag, "{" + a.J + "}divineName")
+         self.assertEqual(len(p), 0)
++
++    def test_physical_maqaf_wraps_join_without_changing_scopes_or_source(self):
++        root = etree.fromstring(
++            f'<div xmlns="{a.TEI}" xmlns:j="{a.J}"><p>'
++            '<milestone unit="verse" corresp="urn:test:one"/>'
++            'עַל־\nפְּנֵי <seg source="urn:test:quotation">כָּל־ \n  '
++            'אָרֶץ</seg><pb facs="https://example.org/page" break="no"/>'
++            "<j:divineName>יְיָ</j:divineName>"
++            '<milestone unit="verse"/></p></div>'
++        )
++        before = etree.tostring(root)
++        out = etree.fromstring(a.normalized_xml(root).encode())
++        self.assertEqual("".join(out.itertext()), "עַל־פְּנֵי כָּל־אָרֶץיְיָ")
++        self.assertEqual(out.xpath("//@corresp"), ["urn:test:one"])
++        self.assertEqual(out.xpath("//@source"), ["urn:test:quotation"])
++        self.assertEqual(out.xpath("//@facs"), ["https://example.org/page"])
++        self.assertEqual(out.xpath("//@break"), ["no"])
++        self.assertEqual(etree.tostring(root), before)
++        self.assertEqual(len(out.findall(".//{" + a.J + "}divineName")), 1)
++
++    def test_reflow_keeps_authored_spaces_other_wraps_and_preservation_mode(self):
++        root = self.parent()
++        root.text = "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־\nלָנוּ"
++        normal = etree.fromstring(a.normalized_xml(root).encode())
++        self.assertEqual(normal.text, "עַל־ פְּנֵי\nהָאָרֶץ; מֵעַל־לָנוּ")
++        preserved = etree.fromstring(
++            a.normalized_xml(root, normalize_unicode=False).encode()
++        )
++        self.assertEqual(preserved.text, root.text)
+ 
+     def test_mixed_languages_preserve_punctuation_and_words(self):
+         p = self.parent()
+--- before/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
++++ after/opensiddur/tests/importer/test_marmorstein_yom_kippur_day_selichot.py
+@@ -959,6 +959,67 @@
+ 
+ 
+ class TestCanonicalVerseProjection(unittest.TestCase):
++    def test_same_paragraph_quote_continuation_joins_across_a_page_marker(self):
++        verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
++        context = ROOT_URN + "/synthetic_joined_projection"
++        root = etree.fromstring(
++            f'<TEI xmlns="{T[1:-1]}" xml:lang="he"><teiHeader><fileDesc>'
++            "<publicationStmt><idno>source</idno></publicationStmt></fileDesc></teiHeader>"
++            "<text><body><div><p>Excluded. "
++            f'<seg type="quotation" source="{verse}">עַל־</seg>'
++            f'<seg type="quotation" source="{verse}"><pb facs="https://example.org/2"/>'
++            "פְּנֵי הָאָרֶץ</seg> Excluded.</p></div></body></text></TEI>"
++        )
++        before = etree.tostring(root)
++        project = PROJECTS["he"]
++        spec = {
++            "stem": "projection",
++            "source_key": "source",
++            "verse": verse,
++            "context": context,
++            "languages": ["he"],
++        }
++        with tempfile.TemporaryDirectory() as temporary:
++            directory = Path(temporary)
++            documents = append_verse_projections(
++                [(directory / project / "source.xml", root)],
++                {"canonical_verse_projections": [spec]},
++                directory,
++            )
++            projected = documents[-1][1]
++            self.assertEqual(
++                len(projected.findall(".//" + T + "body/" + T + "div/" + T + "p")), 1
++            )
++            self.assertEqual(
++                "".join(projected.find(T + "text").itertext()).strip(), "עַל־פְּנֵי הָאָרֶץ"
++            )
++            self.assertEqual(
++                projected.xpath("//tei:pb/@break", namespaces={"tei": T[1:-1]}), ["no"]
++            )
++            with ReferenceDatabase(directory / "private.sqlite") as database:
++                path, tree = documents[-1]
++                path.parent.mkdir(parents=True, exist_ok=True)
++                path.write_bytes(etree.tostring(tree))
++                database.index_file(path, project, path.name)
++                [mapping] = UrnResolver(database).resolve(verse + "@" + project)
++                state = LinearData(
++                    xml_cache=XMLCache(directory),
++                    project_priority=[project],
++                    annotation_projects=[],
++                )
++                nodes = ExternalCompilerProcessor(
++                    project,
++                    mapping.file_name,
++                    mapping.element_path,
++                    mapping.end_element_path or mapping.element_path,
++                    include_tail_after_end=mapping.end_includes_tail,
++                    linear_data=state,
++                    reference_database=database,
++                ).process()
++                text = "".join("".join(n.itertext()) + (n.tail or "") for n in nodes)
++                self.assertEqual(text.strip(), "עַל־פְּנֵי הָאָרֶץ")
++        self.assertEqual(etree.tostring(root), before)
++
+     def test_three_source_turns_form_one_complete_verse_without_adjacent_words(self):
+         verse = "urn:x-opensiddur:text:bible:isaiah/56/7"
+         context = ROOT_URN + "/synthetic_three_piece_projection"

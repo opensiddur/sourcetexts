@@ -1,0 +1,65 @@
+{
+  "decision": "approve",
+  "scope": "Exact registry cleanup and 27 approved additions",
+  "actual_model": "GPT-6.2 Astra (per parent dispatch)",
+  "effort": "medium (per parent dispatch)",
+  "git_head": "fa009abb228a1b9bc609ce3f3d54f7184584e176",
+  "files": {
+    "specs/urn_registry/poem.jsonl": {
+      "git_head_sha256": "4282cfe803412f4fb6be6d203fbc55bcd8f276dfb039f84754d1baae59e92b85",
+      "current_sha256": "4d3e269ca864571a61ff0a9d22551af6810aa5ede085d314b7cb6a975ccee89c",
+      "verified_identical_removed": 234,
+      "added": [
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper",
+        "urn:x-opensiddur:text:poem:addir_venaor",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_ata",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_gishteinu",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_hagigeinu",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_zeh_nittan",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_tov_meelef",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_kivvanta",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_mechilah",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_samakhta",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_peshaeinu",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_qeriat",
+        "urn:x-opensiddur:text:poem:yom_ata_lekhapper/yom_shimmot",
+        "urn:x-opensiddur:text:poem:addir_venaor/addir_venaor",
+        "urn:x-opensiddur:text:poem:addir_venaor/goleh_amuqqot",
+        "urn:x-opensiddur:text:poem:addir_venaor/hadur_bilvusho",
+        "urn:x-opensiddur:text:poem:addir_venaor/zoqef_kefufim",
+        "urn:x-opensiddur:text:poem:addir_venaor/tehor_einayim",
+        "urn:x-opensiddur:text:poem:addir_venaor/kovesh_avonot",
+        "urn:x-opensiddur:text:poem:addir_venaor/melekh_melakhim",
+        "urn:x-opensiddur:text:poem:addir_venaor/somekh_nofelim",
+        "urn:x-opensiddur:text:poem:addir_venaor/podeh_umatzil",
+        "urn:x-opensiddur:text:poem:addir_venaor/qarov_leqoreav",
+        "urn:x-opensiddur:text:poem:addir_venaor/shokhen_shechaqim",
+        "urn:x-opensiddur:text:poem:addir_venaor/nose_avon",
+        "urn:x-opensiddur:text:poem:addir_venaor/mi_el_kamokha"
+      ]
+    },
+    "specs/urn_registry/prayer.jsonl": {
+      "git_head_sha256": "03fd1544a65fd2e49941126c39e0464b3b7b83339088dfb20cd394a9abea7d69",
+      "current_sha256": "9c9ae10ef3d34b05fe25daab487eec8367b43cf5c9730e090a4f61f0e33805d2",
+      "verified_identical_removed": 49,
+      "added": []
+    },
+    "specs/urn_registry/condition.jsonl": {
+      "git_head_sha256": "482d305f2838c82a4f572aa9a9a4124be4f638919f1222c23c6122525c17606e",
+      "current_sha256": "48fac19d6c2af3dbe9f6606429fa3fd8d6bb9fbf9a2edf9f919d51a03b095b2a",
+      "verified_identical_removed": 0,
+      "added": [
+        "urn:x-opensiddur:condition:prayer:amidah/vetaher_libbenu_ki_attah_solchan/ella_attah"
+      ]
+    }
+  },
+  "cleanup_ledger_sha256": "54cd424a642ff2d82a4b0cfcaf3c9b888809695aec570f967a026767fa971b97",
+  "check_log_sha256": "7fe48c44bd52c6ced8034781aacd14aefc316c834539d63eb3e57b43f77e6189",
+  "verified": [
+    "Every deleted JSON value equals its first occurrence, including fields beyond URN. Original unique records remain in original order and unchanged. Every removed line and original retained line agreed with the cleanup ledger. The only 27 new URNs equal the 2 poem roots, one Ella Attah selector, 23 stanzas and one refrain previously approved.",
+    "The supplied --no-projects --no-refdb check reports zero errors and zero warnings for 72,513 records."
+  ],
+  "limitations": [
+    "Registry-only and HEAD comparison. No database rebuild or edition acceptance in this receipt."
+  ]
+}
