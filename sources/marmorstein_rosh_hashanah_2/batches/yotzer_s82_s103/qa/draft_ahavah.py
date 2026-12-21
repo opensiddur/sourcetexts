@@ -1,7 +1,7 @@
 from pathlib import Path
 import json
 from opensiddur.importer.marmorstein_rosh_hashanah_2 import PROJECTS
-from opensiddur.importer.marmorstein_rosh_hashanah_2.morning_witnesses import witness_document
+from opensiddur.importer.marmorstein_rosh_hashanah_2.modules import witness_document
 from opensiddur.importer.scan.authoring import write_documents
 from opensiddur.importer.util.validation import validate
 r=Path('/tmp/day2-yotzer-review')
