@@ -1,6 +1,12 @@
-# Current encoding decisions
+# Encoding decisions of the retired build
 
-These files are authoring inputs to the daytime importer. Historical reading and
+The importer no longer reads these files. They were the authoring inputs of the
+daytime build (its section builders and amendment passes), retired in #416:
+the volume is now written from `readings.json` (the `modules` stage) and from
+`assembly.json` with `assembly/` (the `assembly` stage), both read once from the
+files this build wrote. They stay as the record of how those files were made.
+
+These files were authoring inputs to the daytime importer. Historical reading and
 review evidence remains under `batches/` and `encoding_amendments/`; the importer
 does not inspect approval statuses, review hashes, archived XML or expected
 postimages. A correction does not require changing a historical receipt.

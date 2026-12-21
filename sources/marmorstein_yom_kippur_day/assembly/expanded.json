@@ -1,0 +1,151 @@
+{
+ "expanded_yom_kippur_conclusion_maariv": {
+  "he": [
+   {
+    "corresp": "urn:x-opensiddur:text:siddur:machzor_expanded/yom_kippur/conclusion/maariv",
+    "steps": [
+     {
+      "xml": "<tei:head xml:lang=\"he\">ערבית למוצאי יום הכיפורים — סדר הסיום</tei:head>"
+     },
+     {
+      "xml": "<tei:head xml:lang=\"en\">After Yom Kippur Maariv — expanded conclusion</tei:head>"
+     },
+     {
+      "id": "section_yom_kippur_conclusion_maariv_post_fast",
+      "steps": [
+       {
+        "steps": [
+         {
+          "xml": "<j:declare xml:id=\"section_yom_kippur_conclusion_maariv_post_fast_settings\">\n              <tei:fs type=\"opensiddur:holiday-aggregate\">\n                <tei:f name=\"aseret-ymei-tshuva\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n              </tei:fs>\n              <tei:fs type=\"opensiddur:service-time\">\n                <tei:f name=\"shaharit\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n                <tei:f name=\"minha\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n                <tei:f name=\"maariv\">\n                  <tei:binary value=\"true\"/>\n                </tei:f>\n                <tei:f name=\"musaf\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n                <tei:f name=\"neila\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n                <tei:f name=\"slihot\">\n                  <tei:binary value=\"false\"/>\n                </tei:f>\n              </tei:fs>\n            </j:declare>"
+         },
+         {
+          "id": "section_full_kaddish",
+          "steps": [
+           {
+            "xml": "<j:conditional xml:id=\"section_full_kaddish_condition\">\n                <j:all>\n                  <tei:fs type=\"opensiddur:quorum\">\n                    <tei:f name=\"minyan\">\n                      <tei:binary value=\"true\"/>\n                    </tei:f>\n                  </tei:fs>\n                </j:all>\n              </j:conditional>"
+           },
+           {
+            "steps": [
+             {
+              "xml": "<tei:head xml:lang=\"he\">קדיש שלם</tei:head>"
+             },
+             {
+              "xml": "<tei:head xml:lang=\"en\">Full Kaddish</tei:head>"
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yitgaddal",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yehe_shemeh",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yitbarakh",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/titqabbal/text",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom",
+              "project": ""
+             }
+            ]
+           },
+           {
+            "xml": "<j:endConditional target=\"#section_full_kaddish_condition\"/>"
+           }
+          ]
+         },
+         {
+          "id": "section_shabbat_addition",
+          "steps": [
+           {
+            "xml": "<j:conditional xml:id=\"section_shabbat_addition_condition\">\n                <tei:note type=\"instruction\"><tei:foreign xml:lang=\"he\">במוצאי שבת</tei:foreign> <tei:foreign xml:lang=\"en\">On Saturday night</tei:foreign> </tei:note>\n                <j:all>\n                  <tei:fs type=\"opensiddur:holiday-aggregate\">\n                    <tei:f name=\"motzaei-shabbat\">\n                      <tei:binary value=\"true\"/>\n                    </tei:f>\n                  </tei:fs>\n                </j:all>\n              </j:conditional>"
+           },
+           {
+            "steps": [
+             {
+              "xml": "<tei:head xml:lang=\"he\">ויתן לך ותהלים קכח</tei:head>"
+             },
+             {
+              "xml": "<tei:head xml:lang=\"en\">Veyitten Lekha and Psalm 128</tei:head>"
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:siddur:shabbat/conclusion/veyitten_lekha",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:bible:psalms/128",
+              "project": ""
+             }
+            ]
+           },
+           {
+            "xml": "<j:endConditional target=\"#section_shabbat_addition_condition\"/>"
+           }
+          ]
+         },
+         {
+          "transclude": "urn:x-opensiddur:text:siddur:chol/shacharit/conclusion/aleinu",
+          "project": ""
+         },
+         {
+          "id": "section_mourners_kaddish",
+          "steps": [
+           {
+            "xml": "<j:conditional xml:id=\"section_mourners_kaddish_condition\">\n                <j:all>\n                  <tei:fs type=\"opensiddur:quorum\">\n                    <tei:f name=\"minyan\">\n                      <tei:binary value=\"true\"/>\n                    </tei:f>\n                  </tei:fs>\n                </j:all>\n              </j:conditional>"
+           },
+           {
+            "steps": [
+             {
+              "xml": "<tei:head xml:lang=\"he\">קדיש יתום</tei:head>"
+             },
+             {
+              "xml": "<tei:head xml:lang=\"en\">Mourner’s Kaddish</tei:head>"
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yitgaddal",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yehe_shemeh",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yitbarakh",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/yehe_shelama",
+              "project": ""
+             },
+             {
+              "transclude": "urn:x-opensiddur:text:prayer:kaddish/yatom/oseh_shalom",
+              "project": ""
+             }
+            ]
+           },
+           {
+            "xml": "<j:endConditional target=\"#section_mourners_kaddish_condition\"/>"
+           }
+          ]
+         },
+         {
+          "xml": "<j:endDeclare target=\"#section_yom_kippur_conclusion_maariv_post_fast_settings\"/>"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}
